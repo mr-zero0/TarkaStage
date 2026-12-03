@@ -2,5 +2,6 @@
 # Licence rule (CLAUDE.md): every package named here is MIT, Apache-2.0, or BSD.
 # Accepted exception, 2026-11-26: they pull in typing_extensions (PSF-2.0), which FastAPI and Pydantic require.
 fastapi==0.165.0
+pydantic==2.14.4
 uvicorn==0.54.0
 pydantic-settings==2.16.3
