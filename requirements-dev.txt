@@ -1,0 +1,4 @@
+-r requirements.txt
+# httpx2, not httpx: Starlette's test client deprecates httpx, and httpx2 does not pull in certifi (MPL-2.0).
+pytest==9.2.0
+httpx2==2.16.2
