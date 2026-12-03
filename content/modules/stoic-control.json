@@ -1,0 +1,48 @@
+{
+  "id": "stoic-control",
+  "slug": "stoic-control",
+  "category": "school",
+  "tradition": "Greek",
+  "title": "Stoic Control",
+  "one_line_hook": "Put your effort where you have a say. Let go of the rest.",
+  "everyday_analogy": "You can study hard for the exam. You cannot choose the questions.",
+  "core_steps": [
+    {
+      "id": "the-test",
+      "text": "Long ago, a teacher named Epictetus taught the Stoic way of thinking. It starts with one test for every worry: is this up to me?",
+      "visual": { "kind": "two-piles", "params": { "sorted": 0 } }
+    },
+    {
+      "id": "up-to-you",
+      "text": "Some things are up to you. Your opinions, your choices, your actions.",
+      "visual": { "kind": "two-piles", "params": { "sorted": 3 } }
+    },
+    {
+      "id": "not-up-to-you",
+      "text": "Other things are not up to you. Your body's health, your belongings, what people say about you.",
+      "visual": { "kind": "two-piles", "params": { "sorted": 6 } }
+    },
+    {
+      "id": "where-effort-goes",
+      "text": "Epictetus's advice: spend your effort on what is up to you. Meet the rest calmly, as it comes.",
+      "visual": { "kind": "two-piles", "params": { "sorted": 6, "effort_on_mine": 50 } },
+      "parameter": { "name": "effort_on_mine", "min": 0, "max": 100, "step": 10, "default": 50 }
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "Your train is late and you will miss a meeting. What fits the Stoic test?",
+    "options": [
+      {
+        "id": "stay-angry",
+        "label": "Stay angry at the train",
+        "feedback": "The delay is not up to you. The anger changes nothing about the train and only costs you."
+      },
+      {
+        "id": "act-on-yours",
+        "label": "Call ahead, then use the wait",
+        "feedback": "You acted on what is up to you: the call, and how you spend the time."
+      }
+    ]
+  }
+}

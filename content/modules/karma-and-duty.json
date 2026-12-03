@@ -1,0 +1,48 @@
+{
+  "id": "karma-and-duty",
+  "slug": "karma-and-duty",
+  "category": "thought",
+  "tradition": "Indian",
+  "title": "Karma and Duty",
+  "one_line_hook": "Do your work with care. Hold the result lightly.",
+  "everyday_analogy": "A farmer can plough, sow and water. The farmer cannot order the rain.",
+  "core_steps": [
+    {
+      "id": "the-gita",
+      "text": "The Bhagavad Gita is a holy book from India, told as a poem about a hard choice. One of its best-known lessons is about karma, which means action.",
+      "visual": { "kind": "seed-tree", "params": { "growth": 0 } }
+    },
+    {
+      "id": "your-part",
+      "text": "Think of a farmer with a mango seed. Planting and watering are the farmer's duty: the work that is the farmer's to do.",
+      "visual": { "kind": "seed-tree", "params": { "growth": 0.3 } },
+      "parameter": { "name": "growth", "min": 0, "max": 1, "step": 0.1, "default": 0.3 }
+    },
+    {
+      "id": "not-your-part",
+      "text": "Sweet fruit also needs sun, rain and time. The farmer cannot order those.",
+      "visual": { "kind": "seed-tree", "params": { "growth": 0.7, "weather": true } }
+    },
+    {
+      "id": "the-lesson",
+      "text": "So the Gita says: the work is yours to do, but the fruit is not yours to claim. And giving up the work is not the answer.",
+      "visual": { "kind": "seed-tree", "params": { "growth": 1, "fruit": true } }
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "This year the mangoes are few and small. What fits the Gita's lesson?",
+    "options": [
+      {
+        "id": "stop-farming",
+        "label": "Stop farming",
+        "feedback": "The lesson warns against this too. Giving up the work is not the answer."
+      },
+      {
+        "id": "tend-again",
+        "label": "Tend the tree again next year",
+        "feedback": "You kept the work and let go of the worry about the fruit. That is the lesson."
+      }
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from app.content import ContentError, load_modules
+
+SHIPPED = Path(__file__).parent.parent / "content" / "modules"
+
+
+@pytest.fixture(scope="module")
+def shipped():
+    return load_modules(SHIPPED)
+
+
+def sample() -> dict:
+    return json.loads((SHIPPED / "ship-of-theseus.json").read_text(encoding="utf-8"))
+
+
+def write(directory: Path, name: str, data: dict) -> None:
+    (directory / name).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+
+def test_the_approved_starter_modules_are_shipped(shipped):
+    assert set(shipped) == {"ship-of-theseus", "stoic-control", "karma-and-duty"}
+
+
+def test_shipped_cards_have_at_most_two_sentences(shipped):
+    too_long = [
+        f"{module.id}/{scene.id}"
+        for module in shipped.values()
+        for scene in module.core_steps
+        if len(re.findall(r"""[.!?]+["')]*(?=\s|$)""", scene.text)) > 2
+    ]
+
+    assert too_long == []
+
+
+def test_shipped_sliders_match_a_setting_of_their_visual(shipped):
+    mismatched = [
+        f"{module.id}/{scene.id}"
+        for module in shipped.values()
+        for scene in module.core_steps
+        if scene.parameter
+        and scene.visual.params.get(scene.parameter.name) != scene.parameter.default
+    ]
+
+    assert mismatched == []
+
+
+def test_modules_are_returned_by_id(tmp_path):
+    write(tmp_path, "ship-of-theseus.json", sample())
+
+    modules = load_modules(tmp_path)
+
+    assert list(modules) == ["ship-of-theseus"]
+    assert modules["ship-of-theseus"].title == "The Ship of Theseus"
+
+
+@pytest.mark.parametrize("broken", ["{ not json", json.dumps({"id": "broken"})])
+def test_broken_file_stops_loading_and_is_named(tmp_path, broken):
+    write(tmp_path, "ship-of-theseus.json", sample())
+    (tmp_path / "broken.json").write_text(broken, encoding="utf-8")
+
+    with pytest.raises(ContentError, match=r"broken\.json"):
+        load_modules(tmp_path)
+
+
+def test_file_that_is_not_utf8_stops_loading_and_is_named(tmp_path):
+    (tmp_path / "broken.json").write_bytes(b"\xff\xfe\x00")
+
+    with pytest.raises(ContentError, match=r"broken\.json"):
+        load_modules(tmp_path)
+
+
+def test_file_name_must_match_the_module_id(tmp_path):
+    write(tmp_path, "another-name.json", sample())
+
+    with pytest.raises(ContentError, match=r"another-name\.json"):
+        load_modules(tmp_path)
+
+
+def test_two_modules_cannot_share_a_slug(tmp_path):
+    write(tmp_path, "ship-of-theseus.json", sample())
+    write(tmp_path, "twin-ship.json", sample() | {"id": "twin-ship"})
+
+    with pytest.raises(ContentError, match=r"twin-ship\.json"):
+        load_modules(tmp_path)
+
+
+def test_missing_folder_is_an_error(tmp_path):
+    with pytest.raises(ContentError):
+        load_modules(tmp_path / "missing")
+
+
+def test_text_outside_ascii_survives_loading(tmp_path):
+    write(tmp_path, "ship-of-theseus.json", sample() | {"title": "थीसियस का जहाज़"})
+
+    assert load_modules(tmp_path)["ship-of-theseus"].title == "थीसियस का जहाज़"
+
+
+def test_file_saved_with_a_byte_order_mark_still_loads(tmp_path):
+    text = json.dumps(sample(), ensure_ascii=False)
+    (tmp_path / "ship-of-theseus.json").write_text(text, encoding="utf-8-sig")
+
+    assert list(load_modules(tmp_path)) == ["ship-of-theseus"]

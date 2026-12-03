@@ -1,0 +1,53 @@
+{
+  "id": "ship-of-theseus",
+  "slug": "ship-of-theseus",
+  "category": "thought",
+  "tradition": "Greek",
+  "title": "The Ship of Theseus",
+  "one_line_hook": "If every part of a thing is replaced, is it still the same thing?",
+  "everyday_analogy": "You replace your phone's screen, then its battery, then its back cover. Is it still the phone you bought?",
+  "core_steps": [
+    {
+      "id": "old-ship",
+      "text": "Long ago, a hero named Theseus sailed home in a wooden ship. His city kept the ship for a very long time.",
+      "visual": { "kind": "ship", "params": { "new_planks": 0 } }
+    },
+    {
+      "id": "one-plank",
+      "text": "After some years, one plank rots. Workers swap it for a new one.",
+      "visual": { "kind": "ship", "params": { "new_planks": 1 } }
+    },
+    {
+      "id": "all-planks",
+      "text": "Year after year, they swap more planks. One day, no old wood is left.",
+      "visual": { "kind": "ship", "params": { "new_planks": 30 } },
+      "parameter": { "name": "new_planks", "min": 0, "max": 30, "step": 1, "default": 30 }
+    },
+    {
+      "id": "second-ship",
+      "text": "Now suppose someone saved every old plank and built a ship from them. There are two ships.",
+      "visual": { "kind": "ship", "params": { "new_planks": 30, "second_ship": true } }
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "Which one is the ship of Theseus?",
+    "options": [
+      {
+        "id": "repaired-ship",
+        "label": "The repaired ship",
+        "feedback": "You follow the ship's story. It was repaired bit by bit and never stopped being a ship, so for you it stayed the same one."
+      },
+      {
+        "id": "old-planks-ship",
+        "label": "The ship built from old planks",
+        "feedback": "You follow the material. For you, the first wood is the first ship."
+      },
+      {
+        "id": "no-single-answer",
+        "label": "There is no single answer",
+        "feedback": "Thinkers have argued about this for about two thousand years. The puzzle shows that \"the same\" can mean more than one thing."
+      }
+    ]
+  }
+}
