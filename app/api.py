@@ -1,5 +1,7 @@
 from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import FileResponse
 
+from app.audio import attach_audio, audio_file
 from app.models import LanguageCode, Mode
 from app.modes import module_summary, module_view
 
@@ -21,4 +23,17 @@ async def get_module(
     module = request.app.state.modules.get(slug)
     if module is None:
         raise HTTPException(status_code=404, detail=f"no module with slug '{slug}'")
-    return module_view(module, mode, lang)
+    view = module_view(module, mode, lang)
+    attach_audio(view, module, request.app.state.audio_dir)
+    return view
+
+
+@router.get("/audio")
+async def get_audio(
+    request: Request, slug: str, scene: str, lang: LanguageCode = LanguageCode.ENGLISH
+) -> FileResponse:
+    module = request.app.state.modules.get(slug)
+    path = module and audio_file(request.app.state.audio_dir, module, scene, lang)
+    if not path:
+        raise HTTPException(status_code=404, detail="no audio for this scene in this language")
+    return FileResponse(path)

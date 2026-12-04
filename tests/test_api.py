@@ -7,15 +7,24 @@ from app.content import ContentError
 from app.main import create_app
 from test_models import valid_module
 
+SOUND = b"not real audio, only bytes to compare"
+ADDRESS = "/api/audio?slug=the-ship&scene=old-ship&lang=en"
+
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     # The slug differs from the id, so a lookup by id cannot pass as a lookup by slug.
     module = valid_module() | {"slug": "the-ship"}
-    (tmp_path / "ship-of-theseus.json").write_text(
+    content = tmp_path / "content"
+    content.mkdir()
+    (content / "ship-of-theseus.json").write_text(
         json.dumps(module, ensure_ascii=False), encoding="utf-8"
     )
-    monkeypatch.setenv("PHILOSOPHY_CONTENT_DIR", str(tmp_path))
+    sound = tmp_path / "audio" / "en" / "ship-of-theseus" / "old-ship.ogg"
+    sound.parent.mkdir(parents=True)
+    sound.write_bytes(SOUND)
+    monkeypatch.setenv("PHILOSOPHY_CONTENT_DIR", str(content))
+    monkeypatch.setenv("PHILOSOPHY_AUDIO_DIR", str(tmp_path / "audio"))
     return TestClient(create_app())
 
 
@@ -58,15 +67,64 @@ def test_no_audio_response_has_no_audio_reference(client):
 
     assert response.status_code == 200
     assert ".ogg" not in response.text
+    assert "/api/audio" not in response.text
     assert "null" not in response.text
     assert all("audio" not in scene for scene in response.json()["core_steps"])
 
 
 @pytest.mark.parametrize("mode", ["interactive", "audio_only"])
-def test_modes_that_allow_audio_send_the_reference(client, mode):
+def test_modes_that_allow_audio_send_the_address(client, mode):
     response = client.get("/api/module", params={"slug": "the-ship", "mode": mode})
 
-    assert response.json()["core_steps"][0]["audio"] == "old-ship.ogg"
+    assert response.json()["core_steps"][0]["audio"] == ADDRESS
+
+
+def test_address_in_an_answer_fetches_the_file(client):
+    module = client.get("/api/module", params={"slug": "the-ship", "mode": "audio_only"}).json()
+
+    response = client.get(module["core_steps"][0]["audio"])
+
+    assert response.status_code == 200
+    assert response.content == SOUND
+    assert response.headers["content-type"] == "audio/ogg"
+
+
+def test_part_of_a_file_can_be_fetched(client):
+    response = client.get(ADDRESS, headers={"Range": "bytes=0-3"})
+
+    assert response.status_code == 206
+    assert response.content == SOUND[:4]
+
+
+@pytest.mark.parametrize(
+    "params",
+    [
+        {"slug": "the-ship", "scene": "one-plank", "lang": "en"},
+        {"slug": "the-ship", "scene": "old-ship", "lang": "hi"},
+        {"slug": "no-such-module", "scene": "old-ship", "lang": "en"},
+        {"slug": "the-ship", "scene": "../../../content/ship-of-theseus.json", "lang": "en"},
+        {"slug": "../../content", "scene": "ship-of-theseus.json", "lang": "en"},
+    ],
+    ids=[
+        "scene names no file",
+        "file not on disk in that language",
+        "unknown module",
+        "scene that climbs out of the folder",
+        "slug that climbs out of the folder",
+    ],
+)
+def test_audio_that_does_not_exist_is_not_found(client, params):
+    response = client.get("/api/audio", params=params)
+
+    assert response.status_code == 404
+
+
+def test_audio_request_for_an_unknown_language_is_refused(client):
+    response = client.get(
+        "/api/audio", params={"slug": "the-ship", "scene": "old-ship", "lang": "xx"}
+    )
+
+    assert response.status_code == 422
 
 
 @pytest.mark.parametrize(
