@@ -1,8 +1,12 @@
 from fastapi import FastAPI
+from fastapi.responses import PlainTextResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api import router
 from app.config import Settings
 from app.content import load_modules
+
+PAGE_NOT_BUILT = "The page is not built yet. In the web folder run: npm ci, then npm run build."
 
 
 def create_app() -> FastAPI:
@@ -17,6 +21,15 @@ def create_app() -> FastAPI:
     @app.get("/health")
     async def health() -> dict[str, str]:
         return {"status": "ok"}
+
+    if (settings.web_dir / "index.html").is_file():
+        # Mounted last: routes are tried in order, so /api and /health answer first.
+        app.mount("/", StaticFiles(directory=settings.web_dir, html=True), name="web")
+    else:
+
+        @app.get("/", response_class=PlainTextResponse, status_code=503)
+        async def page_not_built() -> str:
+            return PAGE_NOT_BUILT
 
     return app
 

@@ -11,3 +11,4 @@ class Settings(BaseSettings):
     # Anchored to the repository, so the app finds its files from any working directory.
     content_dir: Path = Path(__file__).resolve().parent.parent / "content" / "modules"
     audio_dir: Path = Path(__file__).resolve().parent.parent / "static" / "audio"
+    web_dir: Path = Path(__file__).resolve().parent.parent / "web" / "dist"

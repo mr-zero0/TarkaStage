@@ -1,0 +1,51 @@
+import { expect, test, vi } from "vitest";
+
+import { ApiError, getModule, getModules } from "./modules";
+
+function answerWith(body: unknown, status = 200) {
+  const fetchMock = vi.fn(async (_url: string) => new Response(JSON.stringify(body), { status }));
+  vi.stubGlobal("fetch", fetchMock);
+  return fetchMock;
+}
+
+test("asks for the lesson list in the given language and returns camelCase items", async () => {
+  const fetchMock = answerWith([
+    {
+      id: "ship-of-theseus",
+      slug: "ship-of-theseus",
+      category: "thought",
+      tradition: "Greek",
+      title: "The Ship of Theseus",
+      one_line_hook: "If every part of a thing is replaced, is it still the same thing?",
+      language: "en",
+    },
+  ]);
+
+  const lessons = await getModules("hi");
+
+  expect(fetchMock.mock.calls[0][0]).toBe("/api/modules?lang=hi");
+  expect(lessons[0].oneLineHook).toBe(
+    "If every part of a thing is replaced, is it still the same thing?",
+  );
+});
+
+test("asks for one lesson by slug, mode and language", async () => {
+  const fetchMock = answerWith({ title: "The Ship of Theseus", everyday_analogy: "A phone." });
+
+  const lesson = await getModule("ship-of-theseus", "no_audio", "en");
+
+  expect(fetchMock.mock.calls[0][0]).toBe(
+    "/api/module?slug=ship-of-theseus&mode=no_audio&lang=en",
+  );
+  expect(lesson.everydayAnalogy).toBe("A phone.");
+});
+
+test("a refused request fails with the status, not with the server's text", async () => {
+  answerWith({ detail: "no module with slug 'x'" }, 404);
+
+  const failure = await getModule("x", "interactive", "en").catch((error: unknown) => error);
+
+  expect(failure).toBeInstanceOf(ApiError);
+  expect((failure as ApiError).status).toBe(404);
+  expect((failure as ApiError).message).not.toContain("no module");
+});

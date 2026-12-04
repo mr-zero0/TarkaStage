@@ -8,6 +8,10 @@ venv/
 .pytest_cache/
 .DS_Store
 
+# Page packages and build output
+node_modules/
+web/dist/
+
 # ==============================================================================
 # CLAUDE CODE INCREMENTAL COMMIT ROADMAP (ONE STEP PER USER APPROVAL)
 # ==============================================================================
@@ -17,7 +21,9 @@ venv/
 # 04. feat(content): add starter plain-language philosophy modules & analogies
 # 05. feat(modes): implement interactive, audio-only, and strict no-audio (no-caption) state guard
 # 06. feat(audio): add 22-Indian-language & global audio resolver with open-source/local fallback
-# 07. feat(motion-ui): build minimal high-tier canvas/SVG animation stage & interactive controls
+# 07a. feat(motion-ui): scaffold React page and module list
+# 07b. feat(motion-ui): add shadow-theatre stage engine and the Ship scene
+# 07c. feat(motion-ui): build minimal high-tier canvas/SVG animation stage & interactive controls
 # 08. feat(audio-mode): build distraction-free audio-only listening interface
 # 09. test(suite): add automated tests for mode isolation, zero captions in no-audio, and API
 # ==============================================================================
