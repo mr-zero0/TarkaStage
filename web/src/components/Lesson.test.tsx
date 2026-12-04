@@ -1,0 +1,194 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { expect, test, vi } from "vitest";
+
+import { Lesson } from "./Lesson";
+
+const SHIP = {
+  slug: "the-ship",
+  title: "The Ship of Theseus",
+  one_line_hook: "If every part of a thing is replaced, is it still the same thing?",
+  everyday_analogy: "You replace your phone's screen, then its battery, then its back cover.",
+  language: "en",
+  requested_language: "en",
+  core_steps: [
+    {
+      id: "old-ship",
+      text: "A hero sailed home in a wooden ship.",
+      visual: { kind: "ship", params: { new_planks: 0 } },
+    },
+    {
+      id: "one-plank",
+      text: "One plank rots. Workers swap it.",
+      visual: { kind: "ship", params: { new_planks: 1 } },
+    },
+    {
+      id: "all-planks",
+      text: "One day, no old wood is left.",
+      visual: { kind: "ship", params: { new_planks: 30 } },
+      parameter: { name: "new_planks", min: 0, max: 30, step: 1, default: 30 },
+    },
+  ],
+};
+
+const PILES = {
+  ...SHIP,
+  title: "Stoic Control",
+  core_steps: [{ id: "the-test", text: "Is this up to me?", visual: { kind: "two-piles", params: {} } }],
+};
+
+const ADDRESS = { module: "the-ship", scene: null, mode: "no_audio", lang: "en" } as const;
+
+const answer = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
+
+function serve(body: unknown, status = 200) {
+  const fetchMock = vi.fn(async (_url: string) => answer(body, status));
+  vi.stubGlobal("fetch", fetchMock);
+  return fetchMock;
+}
+
+async function openShip(address: typeof ADDRESS | (Omit<typeof ADDRESS, "scene"> & { scene: string }) = ADDRESS) {
+  serve(SHIP);
+  window.history.replaceState(null, "", "/?module=the-ship&mode=no_audio");
+  render(<Lesson address={address} />);
+  await screen.findByRole("button", { name: /Begin|Back/ });
+}
+
+test("asks for the lesson with its mode and language while showing a loading state", async () => {
+  const fetchMock = serve(SHIP);
+
+  render(<Lesson address={ADDRESS} />);
+
+  expect(screen.getByRole("status").getAttribute("aria-label")).toBe("Loading lesson");
+  await screen.findByRole("button", { name: "Begin" });
+  expect(fetchMock.mock.calls[0][0]).toBe("/api/module?slug=the-ship&mode=no_audio&lang=en");
+});
+
+test("a ship lesson opens on its title, hook and analogy, with a way to begin", async () => {
+  await openShip();
+
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("The Ship of Theseus");
+  expect(screen.getByText(SHIP.one_line_hook).tagName).toBe("P");
+  expect(screen.getByText(SHIP.everyday_analogy).tagName).toBe("P");
+  expect(screen.queryByRole("button", { name: "Back" })).toBeNull();
+});
+
+test("Begin shows the first scene's card and records the scene in the address", async () => {
+  await openShip();
+
+  fireEvent.click(screen.getByRole("button", { name: "Begin" }));
+
+  expect(screen.getByText("A hero sailed home in a wooden ship.")).toBeDefined();
+  expect(window.location.search).toBe("?module=the-ship&scene=old-ship&mode=no_audio");
+  expect(screen.queryByRole("heading", { level: 1 })).toBeNull();
+});
+
+test("Next and Back move through the scenes, and the last scene has no Next", async () => {
+  await openShip();
+  fireEvent.click(screen.getByRole("button", { name: "Begin" }));
+
+  fireEvent.click(screen.getByRole("button", { name: "Next" }));
+  expect(screen.getByText("One plank rots. Workers swap it.")).toBeDefined();
+
+  fireEvent.click(screen.getByRole("button", { name: "Next" }));
+  expect(screen.getByText("One day, no old wood is left.")).toBeDefined();
+  expect(screen.queryByRole("button", { name: "Next" })).toBeNull();
+
+  fireEvent.click(screen.getByRole("button", { name: "Back" }));
+  expect(screen.getByText("One plank rots. Workers swap it.")).toBeDefined();
+});
+
+test("the arrow keys move through the scenes too", async () => {
+  await openShip();
+  fireEvent.click(screen.getByRole("button", { name: "Begin" }));
+
+  fireEvent.keyDown(window, { key: "ArrowRight" });
+  expect(screen.getByText("One plank rots. Workers swap it.")).toBeDefined();
+
+  fireEvent.keyDown(window, { key: "ArrowLeft" });
+  expect(screen.getByText("A hero sailed home in a wooden ship.")).toBeDefined();
+});
+
+test("an address that names a scene opens on that scene", async () => {
+  await openShip({ ...ADDRESS, scene: "all-planks" });
+
+  expect(screen.getByText("One day, no old wood is left.")).toBeDefined();
+});
+
+test("a scene with a parameter gets a slider named by its card, and a count that follows it", async () => {
+  await openShip({ ...ADDRESS, scene: "all-planks" });
+
+  const slider = screen.getByRole("slider");
+  const labelledBy = slider.getAttribute("aria-labelledby") ?? "";
+  expect(document.getElementById(labelledBy)?.textContent).toContain(
+    "One day, no old wood is left.",
+  );
+  expect(screen.getByRole("status").textContent).toBe("30 / 30");
+
+  fireEvent.change(slider, { target: { value: "12" } });
+
+  expect(screen.getByRole("status").textContent).toBe("12 / 30");
+});
+
+test("arrow keys pressed on the slider do not change the scene", async () => {
+  await openShip({ ...ADDRESS, scene: "all-planks" });
+
+  fireEvent.keyDown(screen.getByRole("slider"), { key: "ArrowLeft" });
+
+  expect(screen.getByText("One day, no old wood is left.")).toBeDefined();
+});
+
+test("scenes without a parameter show no slider", async () => {
+  await openShip({ ...ADDRESS, scene: "old-ship" });
+
+  expect(screen.queryByRole("slider")).toBeNull();
+});
+
+test("a lesson whose visual is not built yet keeps the plain header", async () => {
+  serve(PILES);
+
+  render(<Lesson address={ADDRESS} />);
+
+  expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe("Stoic Control");
+  expect(screen.queryByRole("button", { name: "Begin" })).toBeNull();
+  expect(screen.getByRole("link", { name: "All lessons" }).getAttribute("href")).toBe(
+    "/?mode=no_audio",
+  );
+});
+
+test("the theatre links back to the lesson list, keeping the mode", async () => {
+  await openShip();
+
+  expect(screen.getByRole("link", { name: "All lessons" }).getAttribute("href")).toBe(
+    "/?mode=no_audio",
+  );
+});
+
+test("a lesson that does not exist says so and points to the list", async () => {
+  serve({ detail: "no module with slug 'x'" }, 404);
+
+  render(<Lesson address={ADDRESS} />);
+
+  const alert = await screen.findByRole("alert");
+  expect(alert.textContent).toContain("This lesson does not exist.");
+  expect(alert.textContent).not.toContain("no module");
+  expect(screen.getByRole("link", { name: "See all lessons" }).getAttribute("href")).toBe(
+    "/?mode=no_audio",
+  );
+});
+
+test("a failed load can be tried again", async () => {
+  const fetchMock = vi
+    .fn()
+    .mockResolvedValueOnce(answer({ detail: "server text" }, 500))
+    .mockResolvedValueOnce(answer(SHIP));
+  vi.stubGlobal("fetch", fetchMock);
+
+  render(<Lesson address={ADDRESS} />);
+
+  expect((await screen.findByRole("alert")).textContent).toContain("The lesson did not load.");
+
+  fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+
+  await screen.findByRole("button", { name: "Begin" });
+  expect(fetchMock).toHaveBeenCalledTimes(2);
+});

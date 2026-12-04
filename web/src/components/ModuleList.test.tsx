@@ -20,7 +20,7 @@ const answer = (body: unknown, status = 200) => new Response(JSON.stringify(body
 test("shows a loading state, then each lesson as a link to its page", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => answer(LIST)));
 
-  render(<ModuleList address={{ module: null, mode: "no_audio", lang: "en" }} />);
+  render(<ModuleList address={{ module: null, scene: null, mode: "no_audio", lang: "en" }} />);
 
   expect(screen.getByRole("status").getAttribute("aria-label")).toBe("Loading lessons");
   const link = await screen.findByRole("link", { name: /The Ship of Theseus/ });
@@ -32,7 +32,7 @@ test("asks for the list in the address's language", async () => {
   const fetchMock = vi.fn(async (_url: string) => answer(LIST));
   vi.stubGlobal("fetch", fetchMock);
 
-  render(<ModuleList address={{ module: null, mode: "interactive", lang: "hi" }} />);
+  render(<ModuleList address={{ module: null, scene: null, mode: "interactive", lang: "hi" }} />);
 
   await screen.findByRole("link", { name: /The Ship of Theseus/ });
   expect(fetchMock.mock.calls[0][0]).toBe("/api/modules?lang=hi");
@@ -41,7 +41,7 @@ test("asks for the list in the address's language", async () => {
 test("says so when there are no lessons", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => answer([])));
 
-  render(<ModuleList address={{ module: null, mode: "interactive", lang: "en" }} />);
+  render(<ModuleList address={{ module: null, scene: null, mode: "interactive", lang: "en" }} />);
 
   expect((await screen.findByText("No lessons here yet.")).tagName).toBe("P");
 });
@@ -53,7 +53,7 @@ test("a failed load can be tried again", async () => {
     .mockResolvedValueOnce(answer(LIST));
   vi.stubGlobal("fetch", fetchMock);
 
-  render(<ModuleList address={{ module: null, mode: "interactive", lang: "en" }} />);
+  render(<ModuleList address={{ module: null, scene: null, mode: "interactive", lang: "en" }} />);
 
   const alert = await screen.findByRole("alert");
   expect(alert.textContent).toContain("The lessons did not load.");

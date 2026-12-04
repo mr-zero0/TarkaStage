@@ -11,6 +11,21 @@ export interface ModuleSummary {
   language: string;
 }
 
+export interface SceneParameter {
+  name: string;
+  min: number;
+  max: number;
+  step: number;
+  default: number;
+}
+
+export interface Scene {
+  id: string;
+  text: string;
+  visual: { kind: string; params: Record<string, number | string | boolean> };
+  parameter?: SceneParameter;
+}
+
 export interface Lesson {
   slug: string;
   title: string;
@@ -18,6 +33,7 @@ export interface Lesson {
   everydayAnalogy: string;
   language: string;
   requestedLanguage: string;
+  coreSteps: Scene[];
 }
 
 // Carries the status only: the page writes its own message and never shows the server's text.
