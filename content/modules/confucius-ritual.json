@@ -1,0 +1,306 @@
+{
+  "id": "confucius-ritual",
+  "slug": "confucius-ritual",
+  "category": "philosopher",
+  "tradition": "Chinese",
+  "title": "Confucius' Courtyard Chimes",
+  "one_line_hook": "Small daily rituals of respect are not stiff theatre; they tune everyday relationships until trust rings naturally like struck bronze.",
+  "everyday_analogy": "Think of a neighborhood orchestra warming up before a concert: if every player races ahead on a different tempo, good intentions produce only clatter. Yet when people share clear greetings, pauses, and considerate cues—Confucius' li—individual voices suddenly harmonize without anyone barking orders.",
+  "core_steps": [
+    {
+      "id": "clashing-courtyard",
+      "text": "During China's fractured Spring and Autumn period, warring lords relied on harsh punishments while trust quietly crumbled. Confucius argued that fear merely teaches people how to dodge blame rather than care genuinely for neighbors.",
+      "visual": {
+        "kind": "courtyard-chimes",
+        "params": {
+          "harmony": 10
+        }
+      },
+      "audio": "clashing-courtyard.ogg",
+      "cues": [
+        {
+          "text": "During China's fractured Spring and Autumn period, ",
+          "start": 0.0,
+          "end": 2.781
+        },
+        {
+          "text": "warring lords relied on harsh punishments while trust quietly crumbled. ",
+          "start": 2.892,
+          "end": 6.878
+        },
+        {
+          "text": "Confucius argued that fear merely teaches people how to dodge blame rather than care genuinely for neighbors.",
+          "start": 7.098,
+          "end": 13.218
+        }
+      ]
+    },
+    {
+      "id": "practiced-respect",
+      "text": "Instead of rigid coercion, Confucius championed li—considerate rituals from greeting elders calmly to keeping shared promises. Paired with ren, warm human-heartedness, ordinary etiquette turns private goodwill into visible reliability.",
+      "visual": {
+        "kind": "courtyard-chimes",
+        "params": {
+          "harmony": 45
+        }
+      },
+      "audio": "practiced-respect.ogg",
+      "cues": [
+        {
+          "text": "Instead of rigid coercion, ",
+          "start": 0.0,
+          "end": 1.551
+        },
+        {
+          "text": "Confucius championed li—considerate rituals from greeting elders calmly to keeping shared promises. ",
+          "start": 1.661,
+          "end": 7.445
+        },
+        {
+          "text": "Paired with ren, warm human-heartedness, ",
+          "start": 7.665,
+          "end": 9.923
+        },
+        {
+          "text": "ordinary etiquette turns private goodwill into visible reliability.",
+          "start": 10.033,
+          "end": 14.061
+        }
+      ]
+    },
+    {
+      "id": "tune-the-chimes",
+      "text": "Slide courtyard harmony upward to watch tangled chime cords straighten into measured poise. Like bronze bells spaced along one rack, steady consideration gives a group grace without erasing each person's distinct tone.",
+      "visual": {
+        "kind": "courtyard-chimes",
+        "params": {
+          "harmony": 70
+        }
+      },
+      "parameter": {
+        "name": "harmony",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "default": 70
+      },
+      "audio": "tune-the-chimes.ogg",
+      "cues": [
+        {
+          "text": "Slide courtyard harmony upward to watch tangled chime cords straighten into measured poise. ",
+          "start": 0.0,
+          "end": 5.12
+        },
+        {
+          "text": "Like bronze bells spaced along one rack, ",
+          "start": 5.341,
+          "end": 7.598
+        },
+        {
+          "text": "steady consideration gives a group grace without erasing each person's distinct tone.",
+          "start": 7.708,
+          "end": 12.516
+        }
+      ]
+    },
+    {
+      "id": "virtuous-ripple",
+      "text": "An exemplary person sets standards by living them in tiny moments before lecturing anyone else. When conduct aligns inside and out, neighbors follow by resonance the way tall grass bends beneath gentle wind.",
+      "visual": {
+        "kind": "courtyard-chimes",
+        "params": {
+          "harmony": 95
+        }
+      },
+      "audio": "virtuous-ripple.ogg",
+      "cues": [
+        {
+          "text": "An exemplary person sets standards by living them in tiny moments before lecturing anyone else. ",
+          "start": 0.0,
+          "end": 5.366
+        },
+        {
+          "text": "When conduct aligns inside and out, ",
+          "start": 5.586,
+          "end": 7.7
+        },
+        {
+          "text": "neighbors follow by resonance the way tall grass bends beneath gentle wind.",
+          "start": 7.81,
+          "end": 11.838
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "Two junior teammates arrive flustered at a busy handover while senior staff check phones mid-sentence. How would Confucius steady the room?",
+    "visual": {
+      "kind": "courtyard-chimes",
+      "params": {
+        "harmony": 30,
+        "stance": "asks"
+      }
+    },
+    "options": [
+      {
+        "id": "post-strict-fines",
+        "label": "Announce strict fines for anyone interrupting during handovers",
+        "feedback": "Fear makes workers look busy while their phones simply slip under the desk. Confucius observed that penalties alone leave shame and care unawakened.",
+        "visual": {
+          "kind": "courtyard-chimes",
+          "params": {
+            "harmony": 5,
+            "stance": "harsh"
+          }
+        }
+      },
+      {
+        "id": "set-phone-aside",
+        "label": "Set your own phone face down first, greet both arrivals, and open a two-minute check-in ritual",
+        "feedback": "Practicing small visible respect before demanding it tunes the whole courtyard without shouting. Shared attentiveness makes trust natural for everyone around the table.",
+        "visual": {
+          "kind": "courtyard-chimes",
+          "params": {
+            "harmony": 92,
+            "stance": "tuned"
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "The Analects (Lunyu), Books II & XII",
+      "author": "Confucius & Disciples",
+      "period": "5th century BCE",
+      "note": "Explains how exemplary virtue, humane care (ren), and considerate ritual practice (li) cultivate lasting civic trust."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "551-479 BCE",
+      "event": "Confucius teaches ethics, music, and public service across the states of Spring and Autumn China."
+    },
+    {
+      "period": "5th-3rd century BCE",
+      "event": "Students compile his conversations and daily habits into The Analects."
+    }
+  ],
+  "deeper_notes": "Confucius saw music and ritual as twins: rules without genuine warmth turn hollow, yet genuine warmth without practiced form easily misses the mark.",
+  "translations": {
+    "hi": {
+      "title": "कन्फ्यूशियस की आँगन घंटियाँ",
+      "one_line_hook": "सम्मान के छोटे दैनिक संस्कार दिखावा नहीं हैं; वे मानवीय रिश्तों को वैसे ही सुर में बाँधते हैं जैसे काँसे की घंटियाँ गूँजती हैं।",
+      "everyday_analogy": "संगीत कार्यक्रम से पहले सुर मिलाते मोहल्ले के वादकों को सोचिए: अगर हर कोई अपने मनचाहे ताल में दौड़े, तो अच्छी नीयत भी शोर बन जाती है। पर जब सब अभिवादन, ठहराव और ध्यान देने के साफ़ संकेत साझा करते हैं—जिसे कन्फ्यूशियस 'ली' कहते हैं—तो बिना डाँट-डपट के सुर मिल जाते हैं।",
+      "core_steps": {
+        "clashing-courtyard": {
+          "text": "प्राचीन चीन के अशांत दौर में शासक कड़े दंड के भरोसे व्यवस्था चलाते थे जबकि सामाजिक विश्वास चुपचाप ढह रहा था। कन्फ्यूशियस का मानना था कि डर लोगों को केवल सज़ा से बचना सिखाता है, पड़ोसी की सच्ची परवाह नहीं।",
+          "audio": "clashing-courtyard.ogg",
+          "cues": [
+            {
+              "text": "प्राचीन चीन के अशांत दौर में शासक कड़े दंड के भरोसे व्यवस्था चलाते थे जबकि सामाजिक विश्वास चुपचाप ढह रहा था। ",
+              "start": 0.0,
+              "end": 9.439
+            },
+            {
+              "text": "कन्फ्यूशियस का मानना था कि डर लोगों को केवल सज़ा से बचना सिखाता है, ",
+              "start": 9.659,
+              "end": 14.623
+            },
+            {
+              "text": "पड़ोसी की सच्ची परवाह नहीं।",
+              "start": 14.733,
+              "end": 16.855
+            }
+          ]
+        },
+        "practiced-respect": {
+          "text": "ज़ोर-ज़बरदस्ती के बजाय कन्फ्यूशियस ने 'ली' यानी विनम्र आचरण और 'रेन' यानी मानवीय करुणा को साथ निभाने पर बल दिया। बड़ों के सम्मान से लेकर समय पर वादा निभाने तक के छोटे अभ्यास सद्भाव को भरोसेमंद रूप देते हैं।",
+          "audio": "practiced-respect.ogg",
+          "cues": [
+            {
+              "text": "ज़ोर-ज़बरदस्ती के बजाय कन्फ्यूशियस ने 'ली' यानी विनम्र आचरण और 'रेन' यानी मानवीय करुणा को साथ निभाने पर बल दिया। ",
+              "start": 0.0,
+              "end": 9.038
+            },
+            {
+              "text": "बड़ों के सम्मान से लेकर समय पर वादा निभाने तक के छोटे अभ्यास सद्भाव को भरोसेमंद रूप देते हैं।",
+              "start": 9.258,
+              "end": 16.884
+            }
+          ]
+        },
+        "tune-the-chimes": {
+          "text": "उलझी हुई घंटियों को संतुलित होते देखने के लिए सामंजस्य का स्लाइडर ऊपर बढ़ाएँ। एक ही फ्रेम पर दूरी से टँगी काँसे की घंटियों की तरह संवेदनशील शिष्टाचार बिना किसी की आवाज़ दबाए समूह को लय देता है।",
+          "audio": "tune-the-chimes.ogg",
+          "cues": [
+            {
+              "text": "उलझी हुई घंटियों को संतुलित होते देखने के लिए सामंजस्य का स्लाइडर ऊपर बढ़ाएँ। ",
+              "start": 0.0,
+              "end": 6.19
+            },
+            {
+              "text": "एक ही फ्रेम पर दूरी से टँगी काँसे की घंटियों की तरह संवेदनशील शिष्टाचार बिना किसी की आवाज़ दबाए समूह को लय देता है।",
+              "start": 6.41,
+              "end": 15.85
+            }
+          ]
+        },
+        "virtuous-ripple": {
+          "text": "एक श्रेष्ठ व्यक्ति दूसरों को उपदेश देने से पहले अपने छोटे-छोटे क्षणों में वही आचरण जीकर दिखाता है। जब भीतर की करुणा और बाहर का व्यवहार एक हो जाए, तो लोग हवा से झुकती घास की तरह सहज ही अनुसरण करते हैं।",
+          "audio": "virtuous-ripple.ogg",
+          "cues": [
+            {
+              "text": "एक श्रेष्ठ व्यक्ति दूसरों को उपदेश देने से पहले अपने छोटे-छोटे क्षणों में वही आचरण जीकर दिखाता है। ",
+              "start": 0.0,
+              "end": 7.402
+            },
+            {
+              "text": "जब भीतर की करुणा और बाहर का व्यवहार एक हो जाए, ",
+              "start": 7.623,
+              "end": 11.244
+            },
+            {
+              "text": "तो लोग हवा से झुकती घास की तरह सहज ही अनुसरण करते हैं।",
+              "start": 11.354,
+              "end": 15.586
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "व्यस्त कार्य-हस्तांतरण के समय दो नए साथी घबराए हुए आते हैं और वरिष्ठ लोग बात के बीच फ़ोन देख रहे हैं। कन्फ्यूशियस माहौल को कैसे सँवारते?",
+        "options": {
+          "post-strict-fines": {
+            "label": "बैठक में बीच में बोलने या फ़ोन देखने वालों पर कड़ा जुर्माना लगा दें",
+            "feedback": "भय के कारण लोग केवल ऊपर से व्यस्त दिखेंगे और फ़ोन मेज़ के नीचे छिपा लेंगे। कन्फ्यूशियस ने कहा था कि केवल दंड से भीतर की ज़िम्मेदारी नहीं जागती।"
+          },
+          "set-phone-aside": {
+            "label": "सबसे पहले अपना फ़ोन उल्टा रखकर दोनों का स्वागत करें और दो मिनट की शांत शुरुआत करें",
+            "feedback": "दूसरों से माँगने के बजाय पहले खुद विनम्र ध्यान दिखाना बिना चिल्लाए पूरे आँगन को सुर में ले आता है। साझा सम्मान मेज़ पर हर किसी के लिए विश्वास आसान कर देता है।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "द एनालेक्ट्स (लुन्यू), अध्याय II और XII",
+          "author": "कन्फ्यूशियस एवं शिष्य",
+          "period": "पाँचवीं सदी ईसा पूर्व",
+          "note": "बताती है कि करुणा ('रेन') और अभ्यासित शिष्टाचार ('ली') कैसे स्थायी सामाजिक विश्वास रचते हैं।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "551–479 ईसा पूर्व",
+          "event": "कन्फ्यूशियस चीन में नीति, संगीत और लोक-सेवा की शिक्षा देते हैं।"
+        },
+        {
+          "period": "पाँचवीं–तीसरी सदी ईसा पूर्व",
+          "event": "शिष्य उनके संवादों और आचरण को 'द एनालेक्ट्स' में संकलित करते हैं।"
+        }
+      ],
+      "deeper_notes": "कन्फ्यूशियस संगीत और आचरण को जुड़वाँ मानते थे: बिना स्नेह के नियम खोखले हैं, और बिना सधे रूप के स्नेह अक्सर चूक जाता है।"
+    }
+  }
+}

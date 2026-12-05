@@ -16,7 +16,29 @@
           "new_planks": 0
         }
       },
-      "audio": "old-ship.ogg"
+      "audio": "old-ship.ogg",
+      "cues": [
+        {
+          "text": "The Greek biographer Plutarch tells of the wooden ship in which the hero Theseus sailed home to Athens, ",
+          "start": 0.0,
+          "end": 5.752
+        },
+        {
+          "text": "kept safely in the harbor for generations as a living monument. ",
+          "start": 5.862,
+          "end": 9.385
+        },
+        {
+          "text": "From its keel to its oars, ",
+          "start": 9.606,
+          "end": 11.048
+        },
+        {
+          "text": "every timber carried the pride and memory of that original voyage.",
+          "start": 11.158,
+          "end": 14.847
+        }
+      ]
     },
     {
       "id": "one-plank",
@@ -27,7 +49,29 @@
           "new_planks": 1
         }
       },
-      "audio": "one-plank.ogg"
+      "audio": "one-plank.ogg",
+      "cues": [
+        {
+          "text": "As decades passed, ",
+          "start": 0.0,
+          "end": 1.188
+        },
+        {
+          "text": "sea salt softened the oak planks, ",
+          "start": 1.298,
+          "end": 3.201
+        },
+        {
+          "text": "so shipwrights pried out one rotten board and fitted a fresh piece in its place. ",
+          "start": 3.311,
+          "end": 7.7
+        },
+        {
+          "text": "Hardly anyone in the harbor doubted that this careful repair kept the very same historic ship afloat.",
+          "start": 7.92,
+          "end": 13.77
+        }
+      ]
     },
     {
       "id": "all-planks",
@@ -45,7 +89,24 @@
         "step": 1,
         "default": 30
       },
-      "audio": "all-planks.ogg"
+      "audio": "all-planks.ogg",
+      "cues": [
+        {
+          "text": "Century after century, ",
+          "start": 0.0,
+          "end": 1.447
+        },
+        {
+          "text": "workers swapped plank after plank until not a single sliver of the original timber survived aboard. ",
+          "start": 1.557,
+          "end": 7.305
+        },
+        {
+          "text": "Drag the slider through the repairs to watch how continuous change leaves every board replaced while the vessel itself never vanished.",
+          "start": 7.525,
+          "end": 15.156
+        }
+      ]
     },
     {
       "id": "second-ship",
@@ -57,7 +118,29 @@
           "second_ship": true
         }
       },
-      "audio": "second-ship.ogg"
+      "audio": "second-ship.ogg",
+      "cues": [
+        {
+          "text": "Centuries later, Thomas Hobbes added an even sharper twist: ",
+          "start": 0.0,
+          "end": 3.659
+        },
+        {
+          "text": "imagine a collector saved every discarded old plank and bolted them back together in a dry dock. ",
+          "start": 3.769,
+          "end": 9.289
+        },
+        {
+          "text": "Now two ships sit side by side—one carrying the unbroken history, ",
+          "start": 9.509,
+          "end": 13.708
+        },
+        {
+          "text": "and the other carrying every original piece of wood.",
+          "start": 13.818,
+          "end": 16.724
+        }
+      ]
     }
   ],
   "interactive_challenge": {
@@ -142,19 +225,92 @@
       "core_steps": {
         "old-ship": {
           "text": "यूनानी जीवनीकार प्लूटार्क उस लकड़ी के जहाज़ की कथा लिखते हैं जिससे नायक थीसियस एथेंस लौटा था और जिसे शहर ने पीढ़ियों तक सुरक्षित रखा। मस्तूल से लेकर चप्पुओं तक, उसकी हर लकड़ी उस पहली यात्रा की याद सँजोए थी।",
-          "audio": "old-ship.ogg"
+          "audio": "old-ship.ogg",
+          "cues": [
+            {
+              "text": "यूनानी जीवनीकार प्लूटार्क उस लकड़ी के जहाज़ की कथा लिखते हैं जिससे नायक थीसियस एथेंस लौटा था और जिसे शहर ने पीढ़ियों तक सुरक्षित रखा। ",
+              "start": 0.0,
+              "end": 10.572
+            },
+            {
+              "text": "मस्तूल से लेकर चप्पुओं तक, ",
+              "start": 10.792,
+              "end": 12.933
+            },
+            {
+              "text": "उसकी हर लकड़ी उस पहली यात्रा की याद सँजोए थी।",
+              "start": 13.043,
+              "end": 16.574
+            }
+          ]
         },
         "one-plank": {
           "text": "दशकों बाद समुद्र के खारे पानी से एक तख्ता सड़ गया, तो कारीगरों ने उसे निकालकर उसकी जगह नया तख्ता लगा दिया। बंदरगाह में किसी को शक नहीं हुआ कि मरम्मत के बाद भी यह वही ऐतिहासिक जहाज़ है।",
-          "audio": "one-plank.ogg"
+          "audio": "one-plank.ogg",
+          "cues": [
+            {
+              "text": "दशकों बाद समुद्र के खारे पानी से एक तख्ता सड़ गया, ",
+              "start": 0.0,
+              "end": 4.314
+            },
+            {
+              "text": "तो कारीगरों ने उसे निकालकर उसकी जगह नया तख्ता लगा दिया। ",
+              "start": 4.424,
+              "end": 8.753
+            },
+            {
+              "text": "बंदरगाह में किसी को शक नहीं हुआ कि मरम्मत के बाद भी यह वही ऐतिहासिक जहाज़ है।",
+              "start": 8.973,
+              "end": 15.011
+            }
+          ]
         },
         "all-planks": {
           "text": "सदियों तक तख्ते बदलते-बदलते एक दिन पुरानी लकड़ी का एक टुकड़ा भी नहीं बचा। स्लाइडर खींचकर देखें कि लगातार बदलाव से हर हिस्सा बदल जाता है, फिर भी जहाज़ कभी गायब नहीं हुआ।",
-          "audio": "all-planks.ogg"
+          "audio": "all-planks.ogg",
+          "cues": [
+            {
+              "text": "सदियों तक तख्ते बदलते-बदलते एक दिन पुरानी लकड़ी का एक टुकड़ा भी नहीं बचा। ",
+              "start": 0.0,
+              "end": 5.854
+            },
+            {
+              "text": "स्लाइडर खींचकर देखें कि लगातार बदलाव से हर हिस्सा बदल जाता है, ",
+              "start": 6.074,
+              "end": 10.888
+            },
+            {
+              "text": "फिर भी जहाज़ कभी गायब नहीं हुआ।",
+              "start": 10.998,
+              "end": 13.643
+            }
+          ]
         },
         "second-ship": {
           "text": "सदियों बाद थॉमस हॉब्स ने एक तीखा मोड़ जोड़ा: मान लें कोई व्यक्ति हर उतारे गए पुराने तख्ते को सँभालकर उनसे दूसरा जहाज़ बना ले। अब दो जहाज़ साथ खड़े हैं—एक में अटूट इतिहास है, और दूसरे में हर असली पुरानी लकड़ी।",
-          "audio": "second-ship.ogg"
+          "audio": "second-ship.ogg",
+          "cues": [
+            {
+              "text": "सदियों बाद थॉमस हॉब्स ने एक तीखा मोड़ जोड़ा: ",
+              "start": 0.0,
+              "end": 3.369
+            },
+            {
+              "text": "मान लें कोई व्यक्ति हर उतारे गए पुराने तख्ते को सँभालकर उनसे दूसरा जहाज़ बना ले। ",
+              "start": 3.479,
+              "end": 9.68
+            },
+            {
+              "text": "अब दो जहाज़ साथ खड़े हैं—एक में अटूट इतिहास है, ",
+              "start": 9.9,
+              "end": 14.004
+            },
+            {
+              "text": "और दूसरे में हर असली पुरानी लकड़ी।",
+              "start": 14.114,
+              "end": 16.709
+            }
+          ]
         }
       },
       "interactive_challenge": {

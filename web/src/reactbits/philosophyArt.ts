@@ -153,6 +153,55 @@ const MOTIFS: Record<string, string> = {
       <circle cx="320" cy="135" r="3.5"/>
     </g>
   `,
+  "socrates-question": `
+    <circle cx="260" cy="240" r="144" fill="#f2c26b" fill-opacity="0.16"/>
+    <circle cx="260" cy="240" r="108" fill="none" stroke="#c9b79a" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="10 10"/>
+    <circle cx="260" cy="240" r="70" fill="none" stroke="#f2c26b" stroke-opacity="0.6" stroke-width="3"/>
+    <rect x="248" y="290" width="24" height="150" rx="6" fill="#180d08" stroke="#f2c26b" stroke-width="2"/>
+    <path d="M260 154 C290 202 292 254 260 282 C228 254 230 202 260 154 Z" fill="#f2c26b"/>
+    <path d="M260 184 C276 214 276 244 260 262 C244 244 244 214 260 184 Z" fill="#fff4d6"/>
+  `,
+  "confucius-ritual": `
+    <rect x="92" y="132" width="336" height="16" rx="4" fill="#f6ebd5"/>
+    <rect x="112" y="148" width="16" height="292" fill="#180d08" stroke="#f2c26b" stroke-width="2"/>
+    <rect x="392" y="148" width="16" height="292" fill="#180d08" stroke="#f2c26b" stroke-width="2"/>
+    <rect x="166" y="182" width="32" height="140" rx="6" fill="#a63a2b"/>
+    <rect x="218" y="182" width="32" height="118" rx="6" fill="#d98a3c"/>
+    <rect x="270" y="182" width="32" height="118" rx="6" fill="#f2c26b"/>
+    <rect x="322" y="182" width="32" height="140" rx="6" fill="#f6ebd5"/>
+  `,
+  "buddha-impermanence": `
+    <circle cx="348" cy="176" r="76" fill="#f2c26b" fill-opacity="0.26"/>
+    <circle cx="348" cy="176" r="44" fill="#f6ebd5" fill-opacity="0.82"/>
+    <path d="M0 360 Q130 330 260 360 T520 360" fill="none" stroke="#f2c26b" stroke-width="4"/>
+    <path d="M0 405 Q130 375 260 405 T520 405" fill="none" stroke="#a63a2b" stroke-width="4"/>
+    <ellipse cx="165" cy="348" rx="34" ry="12" transform="rotate(-14 165 348)" fill="#f2c26b"/>
+    <ellipse cx="290" cy="392" rx="32" ry="11" transform="rotate(12 290 392)" fill="#f6ebd5"/>
+    <ellipse cx="400" cy="355" rx="28" ry="10" transform="rotate(-10 400 355)" fill="#d98a3c"/>
+  `,
+  "shankara-nonduality": `
+    <circle cx="260" cy="168" r="96" fill="#f2c26b" fill-opacity="0.28"/>
+    <circle cx="260" cy="168" r="54" fill="#fff2d0" fill-opacity="0.82"/>
+    <path d="M20 340 Q95 270 170 340 T320 340 T470 340 L520 340 L520 490 L0 490 Z" fill="#180d08" stroke="#f2c26b" stroke-width="3"/>
+    <path d="M0 405 Q130 372 260 405 T520 405" fill="none" stroke="#a63a2b" stroke-width="6"/>
+  `,
+  "descartes-doubt": `
+    <circle cx="260" cy="245" r="128" fill="#f2c26b" fill-opacity="0.24"/>
+    <rect x="110" y="150" width="66" height="190" rx="8" transform="rotate(-18 143 245)" fill="#180d08" fill-opacity="0.72" stroke="#c9b79a" stroke-opacity="0.45"/>
+    <rect x="344" y="150" width="66" height="190" rx="8" transform="rotate(18 377 245)" fill="#180d08" fill-opacity="0.72" stroke="#c9b79a" stroke-opacity="0.45"/>
+    <rect x="246" y="295" width="28" height="145" rx="6" fill="#180d08"/>
+    <path d="M260 158 C292 208 294 260 260 288 C226 260 228 208 260 158 Z" fill="#f6ebd5"/>
+    <circle cx="260" cy="238" r="14" fill="#f2c26b"/>
+  `,
+  "simone-de-beauvoir": `
+    <polygon points="150,70 85,430 215,430" fill="#f2c26b" fill-opacity="0.18"/>
+    <polygon points="260,55 190,430 330,430" fill="#a63a2b" fill-opacity="0.22"/>
+    <polygon points="370,70 305,430 435,430" fill="#f2c26b" fill-opacity="0.18"/>
+    <rect x="70" y="425" width="380" height="24" rx="8" fill="#180d08" stroke="#f2c26b" stroke-width="2"/>
+    <circle cx="150" cy="295" r="20" fill="#f6ebd5"/>
+    <circle cx="260" cy="285" r="22" fill="#f2c26b"/>
+    <circle cx="370" cy="295" r="20" fill="#f6ebd5"/>
+  `,
 };
 
 const TRADITION_FALLBACK: Record<string, string> = {

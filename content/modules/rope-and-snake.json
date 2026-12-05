@@ -17,7 +17,24 @@
           "fear": true
         }
       },
-      "audio": "at-dusk.ogg"
+      "audio": "at-dusk.ogg",
+      "cues": [
+        {
+          "text": "Teachers in the non-dual Indian tradition of Advaita Vedanta illustrated illusion with a quiet evening walk at twilight. ",
+          "start": 0.0,
+          "end": 6.866
+        },
+        {
+          "text": "Coming around a bend under pale fading light, ",
+          "start": 7.086,
+          "end": 9.578
+        },
+        {
+          "text": "you spot a twisted coil stretched across the path and instantly stop cold.",
+          "start": 9.688,
+          "end": 13.684
+        }
+      ]
     },
     {
       "id": "the-fear",
@@ -29,7 +46,29 @@
           "fear": true
         }
       },
-      "audio": "the-fear.ogg"
+      "audio": "the-fear.ogg",
+      "cues": [
+        {
+          "text": "Fear jumps before reason can check: ",
+          "start": 0.0,
+          "end": 2.024
+        },
+        {
+          "text": "your imagination sketches fangs, raised scales, ",
+          "start": 2.134,
+          "end": 4.728
+        },
+        {
+          "text": "and danger coiled right before your shoes. ",
+          "start": 4.838,
+          "end": 6.838
+        },
+        {
+          "text": "Yet all that panic springs completely from misreading a harmless shape—nothing venomous was ever hiding there.",
+          "start": 7.059,
+          "end": 13.011
+        }
+      ]
     },
     {
       "id": "bring-a-lamp",
@@ -48,7 +87,24 @@
         "step": 10,
         "default": 70
       },
-      "audio": "bring-a-lamp.ogg"
+      "audio": "bring-a-lamp.ogg",
+      "cues": [
+        {
+          "text": "Slide lamp clarity steadily higher to flood the shadowed trail with warm golden light and inspect what actually sits at your feet. ",
+          "start": 0.0,
+          "end": 7.518
+        },
+        {
+          "text": "Under bright attention, ",
+          "start": 7.739,
+          "end": 8.925
+        },
+        {
+          "text": "the imaginary hood vanishes instantly into simple braided hemp resting quietly in the dust.",
+          "start": 9.035,
+          "end": 14.502
+        }
+      ]
     },
     {
       "id": "seeing-clearly",
@@ -60,7 +116,34 @@
           "fear": false
         }
       },
-      "audio": "seeing-clearly.ogg"
+      "audio": "seeing-clearly.ogg",
+      "cues": [
+        {
+          "text": "Notice the profound secret behind the lesson: ",
+          "start": 0.0,
+          "end": 2.525
+        },
+        {
+          "text": "nobody had to grab a stick or banish a snake, ",
+          "start": 2.635,
+          "end": 5.142
+        },
+        {
+          "text": "because confusion disappears the moment clear seeing arrives. ",
+          "start": 5.252,
+          "end": 8.474
+        },
+        {
+          "text": "When hurried fear softens into steady observation, ",
+          "start": 8.694,
+          "end": 11.562
+        },
+        {
+          "text": "life reveals far less hostility than anxiety invented.",
+          "start": 11.672,
+          "end": 15.083
+        }
+      ]
     }
   ],
   "interactive_challenge": {
@@ -136,19 +219,92 @@
       "core_steps": {
         "at-dusk": {
           "text": "अद्वैत वेदांत के भारतीय आचार्यों ने भ्रम को गोधूलि बेला की एक शांत सैर से समझाया। ढलती मद्धिम रोशनी में मोड़ मुड़ते ही आप रास्ते पर लिपटी कुंडली देखते हैं और सहमकर रुक जाते हैं।",
-          "audio": "at-dusk.ogg"
+          "audio": "at-dusk.ogg",
+          "cues": [
+            {
+              "text": "अद्वैत वेदांत के भारतीय आचार्यों ने भ्रम को गोधूलि बेला की एक शांत सैर से समझाया। ",
+              "start": 0.0,
+              "end": 6.257
+            },
+            {
+              "text": "ढलती मद्धिम रोशनी में मोड़ मुड़ते ही आप रास्ते पर लिपटी कुंडली देखते हैं और सहमकर रुक जाते हैं।",
+              "start": 6.477,
+              "end": 13.311
+            }
+          ]
         },
         "the-fear": {
           "text": "बुद्धि के जाँचने से पहले ही डर कूद पड़ता है: आपकी कल्पना पैरों के पास फन, शल्क और विषैला ख़तरा रच देती है। पर यह सारी घबराहट केवल एक बेजान आकृति को ग़लत पढ़ने से उपजी है—वहाँ कभी कोई ज़हरीला साँप था ही नहीं।",
-          "audio": "the-fear.ogg"
+          "audio": "the-fear.ogg",
+          "cues": [
+            {
+              "text": "बुद्धि के जाँचने से पहले ही डर कूद पड़ता है: ",
+              "start": 0.0,
+              "end": 3.143
+            },
+            {
+              "text": "आपकी कल्पना पैरों के पास फन, ",
+              "start": 3.253,
+              "end": 5.52
+            },
+            {
+              "text": "शल्क और विषैला ख़तरा रच देती है। ",
+              "start": 5.63,
+              "end": 8.249
+            },
+            {
+              "text": "पर यह सारी घबराहट केवल एक बेजान आकृति को ग़लत पढ़ने से उपजी है—वहाँ कभी कोई ज़हरीला साँप था ही नहीं।",
+              "start": 8.469,
+              "end": 16.709
+            }
+          ]
         },
         "bring-a-lamp": {
           "text": "अँधेरी पगडंडी को गर्म सुनहरी रोशनी से भरने और पैरों के पास जो वास्तव में है उसे देखने के लिए दीये की स्पष्टता बढ़ाएँ। सजग प्रकाश पड़ते ही काल्पनिक फन तुरंत धूल में पड़ी साधारण बटी हुई रस्सी में बदल जाता है।",
-          "audio": "bring-a-lamp.ogg"
+          "audio": "bring-a-lamp.ogg",
+          "cues": [
+            {
+              "text": "अँधेरी पगडंडी को गर्म सुनहरी रोशनी से भरने और पैरों के पास जो वास्तव में है उसे देखने के लिए दीये की स्पष्टता बढ़ाएँ। ",
+              "start": 0.0,
+              "end": 9.189
+            },
+            {
+              "text": "सजग प्रकाश पड़ते ही काल्पनिक फन तुरंत धूल में पड़ी साधारण बटी हुई रस्सी में बदल जाता है।",
+              "start": 9.41,
+              "end": 16.084
+            }
+          ]
         },
         "seeing-clearly": {
           "text": "इस सीख का गहरा रहस्य देखें: किसी को डंडा उठाकर साँप भगाना नहीं पड़ा, क्योंकि साफ़ देखते ही भ्रम अपने आप मिट गया। जब हड़बड़ाया डर शांत अवलोकन में ढलता है, तो जीवन चिंता की गढ़ी शत्रुता से कहीं अधिक सरल दिखता है।",
-          "audio": "seeing-clearly.ogg"
+          "audio": "seeing-clearly.ogg",
+          "cues": [
+            {
+              "text": "इस सीख का गहरा रहस्य देखें: ",
+              "start": 0.0,
+              "end": 2.471
+            },
+            {
+              "text": "किसी को डंडा उठाकर साँप भगाना नहीं पड़ा, ",
+              "start": 2.581,
+              "end": 5.937
+            },
+            {
+              "text": "क्योंकि साफ़ देखते ही भ्रम अपने आप मिट गया। ",
+              "start": 6.047,
+              "end": 9.238
+            },
+            {
+              "text": "जब हड़बड़ाया डर शांत अवलोकन में ढलता है, ",
+              "start": 9.458,
+              "end": 12.616
+            },
+            {
+              "text": "तो जीवन चिंता की गढ़ी शत्रुता से कहीं अधिक सरल दिखता है।",
+              "start": 12.726,
+              "end": 17.047
+            }
+          ]
         }
       },
       "interactive_challenge": {

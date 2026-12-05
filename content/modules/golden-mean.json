@@ -17,7 +17,24 @@
           "settled": false
         }
       },
-      "audio": "aristotle-rule.ogg"
+      "audio": "aristotle-rule.ogg",
+      "cues": [
+        {
+          "text": "In the Nicomachean Ethics, ",
+          "start": 0.0,
+          "end": 1.409
+        },
+        {
+          "text": "Aristotle observed that thriving character works like athletic health—destroyed alike by starvation and overstrain. ",
+          "start": 1.519,
+          "end": 8.406
+        },
+        {
+          "text": "Virtually every human strength forms a poised Golden Mean tuned carefully between two opposing flaws.",
+          "start": 8.626,
+          "end": 14.578
+        }
+      ]
     },
     {
       "id": "too-little",
@@ -29,7 +46,29 @@
           "settled": true
         }
       },
-      "audio": "too-little.ogg"
+      "audio": "too-little.ogg",
+      "cues": [
+        {
+          "text": "When caution freezes into avoidance, ",
+          "start": 0.0,
+          "end": 1.973
+        },
+        {
+          "text": "courage collapses into cowardice, ",
+          "start": 2.083,
+          "end": 3.982
+        },
+        {
+          "text": "leaving urgent promises broken and vital paths untaken. ",
+          "start": 4.092,
+          "end": 7.597
+        },
+        {
+          "text": "Starving any good impulse out of fear shrinks life down until even tiny risks look overwhelming.",
+          "start": 7.818,
+          "end": 13.38
+        }
+      ]
     },
     {
       "id": "too-much",
@@ -41,7 +80,24 @@
           "settled": true
         }
       },
-      "audio": "too-much.ogg"
+      "audio": "too-much.ogg",
+      "cues": [
+        {
+          "text": "Swing all the way past confidence and bravery mutates into rashness—charging straight into harm just to prove boldness while overlooking people at stake. ",
+          "start": 0.0,
+          "end": 8.918
+        },
+        {
+          "text": "Excess looks fearless from afar, ",
+          "start": 9.138,
+          "end": 10.873
+        },
+        {
+          "text": "yet wastes strength blindly and ignores real stakes.",
+          "start": 10.983,
+          "end": 14.086
+        }
+      ]
     },
     {
       "id": "finding-balance",
@@ -60,7 +116,34 @@
         "step": 5,
         "default": 50
       },
-      "audio": "finding-balance.ogg"
+      "audio": "finding-balance.ogg",
+      "cues": [
+        {
+          "text": "Slide boldness to level Aristotle's beam right between timidity and folly, ",
+          "start": 0.0,
+          "end": 4.182
+        },
+        {
+          "text": "tailored to the situation before you. ",
+          "start": 4.293,
+          "end": 6.168
+        },
+        {
+          "text": "Because different moments demand different proportions, ",
+          "start": 6.388,
+          "end": 9.185
+        },
+        {
+          "text": "wise judgment means aiming accurately at the right measure, right time, ",
+          "start": 9.295,
+          "end": 13.494
+        },
+        {
+          "text": "and right spirit.",
+          "start": 13.604,
+          "end": 14.51
+        }
+      ]
     }
   ],
   "interactive_challenge": {
@@ -143,19 +226,92 @@
       "core_steps": {
         "aristotle-rule": {
           "text": "'निकोमेकियन एथिक्स' में अरस्तू ने देखा कि स्वस्थ चरित्र खिलाड़ी के शरीर जैसा है—जो भूखे रहने और हद से ज़्यादा थकने, दोनों से बिगड़ता है। लगभग हर मानवीय गुण दो विपरीत कमियों के बीच सधा हुआ स्वर्णिम मध्य मार्ग है।",
-          "audio": "aristotle-rule.ogg"
+          "audio": "aristotle-rule.ogg",
+          "cues": [
+            {
+              "text": "'निकोमेकियन एथिक्स' में अरस्तू ने देखा कि स्वस्थ चरित्र खिलाड़ी के शरीर जैसा है—जो भूखे रहने और हद से ज़्यादा थकने, ",
+              "start": 0.0,
+              "end": 9.07
+            },
+            {
+              "text": "दोनों से बिगड़ता है। ",
+              "start": 9.18,
+              "end": 10.828
+            },
+            {
+              "text": "लगभग हर मानवीय गुण दो विपरीत कमियों के बीच सधा हुआ स्वर्णिम मध्य मार्ग है।",
+              "start": 11.048,
+              "end": 16.412
+            }
+          ]
         },
         "too-little": {
           "text": "जब सावधानी जम कर टालमटोल बन जाती है, तो साहस कायरता में ढल जाता है और ज़रूरी वादे व रास्ते अधूरे छूट जाते हैं। डर के कारण किसी भी अच्छी पहल को दबा देने से जीवन सिमटकर छोटे खतरों से भी काँपने लगता है।",
-          "audio": "too-little.ogg"
+          "audio": "too-little.ogg",
+          "cues": [
+            {
+              "text": "जब सावधानी जम कर टालमटोल बन जाती है, ",
+              "start": 0.0,
+              "end": 3.123
+            },
+            {
+              "text": "तो साहस कायरता में ढल जाता है और ज़रूरी वादे व रास्ते अधूरे छूट जाते हैं। ",
+              "start": 3.233,
+              "end": 8.848
+            },
+            {
+              "text": "डर के कारण किसी भी अच्छी पहल को दबा देने से जीवन सिमटकर छोटे खतरों से भी काँपने लगता है।",
+              "start": 9.068,
+              "end": 16.991
+            }
+          ]
         },
         "too-much": {
           "text": "आत्मविश्वास से बहुत आगे निकल जाने पर वीरता उतावलेपन में बदल जाती है—बिना लोगों की परवाह किए सिर्फ़ बहादुरी दिखाने के लिए ख़तरे में कूद पड़ना। अति दूर से निडर दिखती है, पर असल दांव अनदेखे कर ताक़त व्यर्थ गँवाती है।",
-          "audio": "too-much.ogg"
+          "audio": "too-much.ogg",
+          "cues": [
+            {
+              "text": "आत्मविश्वास से बहुत आगे निकल जाने पर वीरता उतावलेपन में बदल जाती है—बिना लोगों की परवाह किए सिर्फ़ बहादुरी दिखाने के लिए ख़तरे में कूद पड़ना। ",
+              "start": 0.0,
+              "end": 10.799
+            },
+            {
+              "text": "अति दूर से निडर दिखती है, ",
+              "start": 11.02,
+              "end": 13.084
+            },
+            {
+              "text": "पर असल दांव अनदेखे कर ताक़त व्यर्थ गँवाती है।",
+              "start": 13.194,
+              "end": 16.584
+            }
+          ]
         },
         "finding-balance": {
           "text": "भीरुता और मूर्खता के बीच अरस्तू की तराज़ू को अपने सामने की स्थिति के अनुसार संतुलित करने के लिए साहस का स्लाइडर खिसकाएँ। चूँकि हर पल की माँग अलग होती है, विवेक का अर्थ सही समय, सही मात्रा और सही भावना से काम लेना है।",
-          "audio": "finding-balance.ogg"
+          "audio": "finding-balance.ogg",
+          "cues": [
+            {
+              "text": "भीरुता और मूर्खता के बीच अरस्तू की तराज़ू को अपने सामने की स्थिति के अनुसार संतुलित करने के लिए साहस का स्लाइडर खिसकाएँ। ",
+              "start": 0.0,
+              "end": 9.728
+            },
+            {
+              "text": "चूँकि हर पल की माँग अलग होती है, ",
+              "start": 9.948,
+              "end": 12.405
+            },
+            {
+              "text": "विवेक का अर्थ सही समय, ",
+              "start": 12.515,
+              "end": 14.55
+            },
+            {
+              "text": "सही मात्रा और सही भावना से काम लेना है।",
+              "start": 14.66,
+              "end": 17.617
+            }
+          ]
         }
       },
       "interactive_challenge": {

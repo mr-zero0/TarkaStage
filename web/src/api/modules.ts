@@ -25,6 +25,12 @@ export interface Visual {
   params: Record<string, number | string | boolean>;
 }
 
+export interface AudioCue {
+  text: string;
+  start: number;
+  end: number;
+}
+
 export interface Scene {
   id: string;
   text: string;
@@ -32,6 +38,8 @@ export interface Scene {
   parameter?: SceneParameter;
   /** Where this part's sound is fetched from. Left out when the mode or the content has none. */
   audio?: string;
+  /** Exact phrase timing cues synced to the audio file. Left out in no_audio mode. */
+  cues?: AudioCue[];
 }
 
 export interface Answer {

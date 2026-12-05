@@ -31,13 +31,17 @@ HI_LEXICON = HI_MODEL_DIR / "lexicon-tarkastage-hi.txt"
 
 # Explicit Misaki IPA pronunciations for proper names and non-dictionary philosophy terms.
 CUSTOM_IPA: dict[str, str] = {
+    "adi": "ˈ ɑ d i",
+    "anicca": "ʌ n ˈ i ʧ ə",
     "aristotle's": "ˈ ɛ ɹ ə s t ɑ ɾ ə l z",
+    "beauvoir": "b O v w ˈ ɑ ɹ",
     "bentham": "b ˈ ɛ n θ ə m",
     "bhagavad": "b ˈ ʌ ɡ ə v ə d",
     "centuries": "s ˈ ɛ n ʧ ə ɹ i z",
     "cities": "s ˈ ɪ ɾ i z",
     "daoist": "d ˈ W ɪ s t",
     "daoists": "d ˈ W ɪ s t s",
+    "de": "d ə",
     "desmond": "d ˈ ɛ z m ə n d",
     "families": "f ˈ æ m ə l i z",
     "gautama": "ɡ ˈ W t ə m ə",
@@ -58,10 +62,13 @@ CUSTOM_IPA: dict[str, str] = {
     "person's": "p ˈ ɜ ɹ s ə n z",
     "philippa": "f ə l ˈ ɪ p ə",
     "pried": "p ɹ ˈ I d",
+    "rene": "ɹ ə n ˈ A",
     "root": "ɹ ˈ u t",
     "rooted": "ɹ ˈ u ɾ ɪ d",
     "sartre": "s ˈ ɑ ɹ t ɹ ə",
+    "shankara": "ʃ ˈ ʌ ŋ k ə ɹ ə",
     "siddhartha": "s ɪ d ˈ ɑ ɹ θ ə",
+    "simone": "s ɪ m ˈ O n",
     "tighter": "t ˈ I ɾ ə ɹ",
     "umuntu": "u m ˈ u n t u",
     "un": "ˈ ʌ n",
@@ -398,6 +405,141 @@ def _write_wav(path: Path, samples: list[float], sample_rate: int) -> None:
         wf.writeframes(pcm.tobytes())
 
 
+def _probe_duration(audio_path: Path) -> float:
+    out = subprocess.check_output(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "default=noprint_wrappers=1:nokey=1",
+            str(audio_path),
+        ],
+        text=True,
+    ).strip()
+    return float(out)
+
+
+def _split_keeping_ws(text: str, boundary_re: re.Pattern[str]) -> list[str]:
+    parts: list[str] = []
+    start = 0
+    for match in boundary_re.finditer(text):
+        end = match.end()
+        parts.append(text[start:end])
+        start = end
+    if start < len(text):
+        parts.append(text[start:])
+    return [p for p in parts if p]
+
+
+def split_spoken_cues(text: str) -> list[str]:
+    """Split scene prose into natural spoken phrases while preserving exact text join."""
+    sentence_break = re.compile(r"[.!?।]+[\"'”’)]*\s+")
+    clause_break = re.compile(r"[,:;—–]+\s+|\s+[—–]\s+")
+
+    phrases: list[str] = []
+    for full_sent in _split_keeping_ws(text, sentence_break):
+        if len(full_sent) < 48:
+            phrases.append(full_sent)
+            continue
+
+        clauses = _split_keeping_ws(full_sent, clause_break)
+        if len(clauses) <= 1:
+            phrases.append(full_sent)
+            continue
+
+        merged: list[str] = []
+        for piece in clauses:
+            word_count = len(piece.strip().split())
+            if merged and (word_count < 3 or len(merged[-1].strip().split()) < 3):
+                merged[-1] += piece
+            else:
+                merged.append(piece)
+
+        if len(merged) > 1 and len(merged[-1].strip().split()) < 3:
+            merged[-2] += merged[-1]
+            merged.pop()
+        phrases.extend(merged)
+
+    return phrases if "".join(phrases) == text and phrases else [text]
+
+
+def _trim_speech_edges(samples: list[float], sample_rate: int):
+    import numpy as np
+
+    arr = np.asarray(samples, dtype=np.float32)
+    mask = np.abs(arr) > 0.008
+    if not np.any(mask):
+        return arr
+    pad = int(0.02 * sample_rate)
+    first = max(0, int(np.argmax(mask)) - pad)
+    last = min(len(arr), int(len(arr) - 1 - np.argmax(mask[::-1])) + pad)
+    return arr[first:last]
+
+
+def _synthesize_cued_scene(
+    tts,
+    raw_text: str,
+    cleaner,
+    sid: int,
+    wav_path: Path,
+    out_ogg: Path,
+    label: str,
+) -> list[dict[str, object]]:
+    import numpy as np
+
+    cues_text = split_spoken_cues(raw_text)
+    chunks: list[tuple[str, np.ndarray, float]] = []
+    sample_rate = 24000
+
+    for cue_text in cues_text:
+        spoken = cleaner(cue_text.strip())
+        audio = tts.generate(spoken, sid=sid, speed=0.94)
+        if not audio.samples:
+            raise RuntimeError(f"Empty synthesis for {label} cue: {cue_text!r}")
+        sample_rate = audio.sample_rate
+        trimmed = _trim_speech_edges(audio.samples, sample_rate)
+        stripped = cue_text.rstrip()
+        ends_sentence = bool(stripped) and stripped[-1] in ".!?।"
+        pause_sec = 0.22 if ends_sentence else 0.11
+        chunks.append((cue_text, trimmed, pause_sec))
+
+    stitched: list[np.ndarray] = []
+    spans: list[tuple[str, float, float]] = []
+    cursor_sec = 0.0
+    for idx, (cue_text, arr, pause_sec) in enumerate(chunks):
+        dur_sec = len(arr) / float(sample_rate)
+        start_sec = cursor_sec
+        end_sec = cursor_sec + dur_sec
+        stitched.append(arr)
+        spans.append((cue_text, start_sec, end_sec))
+        cursor_sec = end_sec
+        if idx < len(chunks) - 1:
+            gap_samples = int(round(pause_sec * sample_rate))
+            stitched.append(np.zeros(gap_samples, dtype=np.float32))
+            cursor_sec += gap_samples / float(sample_rate)
+
+    combined = np.concatenate(stitched) if stitched else np.zeros(sample_rate, dtype=np.float32)
+    _write_wav(wav_path, combined, sample_rate)
+    _master_ogg(wav_path, out_ogg)
+
+    wav_total = max(0.05, len(combined) / float(sample_rate))
+    ogg_total = _probe_duration(out_ogg)
+    scale = ogg_total / wav_total
+
+    cues_out: list[dict[str, object]] = []
+    for idx, (cue_text, start_s, end_s) in enumerate(spans):
+        scaled_start = round(start_s * scale, 3)
+        # Keep the last cue extending cleanly through the end of speech.
+        scaled_end = round((end_s * scale) if idx < len(spans) - 1 else ogg_total, 3)
+        if scaled_end <= scaled_start:
+            scaled_end = round(scaled_start + 0.05, 3)
+        cues_out.append({"text": cue_text, "start": scaled_start, "end": scaled_end})
+    return cues_out
+
+
 def _master_ogg(wav_path: Path, out_ogg: Path) -> None:
     subprocess.run(
         [
@@ -450,20 +592,26 @@ def generate_english(modules: list[tuple[Path, dict]]) -> int:
             for scene in mod["core_steps"]:
                 filename = f"{scene['id']}.ogg"
                 out_ogg = mod_dir / filename
-                spoken = _clean_text(scene["text"])
-                audio = tts.generate(spoken, sid=3, speed=0.94)
-                if not audio.samples:
-                    raise RuntimeError(f"Empty synthesis for en/{mod['id']}/{scene['id']}")
-
                 wav_path = tmp / f"en_{mod['id']}_{scene['id']}.wav"
-                _write_wav(wav_path, audio.samples, audio.sample_rate)
-                _master_ogg(wav_path, out_ogg)
+                cues = _synthesize_cued_scene(
+                    tts,
+                    scene["text"],
+                    _clean_text,
+                    sid=3,
+                    wav_path=wav_path,
+                    out_ogg=out_ogg,
+                    label=f"en/{mod['id']}/{scene['id']}",
+                )
 
-                if scene.get("audio") != filename:
+                if scene.get("audio") != filename or scene.get("cues") != cues:
                     scene["audio"] = filename
+                    scene["cues"] = cues
                     changed = True
                 count += 1
-                print(f"[en {count:02d}] {out_ogg.relative_to(ROOT)} ({out_ogg.stat().st_size // 1024} KB)")
+                print(
+                    f"[en {count:02d}] {out_ogg.relative_to(ROOT)} "
+                    f"({out_ogg.stat().st_size // 1024} KB, {len(cues)} cues)"
+                )
 
             if changed:
                 json_path.write_text(json.dumps(mod, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -511,25 +659,37 @@ def generate_hindi(modules: list[tuple[Path, dict]], sid: int = 33, skip_existin
                 hi_scene = hi_steps[scene_id]
                 filename = f"{scene_id}.ogg"
                 out_ogg = mod_dir / filename
-                if skip_existing and out_ogg.is_file() and out_ogg.stat().st_size >= 10_000:
+                if (
+                    skip_existing
+                    and out_ogg.is_file()
+                    and out_ogg.stat().st_size >= 10_000
+                    and hi_scene.get("cues")
+                ):
                     if hi_scene.get("audio") != filename:
                         hi_scene["audio"] = filename
                         changed = True
                     continue
-                spoken = _clean_hindi_text(hi_scene["text"])
-                audio = tts.generate(spoken, sid=sid, speed=0.94)
-                if not audio.samples:
-                    raise RuntimeError(f"Empty synthesis for hi/{mod['id']}/{scene_id}")
 
                 wav_path = tmp / f"hi_{mod['id']}_{scene_id}.wav"
-                _write_wav(wav_path, audio.samples, audio.sample_rate)
-                _master_ogg(wav_path, out_ogg)
+                cues = _synthesize_cued_scene(
+                    tts,
+                    hi_scene["text"],
+                    _clean_hindi_text,
+                    sid=sid,
+                    wav_path=wav_path,
+                    out_ogg=out_ogg,
+                    label=f"hi/{mod['id']}/{scene_id}",
+                )
 
-                if hi_scene.get("audio") != filename:
+                if hi_scene.get("audio") != filename or hi_scene.get("cues") != cues:
                     hi_scene["audio"] = filename
+                    hi_scene["cues"] = cues
                     changed = True
                 count += 1
-                print(f"[hi {count:02d}] {out_ogg.relative_to(ROOT)} ({out_ogg.stat().st_size // 1024} KB)")
+                print(
+                    f"[hi {count:02d}] {out_ogg.relative_to(ROOT)} "
+                    f"({out_ogg.stat().st_size // 1024} KB, {len(cues)} cues)"
+                )
 
             if changed:
                 json_path.write_text(json.dumps(mod, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

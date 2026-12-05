@@ -16,8 +16,21 @@ test("every kind of scene the lessons use has a stage", () => {
     "town-bridge",
     "split-track",
     "mountain-boulder",
+    "lantern-layers",
+    "courtyard-chimes",
+    "river-petals",
+    "ocean-waves",
+    "mirror-doubt",
+    "jazz-stage",
   ]) {
-    expect(sceneFor(kind)).toBeDefined();
+    const scene = sceneFor(kind);
+    expect(scene).toBeDefined();
+    if (scene) {
+      const idle = scene.target(null, null);
+      expect(Array.isArray(scene.puppets(idle).shapes), kind).toBe(true);
+      const active = scene.target({}, null);
+      expect(scene.puppets(active).shapes.length, kind).toBeGreaterThan(0);
+    }
   }
 });
 

@@ -1,0 +1,311 @@
+{
+  "id": "socrates-question",
+  "slug": "socrates-question",
+  "category": "philosopher",
+  "tradition": "Greek",
+  "title": "Socrates' Honest Question",
+  "one_line_hook": "Wisdom begins not with a louder speech, but the courage to ask whether what everyone takes for granted actually holds water.",
+  "everyday_analogy": "Imagine inheriting a locked trunk covered in dusty heirloom labels—'Solid Gold,' 'Family Honor,' 'Certainty'—without ever checking inside. Instead of lecturing neighbors, Socrates calmly turned the key, held a warm lantern close, and asked what each word really meant. Watching false confidence peel away didn't empty the room; it cleared space for honest sight.",
+  "core_steps": [
+    {
+      "id": "confident-crowd",
+      "text": "In bustling Athens, politicians, poets, and craftsmen spoke fluently about courage, justice, and virtue every afternoon. Socrates noticed that confident repetition often disguised half-baked habits that collapsed under gentle scrutiny.",
+      "visual": {
+        "kind": "lantern-layers",
+        "params": {
+          "depth": 10
+        }
+      },
+      "audio": "confident-crowd.ogg",
+      "cues": [
+        {
+          "text": "In bustling Athens, politicians, poets, ",
+          "start": 0.0,
+          "end": 2.561
+        },
+        {
+          "text": "and craftsmen spoke fluently about courage, justice, ",
+          "start": 2.671,
+          "end": 6.258
+        },
+        {
+          "text": "and virtue every afternoon. ",
+          "start": 6.368,
+          "end": 7.902
+        },
+        {
+          "text": "Socrates noticed that confident repetition often disguised half-baked habits that collapsed under gentle scrutiny.",
+          "start": 8.122,
+          "end": 14.622
+        }
+      ]
+    },
+    {
+      "id": "friendly-question",
+      "text": "Claiming no grand encyclopedia of his own, Socrates posed simple step-by-step questions until contradictions surfaced on their own. Philosophers call this method the elenchus—testing an idea against lived reality rather than trading slogans.",
+      "visual": {
+        "kind": "lantern-layers",
+        "params": {
+          "depth": 40
+        }
+      },
+      "audio": "friendly-question.ogg",
+      "cues": [
+        {
+          "text": "Claiming no grand encyclopedia of his own, ",
+          "start": 0.0,
+          "end": 2.487
+        },
+        {
+          "text": "Socrates posed simple step-by-step questions until contradictions surfaced on their own. ",
+          "start": 2.597,
+          "end": 7.918
+        },
+        {
+          "text": "Philosophers call this method the elenchus—testing an idea against lived reality rather than trading slogans.",
+          "start": 8.138,
+          "end": 15.031
+        }
+      ]
+    },
+    {
+      "id": "peel-assumptions",
+      "text": "Slide the inquiry depth higher to peel outer layers of borrowed opinion off the Athenian lantern. Notice how each honest check strips away foggy certainty while the steady inner flame grows unmistakable.",
+      "visual": {
+        "kind": "lantern-layers",
+        "params": {
+          "depth": 60
+        }
+      },
+      "parameter": {
+        "name": "depth",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "default": 60
+      },
+      "audio": "peel-assumptions.ogg",
+      "cues": [
+        {
+          "text": "Slide the inquiry depth higher to peel outer layers of borrowed opinion off the Athenian lantern. ",
+          "start": 0.0,
+          "end": 5.144
+        },
+        {
+          "text": "Notice how each honest check strips away foggy certainty while the steady inner flame grows unmistakable.",
+          "start": 5.364,
+          "end": 11.278
+        }
+      ]
+    },
+    {
+      "id": "humble-clarity",
+      "text": "When the Oracle called him the wisest mortal, Socrates concluded it was solely because he refused to pretend he knew what he didn't. An examined life trades brittle pride for durable curiosity.",
+      "visual": {
+        "kind": "lantern-layers",
+        "params": {
+          "depth": 95
+        }
+      },
+      "audio": "humble-clarity.ogg",
+      "cues": [
+        {
+          "text": "When the Oracle called him the wisest mortal, ",
+          "start": 0.0,
+          "end": 2.339
+        },
+        {
+          "text": "Socrates concluded it was solely because he refused to pretend he knew what he didn't. ",
+          "start": 2.449,
+          "end": 6.929
+        },
+        {
+          "text": "An examined life trades brittle pride for durable curiosity.",
+          "start": 7.149,
+          "end": 10.795
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "At a heated team meeting, everyone repeats a catchy rule that 'worked last year' even though key facts changed. Which move reflects Socratic inquiry?",
+    "visual": {
+      "kind": "lantern-layers",
+      "params": {
+        "depth": 35,
+        "stance": "asks"
+      }
+    },
+    "options": [
+      {
+        "id": "echo-slogan",
+        "label": "Echo the popular slogan so the debate wraps up fast",
+        "feedback": "Borrowing confidence shields a flawed premise from testing and leaves tomorrow's mistake unexamined. Socrates warned that unexamined habits steer smart crowds smoothly into avoidable errors.",
+        "visual": {
+          "kind": "lantern-layers",
+          "params": {
+            "depth": 5,
+            "stance": "cloudy"
+          }
+        }
+      },
+      {
+        "id": "test-assumption",
+        "label": "Ask one calm concrete question to see if the old rule fits today's case",
+        "feedback": "Testing the premise kindly turns debate into shared discovery instead of ego defense. Clearing one false assumption leaves everyone seeing more clearly.",
+        "visual": {
+          "kind": "lantern-layers",
+          "params": {
+            "depth": 90,
+            "stance": "clear"
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "Apology & Early Socratic Dialogues (Euthyphro, Charmides)",
+      "author": "Plato (depicting Socrates)",
+      "period": "c. 399 BCE",
+      "note": "Recounts Socrates' cross-examination method (elenchus) and his claim that an unexamined life is not worth living."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "469-399 BCE",
+      "event": "Socrates converses daily in the Athenian agora, questioning conventional definitions of justice and courage."
+    },
+    {
+      "period": "399 BCE",
+      "event": "On trial in Athens, Socrates defends philosophical questioning as a civic service to awaken thoughtful citizenship."
+    }
+  ],
+  "deeper_notes": "Socratic ignorance is not cynicism; knowing where your knowledge stops is the exact doorway where genuine learning and fair dialogue begin.",
+  "translations": {
+    "hi": {
+      "title": "सुकरात का सच्चा प्रश्न",
+      "one_line_hook": "ज्ञान बड़े भाषणों से नहीं, बल्कि यह पूछने के साहस से शुरू होता है कि जिसे सब सच मान रहे हैं वह कसौटी पर टिकता भी है या नहीं।",
+      "everyday_analogy": "कल्पना कीजिए कि आपको एक पुश्तैनी बंद संदूक मिला जिस पर धूल भरी पर्चियाँ चिपकी हैं—'खरा सोना', 'पक्का सच'—पर भीतर किसी ने झाँका तक नहीं। सुकरात भीड़ को उपदेश देने के बजाय धीरे से ताला खोलकर पास एक दीया लाते और पूछते कि हर शब्द का असली अर्थ क्या है। झूठे भरोसे की परतें हटने से कमरा खाली नहीं होता, बल्कि साफ़ देखने की जगह बनती है।",
+      "core_steps": {
+        "confident-crowd": {
+          "text": "चहल-पहल भरे एथेंस में हर दोपहर राजनेता, कवि और कारीगर साहस, न्याय और सद्गुण पर बड़े दावे करते थे। सुकरात ने देखा कि आत्मविश्वास से दोहराई गई बातें अक्सर विनम्र जाँच के आगे बिखर जाती हैं।",
+          "audio": "confident-crowd.ogg",
+          "cues": [
+            {
+              "text": "चहल-पहल भरे एथेंस में हर दोपहर राजनेता, ",
+              "start": 0.0,
+              "end": 3.246
+            },
+            {
+              "text": "कवि और कारीगर साहस, ",
+              "start": 3.356,
+              "end": 5.293
+            },
+            {
+              "text": "न्याय और सद्गुण पर बड़े दावे करते थे। ",
+              "start": 5.403,
+              "end": 8.193
+            },
+            {
+              "text": "सुकरात ने देखा कि आत्मविश्वास से दोहराई गई बातें अक्सर विनम्र जाँच के आगे बिखर जाती हैं।",
+              "start": 8.413,
+              "end": 15.215
+            }
+          ]
+        },
+        "friendly-question": {
+          "text": "सुकरात ने सब कुछ जानने का दावा किए बिना सरल, क्रमबद्ध सवाल पूछे ताकि विचारों के विरोधाभास खुद उजागर हो जाएँ। दार्शनिक इसे एलेंकस या संवाद-परीक्षण कहते हैं जहाँ नारों के बजाय तर्क से बात परखी जाती है।",
+          "audio": "friendly-question.ogg",
+          "cues": [
+            {
+              "text": "सुकरात ने सब कुछ जानने का दावा किए बिना सरल, ",
+              "start": 0.0,
+              "end": 3.63
+            },
+            {
+              "text": "क्रमबद्ध सवाल पूछे ताकि विचारों के विरोधाभास खुद उजागर हो जाएँ। ",
+              "start": 3.74,
+              "end": 8.714
+            },
+            {
+              "text": "दार्शनिक इसे एलेंकस या संवाद-परीक्षण कहते हैं जहाँ नारों के बजाय तर्क से बात परखी जाती है।",
+              "start": 8.934,
+              "end": 16.078
+            }
+          ]
+        },
+        "peel-assumptions": {
+          "text": "एथेंस के दीये से उधार ली गई राय की बाहरी परतें हटाने के लिए जाँच की गहराई का स्लाइडर बढ़ाएँ। देखें कि हर सच्चे प्रश्न के साथ धुंधला घमंड छँटता जाता है और भीतर की शांत लौ साफ़ चमकती है।",
+          "audio": "peel-assumptions.ogg",
+          "cues": [
+            {
+              "text": "एथेंस के दीये से उधार ली गई राय की बाहरी परतें हटाने के लिए जाँच की गहराई का स्लाइडर बढ़ाएँ। ",
+              "start": 0.0,
+              "end": 7.598
+            },
+            {
+              "text": "देखें कि हर सच्चे प्रश्न के साथ धुंधला घमंड छँटता जाता है और भीतर की शांत लौ साफ़ चमकती है।",
+              "start": 7.818,
+              "end": 15.588
+            }
+          ]
+        },
+        "humble-clarity": {
+          "text": "जब देववाणी ने उन्हें सबसे बुद्धिमान कहा, तो सुकरात ने समझा कि यह केवल इसलिए है क्योंकि वे अनजानी बात को जानने का ढोंग नहीं करते। परखा हुआ जीवन खोखले अभिमान के बदले टिकाऊ जिज्ञासा चुनता है।",
+          "audio": "humble-clarity.ogg",
+          "cues": [
+            {
+              "text": "जब देववाणी ने उन्हें सबसे बुद्धिमान कहा, ",
+              "start": 0.0,
+              "end": 3.105
+            },
+            {
+              "text": "तो सुकरात ने समझा कि यह केवल इसलिए है क्योंकि वे अनजानी बात को जानने का ढोंग नहीं करते। ",
+              "start": 3.215,
+              "end": 10.091
+            },
+            {
+              "text": "परखा हुआ जीवन खोखले अभिमान के बदले टिकाऊ जिज्ञासा चुनता है।",
+              "start": 10.311,
+              "end": 14.934
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "टीम की गर्मागर्म बैठक में सब 'पिछले साल चला था' कहकर एक रटा नियम दोहरा रहे हैं, जबकि परिस्थितियाँ बदल चुकी हैं। सुकराती सोच वाला कदम कौन-सा होगा?",
+        "options": {
+          "echo-slogan": {
+            "label": "बात जल्दी निपटाने के लिए उसी लोकप्रिय नारे को दोहरा दें",
+            "feedback": "उधार का आत्मविश्वास गलत मान्यता को जाँच से बचाता है और कल की भूल की नींव रखता है। सुकरात ने चेताया था कि बिना परखी आदतें समझदार भीड़ को भी भटका सकती हैं।"
+          },
+          "test-assumption": {
+            "label": "शांत स्वर में एक ठोस प्रश्न पूछें कि पुराना नियम आज की स्थिति में कैसे टिकता है",
+            "feedback": "विनम्र जाँच बहस को अहंकार की लड़ाई से निकालकर साझा खोज बना देती है। एक झूठी धारणा साफ़ होते ही सबकी दृष्टि निर्मल हो जाती है।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "अपोलॉजी और आरंभिक सुकराती संवाद (यूथिफ्रो, चार्माइड्स)",
+          "author": "प्लेटो (सुकरात के संवादों का संकलन)",
+          "period": "लगभग 399 ईसा पूर्व",
+          "note": "सुकरात की प्रश्नोत्तर विधि और उनके प्रसिद्ध कथन का वर्णन कि अपरीक्षित जीवन जीने योग्य नहीं।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "469–399 ईसा पूर्व",
+          "event": "सुकरात एथेंस के अगोरा में प्रतिदिन नागरिकों से न्याय और सद्गुण के अर्थ पर संवाद करते हैं।"
+        },
+        {
+          "period": "399 ईसा पूर्व",
+          "event": "मुकदमे में सुकरात दार्शनिक प्रश्न पूछने को जाग्रत नागरिकता की सेवा बताते हैं।"
+        }
+      ],
+      "deeper_notes": "सुकराती विनम्रता निराशावाद नहीं है; अपनी जानकारी की सीमा पहचानना ही सच्चे सीखने और निष्पक्ष संवाद का पहला द्वार है।"
+    }
+  }
+}

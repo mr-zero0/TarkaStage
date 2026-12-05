@@ -2,8 +2,8 @@ import { motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { type Address, buildAddress } from "../address";
-import type { Lesson, Scene } from "../api/modules";
-import { ListeningAtmosphere } from "../reactbits/LessonBackdrop";
+import type { AudioCue, Lesson, Scene } from "../api/modules";
+import { LessonBackdrop, ListeningAtmosphere } from "../reactbits/LessonBackdrop";
 import { resyncGoogleTranslate } from "../translate";
 import { useArrivalFocus, useKeepFocus } from "../useKeepFocus";
 import { GoDeeper } from "./GoDeeper";
@@ -26,6 +26,105 @@ function clock(seconds: number): string {
 const SPEEDS = [0.85, 1, 1.25] as const;
 const WAVE_BARS = [0.42, 0.78, 0.56, 0.94, 0.64, 0.85, 0.48] as const;
 
+function fallbackCues(text: string, duration: number): AudioCue[] {
+  if (duration <= 0) {
+    return [];
+  }
+  const parts = text.match(/[^.!?।—;]+(?:[.!?।—;]+(?:\s+|$)|\s*$)/g)?.filter(Boolean) ?? [text];
+  const totalChars = Math.max(1, parts.reduce((sum, part) => sum + part.length, 0));
+  let cursor = 0;
+  return parts.map((part) => {
+    const span = (part.length / totalChars) * duration;
+    const cue = { text: part, start: cursor, end: cursor + span };
+    cursor += span;
+    return cue;
+  });
+}
+
+function SyncedCaption({
+  scene,
+  language,
+  currentTime,
+  duration,
+  active,
+}: {
+  scene: Scene;
+  language: string;
+  currentTime: number;
+  duration: number;
+  active: boolean;
+}) {
+  const cues =
+    scene.cues && scene.cues.length > 0 ? scene.cues : fallbackCues(scene.text, duration);
+
+  if (cues.length === 0) {
+    return (
+      <p className="card-text caption" lang={language}>
+        {scene.text}
+      </p>
+    );
+  }
+
+  return (
+    <p className="card-text caption caption--synced" lang={language}>
+      {cues.map((cue, index) => {
+        const isLast = index === cues.length - 1;
+        const isRead = currentTime >= cue.end;
+        const isCurrent =
+          (active || currentTime > 0) &&
+          currentTime >= cue.start &&
+          (isLast ? currentTime <= cue.end + 0.25 : currentTime < cue.end);
+        const stateClass = isCurrent
+          ? "caption-line is-active"
+          : isRead
+            ? "caption-line is-read"
+            : "caption-line";
+
+        if (!isCurrent) {
+          return (
+            <span key={index} className={stateClass}>
+              {cue.text}
+            </span>
+          );
+        }
+
+        const span = Math.max(0.05, cue.end - cue.start);
+        const progress = Math.min(1, Math.max(0, (currentTime - cue.start) / span));
+        const segments = cue.text.split(/(\s+)/);
+        const wordIndices = segments
+          .map((seg, idx) => (/\S/.test(seg) ? idx : -1))
+          .filter((idx) => idx >= 0);
+        const activeWordPos = Math.min(
+          wordIndices.length - 1,
+          Math.floor(progress * Math.max(1, wordIndices.length)),
+        );
+        const activeSegmentIdx = wordIndices[activeWordPos] ?? -1;
+
+        return (
+          <span key={index} className={stateClass} aria-current="true">
+            {segments.map((seg, sIdx) => {
+              if (!/\S/.test(seg)) {
+                return seg;
+              }
+              const wordClass =
+                sIdx < activeSegmentIdx
+                  ? "caption-word is-word-read"
+                  : sIdx === activeSegmentIdx
+                    ? "caption-word is-word-active"
+                    : "caption-word";
+              return (
+                <span key={sIdx} className={wordClass}>
+                  {seg}
+                </span>
+              );
+            })}
+          </span>
+        );
+      })}
+    </p>
+  );
+}
+
 /** A lesson to listen to: its title, the part being played, and the player. No pictures. */
 export function Listening({ lesson, scenes, address, listAddress }: ListeningProps) {
   const last = scenes.length - 1;
@@ -35,6 +134,7 @@ export function Listening({ lesson, scenes, address, listAddress }: ListeningPro
   );
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
+  const [liveTime, setLiveTime] = useState(0);
   const [length, setLength] = useState(0);
   const [speed, setSpeed] = useState<number>(1);
   const [failed, setFailed] = useState(false);
@@ -52,6 +152,25 @@ export function Listening({ lesson, scenes, address, listAddress }: ListeningPro
   useEffect(() => {
     resyncGoogleTranslate();
   }, [lesson.slug, part, wordsOn]);
+
+  useEffect(() => {
+    setLiveTime(time);
+  }, [time]);
+
+  useEffect(() => {
+    if (!playing || !wordsOn) {
+      return undefined;
+    }
+    let raf = 0;
+    const sync = () => {
+      if (audio.current) {
+        setLiveTime(audio.current.currentTime);
+      }
+      raf = requestAnimationFrame(sync);
+    };
+    raf = requestAnimationFrame(sync);
+    return () => cancelAnimationFrame(raf);
+  }, [playing, wordsOn]);
 
   const scene = scenes[part];
   const language = lesson.language || "en";
@@ -136,6 +255,12 @@ export function Listening({ lesson, scenes, address, listAddress }: ListeningPro
 
   return (
     <main className="page lesson listening" ref={page} tabIndex={-1} aria-label={lesson.title}>
+      <LessonBackdrop
+        slug={lesson.slug || address.module}
+        energy={playing ? 0.96 : 0.42}
+        opacity={0.85}
+        className="listening-backdrop"
+      />
       <ListeningAtmosphere slug={lesson.slug || address.module} playing={playing} />
       <Link className="back" href={listAddress}>
         All lessons
@@ -363,16 +488,20 @@ export function Listening({ lesson, scenes, address, listAddress }: ListeningPro
               </label>
               {wordsOn ? (
                 // Named a caption on purpose: the no-audio guard looks for that name.
-                <motion.p
+                <motion.div
                   key={`cap-${scene.id}`}
-                  className="card-text caption"
-                  lang={language}
                   initial={reduced ? false : { opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={reduced ? { duration: 0 } : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  {scene.text}
-                </motion.p>
+                  <SyncedCaption
+                    scene={scene}
+                    language={language}
+                    currentTime={liveTime}
+                    duration={length}
+                    active={playing}
+                  />
+                </motion.div>
               ) : null}
             </>
           ) : null}

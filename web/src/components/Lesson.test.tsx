@@ -325,7 +325,7 @@ test("a mode that allows no pictures gets the listening view: the title and the 
 
   expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe("The Ship of Theseus");
   expect(screen.getByText("Part 1 of 3")).toBeDefined();
-  expect(document.querySelector("canvas")).toBeNull();
+  expect(document.querySelector("canvas.stage")).toBeNull();
   expect(screen.queryByRole("button", { name: "Begin" })).toBeNull();
 });
 

@@ -17,7 +17,29 @@
           "freed": false
         }
       },
-      "audio": "the-wall.ogg"
+      "audio": "the-wall.ogg",
+      "cues": [
+        {
+          "text": "In the Republic, ",
+          "start": 0.0,
+          "end": 0.914
+        },
+        {
+          "text": "the Athenian philosopher Plato asked readers to picture prisoners chained since childhood inside a deep subterranean cavern. ",
+          "start": 1.024,
+          "end": 7.852
+        },
+        {
+          "text": "Facing only the blank stone wall ahead, ",
+          "start": 8.072,
+          "end": 10.218
+        },
+        {
+          "text": "they assume the faint silhouettes drifting before them are solid, living creatures.",
+          "start": 10.328,
+          "end": 14.753
+        }
+      ]
     },
     {
       "id": "the-puppets",
@@ -29,7 +51,29 @@
           "freed": false
         }
       },
-      "audio": "the-puppets.ogg"
+      "audio": "the-puppets.ogg",
+      "cues": [
+        {
+          "text": "High behind them blazes a roaring hearth fire while unseen carriers parade carved statues along a parapet, ",
+          "start": 0.0,
+          "end": 5.966
+        },
+        {
+          "text": "casting giant shadows onto the rock. ",
+          "start": 6.076,
+          "end": 8.107
+        },
+        {
+          "text": "Because those prisoners never heard an echo traced to its speaker, ",
+          "start": 8.327,
+          "end": 11.759
+        },
+        {
+          "text": "prizes go to whoever predicts the next shadow fastest.",
+          "start": 11.869,
+          "end": 15.234
+        }
+      ]
     },
     {
       "id": "stepping-out",
@@ -48,7 +92,39 @@
         "step": 10,
         "default": 60
       },
-      "audio": "stepping-out.ogg"
+      "audio": "stepping-out.ogg",
+      "cues": [
+        {
+          "text": "Slide daylight higher to release one watcher, ",
+          "start": 0.0,
+          "end": 2.332
+        },
+        {
+          "text": "turn them around past the blinding flames, ",
+          "start": 2.442,
+          "end": 4.906
+        },
+        {
+          "text": "and lead them up the rough climb into open afternoon sky. ",
+          "start": 5.016,
+          "end": 8.179
+        },
+        {
+          "text": "At first sunlight hurts eyes raised in darkness, ",
+          "start": 8.399,
+          "end": 11.191
+        },
+        {
+          "text": "until gradually reflections give way to real trees, stars, ",
+          "start": 11.301,
+          "end": 15.599
+        },
+        {
+          "text": "and the sun itself.",
+          "start": 15.709,
+          "end": 16.757
+        }
+      ]
     },
     {
       "id": "going-back",
@@ -61,7 +137,29 @@
           "return_inside": true
         }
       },
-      "audio": "going-back.ogg"
+      "audio": "going-back.ogg",
+      "cues": [
+        {
+          "text": "True education for Plato is never pouring answers into empty heads, ",
+          "start": 0.0,
+          "end": 4.092
+        },
+        {
+          "text": "but gently turning the whole soul toward deeper reality—even when climbing back down feels clumsy at first. ",
+          "start": 4.202,
+          "end": 10.615
+        },
+        {
+          "text": "When our neighbor still trusts dim shadows, ",
+          "start": 10.835,
+          "end": 13.035
+        },
+        {
+          "text": "curiosity and compassion unlock doors far better than ridicule.",
+          "start": 13.145,
+          "end": 16.936
+        }
+      ]
     }
   ],
   "interactive_challenge": {
@@ -144,19 +242,97 @@
       "core_steps": {
         "the-wall": {
           "text": "'रिपब्लिक' में एथेंस के दार्शनिक प्लेटो पाठकों से एक गहरी भूमिगत गुफा में बचपन से जकड़े बंदियों की कल्पना करने को कहते हैं। आगे केवल सादी पत्थर की दीवार देखते हुए वे तैरती धुँधली आकृतियों को ही जीते-जागते प्राणी मान लेते हैं।",
-          "audio": "the-wall.ogg"
+          "audio": "the-wall.ogg",
+          "cues": [
+            {
+              "text": "'रिपब्लिक' में एथेंस के दार्शनिक प्लेटो पाठकों से एक गहरी भूमिगत गुफा में बचपन से जकड़े बंदियों की कल्पना करने को कहते हैं। ",
+              "start": 0.0,
+              "end": 9.858
+            },
+            {
+              "text": "आगे केवल सादी पत्थर की दीवार देखते हुए वे तैरती धुँधली आकृतियों को ही जीते-जागते प्राणी मान लेते हैं।",
+              "start": 10.078,
+              "end": 18.432
+            }
+          ]
         },
         "the-puppets": {
           "text": "उनके पीछे ऊपर एक तेज़ आग जलती है और अदृश्य लोग दीवार की आड़ में तराशी हुई मूर्तियाँ घुमाते हैं, जिनकी बड़ी परछाइयाँ पत्थर पर पड़ती हैं। चूँकि उन बंदियों ने कभी किसी आवाज़ को असली बोलने वाले से जुड़ते नहीं सुना, इसलिए इनाम उसे मिलता है जो अगली परछाई सबसे तेज़ पहचान ले।",
-          "audio": "the-puppets.ogg"
+          "audio": "the-puppets.ogg",
+          "cues": [
+            {
+              "text": "उनके पीछे ऊपर एक तेज़ आग जलती है और अदृश्य लोग दीवार की आड़ में तराशी हुई मूर्तियाँ घुमाते हैं, ",
+              "start": 0.0,
+              "end": 7.04
+            },
+            {
+              "text": "जिनकी बड़ी परछाइयाँ पत्थर पर पड़ती हैं। ",
+              "start": 7.15,
+              "end": 9.92
+            },
+            {
+              "text": "चूँकि उन बंदियों ने कभी किसी आवाज़ को असली बोलने वाले से जुड़ते नहीं सुना, ",
+              "start": 10.14,
+              "end": 15.591
+            },
+            {
+              "text": "इसलिए इनाम उसे मिलता है जो अगली परछाई सबसे तेज़ पहचान ले।",
+              "start": 15.701,
+              "end": 20.256
+            }
+          ]
         },
         "stepping-out": {
           "text": "एक व्यक्ति को मुक्त कर चमकती आग से आगे बाहर खुले आकाश की कठिन चढ़ाई पर ले जाने के लिए दिन की रोशनी का स्लाइडर बढ़ाएँ। शुरू में धूप अँधेरे की आदी आँखों को चुभती है, फिर धीरे-धीरे परछाइयों की जगह असली पेड़, तारे और स्वयं सूर्य दिखने लगता है।",
-          "audio": "stepping-out.ogg"
+          "audio": "stepping-out.ogg",
+          "cues": [
+            {
+              "text": "एक व्यक्ति को मुक्त कर चमकती आग से आगे बाहर खुले आकाश की कठिन चढ़ाई पर ले जाने के लिए दिन की रोशनी का स्लाइडर बढ़ाएँ। ",
+              "start": 0.0,
+              "end": 9.704
+            },
+            {
+              "text": "शुरू में धूप अँधेरे की आदी आँखों को चुभती है, ",
+              "start": 9.924,
+              "end": 13.429
+            },
+            {
+              "text": "फिर धीरे-धीरे परछाइयों की जगह असली पेड़, ",
+              "start": 13.539,
+              "end": 16.409
+            },
+            {
+              "text": "तारे और स्वयं सूर्य दिखने लगता है।",
+              "start": 16.519,
+              "end": 19.068
+            }
+          ]
         },
         "going-back": {
           "text": "प्लेटो के लिए सच्ची शिक्षा खाली सिर में उत्तर भरना नहीं, बल्कि पूरी चेतना को गहरे सत्य की ओर मोड़ना है—भले ही वापस नीचे उतरना शुरू में अटपटा लगे। जब हमारा पड़ोसी अब भी धुँधली परछाइयों पर भरोसा करे, तो मज़ाक से नहीं बल्कि जिज्ञासा और करुणा से दरवाज़े खुलते हैं।",
-          "audio": "going-back.ogg"
+          "audio": "going-back.ogg",
+          "cues": [
+            {
+              "text": "प्लेटो के लिए सच्ची शिक्षा खाली सिर में उत्तर भरना नहीं, ",
+              "start": 0.0,
+              "end": 4.225
+            },
+            {
+              "text": "बल्कि पूरी चेतना को गहरे सत्य की ओर मोड़ना है—भले ही वापस नीचे उतरना शुरू में अटपटा लगे। ",
+              "start": 4.335,
+              "end": 11.887
+            },
+            {
+              "text": "जब हमारा पड़ोसी अब भी धुँधली परछाइयों पर भरोसा करे, ",
+              "start": 12.107,
+              "end": 16.344
+            },
+            {
+              "text": "तो मज़ाक से नहीं बल्कि जिज्ञासा और करुणा से दरवाज़े खुलते हैं।",
+              "start": 16.454,
+              "end": 20.951
+            }
+          ]
         }
       },
       "interactive_challenge": {

@@ -1,0 +1,316 @@
+{
+  "id": "descartes-doubt",
+  "slug": "descartes-doubt",
+  "category": "philosopher",
+  "tradition": "Modern",
+  "title": "Descartes' Certainty Check",
+  "one_line_hook": "Doubting shaky claims clears false scaffolding down to one unbreakable fact: right now, a thinking awareness is actually doing the questioning.",
+  "everyday_analogy": "Suppose a pile of old crates sits atop an uninspected floor and you cannot tell which planks are sound. Instead of painting over rot, Rene Descartes cleared every questionable assumption aside—not to stay cynical, but to hear what sturdy bedrock knocks back solid. Even a brilliant trickster could never fool nothingness into doubting.",
+  "core_steps": [
+    {
+      "id": "stacked-rumors",
+      "text": "Watching scholarly books contradict one another across Europe, Rene Descartes resolved to rebuild knowledge from scratch. If a house rests on trembling planks, adding taller spires merely invites a steeper collapse.",
+      "visual": {
+        "kind": "mirror-doubt",
+        "params": {
+          "doubt": 10
+        }
+      },
+      "audio": "stacked-rumors.ogg",
+      "cues": [
+        {
+          "text": "Watching scholarly books contradict one another across Europe, ",
+          "start": 0.0,
+          "end": 3.228
+        },
+        {
+          "text": "Rene Descartes resolved to rebuild knowledge from scratch. ",
+          "start": 3.338,
+          "end": 6.327
+        },
+        {
+          "text": "If a house rests on trembling planks, ",
+          "start": 6.547,
+          "end": 8.804
+        },
+        {
+          "text": "adding taller spires merely invites a steeper collapse.",
+          "start": 8.914,
+          "end": 12.103
+        }
+      ]
+    },
+    {
+      "id": "methodical-doubt",
+      "text": "Our eyes misread bent sticks in water, and vivid dreams fool us into feeling fully awake. Descartes set aside anything open to the tiniest doubt—even sense reports—just to test what refuses to crack.",
+      "visual": {
+        "kind": "mirror-doubt",
+        "params": {
+          "doubt": 45
+        }
+      },
+      "audio": "methodical-doubt.ogg",
+      "cues": [
+        {
+          "text": "Our eyes misread bent sticks in water, ",
+          "start": 0.0,
+          "end": 2.211
+        },
+        {
+          "text": "and vivid dreams fool us into feeling fully awake. ",
+          "start": 2.321,
+          "end": 5.044
+        },
+        {
+          "text": "Descartes set aside anything open to the tiniest doubt—even sense reports—just to test what refuses to crack.",
+          "start": 5.265,
+          "end": 11.929
+        }
+      ]
+    },
+    {
+      "id": "clear-the-panels",
+      "text": "Slide methodical doubt upward to fold back four fragile assumption screens one by one. Watch how clearing secondhand guesses reveals the bright undeniable spark standing calmly behind them.",
+      "visual": {
+        "kind": "mirror-doubt",
+        "params": {
+          "doubt": 70
+        }
+      },
+      "parameter": {
+        "name": "doubt",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "default": 70
+      },
+      "audio": "clear-the-panels.ogg",
+      "cues": [
+        {
+          "text": "Slide methodical doubt upward to fold back four fragile assumption screens one by one. ",
+          "start": 0.0,
+          "end": 4.748
+        },
+        {
+          "text": "Watch how clearing secondhand guesses reveals the bright undeniable spark standing calmly behind them.",
+          "start": 4.968,
+          "end": 10.968
+        }
+      ]
+    },
+    {
+      "id": "cogito-anchor",
+      "text": "Could a sneaky demon trick you into thinking you exist when you don't? No—the very act of doubting proves a thinking mind exists here and now: Cogito, ergo sum—I think, therefore I am.",
+      "visual": {
+        "kind": "mirror-doubt",
+        "params": {
+          "doubt": 95
+        }
+      },
+      "audio": "cogito-anchor.ogg",
+      "cues": [
+        {
+          "text": "Could a sneaky demon trick you into thinking you exist when you don't? ",
+          "start": 0.0,
+          "end": 3.175
+        },
+        {
+          "text": "No—the very act of doubting proves a thinking mind exists here and now: Cogito, ",
+          "start": 3.395,
+          "end": 8.015
+        },
+        {
+          "text": "ergo sum—I think, ",
+          "start": 8.125,
+          "end": 9.293
+        },
+        {
+          "text": "therefore I am.",
+          "start": 9.403,
+          "end": 10.451
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "A dramatic social post claims a new gadget defies basic physics, backed only by three slick video clips. How does Cartesian method guide your next step?",
+    "visual": {
+      "kind": "mirror-doubt",
+      "params": {
+        "doubt": 30,
+        "stance": "asks"
+      }
+    },
+    "options": [
+      {
+        "id": "trust-flashy-clip",
+        "label": "Forward the clip right away because the demonstration looks super crisp",
+        "feedback": "Eye-catching illusions fool hurried observers every single week. Descartes warned that dramatic appearance alone never proves bedrock truth.",
+        "visual": {
+          "kind": "mirror-doubt",
+          "params": {
+            "doubt": 5,
+            "stance": "fooled"
+          }
+        }
+      },
+      {
+        "id": "test-from-bedrock",
+        "label": "Suspend belief for a moment, strip away hype, and check independent measurable tests",
+        "feedback": "Methodical doubt is a precision filter, not permanent cynicism: you put unverified claims on pause until clear, testable evidence stands firm.",
+        "visual": {
+          "kind": "mirror-doubt",
+          "params": {
+            "doubt": 92,
+            "stance": "verified"
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "Meditations on First Philosophy (Meditations I-II)",
+      "author": "Rene Descartes",
+      "period": "1641",
+      "note": "Uses radical methodical doubt to strip away unreliable beliefs and uncover the indubitable thinking self."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "1596-1650",
+      "event": "Rene Descartes pioneers analytic geometry and modern rational inquiry across France and the Dutch Republic."
+    },
+    {
+      "period": "1637-1641",
+      "event": "Publishes Discourse on the Method and Meditations on First Philosophy, framing 'I think, therefore I am.'"
+    }
+  ],
+  "deeper_notes": "Cartesian doubt is temporary scaffolding-removal, never aimless skepticism; once solid axioms appear, science and reason build safely back up.",
+  "translations": {
+    "hi": {
+      "title": "देकार्त की निश्चितता की जाँच",
+      "one_line_hook": "कमज़ोर दावों पर संदेह करने से झूठा ढाँचा हटकर एक अटूट सत्य सामने आता है: इसी पल एक विचारशील चेतना वास्तव में प्रश्न पूछ रही है।",
+      "everyday_analogy": "मान लीजिए बिना जाँचे फ़र्श पर पुराने बक्सों का ढेर लगा है और आपको नहीं पता कि कौन-सी तख़्त मज़बूत है। सड़न पर रंग पोतने के बजाय रेने देकार्त ने हर संदिग्ध मान्यता को किनारे किया—ताकि सुन सकें कि नीचे ठोस आधार क्या बोलता है। कोई भी चतुर मायावी शून्य को संदेह करने का भ्रम नहीं दे सकता।",
+      "core_steps": {
+        "stacked-rumors": {
+          "text": "यूरोप में विद्वानों की किताबों को आपस में टकराते देख रेने देकार्त ने ज्ञान को बुनियाद से फिर गढ़ने का निश्चय किया। यदि घर हिलती तख़्तों पर खड़ा हो, तो ऊँची मीनार जोड़ने से गिरने का ख़तरा और बढ़ जाता है।",
+          "audio": "stacked-rumors.ogg",
+          "cues": [
+            {
+              "text": "यूरोप में विद्वानों की किताबों को आपस में टकराते देख रेने देकार्त ने ज्ञान को बुनियाद से फिर गढ़ने का निश्चय किया। ",
+              "start": 0.0,
+              "end": 9.001
+            },
+            {
+              "text": "यदि घर हिलती तख़्तों पर खड़ा हो, ",
+              "start": 9.221,
+              "end": 11.707
+            },
+            {
+              "text": "तो ऊँची मीनार जोड़ने से गिरने का ख़तरा और बढ़ जाता है।",
+              "start": 11.817,
+              "end": 16.071
+            }
+          ]
+        },
+        "methodical-doubt": {
+          "text": "पानी में सीधी छड़ी टेढ़ी दिखती है और गहरे सपने हमें जागने का पूरा भ्रम दे जाते हैं। देकार्त ने इंद्रियों की सूचना समेत हर उस बात को कुछ पल के लिए अलग रखा जिसमें ज़रा-सी भी शंका संभव थी।",
+          "audio": "methodical-doubt.ogg",
+          "cues": [
+            {
+              "text": "पानी में सीधी छड़ी टेढ़ी दिखती है और गहरे सपने हमें जागने का पूरा भ्रम दे जाते हैं। ",
+              "start": 0.0,
+              "end": 6.084
+            },
+            {
+              "text": "देकार्त ने इंद्रियों की सूचना समेत हर उस बात को कुछ पल के लिए अलग रखा जिसमें ज़रा-सी भी शंका संभव थी।",
+              "start": 6.304,
+              "end": 14.878
+            }
+          ]
+        },
+        "clear-the-panels": {
+          "text": "चार कमज़ोर मान्यताओं के पर्दों को एक-एक कर मोड़ने के लिए विधिपूर्वक संदेह का स्लाइडर बढ़ाएँ। देखें कि उधार के अनुमान हटते ही उनके पीछे शांत, अडिग चेतना की चमक कैसे उभरती है।",
+          "audio": "clear-the-panels.ogg",
+          "cues": [
+            {
+              "text": "चार कमज़ोर मान्यताओं के पर्दों को एक-एक कर मोड़ने के लिए विधिपूर्वक संदेह का स्लाइडर बढ़ाएँ। ",
+              "start": 0.0,
+              "end": 6.755
+            },
+            {
+              "text": "देखें कि उधार के अनुमान हटते ही उनके पीछे शांत, ",
+              "start": 6.976,
+              "end": 10.828
+            },
+            {
+              "text": "अडिग चेतना की चमक कैसे उभरती है।",
+              "start": 10.938,
+              "end": 13.76
+            }
+          ]
+        },
+        "cogito-anchor": {
+          "text": "क्या कोई छली शक्ति आपको इस बात का धोखा दे सकती है कि आप हैं ही नहीं? कतई नहीं—संदेह करने की क्रिया ही यहाँ और अभी एक विचारशील मन का प्रमाण है: मैं सोचता हूँ, इसलिए मैं हूँ।",
+          "audio": "cogito-anchor.ogg",
+          "cues": [
+            {
+              "text": "क्या कोई छली शक्ति आपको इस बात का धोखा दे सकती है कि आप हैं ही नहीं? ",
+              "start": 0.0,
+              "end": 5.203
+            },
+            {
+              "text": "कतई नहीं—संदेह करने की क्रिया ही यहाँ और अभी एक विचारशील मन का प्रमाण है: ",
+              "start": 5.423,
+              "end": 10.994
+            },
+            {
+              "text": "मैं सोचता हूँ, ",
+              "start": 11.104,
+              "end": 12.423
+            },
+            {
+              "text": "इसलिए मैं हूँ।",
+              "start": 12.533,
+              "end": 13.679
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "एक चर्चित पोस्ट दावा करती है कि नया उपकरण भौतिकी के नियम तोड़ता है और सबूत में तीन चमकदार वीडियो दिखाती है। देकार्त की विधि अगला कौन-सा कदम सुझाती है?",
+        "options": {
+          "trust-flashy-clip": {
+            "label": "क्लिप को तुरंत आगे बढ़ा दें क्योंकि प्रदर्शन बेहद साफ़ दिख रहा है",
+            "feedback": "आकर्षक भ्रम हर सप्ताह जल्दबाज़ दर्शकों को चकमा देते हैं। देकार्त ने चेताया था कि केवल चमकदार दृश्य कभी ठोस सत्य का प्रमाण नहीं होते।"
+          },
+          "test-from-bedrock": {
+            "label": "कुछ पल निर्णय रोकें, प्रचार हटाएँ और स्वतंत्र मापने योग्य जाँच की तलाश करें",
+            "feedback": "विधिपूर्वक संदेह स्थायी निराशा नहीं बल्कि सटीक छलनी है: आप बिना परखे दावों को तब तक रोकते हैं जब तक स्पष्ट और परीक्षित प्रमाण न टिके।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "मेडिटेशंस ऑन फ़र्स्ट फ़िलॉसफ़ी (ध्यान I–II)",
+          "author": "रेने देकार्त",
+          "period": "1641",
+          "note": "अविश्वसनीय धारणाओं को हटाकर संदेह से परे विचारशील आत्म की खोज प्रस्तुत करती है।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "1596–1650",
+          "event": "रेने देकार्त विश्लेषणात्मक ज्यामिति और आधुनिक तर्कसंगत चिंतन की नींव रखते हैं।"
+        },
+        {
+          "period": "1637–1641",
+          "event": "'डिस्कोर्स ऑन द मेथड' और 'मेडिटेशंस' में 'मैं सोचता हूँ, इसलिए मैं हूँ' प्रकाशित होता है।"
+        }
+      ],
+      "deeper_notes": "देकार्त का संदेह दिशाहीन अविश्वास नहीं है; अडिग आधार मिलते ही विज्ञान और तर्क उस पर सुरक्षित निर्माण करते हैं।"
+    }
+  }
+}

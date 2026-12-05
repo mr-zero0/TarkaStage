@@ -56,7 +56,8 @@ test("the listening view shows the lesson's title and the part it is on, and no 
 
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("The Ship of Theseus");
   expect(screen.getByText("Part 1 of 3")).toBeDefined();
-  expect(document.querySelector("canvas")).toBeNull();
+  expect(document.querySelector("canvas.stage")).toBeNull();
+  expect(document.querySelector(".listening-backdrop")).not.toBeNull();
   // Only the title and the player: the hook and the analogy have no sound of their own.
   expect(screen.queryByText(LESSON.oneLineHook)).toBeNull();
   expect(screen.queryByText(LESSON.everydayAnalogy)).toBeNull();
@@ -411,4 +412,34 @@ test("supports 10-second jump controls and playback speed selection when sound i
   const speed = screen.getByRole("combobox", { name: "Playback speed" }) as HTMLSelectElement;
   fireEvent.change(speed, { target: { value: "1.25" } });
   expect(playing.playbackRate).toBe(1.25);
+});
+
+test("when Show the words is checked, cues highlight live in sync with audio currentTime", () => {
+  const SYNCED = [
+    {
+      ...PARTS[0],
+      text: "First line plays. Second line follows.",
+      cues: [
+        { text: "First line plays. ", start: 0, end: 2.0 },
+        { text: "Second line follows.", start: 2.15, end: 4.5 },
+      ],
+    },
+    ...PARTS.slice(1),
+  ];
+  const { container } = listen(SYNCED);
+  fireEvent.click(screen.getByRole("checkbox", { name: "Show the words" }));
+  fireEvent.click(button("Play"));
+
+  const lines = () => container.querySelectorAll(".caption-line");
+  expect(lines().length).toBe(2);
+  expect(lines()[0].classList.contains("is-active")).toBe(true);
+  expect(lines()[1].classList.contains("is-active")).toBe(false);
+
+  const el = sound();
+  el.currentTime = 3.2;
+  fireEvent.timeUpdate(el);
+
+  expect(lines()[0].classList.contains("is-read")).toBe(true);
+  expect(lines()[1].classList.contains("is-active")).toBe(true);
+  expect(container.querySelector(".caption-word.is-word-active")).not.toBeNull();
 });

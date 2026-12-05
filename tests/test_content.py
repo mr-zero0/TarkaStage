@@ -39,6 +39,12 @@ def test_the_approved_starter_modules_are_shipped(shipped):
         "universal-rule",
         "greatest-good",
         "existential-choice",
+        "socrates-question",
+        "confucius-ritual",
+        "buddha-impermanence",
+        "shankara-nonduality",
+        "descartes-doubt",
+        "simone-de-beauvoir",
     } == set(shipped)
 
 

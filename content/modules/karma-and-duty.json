@@ -16,7 +16,29 @@
           "growth": 0
         }
       },
-      "audio": "the-gita.ogg"
+      "audio": "the-gita.ogg",
+      "cues": [
+        {
+          "text": "Spoken on the eve of a heartbreaking conflict in India's Bhagavad Gita, ",
+          "start": 0.0,
+          "end": 4.155
+        },
+        {
+          "text": "this timeless teaching examines why anxiety paralyzes good work. ",
+          "start": 4.265,
+          "end": 8.032
+        },
+        {
+          "text": "When our eyes lock anxiously onto rewards, ",
+          "start": 8.252,
+          "end": 10.87
+        },
+        {
+          "text": "every small setback triggers panic and tempts us to quit.",
+          "start": 10.98,
+          "end": 14.488
+        }
+      ]
     },
     {
       "id": "your-part",
@@ -34,7 +56,34 @@
         "step": 0.1,
         "default": 0.3
       },
-      "audio": "your-part.ogg"
+      "audio": "your-part.ogg",
+      "cues": [
+        {
+          "text": "Imagine tending a young seed from soil to sprout, ",
+          "start": 0.0,
+          "end": 2.673
+        },
+        {
+          "text": "dragging growth upward to nurture the sapling step by step. ",
+          "start": 2.783,
+          "end": 6.089
+        },
+        {
+          "text": "Preparing fertile earth, ",
+          "start": 6.309,
+          "end": 7.648
+        },
+        {
+          "text": "choosing right action, ",
+          "start": 7.758,
+          "end": 8.82
+        },
+        {
+          "text": "and watering with full attention define your sphere of dharma—work done carefully because it deserves to be done well.",
+          "start": 8.93,
+          "end": 15.575
+        }
+      ]
     },
     {
       "id": "not-your-part",
@@ -46,7 +95,24 @@
           "weather": true
         }
       },
-      "audio": "not-your-part.ogg"
+      "audio": "not-your-part.ogg",
+      "cues": [
+        {
+          "text": "No orchard blossoms by effort alone, for sunshine, passing storms, timing, ",
+          "start": 0.0,
+          "end": 4.598
+        },
+        {
+          "text": "and countless wider forces cooperate behind every fruit. ",
+          "start": 4.708,
+          "end": 7.948
+        },
+        {
+          "text": "Trying to force certainty over results turns dedicated labor into tense bargaining with tomorrow.",
+          "start": 8.168,
+          "end": 13.474
+        }
+      ]
     },
     {
       "id": "the-lesson",
@@ -58,7 +124,29 @@
           "fruit": true
         }
       },
-      "audio": "the-lesson.ogg"
+      "audio": "the-lesson.ogg",
+      "cues": [
+        {
+          "text": "The Gita captures this wisdom in a famous pair: ",
+          "start": 0.0,
+          "end": 2.722
+        },
+        {
+          "text": "you hold every right to sincere action, ",
+          "start": 2.832,
+          "end": 5.18
+        },
+        {
+          "text": "yet zero ownership over its distant fruits. ",
+          "start": 5.29,
+          "end": 7.844
+        },
+        {
+          "text": "True non-attachment never excuses laziness—it replaces brittle ego-driven worry with quiet, unshakeable steadiness.",
+          "start": 8.064,
+          "end": 15.629
+        }
+      ]
     }
   ],
   "interactive_challenge": {
@@ -128,19 +216,92 @@
       "core_steps": {
         "the-gita": {
           "text": "भारत की भगवद्गीता में एक कठिन युद्ध की पूर्व संध्या पर कही गई यह सीख बताती है कि चिंता अच्छे काम को क्यों रोक देती है। जब हमारी नज़र हर समय इनाम पर टिकी रहती है, तो छोटी-सी बाधा भी घबराहट और हार मानने का मन बना देती है।",
-          "audio": "the-gita.ogg"
+          "audio": "the-gita.ogg",
+          "cues": [
+            {
+              "text": "भारत की भगवद्गीता में एक कठिन युद्ध की पूर्व संध्या पर कही गई यह सीख बताती है कि चिंता अच्छे काम को क्यों रोक देती है। ",
+              "start": 0.0,
+              "end": 9.215
+            },
+            {
+              "text": "जब हमारी नज़र हर समय इनाम पर टिकी रहती है, ",
+              "start": 9.435,
+              "end": 12.92
+            },
+            {
+              "text": "तो छोटी-सी बाधा भी घबराहट और हार मानने का मन बना देती है।",
+              "start": 13.03,
+              "end": 17.709
+            }
+          ]
         },
         "your-part": {
           "text": "स्लाइडर से पौधे को बढ़ते देख समझें कि एक छोटे बीज की सेवा कैसे चरण-दर-चरण होती है। धरती सँवारना, सही रास्ता चुनना और पूरे ध्यान से सींचना आपका धर्म है—वह काम जो इसलिए अच्छे से किया जाता है क्योंकि वह इसके योग्य है।",
-          "audio": "your-part.ogg"
+          "audio": "your-part.ogg",
+          "cues": [
+            {
+              "text": "स्लाइडर से पौधे को बढ़ते देख समझें कि एक छोटे बीज की सेवा कैसे चरण-दर-चरण होती है। ",
+              "start": 0.0,
+              "end": 6.79
+            },
+            {
+              "text": "धरती सँवारना, सही रास्ता चुनना और पूरे ध्यान से सींचना आपका धर्म है—वह काम जो इसलिए अच्छे से किया जाता है क्योंकि वह इसके योग्य है।",
+              "start": 7.01,
+              "end": 17.378
+            }
+          ]
         },
         "not-your-part": {
           "text": "कोई बगिया अकेले मेहनत से नहीं खिलती, क्योंकि हर फल के पीछे धूप, तूफ़ान, समय और अनगिनत ताक़तें काम करती हैं। नतीजों पर पूरा कब्ज़ा जमाने की ज़िद समर्पित मेहनत को कल के साथ तनावपूर्ण सौदेबाज़ी में बदल देती है।",
-          "audio": "not-your-part.ogg"
+          "audio": "not-your-part.ogg",
+          "cues": [
+            {
+              "text": "कोई बगिया अकेले मेहनत से नहीं खिलती, ",
+              "start": 0.0,
+              "end": 3.216
+            },
+            {
+              "text": "क्योंकि हर फल के पीछे धूप, तूफ़ान, ",
+              "start": 3.326,
+              "end": 6.454
+            },
+            {
+              "text": "समय और अनगिनत ताक़तें काम करती हैं। ",
+              "start": 6.564,
+              "end": 9.22
+            },
+            {
+              "text": "नतीजों पर पूरा कब्ज़ा जमाने की ज़िद समर्पित मेहनत को कल के साथ तनावपूर्ण सौदेबाज़ी में बदल देती है।",
+              "start": 9.44,
+              "end": 16.882
+            }
+          ]
         },
         "the-lesson": {
           "text": "गीता इस ज्ञान को प्रसिद्ध रूप में कहती है: सच्चे कर्म पर आपका पूरा अधिकार है, पर उसके दूर के फलों पर कोई मालिकाना हक़ नहीं। सच्ची अनासक्ति आलस्य का बहाना नहीं है—यह अहंकार भरी बेचैनी को शांत और अडिग स्थिरता में बदल देती है।",
-          "audio": "the-lesson.ogg"
+          "audio": "the-lesson.ogg",
+          "cues": [
+            {
+              "text": "गीता इस ज्ञान को प्रसिद्ध रूप में कहती है: ",
+              "start": 0.0,
+              "end": 3.182
+            },
+            {
+              "text": "सच्चे कर्म पर आपका पूरा अधिकार है, ",
+              "start": 3.292,
+              "end": 5.998
+            },
+            {
+              "text": "पर उसके दूर के फलों पर कोई मालिकाना हक़ नहीं। ",
+              "start": 6.108,
+              "end": 9.533
+            },
+            {
+              "text": "सच्ची अनासक्ति आलस्य का बहाना नहीं है—यह अहंकार भरी बेचैनी को शांत और अडिग स्थिरता में बदल देती है।",
+              "start": 9.753,
+              "end": 18.219
+            }
+          ]
         }
       },
       "interactive_challenge": {

@@ -126,7 +126,7 @@ def test_a_mode_changes_what_is_allowed_and_the_sound_but_never_the_lesson(clien
     def lesson_only(body):
         rest = {key: value for key, value in body.items() if key not in ("mode", "allows")}
         rest["core_steps"] = [
-            {key: value for key, value in scene.items() if key != "audio"}
+            {key: value for key, value in scene.items() if key not in ("audio", "cues")}
             for scene in body["core_steps"]
         ]
         return rest

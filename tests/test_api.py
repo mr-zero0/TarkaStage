@@ -45,6 +45,12 @@ def test_shipped_modules_are_listed():
         "universal-rule",
         "greatest-good",
         "existential-choice",
+        "socrates-question",
+        "confucius-ritual",
+        "buddha-impermanence",
+        "shankara-nonduality",
+        "descartes-doubt",
+        "simone-de-beauvoir",
     } == {module["id"] for module in response.json()}
 
 
@@ -67,7 +73,7 @@ def test_shipped_content_lists_english_and_hindi():
     assert response.json() == ["en", "hi"]
 
     hindi_modules = app_client.get("/api/modules", params={"lang": "hi"}).json()
-    assert len(hindi_modules) == 12
+    assert len(hindi_modules) == 18
     assert all(item["language"] == "hi" for item in hindi_modules)
     by_slug = {item["slug"]: item for item in hindi_modules}
     assert by_slug["ship-of-theseus"]["title"] == "थीसियस का जहाज़"

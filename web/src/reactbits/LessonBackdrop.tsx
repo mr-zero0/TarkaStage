@@ -127,6 +127,60 @@ export const LESSON_THEMES: Readonly<Record<string, LessonTheme>> = {
     glowCss: "rgb(244 195 106 / 0.17)",
     secondaryCss: "rgb(145 69 64 / 0.2)",
   },
+  "socrates-question": {
+    id: "agora-lantern",
+    mode: 12,
+    base: "#1b130c",
+    primary: [0.96, 0.78, 0.42],
+    secondary: [0.68, 0.34, 0.2],
+    glowCss: "rgb(245 199 107 / 0.18)",
+    secondaryCss: "rgb(173 87 51 / 0.2)",
+  },
+  "confucius-ritual": {
+    id: "courtyard-resonance",
+    mode: 13,
+    base: "#17140f",
+    primary: [0.93, 0.76, 0.39],
+    secondary: [0.44, 0.62, 0.48],
+    glowCss: "rgb(237 194 99 / 0.17)",
+    secondaryCss: "rgb(112 158 122 / 0.18)",
+  },
+  "buddha-impermanence": {
+    id: "lotus-stream",
+    mode: 14,
+    base: "#12161d",
+    primary: [0.96, 0.77, 0.44],
+    secondary: [0.4, 0.56, 0.72],
+    glowCss: "rgb(245 196 112 / 0.17)",
+    secondaryCss: "rgb(102 143 184 / 0.19)",
+  },
+  "shankara-nonduality": {
+    id: "undivided-sea",
+    mode: 15,
+    base: "#111720",
+    primary: [0.95, 0.79, 0.45],
+    secondary: [0.27, 0.55, 0.68],
+    glowCss: "rgb(242 201 115 / 0.18)",
+    secondaryCss: "rgb(69 140 173 / 0.2)",
+  },
+  "descartes-doubt": {
+    id: "cogito-prism",
+    mode: 16,
+    base: "#14131d",
+    primary: [0.97, 0.82, 0.48],
+    secondary: [0.48, 0.52, 0.78],
+    glowCss: "rgb(247 209 122 / 0.18)",
+    secondaryCss: "rgb(122 133 199 / 0.18)",
+  },
+  "simone-de-beauvoir": {
+    id: "shared-spotlights",
+    mode: 17,
+    base: "#1c1112",
+    primary: [0.96, 0.74, 0.4],
+    secondary: [0.76, 0.32, 0.36],
+    glowCss: "rgb(245 189 102 / 0.17)",
+    secondaryCss: "rgb(194 82 92 / 0.2)",
+  },
 };
 
 const FALLBACK_THEMES = Object.values(LESSON_THEMES);
@@ -277,7 +331,7 @@ void main() {
     float lower = exp(-abs(p.y + split * 0.22 - 0.04 * cos(p.x * 4.5 - t * 1.1)) * 15.0);
     col = uPrimary * upper * 0.38 + uSecondary * lower * 0.38;
     alpha = clamp((upper + lower) * 0.36, 0.0, 0.72);
-  } else {
+  } else if (uMode < 11.5) {
     // 11: Alpine Starfield & Dawn Crest (existential-choice)
     vec2 grid = p * 9.0 + vec2(0.0, -t * 0.08);
     vec2 cell = floor(grid);
@@ -286,6 +340,50 @@ void main() {
     float dawn = exp(-pow((p.y + 0.32 - 0.06 * cos(p.x * 2.2)) * 4.5, 2.0));
     col = uPrimary * (star * 0.65 + dawn * 0.35) + uSecondary * dawn * 0.25;
     alpha = clamp(star * 0.55 + dawn * 0.38, 0.0, 0.75);
+  } else if (uMode < 12.5) {
+    // 12: Agora Lantern Spirals (socrates-question)
+    float r = length(p);
+    float a = atan(p.y, p.x);
+    float spiral = pow(0.5 + 0.5 * sin(a * 4.0 + r * 10.0 - t * 0.9), 3.0);
+    float ember = exp(-r * r * 5.0);
+    col = uPrimary * (ember * 0.42 + spiral * 0.18) + uSecondary * spiral * 0.22;
+    alpha = clamp(ember * 0.4 + spiral * 0.28, 0.0, 0.72);
+  } else if (uMode < 13.5) {
+    // 13: Courtyard Chime Harmonics (confucius-ritual)
+    float cols = pow(0.5 + 0.5 * cos(p.x * 16.0 + 0.3 * sin(t * 0.7)), 6.0);
+    float pulse = exp(-abs(p.y - 0.1 * sin(t * 0.6)) * 6.0);
+    col = uPrimary * cols * pulse * 0.38 + uSecondary * cols * 0.18;
+    alpha = clamp(cols * pulse * 0.45 + cols * 0.18, 0.0, 0.7);
+  } else if (uMode < 14.5) {
+    // 14: Floating Lotus Ripples (buddha-impermanence)
+    float drift = p.x - t * 0.12;
+    float r1 = length(vec2(fract(drift * 0.9) - 0.5, p.y - 0.1));
+    float r2 = length(vec2(fract(drift * 0.7 + 0.4) - 0.5, p.y + 0.15));
+    float ripples = (sin(r1 * 28.0 - t * 1.4) * exp(-r1 * 5.0) + sin(r2 * 24.0 - t * 1.2) * exp(-r2 * 5.0)) * 0.5 + 0.5;
+    col = mix(uSecondary, uPrimary, ripples) * ripples * 0.36;
+    alpha = clamp(ripples * 0.42, 0.0, 0.7);
+  } else if (uMode < 15.5) {
+    // 15: Undivided Ocean Horizon (shankara-nonduality)
+    float wave = 0.08 * sin(p.x * 4.5 + t * 0.9) + 0.04 * cos(p.x * 8.0 - t * 1.2);
+    float horizon = exp(-abs(p.y - wave) * 9.0);
+    float deep = smoothstep(0.35, -0.45, p.y - wave) * 0.28;
+    col = uPrimary * horizon * 0.42 + uSecondary * deep;
+    alpha = clamp(horizon * 0.45 + deep, 0.0, 0.74);
+  } else if (uMode < 16.5) {
+    // 16: Cogito Prism Shards (descartes-doubt)
+    vec2 rot = vec2(p.x * 0.866 - p.y * 0.5, p.x * 0.5 + p.y * 0.866);
+    float facets = pow(0.5 + 0.5 * sin(rot.x * 12.0 + t * 0.4) * cos(rot.y * 12.0 - t * 0.35), 4.0);
+    float core = exp(-dot(p, p) * 6.0);
+    col = uSecondary * facets * 0.28 + uPrimary * core * 0.44;
+    alpha = clamp(facets * 0.3 + core * 0.42, 0.0, 0.74);
+  } else {
+    // 17: Shared Stage Spotlights (simone-de-beauvoir)
+    float s1 = exp(-dot(p - vec2(-0.24 * aspect, 0.05), p - vec2(-0.24 * aspect, 0.05)) * 7.5);
+    float s2 = exp(-dot(p - vec2(0.0, -0.06), p - vec2(0.0, -0.06)) * 7.5);
+    float s3 = exp(-dot(p - vec2(0.24 * aspect, 0.05), p - vec2(0.24 * aspect, 0.05)) * 7.5);
+    float pulse = 0.85 + 0.15 * sin(t * 1.2);
+    col = (uPrimary * (s1 + s3) + mix(uPrimary, uSecondary, 0.55) * s2 * 1.2) * 0.36 * pulse;
+    alpha = clamp((s1 + s2 + s3) * 0.32, 0.0, 0.75);
   }
 
   fragColor = vec4(col, clamp(alpha, 0.0, 0.8));
@@ -558,7 +656,7 @@ export function ListeningAtmosphere({
 
   return (
     <div
-      className={`lesson-backdrop lesson-backdrop--listening${playing ? " is-playing" : ""}`}
+      className={`listening-atmosphere lesson-backdrop--listening${playing ? " is-playing" : ""}`}
       data-backdrop={theme.id}
       data-backdrop-mode={String(theme.mode)}
       style={style}

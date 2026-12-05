@@ -16,7 +16,34 @@
           "sorted": 0
         }
       },
-      "audio": "the-test.ogg"
+      "audio": "the-test.ogg",
+      "cues": [
+        {
+          "text": "Born enslaved in ancient Hierapolis before becoming a famed Roman teacher, ",
+          "start": 0.0,
+          "end": 4.069
+        },
+        {
+          "text": "Epictetus opened his handbook with one practical rule for inner calm. ",
+          "start": 4.179,
+          "end": 7.981
+        },
+        {
+          "text": "Before worrying over any event, ",
+          "start": 8.201,
+          "end": 10.042
+        },
+        {
+          "text": "draw a line in the sand and ask: ",
+          "start": 10.152,
+          "end": 11.867
+        },
+        {
+          "text": "does this depend completely on me, or not?",
+          "start": 11.977,
+          "end": 14.823
+        }
+      ]
     },
     {
       "id": "up-to-you",
@@ -27,7 +54,39 @@
           "sorted": 3
         }
       },
-      "audio": "up-to-you.ogg"
+      "audio": "up-to-you.ogg",
+      "cues": [
+        {
+          "text": "In the first pile belong only your own mind and character: ",
+          "start": 0.0,
+          "end": 3.479
+        },
+        {
+          "text": "the judgments you form, ",
+          "start": 3.589,
+          "end": 4.798
+        },
+        {
+          "text": "the values you honor, ",
+          "start": 4.908,
+          "end": 5.981
+        },
+        {
+          "text": "what you choose to pursue, ",
+          "start": 6.091,
+          "end": 7.345
+        },
+        {
+          "text": "and how kindly you act. ",
+          "start": 7.455,
+          "end": 8.706
+        },
+        {
+          "text": "No outside storm or stroke of luck can force you to hold a dishonest opinion or abandon self-respect against your will.",
+          "start": 8.926,
+          "end": 16.028
+        }
+      ]
     },
     {
       "id": "not-up-to-you",
@@ -38,7 +97,29 @@
           "sorted": 6
         }
       },
-      "audio": "not-up-to-you.ogg"
+      "audio": "not-up-to-you.ogg",
+      "cues": [
+        {
+          "text": "Everything else—sudden illness, inherited wealth, public praise, changing weather, ",
+          "start": 0.0,
+          "end": 4.746
+        },
+        {
+          "text": "and other people's reactions—falls into the second pile outside your full command. ",
+          "start": 4.856,
+          "end": 9.417
+        },
+        {
+          "text": "You can influence these outcomes with care, ",
+          "start": 9.638,
+          "end": 11.907
+        },
+        {
+          "text": "yet tying your peace of mind to guaranteeing them hands your serenity over to luck.",
+          "start": 12.017,
+          "end": 16.22
+        }
+      ]
     },
     {
       "id": "where-effort-goes",
@@ -57,7 +138,24 @@
         "step": 10,
         "default": 50
       },
-      "audio": "where-effort-goes.ogg"
+      "audio": "where-effort-goes.ogg",
+      "cues": [
+        {
+          "text": "Slide your effort across the piles to watch attention shift away from external noise back toward steadiness of mind. ",
+          "start": 0.0,
+          "end": 6.294
+        },
+        {
+          "text": "By meeting what happens outside cleanly while crafting thoughtful responses inside, ",
+          "start": 6.514,
+          "end": 10.949
+        },
+        {
+          "text": "energy once wasted on anger turns directly into capable action.",
+          "start": 11.059,
+          "end": 15.253
+        }
+      ]
     }
   ],
   "interactive_challenge": {
@@ -133,19 +231,97 @@
       "core_steps": {
         "the-test": {
           "text": "प्राचीन हिएरापोलिस में गुलामी में जन्मे और बाद में रोम के प्रसिद्ध शिक्षक बने एपिक्टेटस ने मन की शांति का एक सीधा नियम बताया। किसी भी बात पर चिंता करने से पहले यह रेखा खींचकर पूछें: क्या यह पूरी तरह मुझ पर निर्भर है, या नहीं?",
-          "audio": "the-test.ogg"
+          "audio": "the-test.ogg",
+          "cues": [
+            {
+              "text": "प्राचीन हिएरापोलिस में गुलामी में जन्मे और बाद में रोम के प्रसिद्ध शिक्षक बने एपिक्टेटस ने मन की शांति का एक सीधा नियम बताया। ",
+              "start": 0.0,
+              "end": 9.581
+            },
+            {
+              "text": "किसी भी बात पर चिंता करने से पहले यह रेखा खींचकर पूछें: ",
+              "start": 9.801,
+              "end": 14.107
+            },
+            {
+              "text": "क्या यह पूरी तरह मुझ पर निर्भर है, या नहीं?",
+              "start": 14.217,
+              "end": 17.708
+            }
+          ]
         },
         "up-to-you": {
           "text": "पहले हिस्से में केवल आपका अपना मन और चरित्र आता है: आपकी राय, आपके मूल्य, आप क्या चुनते हैं और कितना भला व्यवहार करते हैं। बाहर का कोई तूफ़ान या बदक़िस्मती आपसे ज़बरदस्ती बेईमानी या आत्मसम्मान खोने की सोच नहीं अपना सकती।",
-          "audio": "up-to-you.ogg"
+          "audio": "up-to-you.ogg",
+          "cues": [
+            {
+              "text": "पहले हिस्से में केवल आपका अपना मन और चरित्र आता है: आपकी राय, आपके मूल्य, ",
+              "start": 0.0,
+              "end": 5.822
+            },
+            {
+              "text": "आप क्या चुनते हैं और कितना भला व्यवहार करते हैं। ",
+              "start": 5.932,
+              "end": 9.112
+            },
+            {
+              "text": "बाहर का कोई तूफ़ान या बदक़िस्मती आपसे ज़बरदस्ती बेईमानी या आत्मसम्मान खोने की सोच नहीं अपना सकती।",
+              "start": 9.332,
+              "end": 17.593
+            }
+          ]
         },
         "not-up-to-you": {
           "text": "बाक़ी सब—अचानक बीमारी, पैतृक धन, लोगों की तारीफ़, बदलता मौसम और दूसरों की प्रतिक्रिया—दूसरे हिस्से में है, आपके पूरे नियंत्रण से बाहर। आप इन पर अच्छा असर डाल सकते हैं, पर मन की शांति को इनकी गारंटी से बाँधना अपना सुकून क़िस्मत के हवाले करना है।",
-          "audio": "not-up-to-you.ogg"
+          "audio": "not-up-to-you.ogg",
+          "cues": [
+            {
+              "text": "बाक़ी सब—अचानक बीमारी, पैतृक धन, ",
+              "start": 0.0,
+              "end": 2.714
+            },
+            {
+              "text": "लोगों की तारीफ़, ",
+              "start": 2.824,
+              "end": 4.338
+            },
+            {
+              "text": "बदलता मौसम और दूसरों की प्रतिक्रिया—दूसरे हिस्से में है, ",
+              "start": 4.448,
+              "end": 9.122
+            },
+            {
+              "text": "आपके पूरे नियंत्रण से बाहर। ",
+              "start": 9.233,
+              "end": 11.515
+            },
+            {
+              "text": "आप इन पर अच्छा असर डाल सकते हैं, ",
+              "start": 11.735,
+              "end": 14.247
+            },
+            {
+              "text": "पर मन की शांति को इनकी गारंटी से बाँधना अपना सुकून क़िस्मत के हवाले करना है।",
+              "start": 14.357,
+              "end": 20.279
+            }
+          ]
         },
         "where-effort-goes": {
           "text": "अपने प्रयास को स्लाइडर से खिसकाकर देखें कि ध्यान बाहरी शोर से हटकर मन की स्थिरता पर कैसे लौटता है। जो बाहर हुआ उसे शांत मन से स्वीकार कर भीतर सही जवाब गढ़ने से गुस्से में बहने वाली ऊर्जा सीधे सार्थक काम में बदल जाती है।",
-          "audio": "where-effort-goes.ogg"
+          "audio": "where-effort-goes.ogg",
+          "cues": [
+            {
+              "text": "अपने प्रयास को स्लाइडर से खिसकाकर देखें कि ध्यान बाहरी शोर से हटकर मन की स्थिरता पर कैसे लौटता है। ",
+              "start": 0.0,
+              "end": 8.269
+            },
+            {
+              "text": "जो बाहर हुआ उसे शांत मन से स्वीकार कर भीतर सही जवाब गढ़ने से गुस्से में बहने वाली ऊर्जा सीधे सार्थक काम में बदल जाती है।",
+              "start": 8.489,
+              "end": 18.306
+            }
+          ]
         }
       },
       "interactive_challenge": {

@@ -28,7 +28,7 @@ function HomeCollection({ address }: { address: Address }) {
         className="collection-head"
         style={reduced ? undefined : { y: headY, opacity: headOpacity }}
       >
-        <h2>Explore all philosophies</h2>
+        <h2>Explore philosophies &amp; thinkers</h2>
         <p className="collection-sub">Plain words, everyday analogies, and interactive scenes.</p>
       </motion.div>
       <ModuleList address={address} />

@@ -1,0 +1,321 @@
+{
+  "id": "buddha-impermanence",
+  "slug": "buddha-impermanence",
+  "category": "philosopher",
+  "tradition": "Indian",
+  "title": "Buddha's Flowing River",
+  "one_line_hook": "Suffering sharpens when we try to nail down a moving river; peace opens when we move gracefully with impermanence.",
+  "everyday_analogy": "Think of catching falling cherry petals beside a swift stream and demanding that one crisp morning never change into afternoon. Clinging tight bruises the petals in your palm while the current carries beauty forward anyway. Siddhartha Gautama taught that noticing change clearly (anicca) loosens our panic and awakens gentle presence.",
+  "core_steps": [
+    {
+      "id": "frozen-grip",
+      "text": "After leaving royal comfort, Siddhartha Gautama observed that joy, status, youth, and grief all share one restless rhythm. Yet humans exhaust themselves grasping pleasant seasons tightly and wishing painful hours would vanish overnight.",
+      "visual": {
+        "kind": "river-petals",
+        "params": {
+          "flow": 10
+        }
+      },
+      "audio": "frozen-grip.ogg",
+      "cues": [
+        {
+          "text": "After leaving royal comfort, ",
+          "start": 0.0,
+          "end": 1.461
+        },
+        {
+          "text": "Siddhartha Gautama observed that joy, status, youth, ",
+          "start": 1.571,
+          "end": 4.821
+        },
+        {
+          "text": "and grief all share one restless rhythm. ",
+          "start": 4.931,
+          "end": 7.197
+        },
+        {
+          "text": "Yet humans exhaust themselves grasping pleasant seasons tightly and wishing painful hours would vanish overnight.",
+          "start": 7.417,
+          "end": 13.48
+        }
+      ]
+    },
+    {
+      "id": "three-marks",
+      "text": "The Buddha summarized this wake-up call as anicca: nothing conditioned stays frozen for two heartbeats in a row. Even mountains weather grain by grain, and intense moods arise, crest, and dissolve when we stop feeding them.",
+      "visual": {
+        "kind": "river-petals",
+        "params": {
+          "flow": 45
+        }
+      },
+      "audio": "three-marks.ogg",
+      "cues": [
+        {
+          "text": "The Buddha summarized this wake-up call as anicca: ",
+          "start": 0.0,
+          "end": 2.775
+        },
+        {
+          "text": "nothing conditioned stays frozen for two heartbeats in a row. ",
+          "start": 2.885,
+          "end": 6.084
+        },
+        {
+          "text": "Even mountains weather grain by grain, ",
+          "start": 6.304,
+          "end": 8.43
+        },
+        {
+          "text": "and intense moods arise, crest, ",
+          "start": 8.54,
+          "end": 10.355
+        },
+        {
+          "text": "and dissolve when we stop feeding them.",
+          "start": 10.465,
+          "end": 12.297
+        }
+      ]
+    },
+    {
+      "id": "release-the-petals",
+      "text": "Slide river flow upward to loosen frozen stillness and watch blossoms ride the current gracefully past the branch. Letting change flow does not kill tenderness—it saves beauty from being crushed in a clenched fist.",
+      "visual": {
+        "kind": "river-petals",
+        "params": {
+          "flow": 70
+        }
+      },
+      "parameter": {
+        "name": "flow",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "default": 70
+      },
+      "audio": "release-the-petals.ogg",
+      "cues": [
+        {
+          "text": "Slide river flow upward to loosen frozen stillness and watch blossoms ride the current gracefully past the branch. ",
+          "start": 0.0,
+          "end": 6.212
+        },
+        {
+          "text": "Letting change flow does not kill tenderness—it saves beauty from being crushed in a clenched fist.",
+          "start": 6.432,
+          "end": 12.144
+        }
+      ]
+    },
+    {
+      "id": "awake-compassion",
+      "text": "Because tomorrow is never guaranteed to repeat today, mindfulness turns fragile moments into treasure instead of entitlement. Seeing impermanence clearly fosters patient kindness toward everyone sailing the same stream.",
+      "visual": {
+        "kind": "river-petals",
+        "params": {
+          "flow": 95
+        }
+      },
+      "audio": "awake-compassion.ogg",
+      "cues": [
+        {
+          "text": "Because tomorrow is never guaranteed to repeat today, ",
+          "start": 0.0,
+          "end": 2.739
+        },
+        {
+          "text": "mindfulness turns fragile moments into treasure instead of entitlement. ",
+          "start": 2.849,
+          "end": 6.825
+        },
+        {
+          "text": "Seeing impermanence clearly fosters patient kindness toward everyone sailing the same stream.",
+          "start": 7.045,
+          "end": 12.219
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "A close friend is moving to another city after years of weekly dinners, and every goodbye stings. Which attitude aligns with the Buddha's insight into impermanence?",
+    "visual": {
+      "kind": "river-petals",
+      "params": {
+        "flow": 30,
+        "stance": "asks"
+      }
+    },
+    "options": [
+      {
+        "id": "freeze-and-resent",
+        "label": "Withdraw early and pretend the friendship never mattered so change can't hurt",
+        "feedback": "Hardening your heart is just another form of fighting change and locks away real warmth. Denying impermanence replaces tenderness with coldness.",
+        "visual": {
+          "kind": "river-petals",
+          "params": {
+            "flow": 5,
+            "stance": "clenched"
+          }
+        }
+      },
+      {
+        "id": "savor-last-dinner",
+        "label": "Show up fully for tonight's dinner, honor the shared years, and bless the next chapter",
+        "feedback": "Accepting that chapters turn lets you taste the evening completely without suffocating it in panic. Grief and gratitude can sit peacefully side by side.",
+        "visual": {
+          "kind": "river-petals",
+          "params": {
+            "flow": 92,
+            "stance": "flowing"
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "Dhammacakkappavattana Sutta & Anicca Sutta (Pali Canon)",
+      "author": "Siddhartha Gautama (The Buddha)",
+      "period": "c. 5th century BCE",
+      "note": "Sets forth impermanence (anicca) as a foundational mark of all conditioned experience and the root of mindful liberation."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "c. 563-483 BCE",
+      "event": "Siddhartha Gautama awakens under the Bodhi tree and teaches the Four Noble Truths across northern India."
+    },
+    {
+      "period": "3rd century BCE",
+      "event": "Buddhist councils preserve discourses on impermanence, mindfulness, and compassion across Asia."
+    }
+  ],
+  "deeper_notes": "In Buddhist thought, impermanence is bad news only to an ego demanding permanence; to a trapped mind, constant change is precisely what makes healing and growth possible.",
+  "translations": {
+    "hi": {
+      "title": "बुद्ध की बहती नदी",
+      "one_line_hook": "जब हम बहती नदी को कीलों से रोकने की कोशिश करते हैं तो दुख बढ़ता है; अनित्यता के साथ सहज बहना ही शांति खोलता है।",
+      "everyday_analogy": "तेज़ धारा के किनारे गिरती फूलों की पंखुड़ियों को मुट्ठी में जकड़कर यह ज़िद करना सोचिए कि एक सुहावनी सुबह कभी दोपहर न बने। कसकर पकड़ने से पंखुड़ियाँ हथेली में मसल जाती हैं जबकि धारा फिर भी आगे बढ़ती रहती है। सिद्धार्थ गौतम ने सिखाया कि बदलाव या अनित्यता को साफ़ देखना हमारी घबराहट ढीली करके शांत सजगता जगाता है।",
+      "core_steps": {
+        "frozen-grip": {
+          "text": "राजसी सुख छोड़ने के बाद सिद्धार्थ गौतम ने देखा कि खुशी, पद, यौवन और शोक सब एक ही परिवर्तनशील लय में बँधे हैं। फिर भी मनुष्य सुखद मौसम को जकड़ने और कठिन घंटों से लड़ने में खुद को थका डालते हैं।",
+          "audio": "frozen-grip.ogg",
+          "cues": [
+            {
+              "text": "राजसी सुख छोड़ने के बाद सिद्धार्थ गौतम ने देखा कि खुशी, पद, ",
+              "start": 0.0,
+              "end": 4.846
+            },
+            {
+              "text": "यौवन और शोक सब एक ही परिवर्तनशील लय में बँधे हैं। ",
+              "start": 4.956,
+              "end": 8.869
+            },
+            {
+              "text": "फिर भी मनुष्य सुखद मौसम को जकड़ने और कठिन घंटों से लड़ने में खुद को थका डालते हैं।",
+              "start": 9.089,
+              "end": 15.458
+            }
+          ]
+        },
+        "three-marks": {
+          "text": "बुद्ध ने इस जागृति को अनित्य कहा: कोई भी निर्मित वस्तु लगातार दो धड़कनों तक जमी नहीं रहती। पहाड़ भी कण-कण बदलते हैं, और तीव्र भावनाएँ भी तब उभरकर शांत हो जाती हैं जब हम उन्हें हवा देना बंद करते हैं।",
+          "audio": "three-marks.ogg",
+          "cues": [
+            {
+              "text": "बुद्ध ने इस जागृति को अनित्य कहा: ",
+              "start": 0.0,
+              "end": 2.944
+            },
+            {
+              "text": "कोई भी निर्मित वस्तु लगातार दो धड़कनों तक जमी नहीं रहती। ",
+              "start": 3.054,
+              "end": 7.734
+            },
+            {
+              "text": "पहाड़ भी कण-कण बदलते हैं, ",
+              "start": 7.954,
+              "end": 9.81
+            },
+            {
+              "text": "और तीव्र भावनाएँ भी तब उभरकर शांत हो जाती हैं जब हम उन्हें हवा देना बंद करते हैं।",
+              "start": 9.92,
+              "end": 16.018
+            }
+          ]
+        },
+        "release-the-petals": {
+          "text": "जमी हुई स्थिरता को पिघलाने और पंखुड़ियों को धारा के साथ सहज बहते देखने के लिए प्रवाह का स्लाइडर बढ़ाएँ। परिवर्तन को बहने देना कोमलता को खत्म नहीं करता—यह सुंदरता को बंद मुट्ठी में कुचलने से बचाता है।",
+          "audio": "release-the-petals.ogg",
+          "cues": [
+            {
+              "text": "जमी हुई स्थिरता को पिघलाने और पंखुड़ियों को धारा के साथ सहज बहते देखने के लिए प्रवाह का स्लाइडर बढ़ाएँ। ",
+              "start": 0.0,
+              "end": 8.563
+            },
+            {
+              "text": "परिवर्तन को बहने देना कोमलता को खत्म नहीं करता—यह सुंदरता को बंद मुट्ठी में कुचलने से बचाता है।",
+              "start": 8.783,
+              "end": 16.269
+            }
+          ]
+        },
+        "awake-compassion": {
+          "text": "क्योंकि कल का दिन आज जैसा लौटना तय नहीं है, सजगता नाज़ुक पलों को अधिकार के बजाय अमूल्य उपहार बना देती है। अनित्यता का साफ़ बोध एक ही धारा में नाव खे रहे सब लोगों के प्रति करुणा जगाता है।",
+          "audio": "awake-compassion.ogg",
+          "cues": [
+            {
+              "text": "क्योंकि कल का दिन आज जैसा लौटना तय नहीं है, ",
+              "start": 0.0,
+              "end": 3.452
+            },
+            {
+              "text": "सजगता नाज़ुक पलों को अधिकार के बजाय अमूल्य उपहार बना देती है। ",
+              "start": 3.562,
+              "end": 8.513
+            },
+            {
+              "text": "अनित्यता का साफ़ बोध एक ही धारा में नाव खे रहे सब लोगों के प्रति करुणा जगाता है।",
+              "start": 8.733,
+              "end": 15.127
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "सालों की साप्ताहिक मुलाक़ातों के बाद एक करीबी दोस्त दूसरे शहर जा रहा है और विदाई का खयाल चुभ रहा है। बुद्ध की अनित्य दृष्टि के अनुरूप कौन-सा दृष्टिकोण है?",
+        "options": {
+          "freeze-and-resent": {
+            "label": "पहले ही दूरी बना लें और दिखावा करें कि दोस्ती इतनी गहरी नहीं थी ताकि बदलाव न चुभे",
+            "feedback": "दिल कठोर कर लेना भी बदलाव से लड़ने का ही दूसरा रूप है जो सच्ची गरमाहट को बंद कर देता है। अनित्यता को नकारने से स्नेह की जगह ठंडापन आ जाता है।"
+          },
+          "savor-last-dinner": {
+            "label": "आज के भोजन में पूरे मन से शामिल हों, साझा वर्षों का सम्मान करें और नए अध्याय को शुभकामनाएँ दें",
+            "feedback": "अध्याय बदलने को स्वीकार करना आपको घबराहट के बिना आज के पल का पूरा रस लेने देता है। उदासी और कृतज्ञता शांति से एक साथ बैठ सकती हैं।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "धम्मचक्कप्पवत्तन सुत्त एवं अनिच्च सुत्त (पालि त्रिपिटक)",
+          "author": "सिद्धार्थ गौतम (बुद्ध)",
+          "period": "लगभग पाँचवीं सदी ईसा पूर्व",
+          "note": "समस्त संस्कृत अनुभवों के अनित्य स्वभाव और सजग मुक्ति के आधार को स्पष्ट करते हैं।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "लगभग 563–483 ईसा पूर्व",
+          "event": "सिद्धार्थ गौतम बोधिवृक्ष के नीचे संबोधि प्राप्त कर उत्तर भारत में चार आर्य सत्य का उपदेश देते हैं।"
+        },
+        {
+          "period": "तीसरी सदी ईसा पूर्व",
+          "event": "बौद्ध संगीतियाँ अनित्यता, स्मृति और करुणा के उपदेशों को संकलित कर एशिया भर में पहुँचाती हैं।"
+        }
+      ],
+      "deeper_notes": "बौद्ध दर्शन में अनित्यता केवल स्थायित्व माँगते अहं के लिए बुरी ख़बर है; उलझे मन के लिए तो निरंतर बदलाव ही उपचार और विकास का रास्ता है।"
+    }
+  }
+}

@@ -17,7 +17,24 @@
           "rule": true
         }
       },
-      "audio": "the-rule.ogg"
+      "audio": "the-rule.ogg",
+      "cues": [
+        {
+          "text": "The Enlightenment philosopher Immanuel Kant sought a clear moral compass independent of mood or private advantage. ",
+          "start": 0.0,
+          "end": 6.441
+        },
+        {
+          "text": "His Categorical Imperative asks simply: ",
+          "start": 6.661,
+          "end": 9.126
+        },
+        {
+          "text": "act only on a principle you could rationally wish became a universal law for every human being.",
+          "start": 9.236,
+          "end": 14.682
+        }
+      ]
     },
     {
       "id": "one-shortcut",
@@ -29,7 +46,29 @@
           "rule": true
         }
       },
-      "audio": "one-shortcut.ogg"
+      "audio": "one-shortcut.ogg",
+      "cues": [
+        {
+          "text": "Suppose someone tells a convenient lie when borrowing money they never intend to repay, ",
+          "start": 0.0,
+          "end": 4.464
+        },
+        {
+          "text": "expecting others to trust their word. ",
+          "start": 4.574,
+          "end": 6.598
+        },
+        {
+          "text": "Notice the hidden contradiction: ",
+          "start": 6.818,
+          "end": 8.524
+        },
+        {
+          "text": "that single cheat survives solely because millions of honest neighbors still uphold promise-keeping.",
+          "start": 8.634,
+          "end": 13.848
+        }
+      ]
     },
     {
       "id": "everyone-does-it",
@@ -48,7 +87,24 @@
         "step": 1,
         "default": 3
       },
-      "audio": "everyone-does-it.ogg"
+      "audio": "everyone-does-it.ogg",
+      "cues": [
+        {
+          "text": "Slide shortcut-takers upward across the town bridge to see what collapses when breaking promises turns universal. ",
+          "start": 0.0,
+          "end": 6.355
+        },
+        {
+          "text": "Once everyone expects empty words, ",
+          "start": 6.575,
+          "end": 8.791
+        },
+        {
+          "text": "trust dissolves completely and promises stop working for the cheat too—proving the shortcut contradicts itself.",
+          "start": 8.901,
+          "end": 15.572
+        }
+      ]
     },
     {
       "id": "respect-people",
@@ -60,7 +116,29 @@
           "rule": false
         }
       },
-      "audio": "respect-people.ogg"
+      "audio": "respect-people.ogg",
+      "cues": [
+        {
+          "text": "Kant stated a sweeping partner rule alongside universal fairness: ",
+          "start": 0.0,
+          "end": 3.895
+        },
+        {
+          "text": "always treat human beings—yourself and neighbors alike—as priceless ends in themselves, ",
+          "start": 4.005,
+          "end": 9.229
+        },
+        {
+          "text": "never as mere tools or stepping stones. ",
+          "start": 9.339,
+          "end": 11.546
+        },
+        {
+          "text": "Respecting dignity means refusing to carve special loopholes just because nobody is watching.",
+          "start": 11.766,
+          "end": 17.141
+        }
+      ]
     }
   ],
   "interactive_challenge": {
@@ -130,19 +208,97 @@
       "core_steps": {
         "the-rule": {
           "text": "प्रबोधन युग के दार्शनिक इमैनुएल कांट ने मूड या निजी फ़ायदे से स्वतंत्र एक साफ़ नैतिक दिशासूचक खोजा। उनका निरपेक्ष आदेश सीधा प्रश्न पूछता है: केवल उसी सिद्धांत पर चलो जिसे तुम हर मनुष्य के लिए सार्वभौम क़ानून बनते देखना चाह सको।",
-          "audio": "the-rule.ogg"
+          "audio": "the-rule.ogg",
+          "cues": [
+            {
+              "text": "प्रबोधन युग के दार्शनिक इमैनुएल कांट ने मूड या निजी फ़ायदे से स्वतंत्र एक साफ़ नैतिक दिशासूचक खोजा। ",
+              "start": 0.0,
+              "end": 7.932
+            },
+            {
+              "text": "उनका निरपेक्ष आदेश सीधा प्रश्न पूछता है: ",
+              "start": 8.152,
+              "end": 11.408
+            },
+            {
+              "text": "केवल उसी सिद्धांत पर चलो जिसे तुम हर मनुष्य के लिए सार्वभौम क़ानून बनते देखना चाह सको।",
+              "start": 11.518,
+              "end": 18.238
+            }
+          ]
         },
         "one-shortcut": {
           "text": "मान लें कोई व्यक्ति कभी न लौटाने के इरादे से उधार लेते समय सुविधाजनक झूठ बोलता है और चाहता है कि लोग उसकी बात पर भरोसा करें। छिपा हुआ विरोधाभास देखें: वह अकेली चाल सिर्फ़ इसलिए चल पाती है क्योंकि लाखों ईमानदार पड़ोसी अब भी वादा निभाते हैं।",
-          "audio": "one-shortcut.ogg"
+          "audio": "one-shortcut.ogg",
+          "cues": [
+            {
+              "text": "मान लें कोई व्यक्ति कभी न लौटाने के इरादे से उधार लेते समय सुविधाजनक झूठ बोलता है और चाहता है कि लोग उसकी बात पर भरोसा करें। ",
+              "start": 0.0,
+              "end": 9.965
+            },
+            {
+              "text": "छिपा हुआ विरोधाभास देखें: ",
+              "start": 10.185,
+              "end": 12.473
+            },
+            {
+              "text": "वह अकेली चाल सिर्फ़ इसलिए चल पाती है क्योंकि लाखों ईमानदार पड़ोसी अब भी वादा निभाते हैं।",
+              "start": 12.583,
+              "end": 19.323
+            }
+          ]
         },
         "everyone-does-it": {
           "text": "जब वादा तोड़ना सार्वभौम हो जाता है तो शहर के पुल पर क्या ढहता है, यह देखने के लिए नियम तोड़ने वालों का स्लाइडर बढ़ाएँ। जब हर कोई खाली शब्दों की उम्मीद करने लगे, तो भरोसा पूरी तरह मिट जाता है और वादे झूठे व्यक्ति के लिए भी काम करना बंद कर देते हैं।",
-          "audio": "everyone-does-it.ogg"
+          "audio": "everyone-does-it.ogg",
+          "cues": [
+            {
+              "text": "जब वादा तोड़ना सार्वभौम हो जाता है तो शहर के पुल पर क्या ढहता है, ",
+              "start": 0.0,
+              "end": 4.66
+            },
+            {
+              "text": "यह देखने के लिए नियम तोड़ने वालों का स्लाइडर बढ़ाएँ। ",
+              "start": 4.77,
+              "end": 8.395
+            },
+            {
+              "text": "जब हर कोई खाली शब्दों की उम्मीद करने लगे, ",
+              "start": 8.615,
+              "end": 12.076
+            },
+            {
+              "text": "तो भरोसा पूरी तरह मिट जाता है और वादे झूठे व्यक्ति के लिए भी काम करना बंद कर देते हैं।",
+              "start": 12.186,
+              "end": 19.529
+            }
+          ]
         },
         "respect-people": {
           "text": "कांट ने सार्वभौम निष्पक्षता के साथ एक व्यापक सहभागी नियम भी दिया: हर मनुष्य—खुद को और पड़ोसी को भी—हमेशा अमूल्य साध्य समझो, न कि केवल औज़ार या सीढ़ी। गरिमा का सम्मान करने का अर्थ है सिर्फ़ इसलिए अपने लिए खास छूट न गढ़ना कि कोई देख नहीं रहा।",
-          "audio": "respect-people.ogg"
+          "audio": "respect-people.ogg",
+          "cues": [
+            {
+              "text": "कांट ने सार्वभौम निष्पक्षता के साथ एक व्यापक सहभागी नियम भी दिया: ",
+              "start": 0.0,
+              "end": 5.019
+            },
+            {
+              "text": "हर मनुष्य—खुद को और पड़ोसी को भी—हमेशा अमूल्य साध्य समझो, ",
+              "start": 5.129,
+              "end": 10.161
+            },
+            {
+              "text": "न कि केवल औज़ार या सीढ़ी। ",
+              "start": 10.271,
+              "end": 12.559
+            },
+            {
+              "text": "गरिमा का सम्मान करने का अर्थ है सिर्फ़ इसलिए अपने लिए खास छूट न गढ़ना कि कोई देख नहीं रहा।",
+              "start": 12.779,
+              "end": 20.043
+            }
+          ]
         }
       },
       "interactive_challenge": {

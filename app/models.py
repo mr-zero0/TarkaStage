@@ -90,10 +90,23 @@ class Slider(Schema):
         return self
 
 
+class AudioCue(Schema):
+    text: str = Field(min_length=1)
+    start: float = Field(ge=0)
+    end: float = Field(gt=0)
+
+    @model_validator(mode="after")
+    def _end_after_start(self):
+        if self.end <= self.start:
+            raise ValueError("cue end must be after start")
+        return self
+
+
 class Scene(Schema):
     id: Identifier
     text: Text
     audio: AudioFile | None = None
+    cues: list[AudioCue] | None = Field(default=None, min_length=1)
     visual: Visual
     parameter: Slider | None = None
 
@@ -128,6 +141,7 @@ class SliderChallenge(Schema):
 class SceneTranslation(Schema):
     text: Text
     audio: AudioFile | None = None
+    cues: list[AudioCue] | None = Field(default=None, min_length=1)
 
 
 class OptionTranslation(Schema):

@@ -154,3 +154,57 @@ test("renders 3D CircularCarousel and spotlight dock without a Card Grid toggle"
   expect(screen.queryByRole("button", { name: "Card Grid" })).toBeNull();
   expect(container.querySelector(".view-switch")).toBeNull();
 });
+
+test("combines Philosophies and Philosophers behind a smooth toggle showing only the active carousel", async () => {
+  const withPhilosophers = [
+    ...LIST,
+    {
+      id: "socrates-question",
+      slug: "socrates-question",
+      category: "philosopher",
+      tradition: "Greek",
+      title: "Socrates' Honest Question",
+      one_line_hook: "Wisdom begins with testing what everyone takes for granted.",
+      language: "en",
+    },
+    {
+      id: "universal-rule",
+      slug: "universal-rule",
+      category: "philosopher",
+      tradition: "Modern",
+      title: "Kant's Moral Test",
+      one_line_hook: "Act only on rules you could wish became a universal law.",
+      language: "en",
+    },
+  ];
+  vi.stubGlobal("fetch", vi.fn(async () => answer(withPhilosophers)));
+
+  const { container } = render(
+    <ModuleList address={{ module: null, scene: null, mode: "interactive", lang: "en" }} />,
+  );
+
+  const philosophiesTab = await screen.findByRole("tab", { name: /Philosophies/ });
+  const philosophersTab = screen.getByRole("tab", { name: /Philosophers/ });
+  expect(philosophiesTab.getAttribute("aria-selected")).toBe("true");
+  expect(philosophersTab.getAttribute("aria-selected")).toBe("false");
+  expect(container.querySelectorAll(".carousel-stage-shell")).toHaveLength(1);
+  expect(container.querySelectorAll("ul[aria-label='Philosophies index'] li")).toHaveLength(3);
+  expect(container.querySelector("ul[aria-label='Philosophers index']")).toBeNull();
+
+  // Switch cleanly to Philosophers: only the Philosophers carousel & index appear.
+  fireEvent.click(philosophersTab);
+  expect(philosophersTab.getAttribute("aria-selected")).toBe("true");
+  expect(philosophiesTab.getAttribute("aria-selected")).toBe("false");
+  expect(container.querySelectorAll(".carousel-stage-shell")).toHaveLength(1);
+  expect(container.querySelector("ul[aria-label='Philosophies index']")).toBeNull();
+  expect(container.querySelectorAll("ul[aria-label='Philosophers index'] li")).toHaveLength(2);
+  expect(container.querySelector(".carousel-dock-title")?.textContent).toBeTruthy();
+  expect(container.querySelector(".carousel-dock-hook")?.textContent).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Previous philosopher" })).toBeDefined();
+  expect(screen.getByRole("button", { name: "Next philosopher" })).toBeDefined();
+
+  // Switching back to Philosophies restores the full list cleanly.
+  fireEvent.click(philosophiesTab);
+  expect(container.querySelectorAll("ul[aria-label='Philosophies index'] li")).toHaveLength(3);
+  expect(container.querySelector("ul[aria-label='Philosophers index']")).toBeNull();
+});

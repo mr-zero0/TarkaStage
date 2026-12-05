@@ -24,10 +24,27 @@ const CATEGORY_LABEL: Record<string, string> = {
   school: "School",
 };
 
+function toCarouselItem(lesson: {
+  id: string;
+  slug: string;
+  title: string;
+  oneLineHook: string;
+  tradition: string;
+  category: string;
+}): CircularCarouselItem {
+  return {
+    src: buildPhilosophyPoster(lesson as Parameters<typeof buildPhilosophyPoster>[0]),
+    alt: `${lesson.title} — ${lesson.oneLineHook}`,
+    title: lesson.title,
+    subtitle: `${lesson.tradition} · ${CATEGORY_LABEL[lesson.category] ?? lesson.category}`,
+  };
+}
+
 export function ModuleList({ address }: { address: Address }) {
   const { lang } = address;
   const load = useCallback((signal: AbortSignal) => getModules(lang, signal), [lang]);
   const [request, retry] = useRequest(load);
+  const [viewMode, setViewMode] = useState<"philosophies" | "philosophers">("philosophies");
   const [tradition, setTradition] = useState<string>("All");
   const [focusedIndex, setFocusedIndex] = useState<number>(0);
   const carouselRef = useRef<CircularCarouselHandle | null>(null);
@@ -47,33 +64,35 @@ export function ModuleList({ address }: { address: Address }) {
 
   const lessons = request.status === "ready" ? (request.data ?? []) : [];
 
+  const philosopherLessons = useMemo(
+    () => lessons.filter((lesson) => lesson.category === "philosopher"),
+    [lessons],
+  );
+  const hasPhilosophers = philosopherLessons.length > 0;
+  const activeView = hasPhilosophers ? viewMode : "philosophies";
+  const pool = activeView === "philosophers" ? philosopherLessons : lessons;
+
   const traditions = useMemo(() => {
     const unique: string[] = [];
-    for (const lesson of lessons) {
+    for (const lesson of pool) {
       if (lesson.tradition && !unique.includes(lesson.tradition)) {
         unique.push(lesson.tradition);
       }
     }
     return unique.length > 1 ? ["All", ...unique] : [];
-  }, [lessons]);
+  }, [pool]);
 
   const activeTradition = traditions.includes(tradition) ? tradition : "All";
   const visible = useMemo(
     () =>
       activeTradition === "All"
-        ? lessons
-        : lessons.filter((lesson) => lesson.tradition === activeTradition),
-    [lessons, activeTradition],
+        ? pool
+        : pool.filter((lesson) => lesson.tradition === activeTradition),
+    [pool, activeTradition],
   );
 
   const carouselItems = useMemo<CircularCarouselItem[]>(
-    () =>
-      visible.map((lesson) => ({
-        src: buildPhilosophyPoster(lesson),
-        alt: `${lesson.title} — ${lesson.oneLineHook}`,
-        title: lesson.title,
-        subtitle: `${lesson.tradition} · ${CATEGORY_LABEL[lesson.category] ?? lesson.category}`,
-      })),
+    () => visible.map(toCarouselItem),
     [visible],
   );
 
@@ -82,13 +101,19 @@ export function ModuleList({ address }: { address: Address }) {
 
   useEffect(() => {
     resyncGoogleTranslate();
-  }, [safeFocused, activeTradition]);
+  }, [safeFocused, activeTradition, activeView]);
 
   useEffect(() => {
     if (lessons.length > 0) {
       syncHomeSeo(lessons);
     }
   }, [lessons]);
+
+  const selectViewMode = (next: "philosophies" | "philosophers") => {
+    setViewMode(next);
+    setTradition("All");
+    setFocusedIndex(0);
+  };
 
   const selectTradition = (next: string) => {
     setTradition(next);
@@ -130,34 +155,81 @@ export function ModuleList({ address }: { address: Address }) {
             about="list"
           />
 
-          {traditions.length > 1 ? (
-            <div className="filter-bar" role="tablist" aria-label="Filter by tradition">
-              {traditions.map((item) => {
-                const selected = item === activeTradition;
-                return (
-                  <button
-                    key={item}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    className={selected ? "filter-pill active" : "filter-pill"}
-                    onClick={() => selectTradition(item)}
-                  >
-                    {selected ? (
-                      <motion.span
-                        layoutId="tradition-pill"
-                        className="filter-pill-bg"
-                        transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                      />
-                    ) : null}
-                    <span className="filter-pill-label">{item}</span>
-                  </button>
-                );
-              })}
-            </div>
-          ) : null}
+          <div className="collection-controls">
+            {hasPhilosophers ? (
+              <div className="view-toggle" role="tablist" aria-label="Collection view">
+                {(
+                  [
+                    { id: "philosophies", label: "Philosophies", count: lessons.length },
+                    { id: "philosophers", label: "Philosophers", count: philosopherLessons.length },
+                  ] as const
+                ).map((tab) => {
+                  const selected = activeView === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      className={selected ? "view-toggle-btn active" : "view-toggle-btn"}
+                      onClick={() => selectViewMode(tab.id)}
+                    >
+                      {selected ? (
+                        <motion.span
+                          layoutId="collection-view-pill"
+                          className="view-toggle-bg"
+                          transition={
+                            reduced
+                              ? { duration: 0 }
+                              : { type: "spring", stiffness: 420, damping: 32 }
+                          }
+                        />
+                      ) : null}
+                      <span className="view-toggle-label">
+                        {tab.label}
+                        <span className="view-toggle-count">{tab.count}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
 
-          <div className="carousel-section">
+            {traditions.length > 1 ? (
+              <div className="filter-bar" role="tablist" aria-label="Filter by tradition">
+                {traditions.map((item) => {
+                  const selected = item === activeTradition;
+                  return (
+                    <button
+                      key={item}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      className={selected ? "filter-pill active" : "filter-pill"}
+                      onClick={() => selectTradition(item)}
+                    >
+                      {selected ? (
+                        <motion.span
+                          layoutId="tradition-pill"
+                          className="filter-pill-bg"
+                          transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                        />
+                      ) : null}
+                      <span className="filter-pill-label">{item}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
+          </div>
+
+          <motion.div
+            key={activeView}
+            className="carousel-section"
+            initial={reduced ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={reduced ? { duration: 0 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          >
             <motion.div
               className="carousel-stage-shell"
               style={reduced ? undefined : { y: stageY, opacity: stageOpacity }}
@@ -301,7 +373,11 @@ export function ModuleList({ address }: { address: Address }) {
                       <button
                         type="button"
                         className="carousel-step"
-                        aria-label="Previous philosophy"
+                        aria-label={
+                          activeView === "philosophers"
+                            ? "Previous philosopher"
+                            : "Previous philosophy"
+                        }
                         disabled={visible.length <= 1}
                         onClick={() => carouselRef.current?.step(-1)}
                       >
@@ -310,7 +386,9 @@ export function ModuleList({ address }: { address: Address }) {
                       <button
                         type="button"
                         className="carousel-step"
-                        aria-label="Next philosophy"
+                        aria-label={
+                          activeView === "philosophers" ? "Next philosopher" : "Next philosophy"
+                        }
                         disabled={visible.length <= 1}
                         onClick={() => carouselRef.current?.step(1)}
                       >
@@ -322,7 +400,9 @@ export function ModuleList({ address }: { address: Address }) {
                       <div className="carousel-dock-meta">
                         <TraditionGlyph kind={focused.tradition} />
                         <span>
-                          {focused.tradition} · {CATEGORY_LABEL[focused.category] ?? focused.category}
+                          {activeView === "philosophers"
+                            ? `${focused.tradition} Philosopher · ${safeFocused + 1} of ${visible.length}`
+                            : `${focused.tradition} · ${CATEGORY_LABEL[focused.category] ?? focused.category}`}
                         </span>
                       </div>
                       <strong className="carousel-dock-title">{focused.title}</strong>
@@ -333,13 +413,18 @@ export function ModuleList({ address }: { address: Address }) {
                       href={buildAddress({ ...address, module: focused.slug })}
                       className="carousel-enter"
                     >
-                      Open stage &#8594;
+                      {activeView === "philosophers" ? "Explore thinker" : "Open stage"} &#8594;
                     </Link>
                   </div>
                 </SpotlightCard>
               ) : null}
 
-              <ul className="lessons lessons--rail" aria-label="Philosophies index">
+              <ul
+                className="lessons lessons--rail"
+                aria-label={
+                  activeView === "philosophers" ? "Philosophers index" : "Philosophies index"
+                }
+              >
                 {visible.map((lesson, index) => (
                   <li
                     key={lesson.id}
@@ -357,7 +442,7 @@ export function ModuleList({ address }: { address: Address }) {
                 ))}
               </ul>
             </motion.div>
-          </div>
+          </motion.div>
         </>
       )}
     </div>

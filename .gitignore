@@ -44,4 +44,5 @@ web/test-results/
 # 18.       feat(narration): add English OGG studio tracks, SEO routes, and Playwright E2E suite
 # 19.       feat(i18n): add starter Hindi pack, contract tests, and mobile FPS telemetry
 # 20.       feat(prod): complete Hindi pack, harden audio security, and add WebGL2 backdrops
+# 21.       feat(audio-sync): add synced word captions, 18 bilingual modules, and unified carousel
 # ==============================================================================

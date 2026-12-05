@@ -20,13 +20,13 @@ test("home renders hero, full-bleed carousel, aligned top-right pills, and zero 
   await expect(page.getByRole("list", { name: "Philosophies index" })).toBeVisible();
 
   const itemsCount = await page.locator("ul[aria-label='Philosophies index'] li").count();
-  expect(itemsCount).toBe(12);
+  expect(itemsCount).toBe(18);
 
   // Filter by tradition and return to All.
   await page.getByRole("tab", { name: "Greek" }).click();
-  expect(await page.locator("ul[aria-label='Philosophies index'] li").count()).toBe(4);
+  expect(await page.locator("ul[aria-label='Philosophies index'] li").count()).toBe(5);
   await page.getByRole("tab", { name: "All" }).click();
-  expect(await page.locator("ul[aria-label='Philosophies index'] li").count()).toBe(12);
+  expect(await page.locator("ul[aria-label='Philosophies index'] li").count()).toBe(18);
 
   // Verify top-right Mode & Translate pills align cleanly on the same row.
   const modeBox = await page.getByRole("combobox", { name: "Mode" }).boundingBox();
@@ -166,7 +166,7 @@ test("native Language pill serves all 12 Hindi lessons, Hindi audio, and strict 
   await expect(page.getByRole("note")).toContainText("This lesson is not in Tamil yet");
 });
 
-test("carousel spotlight navigation and prefers-reduced-motion work cleanly without errors", async ({
+test("carousel spotlight navigation, Philosophers section, and prefers-reduced-motion work cleanly without errors", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -184,9 +184,34 @@ test("carousel spotlight navigation and prefers-reduced-motion work cleanly with
   await page.getByRole("button", { name: "Previous philosophy" }).click();
   await expect(page.locator(".carousel-dock-title")).toHaveText(firstTitle ?? "");
 
+  // Philosophers dedicated carousel section displays 9 thinkers and updates spotlight explanations.
+  await page.locator(".philosophers-dock").scrollIntoViewIfNeeded();
+  expect(await page.locator("ul[aria-label='Philosophers index'] li").count()).toBe(9);
+  const firstPhilTitle = await page.locator(".philosophers-dock-title").textContent();
+  await page.getByRole("button", { name: "Next philosopher" }).click();
+  await expect(page.locator(".philosophers-dock-title")).not.toHaveText(firstPhilTitle ?? "");
+  await expect(page.locator(".philosophers-dock-hook")).not.toBeEmpty();
+
   await page.goto("/?module=ship-of-theseus&mode=no_audio");
   await expect(page.locator("canvas.stage")).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test("audio-only mode renders WebGL2 lesson backdrop and live synced word captions", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/?module=socrates-question&mode=audio_only");
+
+  await expect(page.locator(".lesson-backdrop")).toHaveAttribute("data-backdrop", "agora-lantern");
+  await expect(page.locator(".listening-atmosphere")).toBeVisible();
+
+  await page.getByRole("checkbox", { name: "Show the words" }).check();
+  await expect(page.locator(".caption--synced")).toBeVisible();
+  expect(await page.locator(".caption-line").count()).toBeGreaterThanOrEqual(2);
+  await page.getByRole("button", { name: "Play" }).click();
+  await expect(page.locator(".caption-line.is-active")).toBeVisible();
+  await expect(page.locator(".caption-word.is-word-active")).toBeVisible();
 });
 
 const ALL_SLUGS = [
@@ -202,9 +227,15 @@ const ALL_SLUGS = [
   "universal-rule",
   "greatest-good",
   "existential-choice",
+  "socrates-question",
+  "confucius-ritual",
+  "buddha-impermanence",
+  "shankara-nonduality",
+  "descartes-doubt",
+  "simone-de-beauvoir",
 ];
 
-test("all 12 philosophy stages render cleanly in WebGL2 and recover from context loss", async ({
+test("all 18 philosophy stages render cleanly in WebGL2 and recover from context loss", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -223,7 +254,7 @@ test("all 12 philosophy stages render cleanly in WebGL2 and recover from context
     await page.keyboard.press("ArrowRight");
     await expect(page.getByRole("button", { name: "Back" })).toBeVisible();
   }
-  expect(seenBackdrops.size).toBe(12);
+  expect(seenBackdrops.size).toBe(18);
 
   // Simulate GPU WebGL context loss and restoration on the final stage.
   const result = await page.evaluate(() => {
@@ -448,7 +479,7 @@ test("CPU-throttled (4x) mobile FPS telemetry stays smooth across Antigravity, C
     await expect(page.locator(".hero-field canvas")).toBeVisible();
     const heroTelemetry = await measureFps();
 
-    await page.locator(".carousel-stage-shell").scrollIntoViewIfNeeded();
+    await page.locator(".carousel-stage-shell:not(.philosophers-stage-shell)").scrollIntoViewIfNeeded();
     await expect(page.locator(".philosophy-carousel")).toBeVisible();
     const carouselTelemetry = await measureFps();
 

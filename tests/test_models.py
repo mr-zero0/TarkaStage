@@ -412,6 +412,14 @@ def test_empty_sources_or_timeline_is_rejected():
         assert_rejected(data, at=(field,))
 
 
+def test_audio_cue_requires_end_after_start():
+    data = valid_module()
+    data["translations"] = {}
+    data["core_steps"][0]["cues"] = [{"text": "Hello", "start": 1.5, "end": 1.5}]
+
+    assert_rejected(data, at=("core_steps", 0, "cues", 0))
+
+
 def test_unknown_source_field_is_rejected():
     data = valid_module()
     data["sources"] = [{"work": "Life of Theseus", "publisher": "Unknown"}]

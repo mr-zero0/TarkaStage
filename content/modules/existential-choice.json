@@ -17,7 +17,34 @@
           "carved": false
         }
       },
-      "audio": "blank-page.ogg"
+      "audio": "blank-page.ogg",
+      "cues": [
+        {
+          "text": "Writing in twentieth-century Paris, ",
+          "start": 0.0,
+          "end": 1.888
+        },
+        {
+          "text": "Jean-Paul Sartre summarized existentialism in one startling motto: ",
+          "start": 1.998,
+          "end": 6.355
+        },
+        {
+          "text": "'existence precedes essence'. ",
+          "start": 6.465,
+          "end": 8.103
+        },
+        {
+          "text": "First you show up awake in the world, ",
+          "start": 8.323,
+          "end": 10.254
+        },
+        {
+          "text": "and only afterward through countless real choices do you define what your life stands for.",
+          "start": 10.364,
+          "end": 15.167
+        }
+      ]
     },
     {
       "id": "heavy-hill",
@@ -29,7 +56,29 @@
           "carved": false
         }
       },
-      "audio": "heavy-hill.ogg"
+      "audio": "heavy-hill.ogg",
+      "cues": [
+        {
+          "text": "Albert Camus captured this human condition through Sisyphus, ",
+          "start": 0.0,
+          "end": 3.44
+        },
+        {
+          "text": "endlessly rolling a boulder up a barren cliff only to watch it tumble back down each evening. ",
+          "start": 3.55,
+          "end": 8.46
+        },
+        {
+          "text": "Even when external routines feel stubbornly absurd or fixed, ",
+          "start": 8.68,
+          "end": 12.166
+        },
+        {
+          "text": "how lucidly you face the slope belongs entirely to you.",
+          "start": 12.276,
+          "end": 15.337
+        }
+      ]
     },
     {
       "id": "owning-the-climb",
@@ -48,7 +97,19 @@
         "step": 10,
         "default": 70
       },
-      "audio": "owning-the-climb.ogg"
+      "audio": "owning-the-climb.ogg",
+      "cues": [
+        {
+          "text": "Slide uphill effort toward the ridge to watch passive drift sharpen into deliberate, self-chosen commitment. ",
+          "start": 0.0,
+          "end": 6.216
+        },
+        {
+          "text": "For Camus, owning each step transforms mechanical drudgery into quiet rebellion and authentic joy—one must imagine Sisyphus happy.",
+          "start": 6.436,
+          "end": 14.1
+        }
+      ]
     },
     {
       "id": "freedom-and-care",
@@ -60,7 +121,29 @@
           "carved": true
         }
       },
-      "audio": "freedom-and-care.ogg"
+      "audio": "freedom-and-care.ogg",
+      "cues": [
+        {
+          "text": "Sartre warned against 'bad faith'—pretending social titles, expectations, ",
+          "start": 0.0,
+          "end": 4.595
+        },
+        {
+          "text": "or past regrets leave us powerless puppets with zero room to move. ",
+          "start": 4.705,
+          "end": 8.445
+        },
+        {
+          "text": "Authentic responsibility sets nobody free from gravity, ",
+          "start": 8.665,
+          "end": 12.029
+        },
+        {
+          "text": "yet restores genuine dignity to every honest morning choice.",
+          "start": 12.139,
+          "end": 15.787
+        }
+      ]
     }
   ],
   "interactive_challenge": {
@@ -142,19 +225,97 @@
       "core_steps": {
         "blank-page": {
           "text": "बीसवीं सदी के पेरिस में लिखते हुए ज्याँ-पॉल सार्त्र ने अस्तित्ववाद को एक चौंकाने वाले सूत्र में समेटा: 'अस्तित्व सार से पहले आता है'। पहले आप संसार में जागकर खड़े होते हैं, और बाद में अनगिनत वास्तविक चुनावों से तय करते हैं कि आपका जीवन किस बात का प्रतीक है।",
-          "audio": "blank-page.ogg"
+          "audio": "blank-page.ogg",
+          "cues": [
+            {
+              "text": "बीसवीं सदी के पेरिस में लिखते हुए ज्याँ-पॉल सार्त्र ने अस्तित्ववाद को एक चौंकाने वाले सूत्र में समेटा: ",
+              "start": 0.0,
+              "end": 7.244
+            },
+            {
+              "text": "'अस्तित्व सार से पहले आता है'। ",
+              "start": 7.354,
+              "end": 9.516
+            },
+            {
+              "text": "पहले आप संसार में जागकर खड़े होते हैं, ",
+              "start": 9.736,
+              "end": 12.962
+            },
+            {
+              "text": "और बाद में अनगिनत वास्तविक चुनावों से तय करते हैं कि आपका जीवन किस बात का प्रतीक है।",
+              "start": 13.072,
+              "end": 19.199
+            }
+          ]
         },
         "heavy-hill": {
           "text": "अल्बेर कामू ने इस मानवीय स्थिति को सिसिफस की कथा से पकड़ा, जो एक बंजर चट्टान पर भारी शिला चढ़ाता है और हर शाम उसे नीचे लुढ़कते देखता है। जब बाहरी दिनचर्या भी जड़ या बेतुकी लगे, तब भी आप किस सजगता से ढलान का सामना करते हैं यह पूरी तरह आपके हाथ में है।",
-          "audio": "heavy-hill.ogg"
+          "audio": "heavy-hill.ogg",
+          "cues": [
+            {
+              "text": "अल्बेर कामू ने इस मानवीय स्थिति को सिसिफस की कथा से पकड़ा, ",
+              "start": 0.0,
+              "end": 4.732
+            },
+            {
+              "text": "जो एक बंजर चट्टान पर भारी शिला चढ़ाता है और हर शाम उसे नीचे लुढ़कते देखता है। ",
+              "start": 4.842,
+              "end": 11.154
+            },
+            {
+              "text": "जब बाहरी दिनचर्या भी जड़ या बेतुकी लगे, ",
+              "start": 11.374,
+              "end": 14.512
+            },
+            {
+              "text": "तब भी आप किस सजगता से ढलान का सामना करते हैं यह पूरी तरह आपके हाथ में है।",
+              "start": 14.622,
+              "end": 20.609
+            }
+          ]
         },
         "owning-the-climb": {
           "text": "निष्क्रिय बहाव को जानबूझकर चुनी गई दृढ़ प्रतिबद्धता में बदलने के लिए चढ़ाई का स्लाइडर शिखर की ओर ले जाएँ। कामू के अनुसार हर क़दम को अपनाना यांत्रिक बोझ को शांत विद्रोह और सच्चे आनंद में बदल देता है—हमें सिसिफस को प्रसन्न समझना चाहिए।",
-          "audio": "owning-the-climb.ogg"
+          "audio": "owning-the-climb.ogg",
+          "cues": [
+            {
+              "text": "निष्क्रिय बहाव को जानबूझकर चुनी गई दृढ़ प्रतिबद्धता में बदलने के लिए चढ़ाई का स्लाइडर शिखर की ओर ले जाएँ। ",
+              "start": 0.0,
+              "end": 8.601
+            },
+            {
+              "text": "कामू के अनुसार हर क़दम को अपनाना यांत्रिक बोझ को शांत विद्रोह और सच्चे आनंद में बदल देता है—हमें सिसिफस को प्रसन्न समझना चाहिए।",
+              "start": 8.821,
+              "end": 19.012
+            }
+          ]
         },
         "freedom-and-care": {
           "text": "सार्त्र ने 'मिथ्या-आस्था' से आगाह किया—यह बहाना बनाना कि सामाजिक पद, अपेक्षाएँ या बीते पछतावे हमें लाचार कठपुतली बना देते हैं जिनके पास कोई रास्ता नहीं। सच्चा उत्तरदायित्व किसी को गुरुत्वाकर्षण से मुक्त नहीं करता, पर हर सुबह के ईमानदार चुनाव को असली गरिमा लौटाता है।",
-          "audio": "freedom-and-care.ogg"
+          "audio": "freedom-and-care.ogg",
+          "cues": [
+            {
+              "text": "सार्त्र ने 'मिथ्या-आस्था' से आगाह किया—यह बहाना बनाना कि सामाजिक पद, ",
+              "start": 0.0,
+              "end": 5.613
+            },
+            {
+              "text": "अपेक्षाएँ या बीते पछतावे हमें लाचार कठपुतली बना देते हैं जिनके पास कोई रास्ता नहीं। ",
+              "start": 5.723,
+              "end": 12.353
+            },
+            {
+              "text": "सच्चा उत्तरदायित्व किसी को गुरुत्वाकर्षण से मुक्त नहीं करता, ",
+              "start": 12.573,
+              "end": 16.942
+            },
+            {
+              "text": "पर हर सुबह के ईमानदार चुनाव को असली गरिमा लौटाता है।",
+              "start": 17.052,
+              "end": 21.252
+            }
+          ]
         }
       },
       "interactive_challenge": {

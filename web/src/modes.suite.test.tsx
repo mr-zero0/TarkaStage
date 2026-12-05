@@ -450,7 +450,8 @@ test("turning Sound on in Interactive mode and switching to No audio immediately
 });
 
 test("all shipped content/modules/*.json satisfy frontend stage, slider, and challenge contracts", () => {
-  expect(MODULES.length).toBe(12);
+  expect(MODULES.length).toBe(18);
+  expect(MODULES.filter((mod) => mod.category === "philosopher").length).toBe(9);
   for (const mod of MODULES) {
     expect(mod.core_steps.length).toBeGreaterThanOrEqual(3);
     for (const scene of mod.core_steps) {

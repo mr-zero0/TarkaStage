@@ -33,7 +33,7 @@ def test_robots_txt_points_to_sitemap(seo_client):
     assert "Sitemap: http://testserver/sitemap.xml" in res.text
 
 
-def test_sitemap_xml_lists_root_and_all_12_lessons(seo_client):
+def test_sitemap_xml_lists_root_and_all_lessons(seo_client):
     res = seo_client.get("/sitemap.xml")
 
     assert res.status_code == 200
@@ -43,7 +43,7 @@ def test_sitemap_xml_lists_root_and_all_12_lessons(seo_client):
     locs = [el.text for el in root.findall("sm:url/sm:loc", ns)]
     assert "http://testserver/" in locs
     assert "http://testserver/lessons/ship-of-theseus" in locs
-    assert len(locs) == 13
+    assert len(locs) == 19
 
 
 def test_lesson_route_renders_per_module_meta_jsonld_and_noscript(seo_client):

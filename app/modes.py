@@ -30,10 +30,13 @@ def _translate(view: dict, translation: Translation) -> None:
     for scene in view["core_steps"]:
         words = translation.core_steps[scene["id"]]
         scene["text"] = words.text
-        # A translated card never plays another language's sound.
+        # A translated card never plays another language's sound or timing cues.
         scene.pop("audio", None)
+        scene.pop("cues", None)
         if words.audio:
             scene["audio"] = words.audio
+        if words.cues:
+            scene["cues"] = [cue.model_dump(mode="json") for cue in words.cues]
     challenge = view["interactive_challenge"]
     challenge["prompt"] = translation.interactive_challenge.prompt
     for option in challenge.get("options", []):
@@ -61,6 +64,9 @@ def module_view(module: PhilosophyModule, mode: Mode, language: LanguageCode) ->
     if not rules.audio:
         for scene in view["core_steps"]:
             scene.pop("audio", None)
+    if not rules.captions:
+        for scene in view["core_steps"]:
+            scene.pop("cues", None)
     return {
         "mode": mode.value,
         "allows": rules.model_dump(),

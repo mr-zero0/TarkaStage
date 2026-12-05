@@ -1,0 +1,291 @@
+{
+  "id": "shankara-nonduality",
+  "slug": "shankara-nonduality",
+  "category": "philosopher",
+  "tradition": "Indian",
+  "title": "Shankara's Ocean and Waves",
+  "one_line_hook": "Waves rise, quarrel, and sink across the sea, yet every single crest was never anything other than water itself.",
+  "everyday_analogy": "Stand beside a moonlit shoreline watching a tall breaker collide with a tiny ripple as though they belonged to opposite tribes. Zoom closely enough and their foam looks fiercely separate; step back slightly and both rise out of one uninterrupted sea. Adi Shankara used images just like this to teach Advaita—that deepest reality is undivided.",
+  "core_steps": [
+    {
+      "id": "rival-waves",
+      "text": "Standing knee-deep in ordinary competition, people measure status as though 'you' and 'I' were rival islands fighting for elbow room. Adi Shankara saw that mistaking surface shapes for ultimate truth breeds endless anxiety.",
+      "visual": {
+        "kind": "ocean-waves",
+        "params": {
+          "perspective": 10
+        }
+      },
+      "audio": "rival-waves.ogg",
+      "cues": [
+        {
+          "text": "Standing knee-deep in ordinary competition, ",
+          "start": 0.0,
+          "end": 2.508
+        },
+        {
+          "text": "people measure status as though 'you' and 'I' were rival islands fighting for elbow room. ",
+          "start": 2.618,
+          "end": 6.948
+        },
+        {
+          "text": "Adi Shankara saw that mistaking surface shapes for ultimate truth breeds endless anxiety.",
+          "start": 7.168,
+          "end": 12.735
+        }
+      ]
+    },
+    {
+      "id": "shared-water",
+      "text": "Just as bangles, rings, and coins melt down into the exact same gold, different minds shine with one underlying awareness—Brahman. Names and contours come and go while the living reality beneath them stays whole.",
+      "visual": {
+        "kind": "ocean-waves",
+        "params": {
+          "perspective": 45
+        }
+      },
+      "audio": "shared-water.ogg",
+      "cues": [
+        {
+          "text": "Just as bangles, rings, ",
+          "start": 0.0,
+          "end": 1.582
+        },
+        {
+          "text": "and coins melt down into the exact same gold, ",
+          "start": 1.692,
+          "end": 4.31
+        },
+        {
+          "text": "different minds shine with one underlying awareness—Brahman. ",
+          "start": 4.42,
+          "end": 8.127
+        },
+        {
+          "text": "Names and contours come and go while the living reality beneath them stays whole.",
+          "start": 8.348,
+          "end": 12.56
+        }
+      ]
+    },
+    {
+      "id": "widen-the-gaze",
+      "text": "Slide perspective upward so jagged crest shadows relax into broad luminous ocean swells. Notice that the single moon overhead still illuminates every drop alike once artificial walls soften.",
+      "visual": {
+        "kind": "ocean-waves",
+        "params": {
+          "perspective": 70
+        }
+      },
+      "parameter": {
+        "name": "perspective",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "default": 70
+      },
+      "audio": "widen-the-gaze.ogg",
+      "cues": [
+        {
+          "text": "Slide perspective upward so jagged crest shadows relax into broad luminous ocean swells. ",
+          "start": 0.0,
+          "end": 5.296
+        },
+        {
+          "text": "Notice that the single moon overhead still illuminates every drop alike once artificial walls soften.",
+          "start": 5.516,
+          "end": 11.569
+        }
+      ]
+    },
+    {
+      "id": "fearless-kinship",
+      "text": "Non-duality—Advaita—does not erase practical manners or daily responsibility. Instead, recognizing the same sea in a stranger strips away spite and invites natural kindness.",
+      "visual": {
+        "kind": "ocean-waves",
+        "params": {
+          "perspective": 95
+        }
+      },
+      "audio": "fearless-kinship.ogg",
+      "cues": [
+        {
+          "text": "Non-duality—Advaita—does not erase practical manners or daily responsibility. ",
+          "start": 0.0,
+          "end": 4.676
+        },
+        {
+          "text": "Instead, recognizing the same sea in a stranger strips away spite and invites natural kindness.",
+          "start": 4.896,
+          "end": 10.743
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "A rival department takes quiet pleasure when your team stumbles, leaving everyone tempted to sabotage them back next quarter. What flows from Shankara's non-dual perspective?",
+    "visual": {
+      "kind": "ocean-waves",
+      "params": {
+        "perspective": 30,
+        "stance": "asks"
+      }
+    },
+    "options": [
+      {
+        "id": "pay-back-damage",
+        "label": "Mirror their pettiness so the scoreboard feels settled",
+        "feedback": "Wounding another wave weakens the very sea carrying both teams forward. Mistaking small boundaries for ultimate reality simply multiplies suffering.",
+        "visual": {
+          "kind": "ocean-waves",
+          "params": {
+            "perspective": 5,
+            "stance": "choppy"
+          }
+        }
+      },
+      {
+        "id": "serve-common-ocean",
+        "label": "Share clear notes openly to strengthen the whole workplace while keeping firm boundaries",
+        "feedback": "Acting for shared flourishing sees past petty borders without turning gullible. When one water nourishes every wave, generosity becomes simple good sense.",
+        "visual": {
+          "kind": "ocean-waves",
+          "params": {
+            "perspective": 92,
+            "stance": "calm"
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "Vivekachudamani & Brahma Sutra Bhashya",
+      "author": "Adi Shankara",
+      "period": "c. 8th century CE",
+      "note": "Articulates Advaita Vedanta: apparent multiplicity rests upon one undivided consciousness (Brahman)."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "c. 788-820 CE",
+      "event": "Adi Shankara travels across India debating philosophical schools and writing commentaries on the Upanishads."
+    },
+    {
+      "period": "9th century CE onward",
+      "event": "Four monastic centers carry Advaita Vedanta into enduring Indian philosophical tradition."
+    }
+  ],
+  "deeper_notes": "Advaita distinguishes transactional reality (vyavaharika)—where we keep promises and cook dinner—from deeper unity (paramarthika), where artificial division falls away.",
+  "translations": {
+    "hi": {
+      "title": "शंकराचार्य का सागर और लहरें",
+      "one_line_hook": "सागर में अनगिनत लहरें उठती, टकराती और विलीन होती हैं, पर हर लहर मूल रूप से जल के सिवा कभी कुछ नहीं थी।",
+      "everyday_analogy": "चाँदनी रात में समुद्र किनारे खड़े होकर एक ऊँची लहर को नन्हीं तरंग से ऐसे भिड़ते देखिए मानो वे दो विरोधी क़बीले हों। बहुत पास से झाग अलग दिखता है, पर थोड़ा पीछे हटते ही दोनों एक ही अखंड सागर से उठती दिखती हैं। आदि शंकराचार्य ने ऐसे ही दृष्टांतों से अद्वैत का बोध कराया कि गहनतम सत्य अविभाजित है।",
+      "core_steps": {
+        "rival-waves": {
+          "text": "साधारण प्रतिस्पर्धा में लोग पद और प्रतिष्ठा को ऐसे तौलते हैं मानो तुम और मैं अलग-अलग द्वीप हों जो जगह के लिए लड़ रहे हैं। आदि शंकराचार्य ने देखा कि ऊपरी आकारों को अंतिम सत्य मान लेना अंतहीन बेचैनी पैदा करता है।",
+          "audio": "rival-waves.ogg",
+          "cues": [
+            {
+              "text": "साधारण प्रतिस्पर्धा में लोग पद और प्रतिष्ठा को ऐसे तौलते हैं मानो तुम और मैं अलग-अलग द्वीप हों जो जगह के लिए लड़ रहे हैं। ",
+              "start": 0.0,
+              "end": 8.843
+            },
+            {
+              "text": "आदि शंकराचार्य ने देखा कि ऊपरी आकारों को अंतिम सत्य मान लेना अंतहीन बेचैनी पैदा करता है।",
+              "start": 9.064,
+              "end": 16.541
+            }
+          ]
+        },
+        "shared-water": {
+          "text": "जैसे कंगन, अँगूठी और सिक्के पिघलकर एक ही स्वर्ण ठहरते हैं, वैसे ही भिन्न मनों में एक ही आधारभूत चेतना—ब्रह्म—चमकती है। नाम और रूप आते-जाते रहते हैं जबकि उनके भीतर का जीवंत सत्य अखंड रहता है।",
+          "audio": "shared-water.ogg",
+          "cues": [
+            {
+              "text": "जैसे कंगन, अँगूठी और सिक्के पिघलकर एक ही स्वर्ण ठहरते हैं, ",
+              "start": 0.0,
+              "end": 4.486
+            },
+            {
+              "text": "वैसे ही भिन्न मनों में एक ही आधारभूत चेतना—ब्रह्म—चमकती है। ",
+              "start": 4.596,
+              "end": 9.692
+            },
+            {
+              "text": "नाम और रूप आते-जाते रहते हैं जबकि उनके भीतर का जीवंत सत्य अखंड रहता है।",
+              "start": 9.912,
+              "end": 15.776
+            }
+          ]
+        },
+        "widen-the-gaze": {
+          "text": "दृष्टिकोण का स्लाइडर ऊपर बढ़ाएँ ताकि तीखी लहरों की परछाइयाँ शांत और प्रकाशमान सागर में घुलती दिखें। देखें कि बनावटी दीवारें नरम पड़ते ही ऊपर का एक ही चंद्रमा हर बूँद को समान रूप से आलोकित करता है।",
+          "audio": "widen-the-gaze.ogg",
+          "cues": [
+            {
+              "text": "दृष्टिकोण का स्लाइडर ऊपर बढ़ाएँ ताकि तीखी लहरों की परछाइयाँ शांत और प्रकाशमान सागर में घुलती दिखें। ",
+              "start": 0.0,
+              "end": 7.503
+            },
+            {
+              "text": "देखें कि बनावटी दीवारें नरम पड़ते ही ऊपर का एक ही चंद्रमा हर बूँद को समान रूप से आलोकित करता है।",
+              "start": 7.723,
+              "end": 16.151
+            }
+          ]
+        },
+        "fearless-kinship": {
+          "text": "अद्वैत व्यावहारिक शिष्टाचार या दैनिक कर्तव्य को मिटाता नहीं है। बल्कि अनजान व्यक्ति में भी वही सागर पहचान लेना द्वेष को मिटाकर सहज आत्मीयता जगाता है।",
+          "audio": "fearless-kinship.ogg",
+          "cues": [
+            {
+              "text": "अद्वैत व्यावहारिक शिष्टाचार या दैनिक कर्तव्य को मिटाता नहीं है। ",
+              "start": 0.0,
+              "end": 4.594
+            },
+            {
+              "text": "बल्कि अनजान व्यक्ति में भी वही सागर पहचान लेना द्वेष को मिटाकर सहज आत्मीयता जगाता है।",
+              "start": 4.814,
+              "end": 11.394
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "एक प्रतिद्वंद्वी विभाग आपकी टीम की चूक पर दबी खुशी मनाता है, जिससे अगली तिमाही में बदला लेने का मन होता है। शंकराचार्य की अद्वैत दृष्टि से कौन-सा कदम निकलता है?",
+        "options": {
+          "pay-back-damage": {
+            "label": "उसी ओछेपन से जवाब दें ताकि हिसाब बराबर लगे",
+            "feedback": "दूसरी लहर को चोट पहुँचाना उसी सागर को कमज़ोर करता है जो दोनों टीमों को थामे है। छोटी सीमाओं को अंतिम सत्य मान लेना केवल दुख बढ़ाता है।"
+          },
+          "serve-common-ocean": {
+            "label": "स्पष्ट सीमाएँ रखते हुए पूरे कार्यस्थल की भलाई के लिए ज़रूरी जानकारी खुले दिल से साझा करें",
+            "feedback": "साझा कल्याण के लिए काम करना बिना भोले बने तुच्छ सीमाओं के पार देखता है। जब एक ही जल हर लहर को पोसता है, तो उदारता सबसे समझदारी भरा चुनाव बन जाती है।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "विवेकचूडामणि एवं ब्रह्मसूत्र भाष्य",
+          "author": "आदि शंकराचार्य",
+          "period": "लगभग आठवीं सदी ईस्वी",
+          "note": "अद्वैत वेदांत का प्रतिपादन कि दिखने वाली अनेकता एक अखंड चेतना पर टिकी है।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "लगभग 788–820 ईस्वी",
+          "event": "आदि शंकराचार्य भारत भर में शास्त्रार्थ करते हैं और उपनिषदों पर भाष्य लिखते हैं।"
+        },
+        {
+          "period": "नौवीं सदी ईस्वी के बाद",
+          "event": "चार पीठों के माध्यम से अद्वैत वेदांत भारतीय दर्शन की प्रमुख धारा बनता है।"
+        }
+      ],
+      "deeper_notes": "अद्वैत व्यावहारिक सत्ता—जहाँ हम वादे निभाते और रोज़मर्रा के काम करते हैं—और पारमार्थिक एकता के बीच सुंदर भेद रखता है।"
+    }
+  }
+}

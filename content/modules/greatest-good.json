@@ -17,7 +17,29 @@
           "car_pos": 15
         }
       },
-      "audio": "counting-wellbeing.ogg"
+      "audio": "counting-wellbeing.ogg",
+      "cues": [
+        {
+          "text": "Reformers Jeremy Bentham and John Stuart Mill founded Utilitarianism on a radical principle: ",
+          "start": 0.0,
+          "end": 5.721
+        },
+        {
+          "text": "judge laws and acts not by tradition alone, ",
+          "start": 5.831,
+          "end": 8.302
+        },
+        {
+          "text": "but by real happiness created and harm prevented. ",
+          "start": 8.412,
+          "end": 11.32
+        },
+        {
+          "text": "Every person's joy or pain counts equally—no one's comfort outweighs five others by status.",
+          "start": 11.54,
+          "end": 16.994
+        }
+      ]
     },
     {
       "id": "the-fork",
@@ -29,7 +51,24 @@
           "car_pos": 35
         }
       },
-      "audio": "the-fork.ogg"
+      "audio": "the-fork.ogg",
+      "cues": [
+        {
+          "text": "Philosopher Philippa Foot sharpened the dilemma with an unforgettable railway fork: ",
+          "start": 0.0,
+          "end": 4.72
+        },
+        {
+          "text": "an out-of-control trolley barrels down a main track toward five crew workers ahead. ",
+          "start": 4.83,
+          "end": 9.527
+        },
+        {
+          "text": "Right beside your hand sits a heavy steel switch leading onto a spur where only one lone worker stands.",
+          "start": 9.747,
+          "end": 15.517
+        }
+      ]
     },
     {
       "id": "pulling-the-lever",
@@ -48,7 +87,24 @@
         "step": 10,
         "default": 60
       },
-      "audio": "pulling-the-lever.ogg"
+      "audio": "pulling-the-lever.ogg",
+      "cues": [
+        {
+          "text": "Slide the cart along the diverted track to weigh pure outcomes side by side under unforgiving time pressure. ",
+          "start": 0.0,
+          "end": 6.077
+        },
+        {
+          "text": "Five lives preserved at the cost of one looks unmistakably decisive in arithmetic, ",
+          "start": 6.298,
+          "end": 11.02
+        },
+        {
+          "text": "yet consciously flipping steel toward an unsuspecting worker wakes a deep moral chill.",
+          "start": 11.13,
+          "end": 15.864
+        }
+      ]
     },
     {
       "id": "beyond-numbers",
@@ -60,7 +116,24 @@
           "car_pos": 50
         }
       },
-      "audio": "beyond-numbers.ogg"
+      "audio": "beyond-numbers.ogg",
+      "cues": [
+        {
+          "text": "Comparing consequences forces public decisions—from hospital triage to disaster relief—to confront real trade-offs instead of hiding behind habit. ",
+          "start": 0.0,
+          "end": 9.536
+        },
+        {
+          "text": "At the same time, ",
+          "start": 9.756,
+          "end": 10.738
+        },
+        {
+          "text": "noticing our hesitation reminds us why human rights and fairness must always sit beside outcome spreadsheets.",
+          "start": 10.848,
+          "end": 17.052
+        }
+      ]
     }
   ],
   "interactive_challenge": {
@@ -146,19 +219,87 @@
       "core_steps": {
         "counting-wellbeing": {
           "text": "सुधारक जेरेमी बेंथम और जॉन स्टुअर्ट मिल ने उपयोगितावाद की नींव एक क्रांतिकारी सिद्धांत पर रखी: क़ानूनों और कर्मों को केवल परंपरा से नहीं, बल्कि पैदा हुए वास्तविक सुख और टाले गए दुख से परखें। हर व्यक्ति का सुख या दर्द बराबर मायने रखता है—पद के कारण किसी एक का आराम पाँच लोगों से बड़ा नहीं।",
-          "audio": "counting-wellbeing.ogg"
+          "audio": "counting-wellbeing.ogg",
+          "cues": [
+            {
+              "text": "सुधारक जेरेमी बेंथम और जॉन स्टुअर्ट मिल ने उपयोगितावाद की नींव एक क्रांतिकारी सिद्धांत पर रखी: ",
+              "start": 0.0,
+              "end": 7.195
+            },
+            {
+              "text": "क़ानूनों और कर्मों को केवल परंपरा से नहीं, ",
+              "start": 7.305,
+              "end": 10.517
+            },
+            {
+              "text": "बल्कि पैदा हुए वास्तविक सुख और टाले गए दुख से परखें। ",
+              "start": 10.627,
+              "end": 14.444
+            },
+            {
+              "text": "हर व्यक्ति का सुख या दर्द बराबर मायने रखता है—पद के कारण किसी एक का आराम पाँच लोगों से बड़ा नहीं।",
+              "start": 14.665,
+              "end": 22.059
+            }
+          ]
         },
         "the-fork": {
           "text": "दार्शनिक फिलिपा फ़ुट ने रेल की काँटा बदलती पटरी से इस दुविधा को तीखा बनाया: एक बेकाबू ट्रॉली मुख्य पटरी पर आगे खड़े पाँच कर्मचारियों की ओर दौड़ रही है। ठीक आपके हाथ के पास एक भारी लोहे का लीवर है जो गाड़ी को दूसरी पटरी पर मोड़ देता है जहाँ केवल एक अकेला कर्मचारी खड़ा है।",
-          "audio": "the-fork.ogg"
+          "audio": "the-fork.ogg",
+          "cues": [
+            {
+              "text": "दार्शनिक फिलिपा फ़ुट ने रेल की काँटा बदलती पटरी से इस दुविधा को तीखा बनाया: ",
+              "start": 0.0,
+              "end": 5.843
+            },
+            {
+              "text": "एक बेकाबू ट्रॉली मुख्य पटरी पर आगे खड़े पाँच कर्मचारियों की ओर दौड़ रही है। ",
+              "start": 5.953,
+              "end": 11.706
+            },
+            {
+              "text": "ठीक आपके हाथ के पास एक भारी लोहे का लीवर है जो गाड़ी को दूसरी पटरी पर मोड़ देता है जहाँ केवल एक अकेला कर्मचारी खड़ा है।",
+              "start": 11.926,
+              "end": 21.654
+            }
+          ]
         },
         "pulling-the-lever": {
           "text": "समय के भारी दबाव में दोनों परिणामों को आमने-सामने तौलने के लिए मुड़ी हुई पटरी पर गाड़ी को आगे खिसकाएँ। एक के बदले पाँच जानें बचाना गणित में बिल्कुल स्पष्ट दिखता है, पर जानबूझकर किसी अनजान व्यक्ति की ओर पटरी मोड़ना भीतर एक गहरी नैतिक सिहरन जगाता है।",
-          "audio": "pulling-the-lever.ogg"
+          "audio": "pulling-the-lever.ogg",
+          "cues": [
+            {
+              "text": "समय के भारी दबाव में दोनों परिणामों को आमने-सामने तौलने के लिए मुड़ी हुई पटरी पर गाड़ी को आगे खिसकाएँ। ",
+              "start": 0.0,
+              "end": 8.572
+            },
+            {
+              "text": "एक के बदले पाँच जानें बचाना गणित में बिल्कुल स्पष्ट दिखता है, ",
+              "start": 8.792,
+              "end": 13.232
+            },
+            {
+              "text": "पर जानबूझकर किसी अनजान व्यक्ति की ओर पटरी मोड़ना भीतर एक गहरी नैतिक सिहरन जगाता है।",
+              "start": 13.342,
+              "end": 19.872
+            }
+          ]
         },
         "beyond-numbers": {
           "text": "परिणामों की तुलना करना अस्पताल की प्राथमिकता और आपदा राहत जैसे सार्वजनिक निर्णयों को आदत के पीछे छिपने के बजाय असली समझौतों का सामना करने को प्रेरित करता है। साथ ही हमारी हिचकिचाहट यह भी याद दिलाती है कि आँकड़ों के साथ मानवाधिकार और निष्पक्षता हमेशा साथ बैठने चाहिए।",
-          "audio": "beyond-numbers.ogg"
+          "audio": "beyond-numbers.ogg",
+          "cues": [
+            {
+              "text": "परिणामों की तुलना करना अस्पताल की प्राथमिकता और आपदा राहत जैसे सार्वजनिक निर्णयों को आदत के पीछे छिपने के बजाय असली समझौतों का सामना करने को प्रेरित करता है। ",
+              "start": 0.0,
+              "end": 12.171
+            },
+            {
+              "text": "साथ ही हमारी हिचकिचाहट यह भी याद दिलाती है कि आँकड़ों के साथ मानवाधिकार और निष्पक्षता हमेशा साथ बैठने चाहिए।",
+              "start": 12.391,
+              "end": 21.885
+            }
+          ]
         }
       },
       "interactive_challenge": {

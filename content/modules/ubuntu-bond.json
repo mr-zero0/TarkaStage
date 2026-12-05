@@ -17,7 +17,34 @@
           "circle": false
         }
       },
-      "audio": "one-alone.ogg"
+      "audio": "one-alone.ogg",
+      "cues": [
+        {
+          "text": "Rooted in Nguni philosophy across Southern Africa, ",
+          "start": 0.0,
+          "end": 3.155
+        },
+        {
+          "text": "Ubuntu rests on the celebrated insight: ",
+          "start": 3.265,
+          "end": 5.539
+        },
+        {
+          "text": "'Umuntu ngumuntu ngabantu'—a person is a person through other people. ",
+          "start": 5.649,
+          "end": 9.681
+        },
+        {
+          "text": "Isolated from mutual recognition, ",
+          "start": 9.901,
+          "end": 11.708
+        },
+        {
+          "text": "a single guarded flame sheds scarce warmth across the dark.",
+          "start": 11.818,
+          "end": 15.229
+        }
+      ]
     },
     {
       "id": "passing-the-flame",
@@ -29,7 +56,24 @@
           "circle": true
         }
       },
-      "audio": "passing-the-flame.ogg"
+      "audio": "passing-the-flame.ogg",
+      "cues": [
+        {
+          "text": "Unlike hoarding coins or scarcity where your neighbor's gain shrinks your store, sharing courage, skill, ",
+          "start": 0.0,
+          "end": 5.838
+        },
+        {
+          "text": "and goodwill leaves your own light un-dimmed. ",
+          "start": 5.948,
+          "end": 7.907
+        },
+        {
+          "text": "Two friendly flames standing side by side illuminate dark corners neither individual could reach solo.",
+          "start": 8.127,
+          "end": 13.981
+        }
+      ]
     },
     {
       "id": "the-circle",
@@ -48,7 +92,19 @@
         "step": 1,
         "default": 3
       },
-      "audio": "the-circle.ogg"
+      "audio": "the-circle.ogg",
+      "cues": [
+        {
+          "text": "Slide shared lights upward to carry warmth from person to person around the circle until the entire space glows evenly. ",
+          "start": 0.0,
+          "end": 7.254
+        },
+        {
+          "text": "Ubuntu transforms personal ambition into collective stewardship where dignifying strangers strengthens your own footing.",
+          "start": 7.474,
+          "end": 14.097
+        }
+      ]
     },
     {
       "id": "we-are",
@@ -60,7 +116,34 @@
           "circle": true
         }
       },
-      "audio": "we-are.ogg"
+      "audio": "we-are.ogg",
+      "cues": [
+        {
+          "text": "Desmond Tutu often noted that harmony means seeing your neighbor's dignity woven inseparably into yours: ",
+          "start": 0.0,
+          "end": 5.879
+        },
+        {
+          "text": "I thrive securely only as we thrive fairly. ",
+          "start": 5.989,
+          "end": 8.55
+        },
+        {
+          "text": "In families, classrooms, ",
+          "start": 8.77,
+          "end": 10.319
+        },
+        {
+          "text": "and cities alike, ",
+          "start": 10.429,
+          "end": 11.411
+        },
+        {
+          "text": "shared humanity turns fragile survival into genuine belonging.",
+          "start": 11.521,
+          "end": 15.52
+        }
+      ]
     }
   ],
   "interactive_challenge": {
@@ -142,19 +225,82 @@
       "core_steps": {
         "one-alone": {
           "text": "दक्षिणी अफ़्रीका के न्गुनी दर्शन में जड़ें जमाए उबुंटु इस प्रसिद्ध सूक्ति पर टिका है: 'उमुंतु न्गुमुंतु न्गबंतु'—व्यक्ति दूसरे लोगों के माध्यम से ही व्यक्ति बनता है। आपसी पहचान से कटकर अकेली सँभाली लौ अँधेरे में बहुत कम गर्माहट बाँट पाती है।",
-          "audio": "one-alone.ogg"
+          "audio": "one-alone.ogg",
+          "cues": [
+            {
+              "text": "दक्षिणी अफ़्रीका के न्गुनी दर्शन में जड़ें जमाए उबुंटु इस प्रसिद्ध सूक्ति पर टिका है: ",
+              "start": 0.0,
+              "end": 6.181
+            },
+            {
+              "text": "'उमुंतु न्गुमुंतु न्गबंतु'—व्यक्ति दूसरे लोगों के माध्यम से ही व्यक्ति बनता है। ",
+              "start": 6.291,
+              "end": 11.544
+            },
+            {
+              "text": "आपसी पहचान से कटकर अकेली सँभाली लौ अँधेरे में बहुत कम गर्माहट बाँट पाती है।",
+              "start": 11.765,
+              "end": 17.944
+            }
+          ]
         },
         "passing-the-flame": {
           "text": "सिक्कों या कमी के डर से अलग—जहाँ पड़ोसी का लाभ आपका हिस्सा घटाता है—साहस, कौशल और सद्भाव बाँटने से आपकी अपनी रोशनी ज़रा भी कम नहीं होती। पास खड़ी दो मित्रवत लपटें ऐसे अँधेरे कोनों को रोशन करती हैं जहाँ कोई एक व्यक्ति अकेला नहीं पहुँच सकता।",
-          "audio": "passing-the-flame.ogg"
+          "audio": "passing-the-flame.ogg",
+          "cues": [
+            {
+              "text": "सिक्कों या कमी के डर से अलग—जहाँ पड़ोसी का लाभ आपका हिस्सा घटाता है—साहस, ",
+              "start": 0.0,
+              "end": 6.654
+            },
+            {
+              "text": "कौशल और सद्भाव बाँटने से आपकी अपनी रोशनी ज़रा भी कम नहीं होती। ",
+              "start": 6.764,
+              "end": 11.83
+            },
+            {
+              "text": "पास खड़ी दो मित्रवत लपटें ऐसे अँधेरे कोनों को रोशन करती हैं जहाँ कोई एक व्यक्ति अकेला नहीं पहुँच सकता।",
+              "start": 12.05,
+              "end": 20.488
+            }
+          ]
         },
         "the-circle": {
           "text": "घेरे में एक व्यक्ति से दूसरे तक गर्माहट पहुँचाने के लिए साझा लपटों का स्लाइडर ऊपर ले जाएँ जब तक पूरा स्थान समान रूप से चमक न उठे। उबुंटु निजी महत्वाकांक्षा को सामूहिक सरोकार में बदल देता है जहाँ अजनबियों का सम्मान करना आपके अपने कदमों को मज़बूत करता है।",
-          "audio": "the-circle.ogg"
+          "audio": "the-circle.ogg",
+          "cues": [
+            {
+              "text": "घेरे में एक व्यक्ति से दूसरे तक गर्माहट पहुँचाने के लिए साझा लपटों का स्लाइडर ऊपर ले जाएँ जब तक पूरा स्थान समान रूप से चमक न उठे। ",
+              "start": 0.0,
+              "end": 10.264
+            },
+            {
+              "text": "उबुंटु निजी महत्वाकांक्षा को सामूहिक सरोकार में बदल देता है जहाँ अजनबियों का सम्मान करना आपके अपने कदमों को मज़बूत करता है।",
+              "start": 10.484,
+              "end": 20.78
+            }
+          ]
         },
         "we-are": {
           "text": "डेसमंड टूटू अक्सर कहते थे कि सद्भाव का अर्थ है पड़ोसी की गरिमा को अपनी गरिमा से अटूट जुड़ा देखना: मैं तभी सुरक्षित फलता-फूलता हूँ जब हम सब न्याय से आगे बढ़ें। परिवारों, कक्षाओं और शहरों में साझा मानवता नाज़ुक अस्तित्व को सच्चे अपनापन में बदल देती है।",
-          "audio": "we-are.ogg"
+          "audio": "we-are.ogg",
+          "cues": [
+            {
+              "text": "डेसमंड टूटू अक्सर कहते थे कि सद्भाव का अर्थ है पड़ोसी की गरिमा को अपनी गरिमा से अटूट जुड़ा देखना: ",
+              "start": 0.0,
+              "end": 7.592
+            },
+            {
+              "text": "मैं तभी सुरक्षित फलता-फूलता हूँ जब हम सब न्याय से आगे बढ़ें। ",
+              "start": 7.702,
+              "end": 12.092
+            },
+            {
+              "text": "परिवारों, कक्षाओं और शहरों में साझा मानवता नाज़ुक अस्तित्व को सच्चे अपनापन में बदल देती है।",
+              "start": 12.312,
+              "end": 19.095
+            }
+          ]
         }
       },
       "interactive_challenge": {

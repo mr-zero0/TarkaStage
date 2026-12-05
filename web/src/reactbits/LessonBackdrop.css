@@ -19,9 +19,12 @@
   transition: opacity 320ms ease-out;
 }
 
+.listening-atmosphere,
 .lesson-backdrop--listening {
   position: fixed;
   inset: 0;
+  overflow: hidden;
+  pointer-events: none;
   z-index: -1;
 }
 

@@ -178,3 +178,20 @@ def test_translated_view_swaps_sources_timeline_and_deeper_notes_when_present():
     assert view["sources"] == [{"work": "थीसियस का जीवन", "author": "प्लूटार्क"}]
     assert view["timeline"] == [{"period": "लगभग 100 ईस्वी", "event": "प्लूटार्क ने कथा लिखी।"}]
     assert view["deeper_notes"] == "हिन्दी अतिरिक्त टिप्पणी।"
+
+
+def test_cues_follow_the_served_language_and_are_stripped_in_no_audio():
+    data = valid_module()
+    data["core_steps"][0]["cues"] = [{"text": "Long ago.", "start": 0.0, "end": 1.2}]
+    data["translations"]["hi"]["core_steps"]["old-ship"]["cues"] = [
+        {"text": "बहुत पहले।", "start": 0.0, "end": 1.4}
+    ]
+    module = PhilosophyModule.model_validate(data)
+
+    en_view = module_view(module, Mode.AUDIO_ONLY, LanguageCode.ENGLISH)
+    hi_view = module_view(module, Mode.AUDIO_ONLY, LanguageCode.HINDI)
+    silent_view = module_view(module, Mode.NO_AUDIO, LanguageCode.ENGLISH)
+
+    assert en_view["core_steps"][0]["cues"] == [{"text": "Long ago.", "start": 0.0, "end": 1.2}]
+    assert hi_view["core_steps"][0]["cues"] == [{"text": "बहुत पहले।", "start": 0.0, "end": 1.4}]
+    assert "cues" not in silent_view["core_steps"][0]

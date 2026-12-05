@@ -22,6 +22,12 @@ const ALL_SLUGS = [
   "universal-rule",
   "greatest-good",
   "existential-choice",
+  "socrates-question",
+  "confucius-ritual",
+  "buddha-impermanence",
+  "shankara-nonduality",
+  "descartes-doubt",
+  "simone-de-beauvoir",
 ];
 
 test("every shipped philosophy slug maps to a unique shader mode and backdrop id", () => {
@@ -33,8 +39,8 @@ test("every shipped philosophy slug maps to a unique shader mode and backdrop id
     ids.add(theme.id);
     modes.add(theme.mode);
   }
-  expect(ids.size).toBe(12);
-  expect(modes.size).toBe(12);
+  expect(ids.size).toBe(18);
+  expect(modes.size).toBe(18);
 });
 
 test("LessonBackdrop renders an aria-hidden decorative canvas without forbidden no-audio elements", () => {
