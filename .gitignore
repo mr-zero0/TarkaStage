@@ -39,4 +39,5 @@ web/test-results/
 # 13. [08-09] feat(audio-mode): add audio-only view, no-audio isolation tests, and repo rules
 # 14.       feat(brand): rebrand to TarkaStage and expand to 12 philosophy modules
 # 15.       feat(home-ui): build responsive TarkaStage landing page and motion graphics
+# 16.       feat(home-ui): add WebGL2 Antigravity backdrop and 3D CircularCarousel
 # ==============================================================================

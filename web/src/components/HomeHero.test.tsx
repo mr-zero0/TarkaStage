@@ -6,8 +6,13 @@ import { HomeHero } from "./HomeHero";
 
 test("renders the TarkaStage hero, tagline, interactive stage preview, and mode pills", () => {
   window.history.replaceState(null, "", "/");
-  render(<HomeHero address={{ module: null, scene: null, mode: "interactive", lang: "en" }} />);
+  const { container } = render(
+    <HomeHero address={{ module: null, scene: null, mode: "interactive", lang: "en" }} />,
+  );
 
+  const field = container.querySelector(".hero .hero-veil-wrap .antigravity.hero-field");
+  expect(field).not.toBeNull();
+  expect(screen.getByRole("button", { name: "Explore philosophies" })).toBeDefined();
   const heading = screen.getByRole("heading", { level: 1 });
   expect(heading.textContent).toBe("TarkaStage");
   expect(heading.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
@@ -49,14 +54,12 @@ test("spotlight showcase card responds to pointer events for both mouse and touc
   expect(card.style.transform).not.toBe("");
 });
 
-test("hero showcases the three core platform pillars without forbidden no-audio elements", () => {
+test("hero omits extra highlight cards and holds no forbidden no-audio elements", () => {
   window.history.replaceState(null, "", "/?mode=no_audio");
   const { container } = render(
     <HomeHero address={{ module: null, scene: null, mode: "no_audio", lang: "en" }} />,
   );
 
-  expect(screen.getByText("60 FPS Shadow Stage")).toBeDefined();
-  expect(screen.getByText("22 Indian Languages")).toBeDefined();
-  expect(screen.getByText("Pure Silent Reading")).toBeDefined();
+  expect(container.querySelector(".hero-pillars")).toBeNull();
   expect(container.querySelector(FORBIDDEN_IN_NO_AUDIO)).toBeNull();
 });

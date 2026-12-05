@@ -1,5 +1,5 @@
 # shortcut: only the packages named here are pinned, the packages they pull in are not; move to a lockfile if installs start to differ between machines.
-# Licence rule (CLAUDE.md): every package named here is MIT, Apache-2.0, or BSD.
+# Licence rule: every package named here is MIT, Apache-2.0, or BSD.
 # Accepted exception, 2026-11-26: they pull in typing_extensions (PSF-2.0), which FastAPI and Pydantic require.
 fastapi==0.165.0
 pydantic==2.14.4

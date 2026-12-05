@@ -5,9 +5,10 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { type PointerEvent, useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { type Address, type Mode, buildAddress } from "../address";
+import Antigravity from "../reactbits/Antigravity";
 import BlurText from "../reactbits/BlurText";
 import { SpotlightCard } from "../reactbits/SpotlightCard";
 import { BAMBOO } from "../stage/bamboo";
@@ -18,8 +19,6 @@ import type { AnyScene } from "../stage/scenes";
 import { Stage } from "../stage/Stage";
 import { navigate } from "../useAddress";
 import { BrandMark } from "./BrandMark";
-import { HomeHeroCanvas } from "./HomeHeroCanvas";
-import { TraditionGlyph } from "./TraditionGlyph";
 
 interface FeaturedScene {
   id: string;
@@ -79,29 +78,10 @@ const MODE_LABELS: readonly { mode: Mode; label: string; detail: string }[] = [
   { mode: "no_audio", label: "No audio", detail: "Quiet reading + motion" },
 ];
 
-const PILLARS = [
-  {
-    kind: "stage",
-    title: "60 FPS Shadow Stage",
-    detail: "Custom WebGL puppet stages react live to sliders and choices.",
-  },
-  {
-    kind: "languages",
-    title: "22 Indian Languages",
-    detail: "Built for English plus all 22 Scheduled languages of India.",
-  },
-  {
-    kind: "quiet",
-    title: "Pure Silent Reading",
-    detail: "Switch to No audio anytime for clean visuals with zero distractions.",
-  },
-] as const;
-
 /** Landing highlight combining scroll-linked depth, animated glyphs, and live interactive preview. */
 export function HomeHero({ address }: { address: Address }) {
   const [selectedId, setSelectedId] = useState(FEATURED[0].id);
   const [slider, setSlider] = useState<number | null>(null);
-  const [lampFocus, setLampFocus] = useState({ x: 0.62, y: 0.34 });
   const readout = useRef<HTMLOutputElement>(null);
   const heroSection = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
@@ -110,10 +90,14 @@ export function HomeHero({ address }: { address: Address }) {
     target: heroSection,
     offset: ["start start", "end start"],
   });
-  const smoothScroll = useSpring(scrollYProgress, { stiffness: 140, damping: 24 });
-  const showcaseY = useTransform(smoothScroll, [0, 1], [0, -16]);
-  const showcaseScale = useTransform(smoothScroll, [0, 1], [1, 0.968]);
-  const hasObserver = typeof IntersectionObserver === "function";
+  const smoothScroll = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 });
+  const veilY = useTransform(smoothScroll, [0, 1], [0, 48]);
+  const veilOpacity = useTransform(smoothScroll, [0, 0.85], [1, 0.2]);
+  const copyY = useTransform(smoothScroll, [0, 1], [0, -32]);
+  const copyOpacity = useTransform(smoothScroll, [0, 0.78], [1, 0.16]);
+  const showcaseY = useTransform(smoothScroll, [0, 1], [0, -24]);
+  const showcaseScale = useTransform(smoothScroll, [0, 1], [1, 0.945]);
+  const showcaseOpacity = useTransform(smoothScroll, [0, 0.86], [1, 0.22]);
 
   const active = FEATURED.find((item) => item.id === selectedId) ?? FEATURED[0];
   const value = slider ?? active.defaultValue;
@@ -143,16 +127,6 @@ export function HomeHero({ address }: { address: Address }) {
 
   useLayoutEffect(() => showReadout(target), [showReadout, target]);
 
-  const onHeroMove = (event: PointerEvent<HTMLElement>) => {
-    const box = event.currentTarget.getBoundingClientRect();
-    if (box.width > 0 && box.height > 0) {
-      setLampFocus({
-        x: (event.clientX - box.left) / box.width,
-        y: (event.clientY - box.top) / box.height,
-      });
-    }
-  };
-
   const scrollToCollection = () => {
     const targetNode = document.getElementById("collection");
     if (targetNode && typeof targetNode.scrollIntoView === "function") {
@@ -162,16 +136,31 @@ export function HomeHero({ address }: { address: Address }) {
 
   return (
     <div className="hero-wrap">
-      <section
-        ref={heroSection}
-        className="hero"
-        aria-label="Introduction"
-        onPointerMove={onHeroMove}
-      >
-        <HomeHeroCanvas focusX={lampFocus.x} focusY={lampFocus.y} />
+      <section ref={heroSection} className="hero" aria-label="Introduction">
+        <motion.div
+          className="hero-veil-wrap"
+          aria-hidden="true"
+          style={reduced ? undefined : { y: veilY, opacity: veilOpacity }}
+        >
+          <Antigravity
+            className="hero-field"
+            colors={["#f2c26b", "#d97a38", "#a63a2b", "#f6ebd5"]}
+            count={1500}
+            magnetRadius={9}
+            ringRadius={7}
+            particleSize={0.9}
+            autoAnimate
+            interactive
+            clickBurst
+            opacity={0.92}
+          />
+        </motion.div>
 
         <div className="hero-grid">
-          <div className="hero-copy">
+          <motion.div
+            className="hero-copy"
+            style={reduced ? undefined : { y: copyY, opacity: copyOpacity }}
+          >
             <h1 className="app-name">
               <BrandMark className="app-mark" animated />
               TarkaStage
@@ -242,11 +231,11 @@ export function HomeHero({ address }: { address: Address }) {
                 Explore philosophies
               </motion.button>
             </div>
-          </div>
+          </motion.div>
 
           <motion.div
             className="hero-showcase-parallax"
-            style={reduced ? undefined : { y: showcaseY, scale: showcaseScale }}
+            style={reduced ? undefined : { y: showcaseY, scale: showcaseScale, opacity: showcaseOpacity }}
           >
             <SpotlightCard className="showcase-card">
               <div className="showcase-tabs" role="tablist" aria-label="Featured interactive scenes">
@@ -328,31 +317,6 @@ export function HomeHero({ address }: { address: Address }) {
           </motion.div>
         </div>
       </section>
-
-      <div className="hero-pillars" aria-label="Platform highlights">
-        {PILLARS.map((pillar, index) => (
-          <motion.div
-            key={pillar.title}
-            initial={reduced ? false : { opacity: 0, y: 18, scale: 0.98 }}
-            whileInView={hasObserver ? { opacity: 1, y: 0, scale: 1 } : undefined}
-            animate={hasObserver ? undefined : { opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={
-              reduced
-                ? { duration: 0 }
-                : { type: "spring", stiffness: 260, damping: 26, delay: index * 0.08 }
-            }
-          >
-            <SpotlightCard className="pillar-card">
-              <TraditionGlyph kind={pillar.kind} />
-              <div>
-                <h3 className="pillar-title">{pillar.title}</h3>
-                <p className="pillar-detail">{pillar.detail}</p>
-              </div>
-            </SpotlightCard>
-          </motion.div>
-        ))}
-      </div>
     </div>
   );
 }

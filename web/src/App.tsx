@@ -1,6 +1,7 @@
-import { MotionConfig } from "motion/react";
+import { MotionConfig, motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { useRef } from "react";
 
+import { type Address } from "./address";
 import { HomeHero } from "./components/HomeHero";
 import { Lesson } from "./components/Lesson";
 import { ModuleList } from "./components/ModuleList";
@@ -8,6 +9,31 @@ import { ScrollBeacon } from "./components/ScrollBeacon";
 import { TopBar } from "./components/TopBar";
 import { useAddress } from "./useAddress";
 import { useArrivalFocus } from "./useKeepFocus";
+
+function HomeCollection({ address }: { address: Address }) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "start 0.35"],
+  });
+  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 });
+  const headY = useTransform(smooth, [0, 1], [24, 0]);
+  const headOpacity = useTransform(smooth, [0, 1], [0.22, 1]);
+
+  return (
+    <section ref={sectionRef} id="collection" className="collection" aria-label="Philosophy collection">
+      <motion.div
+        className="collection-head"
+        style={reduced ? undefined : { y: headY, opacity: headOpacity }}
+      >
+        <h2>Explore all philosophies</h2>
+        <p className="collection-sub">Plain words, everyday analogies, and interactive scenes.</p>
+      </motion.div>
+      <ModuleList address={address} />
+    </section>
+  );
+}
 
 export function App() {
   const address = useAddress();
@@ -27,13 +53,7 @@ export function App() {
       ) : (
         <main className="page home-page" ref={list} tabIndex={-1} aria-label="Lessons">
           <HomeHero address={address} />
-          <section id="collection" className="collection" aria-label="Philosophy collection">
-            <div className="collection-head">
-              <h2>Explore all philosophies</h2>
-              <p className="collection-sub">Plain words, everyday analogies, and interactive scenes.</p>
-            </div>
-            <ModuleList address={address} />
-          </section>
+          <HomeCollection address={address} />
         </main>
       )}
     </MotionConfig>

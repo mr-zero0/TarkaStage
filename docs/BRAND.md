@@ -22,7 +22,7 @@ The emblem is built from three pure geometric forms on a `32×32` grid:
 2. **Curved `T` Arch & Pillar (`#f6ebd5`):** A stylized **T** (*Tarka*) shaped like a balanced beam and canopy—symbolizing weighing ideas through inquiry.
 3. **Terracotta Stage Arc (`#a63a2b`):** The grounded stage horizon where concepts animate and respond to the learner.
 
-> **Sensory-Mode Rule:** The mark intentionally avoids speaker, waveform, or headphone imagery so the brand stays consistent across Interactive, Audio-only, and strict No-Audio reading modes (`CLAUDE.md` Section 3).
+> **Sensory-Mode Rule:** The mark intentionally avoids speaker, waveform, or headphone imagery so the brand stays consistent across Interactive, Audio-only, and strict No-Audio reading modes.
 
 ### Asset Files
 

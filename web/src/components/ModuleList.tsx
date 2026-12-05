@@ -1,9 +1,16 @@
-import { motion, useReducedMotion } from "motion/react";
-import { useCallback, useMemo, useState } from "react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { useCallback, useMemo, useRef, useState } from "react";
 
 import { type Address, buildAddress } from "../address";
 import { getModules } from "../api/modules";
+import {
+  CircularCarousel,
+  type CircularCarouselHandle,
+  type CircularCarouselItem,
+} from "../reactbits/CircularCarousel";
+import { buildPhilosophyPoster } from "../reactbits/philosophyArt";
 import { SpotlightCard } from "../reactbits/SpotlightCard";
+import { navigate } from "../useAddress";
 import { useRequest } from "../useRequest";
 import { LanguageNote } from "./LessonHeader";
 import { Link } from "./Link";
@@ -20,8 +27,21 @@ export function ModuleList({ address }: { address: Address }) {
   const load = useCallback((signal: AbortSignal) => getModules(lang, signal), [lang]);
   const [request, retry] = useRequest(load);
   const [tradition, setTradition] = useState<string>("All");
+  const [focusedIndex, setFocusedIndex] = useState<number>(0);
+  const carouselRef = useRef<CircularCarouselHandle | null>(null);
+  const collectionFlowRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const hasObserver = typeof IntersectionObserver === "function";
+
+  const { scrollYProgress } = useScroll({
+    target: collectionFlowRef,
+    offset: ["start end", "end start"],
+  });
+  const smoothFlow = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 });
+  const stageY = useTransform(smoothFlow, [0, 0.28, 0.74, 1], [28, 0, 0, -20]);
+  const stageOpacity = useTransform(smoothFlow, [0, 0.2, 0.8, 1], [0.22, 1, 1, 0.28]);
+  const dockY = useTransform(smoothFlow, [0.05, 0.34, 0.82, 1], [24, 0, 0, -14]);
+  const dockScale = useTransform(smoothFlow, [0.05, 0.34, 0.82, 1], [0.97, 1, 1, 0.98]);
+  const dockOpacity = useTransform(smoothFlow, [0.05, 0.3, 0.84, 1], [0.25, 1, 1, 0.32]);
 
   const lessons = request.status === "ready" ? (request.data ?? []) : [];
 
@@ -36,110 +56,298 @@ export function ModuleList({ address }: { address: Address }) {
   }, [lessons]);
 
   const activeTradition = traditions.includes(tradition) ? tradition : "All";
-  const visible =
-    activeTradition === "All"
-      ? lessons
-      : lessons.filter((lesson) => lesson.tradition === activeTradition);
+  const visible = useMemo(
+    () =>
+      activeTradition === "All"
+        ? lessons
+        : lessons.filter((lesson) => lesson.tradition === activeTradition),
+    [lessons, activeTradition],
+  );
 
-  if (request.status === "loading") {
-    return (
-      <div className="skeleton" role="status" aria-label="Loading lessons">
-        <span />
-        <span />
-        <span />
-      </div>
-    );
-  }
+  const carouselItems = useMemo<CircularCarouselItem[]>(
+    () =>
+      visible.map((lesson) => ({
+        src: buildPhilosophyPoster(lesson),
+        alt: `${lesson.title} — ${lesson.oneLineHook}`,
+        title: lesson.title,
+        subtitle: `${lesson.tradition} · ${CATEGORY_LABEL[lesson.category] ?? lesson.category}`,
+      })),
+    [visible],
+  );
 
-  if (request.status === "failed") {
-    return (
-      <div className="notice" role="alert">
-        <p>The lessons did not load.</p>
-        <button type="button" onClick={retry}>
-          Try again
-        </button>
-      </div>
-    );
-  }
+  const safeFocused = visible.length > 0 ? Math.min(focusedIndex, visible.length - 1) : 0;
+  const focused = visible[safeFocused];
 
-  if (lessons.length === 0) {
-    return <p className="quiet">No lessons here yet.</p>;
-  }
+  const selectTradition = (next: string) => {
+    setTradition(next);
+    setFocusedIndex(0);
+  };
+
+  const handleCardClick = (_item: CircularCarouselItem, index: number) => {
+    const chosen = visible[index];
+    if (!chosen) return;
+    if (index === safeFocused) {
+      navigate(buildAddress({ ...address, module: chosen.slug }));
+      return;
+    }
+    setFocusedIndex(index);
+  };
 
   return (
-    <>
-      <LanguageNote
-        requested={lang}
-        served={lessons.map((lesson) => lesson?.language ?? "")}
-        about="list"
-      />
-
-      {traditions.length > 1 ? (
-        <div className="filter-bar" role="tablist" aria-label="Filter by tradition">
-          {traditions.map((item) => {
-            const selected = item === activeTradition;
-            return (
-              <button
-                key={item}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                className={selected ? "filter-pill active" : "filter-pill"}
-                onClick={() => setTradition(item)}
-              >
-                {selected ? (
-                  <motion.span
-                    layoutId="tradition-pill"
-                    className="filter-pill-bg"
-                    transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                  />
-                ) : null}
-                <span className="filter-pill-label">{item}</span>
-              </button>
-            );
-          })}
+    <div ref={collectionFlowRef} className="collection-flow">
+      {request.status === "loading" ? (
+        <div className="skeleton" role="status" aria-label="Loading lessons">
+          <span />
+          <span />
+          <span />
         </div>
-      ) : null}
+      ) : request.status === "failed" ? (
+        <div className="notice" role="alert">
+          <p>The lessons did not load.</p>
+          <button type="button" onClick={retry}>
+            Try again
+          </button>
+        </div>
+      ) : lessons.length === 0 ? (
+        <p className="quiet">No lessons here yet.</p>
+      ) : (
+        <>
+          <LanguageNote
+            requested={lang}
+            served={lessons.map((lesson) => lesson?.language ?? "")}
+            about="list"
+          />
 
-      <ul className="lessons">
-        {visible.map((lesson, index) => (
-          <motion.li
-            key={lesson.id}
-            layout={!reduced}
-            lang={lesson.language || "en"}
-            initial={reduced ? false : { opacity: 0, y: 18, scale: 0.98 }}
-            whileInView={hasObserver ? { opacity: 1, y: 0, scale: 1 } : undefined}
-            animate={hasObserver ? undefined : { opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.12 }}
-            transition={
-              reduced
-                ? { duration: 0 }
-                : {
-                    layout: { type: "spring", stiffness: 320, damping: 28 },
-                    duration: 0.34,
-                    delay: Math.min((index % 3) * 0.06, 0.18),
-                    ease: [0.22, 1, 0.36, 1],
-                  }
-            }
-          >
-            <SpotlightCard className="lesson-card">
-              <Link href={buildAddress({ ...address, module: lesson.slug })}>
-                <div className="lesson-top">
-                  <span className="lesson-meta">
-                    {lesson.tradition} · {CATEGORY_LABEL[lesson.category] ?? lesson.category}
-                  </span>
-                  <TraditionGlyph kind={lesson.tradition} />
-                </div>
-                <span className="lesson-title">{lesson.title}</span>
-                <span className="lesson-hook">{lesson.oneLineHook}</span>
-                <span className="lesson-cta" aria-hidden="true">
-                  Enter stage
-                </span>
-              </Link>
-            </SpotlightCard>
-          </motion.li>
-        ))}
-      </ul>
-    </>
+          {traditions.length > 1 ? (
+            <div className="filter-bar" role="tablist" aria-label="Filter by tradition">
+              {traditions.map((item) => {
+                const selected = item === activeTradition;
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    className={selected ? "filter-pill active" : "filter-pill"}
+                    onClick={() => selectTradition(item)}
+                  >
+                    {selected ? (
+                      <motion.span
+                        layoutId="tradition-pill"
+                        className="filter-pill-bg"
+                        transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                      />
+                    ) : null}
+                    <span className="filter-pill-label">{item}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
+
+          <div className="carousel-section">
+            <motion.div
+              className="carousel-stage-shell"
+              style={reduced ? undefined : { y: stageY, opacity: stageOpacity }}
+            >
+          <div className="carousel-stage-art" aria-hidden="true">
+            <svg viewBox="0 0 1400 720" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <radialGradient id="stageDome" cx="0.5" cy="0.34" r="0.62">
+                  <stop offset="0%" stopColor="#f2c26b" stopOpacity="0.24" />
+                  <stop offset="46%" stopColor="#a63a2b" stopOpacity="0.16" />
+                  <stop offset="100%" stopColor="#140b07" stopOpacity="0" />
+                </radialGradient>
+                <radialGradient id="stageFloor" cx="0.5" cy="0.5" r="0.5">
+                  <stop offset="0%" stopColor="#f2c26b" stopOpacity="0.28" />
+                  <stop offset="58%" stopColor="#a63a2b" stopOpacity="0.12" />
+                  <stop offset="100%" stopColor="#140b07" stopOpacity="0" />
+                </radialGradient>
+                <linearGradient id="stageBeam" x1="0.5" y1="0" x2="0.5" y2="1">
+                  <stop offset="0%" stopColor="#f6ebd5" stopOpacity="0.16" />
+                  <stop offset="100%" stopColor="#f2c26b" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+
+              <rect width="1400" height="720" fill="url(#stageDome)" />
+
+              {/* Proscenium theatrical light shafts */}
+              <polygon points="700,-40 310,690 1090,690" fill="url(#stageBeam)" />
+              <polygon points="700,-40 120,690 380,690" fill="#f2c26b" fillOpacity="0.045" />
+              <polygon points="700,-40 1020,690 1280,690" fill="#a63a2b" fillOpacity="0.06" />
+
+              {/* Slow-turning celestial astrolabe ring */}
+              <motion.g
+                style={{ transformOrigin: "700px 305px" }}
+                animate={{ rotate: 360 }}
+                transition={{ duration: 110, repeat: Infinity, ease: "linear" }}
+              >
+                <circle
+                  cx="700"
+                  cy="305"
+                  r="435"
+                  fill="none"
+                  stroke="#f2c26b"
+                  strokeOpacity="0.14"
+                  strokeWidth="1.5"
+                  strokeDasharray="6 14"
+                />
+                <circle
+                  cx="700"
+                  cy="305"
+                  r="330"
+                  fill="none"
+                  stroke="#f6ebd5"
+                  strokeOpacity="0.1"
+                  strokeWidth="1"
+                  strokeDasharray="2 18"
+                />
+                <circle cx="700" cy="-130" r="4" fill="#f2c26b" fillOpacity="0.4" />
+                <circle cx="700" cy="740" r="4" fill="#f2c26b" fillOpacity="0.4" />
+                <circle cx="265" cy="305" r="4" fill="#a63a2b" fillOpacity="0.55" />
+                <circle cx="1135" cy="305" r="4" fill="#a63a2b" fillOpacity="0.55" />
+              </motion.g>
+
+              {/* Left and right architectural proscenium colonnade silhouettes */}
+              <g fill="#120906" fillOpacity="0.72" stroke="#f2c26b" strokeOpacity="0.12" strokeWidth="1">
+                <path d="M0 0 H175 Q115 360 155 720 H0 Z" />
+                <path d="M1400 0 H1225 Q1285 360 1245 720 H1400 Z" />
+                <line x1="72" y1="60" x2="72" y2="660" />
+                <line x1="112" y1="90" x2="112" y2="630" />
+                <line x1="1328" y1="60" x2="1328" y2="660" />
+                <line x1="1288" y1="90" x2="1288" y2="630" />
+              </g>
+
+              {/* Perspective elliptical shadow stage floor */}
+              <ellipse cx="700" cy="545" rx="540" ry="128" fill="url(#stageFloor)" />
+              <ellipse
+                cx="700"
+                cy="538"
+                rx="465"
+                ry="88"
+                fill="none"
+                stroke="#f2c26b"
+                strokeOpacity="0.2"
+                strokeWidth="1.2"
+              />
+              <ellipse
+                cx="700"
+                cy="538"
+                rx="325"
+                ry="56"
+                fill="none"
+                stroke="#a63a2b"
+                strokeOpacity="0.24"
+                strokeWidth="1.2"
+              />
+
+              {/* Atmospheric amber star motes across stage flanks */}
+              <g fill="#f6ebd5" fillOpacity="0.35">
+                <circle cx="235" cy="145" r="2.2" />
+                <circle cx="315" cy="245" r="1.6" />
+                <circle cx="205" cy="420" r="2" />
+                <circle cx="1165" cy="155" r="2.2" />
+                <circle cx="1095" cy="260" r="1.6" />
+                <circle cx="1195" cy="410" r="2" />
+              </g>
+            </svg>
+          </div>
+
+              <CircularCarousel
+                ref={carouselRef}
+                className="philosophy-carousel"
+                items={carouselItems}
+                preset="cylinder"
+                intro="rise"
+                cardWidth={316}
+                aspectRatio={0.82}
+                gap={28}
+                tilt={-4}
+                perspective={2800}
+                autoplay="drift"
+                speed={6.5}
+                pauseOnHover
+                focusOnClick
+                fadeColor="#1a0f0a"
+                depthFade={0.44}
+                innerShade={0.54}
+                cornerRadius={14}
+                captions
+                onChange={setFocusedIndex}
+                onItemClick={handleCardClick}
+              />
+            </motion.div>
+
+            <motion.div
+              className="carousel-dock-flow"
+              style={reduced ? undefined : { y: dockY, scale: dockScale, opacity: dockOpacity }}
+            >
+              {focused ? (
+                <SpotlightCard className="carousel-dock">
+                  <div className="carousel-dock-inner" lang={focused.language || "en"}>
+                    <div className="carousel-nav">
+                      <button
+                        type="button"
+                        className="carousel-step"
+                        aria-label="Previous philosophy"
+                        disabled={visible.length <= 1}
+                        onClick={() => carouselRef.current?.step(-1)}
+                      >
+                        &#8592;
+                      </button>
+                      <button
+                        type="button"
+                        className="carousel-step"
+                        aria-label="Next philosophy"
+                        disabled={visible.length <= 1}
+                        onClick={() => carouselRef.current?.step(1)}
+                      >
+                        &#8594;
+                      </button>
+                    </div>
+
+                    <div className="carousel-dock-copy">
+                      <div className="carousel-dock-meta">
+                        <TraditionGlyph kind={focused.tradition} />
+                        <span>
+                          {focused.tradition} · {CATEGORY_LABEL[focused.category] ?? focused.category}
+                        </span>
+                      </div>
+                      <strong className="carousel-dock-title">{focused.title}</strong>
+                      <p className="carousel-dock-hook">{focused.oneLineHook}</p>
+                    </div>
+
+                    <Link
+                      href={buildAddress({ ...address, module: focused.slug })}
+                      className="carousel-enter"
+                    >
+                      Open stage &#8594;
+                    </Link>
+                  </div>
+                </SpotlightCard>
+              ) : null}
+
+              <ul className="lessons lessons--rail" aria-label="Philosophies index">
+                {visible.map((lesson, index) => (
+                  <li
+                    key={lesson.id}
+                    lang={lesson.language || "en"}
+                    className={index === safeFocused ? "lesson-card is-active" : "lesson-card"}
+                    onMouseEnter={() => carouselRef.current?.focus(index)}
+                    onFocus={() => carouselRef.current?.focus(index)}
+                  >
+                    <Link href={buildAddress({ ...address, module: lesson.slug })}>
+                      <TraditionGlyph kind={lesson.tradition} />
+                      <span className="lesson-title">{lesson.title}</span>
+                      <span className="lesson-hook carousel-sr-hook">{lesson.oneLineHook}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </div>
+        </>
+      )}
+    </div>
   );
 }
