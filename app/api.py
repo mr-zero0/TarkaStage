@@ -35,10 +35,16 @@ async def get_module(
 
 @router.get("/audio")
 async def get_audio(
-    request: Request, slug: str, scene: str, lang: LanguageCode = LanguageCode.ENGLISH
+    request: Request,
+    slug: str,
+    scene: str,
+    lang: LanguageCode = LanguageCode.ENGLISH,
+    mode: Mode | None = None,
 ) -> FileResponse:
+    if mode is Mode.NO_AUDIO:
+        raise HTTPException(status_code=403, detail="audio is disabled in no_audio mode")
     module = request.app.state.modules.get(slug)
     path = module and audio_file(request.app.state.audio_dir, module, scene, lang)
     if not path:
         raise HTTPException(status_code=404, detail="no audio for this scene in this language")
-    return FileResponse(path)
+    return FileResponse(path, headers={"Cache-Control": "public, max-age=86400"})

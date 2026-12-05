@@ -67,12 +67,14 @@ def test_shipped_content_lists_english_and_hindi():
     assert response.json() == ["en", "hi"]
 
     hindi_modules = app_client.get("/api/modules", params={"lang": "hi"}).json()
+    assert len(hindi_modules) == 12
+    assert all(item["language"] == "hi" for item in hindi_modules)
     by_slug = {item["slug"]: item for item in hindi_modules}
-    assert by_slug["ship-of-theseus"]["language"] == "hi"
     assert by_slug["ship-of-theseus"]["title"] == "थीसियस का जहाज़"
-    assert by_slug["stoic-control"]["language"] == "hi"
-    assert by_slug["karma-and-duty"]["language"] == "hi"
-    assert by_slug["platos-cave"]["language"] == "en"
+    assert by_slug["platos-cave"]["title"] == "प्लेटो की गुफा"
+
+    tamil_modules = app_client.get("/api/modules", params={"lang": "ta"}).json()
+    assert all(item["language"] == "en" for item in tamil_modules)
 
     lesson = app_client.get(
         "/api/module", params={"slug": "ship-of-theseus", "mode": "no_audio", "lang": "hi"}
@@ -171,6 +173,23 @@ def test_audio_request_for_an_unknown_language_is_refused(client):
     )
 
     assert response.status_code == 422
+
+
+def test_audio_endpoint_refuses_no_audio_mode_and_sets_cache_headers(client):
+    refused = client.get(
+        "/api/audio",
+        params={"slug": "the-ship", "scene": "old-ship", "lang": "en", "mode": "no_audio"},
+    )
+    assert refused.status_code == 403
+
+    allowed = client.get(
+        "/api/audio",
+        params={"slug": "the-ship", "scene": "old-ship", "lang": "en", "mode": "interactive"},
+    )
+    assert allowed.status_code == 200
+    assert allowed.headers.get("cache-control") == "public, max-age=86400"
+    assert allowed.headers.get("x-content-type-options") == "nosniff"
+    assert allowed.headers.get("referrer-policy") == "strict-origin-when-cross-origin"
 
 
 @pytest.mark.parametrize(

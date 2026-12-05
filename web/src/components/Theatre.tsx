@@ -3,6 +3,7 @@ import { type PointerEvent, useCallback, useEffect, useId, useLayoutEffect, useM
 
 import { type Address, buildAddress } from "../address";
 import type { Lesson, Scene } from "../api/modules";
+import { LessonBackdrop } from "../reactbits/LessonBackdrop";
 import { Stage } from "../stage/Stage";
 import type { StageFrame } from "../stage/motion";
 import type { AnyScene } from "../stage/scenes";
@@ -194,6 +195,12 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
 
   return (
     <main className="theatre" ref={page} tabIndex={-1} aria-label={lesson.title}>
+      <LessonBackdrop
+        slug={lesson.slug}
+        className="theatre-backdrop"
+        energy={slider !== null || picked !== null ? 0.85 : 0.45}
+        opacity={0.78}
+      />
       <div
         className="cloth"
         onPointerDown={onClothPointerDown}
@@ -214,14 +221,17 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
             All lessons
           </Link>
           {canSound ? (
-            <button
+            <motion.button
               type="button"
               className={soundOn ? "pill sound-pill on" : "pill sound-pill"}
               aria-pressed={soundOn}
+              whileHover={reduced ? undefined : { y: -1, scale: 1.02 }}
+              whileTap={reduced ? undefined : { scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 380, damping: 24 }}
               onClick={() => setSoundOn((was) => !was)}
             >
               {soundOn ? "Sound on" : "Sound off"}
-            </button>
+            </motion.button>
           ) : null}
         </div>
         {activeSound ? <audio ref={voiceAudio} preload="none" /> : null}
@@ -250,9 +260,9 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
             <motion.p
               key={asking ? `?${picked ?? ""}` : scene?.id}
               className="card-text"
-              initial={reduced ? false : { opacity: 0, filter: "blur(8px)", y: 12 }}
-              animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-              transition={reduced ? { duration: 0 } : { duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              initial={reduced ? false : { opacity: 0, y: 10, scale: 0.992 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={reduced ? { duration: 0 } : { duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
             >
               {words}
             </motion.p>
@@ -332,14 +342,25 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
           </div>
           <div className="moves">
             {step >= 0 ? (
-              <button type="button" className="quiet-button" onClick={() => go(step - 1)}>
+              <motion.button
+                type="button"
+                className="quiet-button"
+                whileHover={reduced ? undefined : { y: -1 }}
+                whileTap={reduced ? undefined : { scale: 0.97 }}
+                onClick={() => go(step - 1)}
+              >
                 Back
-              </button>
+              </motion.button>
             ) : null}
             {step < lastStep ? (
-              <button type="button" onClick={() => go(step + 1)}>
+              <motion.button
+                type="button"
+                whileHover={reduced ? undefined : { y: -1, scale: 1.02 }}
+                whileTap={reduced ? undefined : { scale: 0.97 }}
+                onClick={() => go(step + 1)}
+              >
                 <span key={step < 0 ? "begin" : "next"}>{step < 0 ? "Begin" : "Next"}</span>
-              </button>
+              </motion.button>
             ) : null}
           </div>
         </div>

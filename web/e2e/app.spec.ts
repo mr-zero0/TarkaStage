@@ -131,8 +131,9 @@ test("Google Translate pill persists selected language across route transitions"
   await expect(page.getByRole("combobox", { name: "Translate Powered by Google" })).toHaveValue("hi");
 });
 
-test("native Language pill serves starter Hindi lessons and localized Hindi fallback notices", async ({
+test("native Language pill serves all 12 Hindi lessons, Hindi audio, and strict /api/audio no_audio guard", async ({
   page,
+  request,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
@@ -141,24 +142,51 @@ test("native Language pill serves starter Hindi lessons and localized Hindi fall
   await expect(langSelect).toBeVisible();
   await langSelect.selectOption("hi");
 
-  await expect(page.getByRole("note")).toHaveAttribute("lang", "hi");
-  await expect(page.getByRole("note")).toContainText("जो पाठ अभी हिन्दी में उपलब्ध नहीं हैं");
-
-  await page.goto("/?module=ship-of-theseus&mode=no_audio&lang=hi");
-  await expect(page.getByRole("heading", { level: 1, name: "थीसियस का जहाज़" })).toBeVisible();
   await expect(page.getByRole("note")).toHaveCount(0);
-
-  await page.goto("/?module=ship-of-theseus&mode=audio_only&lang=hi");
-  await expect(page.getByRole("heading", { level: 1, name: "थीसियस का जहाज़" })).toBeVisible();
-  await expect(page.locator("audio")).toHaveAttribute(
-    "src",
-    "/api/audio?slug=ship-of-theseus&scene=old-ship&lang=hi",
-  );
+  await expect(page.locator("ul[aria-label='Philosophies index']")).toContainText("प्लेटो की गुफा");
 
   await page.goto("/?module=platos-cave&mode=no_audio&lang=hi");
+  await expect(page.getByRole("heading", { level: 1, name: "प्लेटो की गुफा" })).toBeVisible();
+  await expect(page.getByRole("note")).toHaveCount(0);
+
+  await page.goto("/?module=platos-cave&mode=audio_only&lang=hi");
+  await expect(page.getByRole("heading", { level: 1, name: "प्लेटो की गुफा" })).toBeVisible();
+  await expect(page.locator("audio")).toHaveAttribute(
+    "src",
+    "/api/audio?slug=platos-cave&scene=the-wall&lang=hi",
+  );
+
+  const allowedAudio = await request.get("/api/audio?slug=platos-cave&scene=the-wall&lang=hi&mode=interactive");
+  expect(allowedAudio.status()).toBe(200);
+  const refusedAudio = await request.get("/api/audio?slug=platos-cave&scene=the-wall&lang=hi&mode=no_audio");
+  expect(refusedAudio.status()).toBe(403);
+
+  await page.goto("/?module=platos-cave&mode=no_audio&lang=ta");
   await expect(page.getByRole("heading", { level: 1, name: "Plato's Cave" })).toBeVisible();
-  await expect(page.getByRole("note")).toHaveAttribute("lang", "hi");
-  await expect(page.getByRole("note")).toContainText("यह पाठ अभी हिन्दी में उपलब्ध नहीं है");
+  await expect(page.getByRole("note")).toContainText("This lesson is not in Tamil yet");
+});
+
+test("carousel spotlight navigation and prefers-reduced-motion work cleanly without errors", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+
+  await page.locator(".carousel-dock").scrollIntoViewIfNeeded();
+  const firstTitle = await page.locator(".carousel-dock-title").textContent();
+  await page.getByRole("button", { name: "Next philosophy" }).click();
+  await expect(page.locator(".carousel-dock-title")).not.toHaveText(firstTitle ?? "");
+
+  await page.getByRole("button", { name: "Previous philosophy" }).click();
+  await expect(page.locator(".carousel-dock-title")).toHaveText(firstTitle ?? "");
+
+  await page.goto("/?module=ship-of-theseus&mode=no_audio");
+  await expect(page.locator("canvas.stage")).toBeVisible();
+  expect(errors).toEqual([]);
 });
 
 const ALL_SLUGS = [
@@ -184,13 +212,18 @@ test("all 12 philosophy stages render cleanly in WebGL2 and recover from context
 
   await page.setViewportSize({ width: 1280, height: 800 });
 
+  const seenBackdrops = new Set<string>();
   for (const slug of ALL_SLUGS) {
     await page.goto(`/?module=${slug}&mode=interactive`);
     await expect(page.locator("canvas.stage")).toBeVisible();
+    const backdropId = await page.locator(".lesson-backdrop").getAttribute("data-backdrop");
+    expect(backdropId).toBeTruthy();
+    if (backdropId) seenBackdrops.add(backdropId);
     await page.getByRole("button", { name: "Begin" }).click();
     await page.keyboard.press("ArrowRight");
     await expect(page.getByRole("button", { name: "Back" })).toBeVisible();
   }
+  expect(seenBackdrops.size).toBe(12);
 
   // Simulate GPU WebGL context loss and restoration on the final stage.
   const result = await page.evaluate(() => {

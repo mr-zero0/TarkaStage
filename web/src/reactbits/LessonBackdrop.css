@@ -1,0 +1,95 @@
+.lesson-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 18%, var(--backdrop-glow, rgb(242 194 107 / 0.14)), transparent 70%),
+    radial-gradient(ellipse 90% 80% at 80% 88%, var(--backdrop-b, rgb(166 58 43 / 0.16)), transparent 72%),
+    linear-gradient(180deg, var(--backdrop-a, #1c110c) 0%, #150c08 100%);
+}
+
+.lesson-backdrop canvas,
+.lesson-backdrop__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: var(--backdrop-opacity, 0.85);
+  transition: opacity 320ms ease-out;
+}
+
+.lesson-backdrop--listening {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+.listening-aura {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.listening-aura--primary {
+  width: min(72vw, 44rem);
+  height: min(72vw, 44rem);
+  top: -12%;
+  left: 50%;
+  margin-left: calc(min(72vw, 44rem) / -2);
+  background: radial-gradient(circle, var(--backdrop-glow, rgb(242 194 107 / 0.22)) 0%, transparent 68%);
+  animation: aura-breathe 7.5s ease-in-out infinite;
+}
+
+.listening-aura--secondary {
+  width: min(64vw, 38rem);
+  height: min(64vw, 38rem);
+  bottom: -14%;
+  right: -8%;
+  background: radial-gradient(circle, var(--backdrop-b, rgb(166 58 43 / 0.2)) 0%, transparent 70%);
+  animation: aura-drift 10s ease-in-out infinite;
+}
+
+.lesson-backdrop--listening.is-playing .listening-aura--primary {
+  animation-duration: 4.2s;
+}
+
+.lesson-backdrop--listening.is-playing .listening-aura--secondary {
+  animation-duration: 6.4s;
+}
+
+@keyframes aura-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.78;
+  }
+}
+
+@keyframes aura-drift {
+  0%,
+  100% {
+    transform: translate3d(-10px, 6px, 0);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate3d(16px, -12px, 0);
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-backdrop canvas,
+  .lesson-backdrop__canvas {
+    transition: none;
+  }
+
+  .listening-aura {
+    animation: none !important;
+  }
+}

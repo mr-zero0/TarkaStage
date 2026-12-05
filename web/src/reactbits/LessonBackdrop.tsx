@@ -1,0 +1,571 @@
+/*
+ * LessonBackdrop — Lightweight React Bits-inspired WebGL2 ambient shader backgrounds.
+ * Renders a distinct, low-overhead procedural atmosphere for each of the 12 philosophy lessons.
+ */
+import { type CSSProperties, useEffect, useRef, useState } from "react";
+
+import "./LessonBackdrop.css";
+
+export interface LessonTheme {
+  readonly id: string;
+  readonly mode: number;
+  readonly base: string;
+  readonly primary: [number, number, number];
+  readonly secondary: [number, number, number];
+  readonly glowCss: string;
+  readonly secondaryCss: string;
+}
+
+const PIXEL_BUDGET = 7.2e5;
+
+export const LESSON_THEMES: Readonly<Record<string, LessonTheme>> = {
+  "ship-of-theseus": {
+    id: "aegean-currents",
+    mode: 0,
+    base: "#131720",
+    primary: [0.949, 0.761, 0.42],
+    secondary: [0.29, 0.54, 0.72],
+    glowCss: "rgb(242 194 107 / 0.16)",
+    secondaryCss: "rgb(74 138 184 / 0.18)",
+  },
+  "stoic-control": {
+    id: "citadel-rings",
+    mode: 1,
+    base: "#1c120d",
+    primary: [0.949, 0.761, 0.42],
+    secondary: [0.651, 0.227, 0.169],
+    glowCss: "rgb(242 194 107 / 0.16)",
+    secondaryCss: "rgb(166 58 43 / 0.2)",
+  },
+  "karma-and-duty": {
+    id: "monsoon-threads",
+    mode: 2,
+    base: "#141811",
+    primary: [0.91, 0.74, 0.36],
+    secondary: [0.35, 0.56, 0.35],
+    glowCss: "rgb(232 189 92 / 0.15)",
+    secondaryCss: "rgb(89 143 89 / 0.18)",
+  },
+  "platos-cave": {
+    id: "cavern-beams",
+    mode: 3,
+    base: "#190f0a",
+    primary: [0.96, 0.68, 0.28],
+    secondary: [0.58, 0.2, 0.13],
+    glowCss: "rgb(245 173 71 / 0.18)",
+    secondaryCss: "rgb(148 51 33 / 0.2)",
+  },
+  "golden-mean": {
+    id: "harmonic-balance",
+    mode: 4,
+    base: "#1d130e",
+    primary: [0.949, 0.761, 0.42],
+    secondary: [0.74, 0.31, 0.21],
+    glowCss: "rgb(242 194 107 / 0.16)",
+    secondaryCss: "rgb(189 79 54 / 0.18)",
+  },
+  "middle-way": {
+    id: "resonant-strings",
+    mode: 5,
+    base: "#1b130c",
+    primary: [0.965, 0.79, 0.43],
+    secondary: [0.78, 0.41, 0.19],
+    glowCss: "rgb(246 201 110 / 0.17)",
+    secondaryCss: "rgb(199 105 48 / 0.18)",
+  },
+  "rope-and-snake": {
+    id: "twilight-lantern",
+    mode: 6,
+    base: "#12131f",
+    primary: [0.97, 0.81, 0.47],
+    secondary: [0.34, 0.4, 0.65],
+    glowCss: "rgb(247 207 120 / 0.18)",
+    secondaryCss: "rgb(87 102 166 / 0.18)",
+  },
+  "wu-wei": {
+    id: "river-silk",
+    mode: 7,
+    base: "#0f1816",
+    primary: [0.85, 0.75, 0.45],
+    secondary: [0.24, 0.51, 0.44],
+    glowCss: "rgb(217 191 115 / 0.15)",
+    secondaryCss: "rgb(61 130 112 / 0.2)",
+  },
+  "ubuntu-bond": {
+    id: "shared-hearth",
+    mode: 8,
+    base: "#1e110d",
+    primary: [0.96, 0.72, 0.35],
+    secondary: [0.8, 0.3, 0.2],
+    glowCss: "rgb(245 184 89 / 0.18)",
+    secondaryCss: "rgb(204 77 51 / 0.2)",
+  },
+  "universal-rule": {
+    id: "prismatic-lattice",
+    mode: 9,
+    base: "#141620",
+    primary: [0.949, 0.761, 0.42],
+    secondary: [0.49, 0.58, 0.74],
+    glowCss: "rgb(242 194 107 / 0.16)",
+    secondaryCss: "rgb(125 148 189 / 0.18)",
+  },
+  "greatest-good": {
+    id: "kinetic-streams",
+    mode: 10,
+    base: "#1a1110",
+    primary: [0.955, 0.75, 0.39],
+    secondary: [0.78, 0.29, 0.2],
+    glowCss: "rgb(244 191 99 / 0.17)",
+    secondaryCss: "rgb(199 74 51 / 0.19)",
+  },
+  "existential-choice": {
+    id: "alpine-dawn",
+    mode: 11,
+    base: "#10121c",
+    primary: [0.957, 0.765, 0.416],
+    secondary: [0.57, 0.27, 0.25],
+    glowCss: "rgb(244 195 106 / 0.17)",
+    secondaryCss: "rgb(145 69 64 / 0.2)",
+  },
+};
+
+const FALLBACK_THEMES = Object.values(LESSON_THEMES);
+
+export function themeForLesson(slug: string): LessonTheme {
+  if (Object.hasOwn(LESSON_THEMES, slug)) {
+    return LESSON_THEMES[slug];
+  }
+  let hash = 0;
+  for (let i = 0; i < slug.length; i += 1) {
+    hash = (hash * 31 + slug.charCodeAt(i)) >>> 0;
+  }
+  return FALLBACK_THEMES[hash % FALLBACK_THEMES.length];
+}
+
+const VERTEX = `#version 300 es
+in vec2 aPos;
+out vec2 vUv;
+void main() {
+  vUv = aPos * 0.5 + 0.5;
+  gl_Position = vec4(aPos, 0.0, 1.0);
+}`;
+
+const FRAGMENT = `#version 300 es
+precision mediump float;
+
+uniform vec2 uRes;
+uniform float uTime;
+uniform float uMode;
+uniform float uEnergy;
+uniform vec3 uPrimary;
+uniform vec3 uSecondary;
+
+in vec2 vUv;
+out vec4 fragColor;
+
+float hash(vec2 p) {
+  p = fract(p * vec2(127.1, 311.7));
+  p += dot(p, p + 34.5);
+  return fract(p.x * p.y);
+}
+
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+    u.y
+  );
+}
+
+void main() {
+  float aspect = uRes.x / max(uRes.y, 1.0);
+  vec2 p = (vUv - 0.5) * vec2(aspect, 1.0);
+  float t = uTime * (0.65 + 0.35 * uEnergy);
+  vec3 col = vec3(0.0);
+  float alpha = 0.0;
+
+  if (uMode < 0.5) {
+    // 0: Aegean Drift Ribbons (ship-of-theseus)
+    for (int i = 0; i < 3; i++) {
+      float fi = float(i);
+      float wave = sin(p.x * (2.6 + fi * 0.7) + t * (0.45 + fi * 0.14) + fi * 1.4) * 0.11;
+      float band = exp(-abs(p.y + (fi - 1.0) * 0.18 - wave) * 12.0);
+      col += mix(uSecondary, uPrimary, fi * 0.45) * band * 0.36;
+      alpha += band * 0.32;
+    }
+  } else if (uMode < 1.5) {
+    // 1: Citadel Concentric Rings (stoic-control)
+    float r = length(p);
+    float ring = sin(r * 22.0 - t * 1.2) * 0.5 + 0.5;
+    float inner = exp(-r * r * 4.5);
+    float outer = smoothstep(0.25, 0.9, r) * pow(ring, 3.0) * 0.28;
+    col = uPrimary * inner * 0.32 + uSecondary * outer;
+    alpha = clamp(inner * 0.36 + outer, 0.0, 0.72);
+  } else if (uMode < 2.5) {
+    // 2: Monsoon Silk Threads (karma-and-duty)
+    float diag = p.x * 0.8 + p.y * 0.6;
+    float threads = pow(0.5 + 0.5 * sin(diag * 26.0 - t * 1.4 + noise(p * 3.0 + t * 0.2) * 2.2), 4.0);
+    float seed = exp(-dot(p - vec2(0.0, -0.15), p - vec2(0.0, -0.15)) * 5.0);
+    col = uSecondary * threads * 0.25 + uPrimary * seed * 0.34;
+    alpha = clamp(threads * 0.28 + seed * 0.35, 0.0, 0.7);
+  } else if (uMode < 3.5) {
+    // 3: Volumetric Cavern Hearth Beams (platos-cave)
+    vec2 src = vec2(-0.48 * aspect, -0.35);
+    vec2 dir = p - src;
+    float ang = atan(dir.y, dir.x);
+    float rays = pow(0.5 + 0.5 * sin(ang * 9.0 + t * 0.35 + sin(ang * 3.0 - t * 0.2)), 3.0);
+    float falloff = exp(-length(dir) * 1.5);
+    col = mix(uSecondary, uPrimary, rays) * rays * falloff * 0.55;
+    alpha = clamp(rays * falloff * 0.55, 0.0, 0.75);
+  } else if (uMode < 4.5) {
+    // 4: Harmonic Dual-Wave Balance (golden-mean)
+    float w1 = exp(-abs(p.y - 0.14 * sin(p.x * 3.4 + t * 0.8)) * 14.0);
+    float w2 = exp(-abs(p.y + 0.14 * sin(p.x * 3.4 - t * 0.8)) * 14.0);
+    float center = exp(-abs(p.y) * 18.0) * 0.5;
+    col = uPrimary * (w1 + center) * 0.32 + uSecondary * w2 * 0.32;
+    alpha = clamp((w1 + w2 + center) * 0.34, 0.0, 0.72);
+  } else if (uMode < 5.5) {
+    // 5: Resonant Sitar Strings (middle-way)
+    for (int i = 0; i < 4; i++) {
+      float fi = float(i);
+      float y0 = (fi - 1.5) * 0.15;
+      float amp = 0.025 * sin(p.x * (4.0 + fi) + t * (1.2 + fi * 0.25)) * exp(-abs(p.x) * 0.6);
+      float str = exp(-abs(p.y - y0 - amp) * 28.0);
+      col += mix(uPrimary, uSecondary, fi / 3.0) * str * 0.32;
+      alpha += str * 0.25;
+    }
+  } else if (uMode < 6.5) {
+    // 6: Dusk Mist to Lantern Halo (rope-and-snake)
+    float n = noise(p * 2.6 + vec2(t * 0.15, -t * 0.1));
+    float r = length(p);
+    float halo = exp(-r * r * 4.2) * (0.85 + 0.15 * sin(t * 1.1));
+    float mist = smoothstep(0.18, 0.85, r) * n * 0.38;
+    col = uPrimary * halo * 0.42 + uSecondary * mist;
+    alpha = clamp(halo * 0.42 + mist, 0.0, 0.72);
+  } else if (uMode < 7.5) {
+    // 7: Liquid Ink-Wash River Silk (wu-wei)
+    vec2 q = vec2(noise(p * 2.0 + t * 0.12), noise(p * 2.0 + vec2(4.2, 1.7) - t * 0.1));
+    float silk = noise(p * 2.4 + q * 2.2 + vec2(t * 0.18, 0.0));
+    float crest = smoothstep(0.42, 0.88, silk);
+    col = mix(uSecondary, uPrimary, crest) * crest * 0.42;
+    alpha = crest * 0.45;
+  } else if (uMode < 8.5) {
+    // 8: Shared Hearth Constellation (ubuntu-bond)
+    for (int i = 0; i < 5; i++) {
+      float fi = float(i);
+      float a = fi * 1.2566 + t * 0.12;
+      vec2 node = vec2(cos(a), sin(a)) * 0.28;
+      float d = length(p - node);
+      float glow = exp(-d * d * 18.0);
+      col += mix(uPrimary, uSecondary, fi * 0.2) * glow * 0.34;
+      alpha += glow * 0.26;
+    }
+  } else if (uMode < 9.5) {
+    // 9: Prismatic Architectural Lattice (universal-rule)
+    vec2 g = abs(fract(p * 3.5 + vec2(t * 0.05, 0.0)) - 0.5);
+    float grid = exp(-min(g.x, g.y) * 24.0);
+    float beam = exp(-abs(p.x * 0.7 - p.y * 0.7 + 0.05 * sin(t * 0.5)) * 8.0);
+    col = uSecondary * grid * 0.22 + uPrimary * beam * 0.28;
+    alpha = clamp(grid * 0.25 + beam * 0.3, 0.0, 0.68);
+  } else if (uMode < 10.5) {
+    // 10: Bifurcating Kinetic Streams (greatest-good)
+    float split = smoothstep(-0.4, 0.5, p.x);
+    float upper = exp(-abs(p.y - split * 0.22 - 0.04 * sin(p.x * 5.0 - t * 1.3)) * 15.0);
+    float lower = exp(-abs(p.y + split * 0.22 - 0.04 * cos(p.x * 4.5 - t * 1.1)) * 15.0);
+    col = uPrimary * upper * 0.38 + uSecondary * lower * 0.38;
+    alpha = clamp((upper + lower) * 0.36, 0.0, 0.72);
+  } else {
+    // 11: Alpine Starfield & Dawn Crest (existential-choice)
+    vec2 grid = p * 9.0 + vec2(0.0, -t * 0.08);
+    vec2 cell = floor(grid);
+    vec2 f = fract(grid) - 0.5;
+    float star = step(0.82, hash(cell)) * exp(-dot(f, f) * 55.0) * (0.6 + 0.4 * sin(t * 1.6 + hash(cell) * 6.28));
+    float dawn = exp(-pow((p.y + 0.32 - 0.06 * cos(p.x * 2.2)) * 4.5, 2.0));
+    col = uPrimary * (star * 0.65 + dawn * 0.35) + uSecondary * dawn * 0.25;
+    alpha = clamp(star * 0.55 + dawn * 0.38, 0.0, 0.75);
+  }
+
+  fragColor = vec4(col, clamp(alpha, 0.0, 0.8));
+}`;
+
+export interface LessonBackdropProps {
+  slug: string;
+  /** Gently lifts shader energy when audio is playing or stage is active. */
+  energy?: number;
+  opacity?: number;
+  className?: string;
+}
+
+export function LessonBackdrop({
+  slug,
+  energy = 0.45,
+  opacity = 0.86,
+  className = "",
+}: LessonBackdropProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [generation, setGeneration] = useState(0);
+  const theme = themeForLesson(slug);
+
+  const energyRef = useRef(energy);
+  energyRef.current = energy;
+  const themeRef = useRef(theme);
+  themeRef.current = theme;
+
+  useEffect(() => {
+    const container = containerRef.current;
+    const canvas = canvasRef.current;
+    if (!container || !canvas) return undefined;
+
+    const gl = canvas.getContext("webgl2", {
+      alpha: true,
+      premultipliedAlpha: false,
+      antialias: false,
+      depth: false,
+      stencil: false,
+      powerPreference: "low-power",
+    });
+    if (!gl) return undefined;
+
+    const compile = (type: number, source: string): WebGLShader | null => {
+      const shader = gl.createShader(type);
+      if (!shader) return null;
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        gl.deleteShader(shader);
+        return null;
+      }
+      return shader;
+    };
+
+    const vs = compile(gl.VERTEX_SHADER, VERTEX);
+    const fs = compile(gl.FRAGMENT_SHADER, FRAGMENT);
+    const program = vs && fs ? gl.createProgram() : null;
+    if (!vs || !fs || !program) {
+      if (vs) gl.deleteShader(vs);
+      if (fs) gl.deleteShader(fs);
+      if (program) gl.deleteProgram(program);
+      return undefined;
+    }
+
+    gl.attachShader(program, vs);
+    gl.attachShader(program, fs);
+    gl.linkProgram(program);
+    gl.deleteShader(vs);
+    gl.deleteShader(fs);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      gl.deleteProgram(program);
+      return undefined;
+    }
+
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+      gl.STATIC_DRAW,
+    );
+    const loc = gl.getAttribLocation(program, "aPos");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    const uRes = gl.getUniformLocation(program, "uRes");
+    const uTime = gl.getUniformLocation(program, "uTime");
+    const uMode = gl.getUniformLocation(program, "uMode");
+    const uEnergy = gl.getUniformLocation(program, "uEnergy");
+    const uPrimary = gl.getUniformLocation(program, "uPrimary");
+    const uSecondary = gl.getUniformLocation(program, "uSecondary");
+
+    const reduced =
+      typeof window !== "undefined" &&
+      (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false);
+
+    let raf = 0;
+    let time = 0;
+    let last = 0;
+    let lost = false;
+    let visible = typeof IntersectionObserver === "undefined";
+    let pageVisible = document.visibilityState !== "hidden";
+
+    const resize = () => {
+      if (lost) return;
+      const rect = container.getBoundingClientRect();
+      const cssW = Math.max(1, rect.width);
+      const cssH = Math.max(1, rect.height);
+      const ratio = Math.min(1, Math.sqrt(PIXEL_BUDGET / (cssW * cssH)));
+      canvas.width = Math.max(1, Math.round(cssW * ratio));
+      canvas.height = Math.max(1, Math.round(cssH * ratio));
+    };
+
+    const draw = (now: number) => {
+      raf = 0;
+      if (lost || (typeof gl.isContextLost === "function" && gl.isContextLost())) return;
+      const dt = last > 0 ? Math.min(0.05, (now - last) / 1000) : 0;
+      last = now;
+      if (!reduced) {
+        time += dt;
+      }
+
+      const activeTheme = themeRef.current;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.useProgram(program);
+      gl.bindVertexArray(vao);
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+      gl.uniform1f(uTime, time);
+      gl.uniform1f(uMode, activeTheme.mode);
+      gl.uniform1f(uEnergy, energyRef.current);
+      gl.uniform3f(
+        uPrimary,
+        activeTheme.primary[0],
+        activeTheme.primary[1],
+        activeTheme.primary[2],
+      );
+      gl.uniform3f(
+        uSecondary,
+        activeTheme.secondary[0],
+        activeTheme.secondary[1],
+        activeTheme.secondary[2],
+      );
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+      if (!reduced && visible && pageVisible) {
+        raf = requestAnimationFrame(draw);
+      }
+    };
+
+    const wake = () => {
+      if (!raf && !lost && visible && pageVisible) {
+        last = performance.now();
+        raf = requestAnimationFrame(draw);
+      }
+    };
+
+    const onVisibility = () => {
+      pageVisible = document.visibilityState !== "hidden";
+      if (!pageVisible) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      } else {
+        wake();
+      }
+    };
+
+    const ro = typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(() => {
+          resize();
+          if (reduced) draw(performance.now());
+        })
+      : null;
+    ro?.observe(container);
+
+    const io = typeof IntersectionObserver !== "undefined"
+      ? new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          if (visible) wake();
+          else {
+            cancelAnimationFrame(raf);
+            raf = 0;
+          }
+        })
+      : null;
+    io?.observe(container);
+
+    const onLost = (event: Event) => {
+      event.preventDefault();
+      lost = true;
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+    const onRestored = () => {
+      lost = false;
+      setGeneration((g) => g + 1);
+    };
+
+    canvas.addEventListener("webglcontextlost", onLost);
+    canvas.addEventListener("webglcontextrestored", onRestored);
+    document.addEventListener("visibilitychange", onVisibility);
+
+    resize();
+    if (reduced) {
+      draw(performance.now());
+    } else {
+      wake();
+    }
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro?.disconnect();
+      io?.disconnect();
+      canvas.removeEventListener("webglcontextlost", onLost);
+      canvas.removeEventListener("webglcontextrestored", onRestored);
+      document.removeEventListener("visibilitychange", onVisibility);
+      if (typeof gl.isContextLost !== "function" || !gl.isContextLost()) {
+        gl.deleteBuffer(buf);
+        gl.deleteVertexArray(vao);
+        gl.deleteProgram(program);
+      }
+    };
+  }, [generation, slug]);
+
+  const style = {
+    "--backdrop-a": theme.base,
+    "--backdrop-glow": theme.glowCss,
+    "--backdrop-b": theme.secondaryCss,
+    "--backdrop-opacity": String(opacity),
+  } as CSSProperties;
+
+  return (
+    <div
+      ref={containerRef}
+      className={`lesson-backdrop ${className}`.trim()}
+      data-backdrop={theme.id}
+      data-backdrop-mode={String(theme.mode)}
+      style={style}
+      aria-hidden="true"
+    >
+      <canvas ref={canvasRef} className="lesson-backdrop__canvas" />
+    </div>
+  );
+}
+
+/**
+ * Pure GPU-composited ambient background for Audio-only listening mode (zero <canvas>,
+ * keeping strict parity with PRD 2.2 "no visual stage" while giving every lesson its own mood).
+ */
+export function ListeningAtmosphere({
+  slug,
+  playing = false,
+}: {
+  slug: string;
+  playing?: boolean;
+}) {
+  const theme = themeForLesson(slug);
+  const style = {
+    "--backdrop-a": theme.base,
+    "--backdrop-glow": theme.glowCss,
+    "--backdrop-b": theme.secondaryCss,
+  } as CSSProperties;
+
+  return (
+    <div
+      className={`lesson-backdrop lesson-backdrop--listening${playing ? " is-playing" : ""}`}
+      data-backdrop={theme.id}
+      data-backdrop-mode={String(theme.mode)}
+      style={style}
+      aria-hidden="true"
+    >
+      <div className="listening-aura listening-aura--primary" />
+      <div className="listening-aura listening-aura--secondary" />
+    </div>
+  );
+}

@@ -28,9 +28,16 @@ body {
 }
 
 .page {
+  position: relative;
   max-width: var(--measure);
   margin: 0 auto;
   padding: max(4.5rem, var(--space-5)) clamp(1rem, 3vw, 1.5rem) max(var(--space-6), env(safe-area-inset-bottom));
+}
+
+.lesson-page-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
 }
 
 .app-name {
@@ -345,8 +352,9 @@ button {
   margin-top: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius);
-  background: rgb(26 16 11 / 0.72);
-  border: 1px solid var(--theatre-raised);
+  background: rgb(26 16 11 / 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgb(242 194 107 / 0.16);
   color: var(--cloth-muted);
   font-size: 0.9375rem;
   line-height: 1.5;

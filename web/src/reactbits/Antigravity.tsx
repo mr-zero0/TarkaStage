@@ -6,7 +6,7 @@ import { type CSSProperties, useEffect, useRef, useState } from "react";
 
 import "./Antigravity.css";
 
-const PIXEL_BUDGET = 2.4e6;
+const PIXEL_BUDGET = 1.4e6;
 const WORLD_HEIGHT = 31.5;
 const PALETTE_SIZE = 256;
 const DEFAULT_COLORS = ["#f2c26b", "#d97a38", "#a63a2b", "#f6ebd5"];
@@ -160,6 +160,13 @@ void main() {
 
 const clamp = (value: number, min: number, max: number): number =>
   Math.min(max, Math.max(min, value));
+
+const effectiveCount = (requested: number, cssWidth: number): number => {
+  const cores = typeof navigator !== "undefined" ? navigator.hardwareConcurrency || 8 : 8;
+  const mobileCap = cssWidth < 640 ? 640 : cssWidth < 960 ? 1050 : requested;
+  const cpuCap = cores <= 4 ? Math.min(mobileCap, 900) : mobileCap;
+  return clamp(Math.min(requested, cpuCap), 1, 20000);
+};
 
 const parseColor = (value: string): RgbColor | null => {
   const text = String(value || "").trim();
@@ -615,7 +622,7 @@ export default function Antigravity({
       const cssHeight = Math.max(1, rect.height);
       const ratio = Math.min(
         window.devicePixelRatio || 1,
-        s.maxRatio,
+        cssWidth < 640 ? Math.min(s.maxRatio, 1.5) : s.maxRatio,
         Math.sqrt(PIXEL_BUDGET / (cssWidth * cssHeight)),
       );
       const width = Math.max(1, Math.round(cssWidth * ratio));
@@ -634,11 +641,11 @@ export default function Antigravity({
       }
       if (
         !field ||
-        field.total !== s.count ||
+        field.total !== effectiveCount(s.count, cssWidth) ||
         Math.abs(field.width - cssWidth) > 0.5 ||
         Math.abs(field.height - cssHeight) > 0.5
       ) {
-        field = buildField(s.count, cssWidth, cssHeight, field);
+        field = buildField(effectiveCount(s.count, cssWidth), cssWidth, cssHeight, field);
       }
     };
 

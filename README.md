@@ -16,10 +16,10 @@ Interactive plain-language philosophy web application explaining philosophers, t
 - **Interactive Shadow-Theatre & Motion UI:** Custom 60 FPS WebGL2 shadow-theatre puppet stages with interactive variable sliders, moral dilemma challenges, a WebGL2 `<Antigravity />` particle hero, and a full-bleed 3D `<CircularCarousel />`.
 - **Three Strict Sensory Modes:**
   - `interactive` — full animated WebGL2 stages, plain-language cards, sliders, decision challenges, collapsible `"Go Deeper"` citations/timelines (`FR-3.3`), and opt-in `"Sound on"` voiceover + Web Audio cues
-  - `audio_only` — distraction-free listening room playing **60 mastered `.ogg` narration tracks** (all 48 English scenes + 12 starter Hindi scenes) with harmonic waveform visuals, `-10s` / `+10s` jumps, and `0.85×` / `1×` / `1.25×` playback speed
+  - `audio_only` — distraction-free listening room playing **96 mastered `.ogg` narration tracks** (`48` English + `48` Hindi across all 12 lessons) with harmonic waveform visuals, `-10s` / `+10s` jumps, and `0.85×` / `1×` / `1.25×` playback speed
   - `no_audio` — strict silent visual reading with zero audio elements, triggers, captions, subtitles, or transcripts in the DOM
 - **SEO & Crawlability:** Clean `/lessons/<slug>` SSR-enriched routes with per-lesson Open Graph / Twitter cards, `LearningResource` JSON-LD structured data, dynamic `/sitemap.xml`, `/robots.txt`, and fallback `<noscript>` content.
-- **Multilingual Support:** Ships curated offline Hindi (`hi`) translations, localized Hindi fallback notices/`Go Deeper` headings, and `static/audio/hi/` narration across 3 starter lessons (*The Ship of Theseus*, *Stoic Control*, *Karma and Duty*), alongside live page translation across all 22 Scheduled Languages of India and global languages via **Translate · Powered by Google**.
+- **Multilingual Support:** Ships complete offline Hindi (`hi`) translations, localized Hindi notices/`Go Deeper` headings, and `static/audio/hi/` narration across all 12 lessons, alongside live page translation across all 22 Scheduled Languages of India and global languages via **Translate · Powered by Google**.
 
 ## Prerequisites
 
@@ -31,7 +31,7 @@ Interactive plain-language philosophy web application explaining philosophers, t
 From the project root:
 
 ```powershell
-# 1. Create and populate Python virtual environment
+# 1. Create and populate Python virtual environment (or use requirements.lock for exact pins)
 py -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 
@@ -78,13 +78,14 @@ npm run test:e2e --prefix web
 
 ```text
 app/                FastAPI backend, Pydantic v2 models, mode rules, audio & SEO routes
-content/modules/    Hand-authored JSON lessons across 12 traditions & schools (plus starter Hindi pack)
+content/modules/    Hand-authored JSON lessons across 12 traditions & schools (complete English + Hindi)
 docs/               Master specification (SPEC.md) and brand guide (BRAND.md)
 scripts/            Offline Apache-2.0 narration generator (--lang en|hi|all, sherpa-onnx + FFmpeg)
 static/audio/       Mastered .ogg narration packs per language (en/, hi/) and module
 tests/              Pytest suites for content, models, API, audio, SEO, and mode isolation
 web/src/            React + TypeScript SPA, WebGL2 stages, Motion.dev transitions, tests
 web/e2e/            Playwright real-browser cross-mode, stage, FPS telemetry, SEO, and a11y specs
+requirements.lock   Pinned transitive Python dependencies verified MIT / Apache-2.0 / BSD
 ```
 
 ## API & SEO Endpoints

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 
 import { type Address, buildAddress } from "../address";
 import type { Lesson, Scene } from "../api/modules";
+import { ListeningAtmosphere } from "../reactbits/LessonBackdrop";
 import { resyncGoogleTranslate } from "../translate";
 import { useArrivalFocus, useKeepFocus } from "../useKeepFocus";
 import { GoDeeper } from "./GoDeeper";
@@ -135,6 +136,7 @@ export function Listening({ lesson, scenes, address, listAddress }: ListeningPro
 
   return (
     <main className="page lesson listening" ref={page} tabIndex={-1} aria-label={lesson.title}>
+      <ListeningAtmosphere slug={lesson.slug || address.module} playing={playing} />
       <Link className="back" href={listAddress}>
         All lessons
       </Link>
@@ -325,19 +327,27 @@ export function Listening({ lesson, scenes, address, listAddress }: ListeningPro
 
           <div className="moves">
             {part > 0 ? (
-              <button type="button" className="quiet-button" onClick={() => go(part - 1)}>
+              <motion.button
+                type="button"
+                className="quiet-button"
+                whileHover={reduced ? undefined : { y: -1 }}
+                whileTap={reduced ? undefined : { scale: 0.97 }}
+                onClick={() => go(part - 1)}
+              >
                 Previous part
-              </button>
+              </motion.button>
             ) : null}
             {part < last ? (
               // One lit button at a time: Play when there is sound, Next part when there is none.
-              <button
+              <motion.button
                 type="button"
                 className={sound ? "quiet-button" : undefined}
+                whileHover={reduced ? undefined : { y: -1, scale: 1.02 }}
+                whileTap={reduced ? undefined : { scale: 0.97 }}
                 onClick={() => go(part + 1)}
               >
                 Next part
-              </button>
+              </motion.button>
             ) : null}
           </div>
 
@@ -353,9 +363,16 @@ export function Listening({ lesson, scenes, address, listAddress }: ListeningPro
               </label>
               {wordsOn ? (
                 // Named a caption on purpose: the no-audio guard looks for that name.
-                <p className="card-text caption" lang={language}>
+                <motion.p
+                  key={`cap-${scene.id}`}
+                  className="card-text caption"
+                  lang={language}
+                  initial={reduced ? false : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={reduced ? { duration: 0 } : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                >
                   {scene.text}
-                </p>
+                </motion.p>
               ) : null}
             </>
           ) : null}

@@ -24,6 +24,7 @@ export function startEngine(
   const started = performance.now();
   let request = 0;
   let stale = true;
+  let wasMoving = false;
   let lost = false;
 
   const schedule = (): void => {
@@ -39,7 +40,8 @@ export function startEngine(
     }
     const frame = motion.at(now);
     const moving = !motion.settled(now);
-    const redraw = stale || moving;
+    const redraw = stale || moving || wasMoving;
+    wasMoving = moving;
     renderer.draw(
       redraw ? kind.puppets(frame) : null,
       frame,
@@ -62,7 +64,9 @@ export function startEngine(
       return;
     }
     const box = canvas.getBoundingClientRect();
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const cssArea = Math.max(1, box.width * box.height);
+    const budgetRatio = Math.sqrt(1.6e6 / cssArea);
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.5, budgetRatio);
     renderer.resize(
       Math.max(1, Math.round(box.width * ratio)),
       Math.max(1, Math.round(box.height * ratio)),

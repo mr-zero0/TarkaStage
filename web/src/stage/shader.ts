@@ -46,7 +46,7 @@ float noise(vec2 p) {
 
 // Blurred read of the puppet mask around a world point. The radius is in screen pixels.
 vec3 puppets(vec2 world, mat2 turn, float radius, float seed) {
-  const int TAPS = 14;
+  const int TAPS = 8;
   vec3 sum = vec3(0.0);
   float spin = hash(gl_FragCoord.xy + seed) * 6.2831853;
   float toWorld = 1.0 / (uScale * uCamera.z);
@@ -108,7 +108,9 @@ void main() {
 
   // The puppets are held by hand: they sway a little and bob.
   float sway = 0.011 * sin(t * 0.9) * live * uSway;
-  mat2 turn = mat2(cos(sway), sin(sway), -sin(sway), cos(sway));
+  float cSway = cos(sway);
+  float sSway = sin(sway);
+  mat2 turn = mat2(cSway, sSway, -sSway, cSway);
   vec2 level = (px - 0.5 * uResolution) / (uScale * uCamera.z) + uCamera.xy;
   vec2 world = uPivot + turn * (level - uPivot);
   world.y -= 3.0 * sin(t * 1.3) * live * uSway;

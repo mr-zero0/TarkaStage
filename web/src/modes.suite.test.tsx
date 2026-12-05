@@ -248,7 +248,7 @@ function open(address: string) {
 }
 
 const forbidden = () => document.querySelector(FORBIDDEN_IN_NO_AUDIO);
-const stages = () => document.querySelectorAll("canvas").length;
+const stages = () => document.querySelectorAll("canvas.stage").length;
 const player = () => screen.queryByRole("button", { name: /^(Play|Pause)$/ }) !== null;
 const press = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
 
@@ -493,22 +493,28 @@ test.each(MODULES.map((mod) => [mod.slug, mod] as const))(
   },
 );
 
-test("starter Hindi modules render real translations and untranslated modules show localized Hindi notice", async () => {
+test("all 12 modules ship Hindi translations and untranslated language requests show fallback notice", async () => {
+  for (const mod of MODULES) {
+    const hi = mod.translations?.hi;
+    expect(hi, `${mod.id} missing Hindi translation`).toBeDefined();
+    expect(Object.keys(hi?.core_steps ?? {}).sort()).toEqual(
+      mod.core_steps.map((s) => s.id).sort(),
+    );
+  }
+
   serve();
-  window.history.replaceState(null, "", "/?module=ship-of-theseus&mode=no_audio&lang=hi");
+  window.history.replaceState(null, "", "/?module=platos-cave&mode=no_audio&lang=hi");
   const hindiView = render(<App />);
 
-  await screen.findByRole("heading", { level: 1, name: "थीसियस का जहाज़" });
+  await screen.findByRole("heading", { level: 1, name: "प्लेटो की गुफा" });
   expect(screen.queryByRole("note")).toBeNull();
   hindiView.unmount();
 
-  window.history.replaceState(null, "", "/?module=platos-cave&mode=no_audio&lang=hi");
+  window.history.replaceState(null, "", "/?module=platos-cave&mode=no_audio&lang=ta");
   const fallbackView = render(<App />);
   await screen.findByRole("heading", { level: 1, name: "Plato's Cave" });
   const note = screen.getByRole("note");
-  expect(note.getAttribute("lang")).toBe("hi");
-  expect(note.textContent).toBe(
-    "यह पाठ अभी हिन्दी में उपलब्ध नहीं है। इसे अंग्रेज़ी में दिखाया जा रहा है।",
-  );
+  expect(note.getAttribute("lang")).toBe("en");
+  expect(note.textContent).toBe("This lesson is not in Tamil yet. It is shown in English.");
   fallbackView.unmount();
 });

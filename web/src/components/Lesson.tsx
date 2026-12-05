@@ -2,6 +2,7 @@ import { type ReactNode, useCallback, useEffect, useRef } from "react";
 
 import { type Address, buildAddress } from "../address";
 import { ApiError, getModule } from "../api/modules";
+import { LessonBackdrop } from "../reactbits/LessonBackdrop";
 import { syncLessonSeo } from "../seo";
 import { sceneFor } from "../stage/scenes";
 import { useArrivalFocus } from "../useKeepFocus";
@@ -96,6 +97,7 @@ export function Lesson({ address }: { address: Address & { module: string } }) {
     />
   ) : (
     <Page name={lesson?.title || "Lesson"}>
+      <LessonBackdrop slug={lesson.slug || module} className="lesson-page-backdrop" opacity={0.72} />
       <LessonHeader lesson={lesson} listAddress={listAddress} />
     </Page>
   );

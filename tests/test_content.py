@@ -194,11 +194,8 @@ def test_every_hindi_translated_scene_resolves_hindi_audio_file_on_disk(shipped)
     assert missing == []
 
 
-def test_starter_hindi_translations_follow_sentence_and_deeper_rules(shipped):
-    starters = {"ship-of-theseus", "stoic-control", "karma-and-duty"}
-    assert starters.issubset(
-        {module.id for module in shipped.values() if LanguageCode.HINDI in module.translations}
-    )
+def test_all_shipped_hindi_translations_follow_sentence_and_deeper_rules(shipped):
+    assert all(LanguageCode.HINDI in module.translations for module in shipped.values())
 
     sentence_end = r"""[.!?।]+["')]*(?=\s|$)"""
     too_long = []

@@ -470,7 +470,7 @@ def generate_english(modules: list[tuple[Path, dict]]) -> int:
     return count
 
 
-def generate_hindi(modules: list[tuple[Path, dict]], sid: int = 33) -> int:
+def generate_hindi(modules: list[tuple[Path, dict]], sid: int = 33, skip_existing: bool = False) -> int:
     import sherpa_onnx
 
     hindi_modules = [
@@ -511,6 +511,11 @@ def generate_hindi(modules: list[tuple[Path, dict]], sid: int = 33) -> int:
                 hi_scene = hi_steps[scene_id]
                 filename = f"{scene_id}.ogg"
                 out_ogg = mod_dir / filename
+                if skip_existing and out_ogg.is_file() and out_ogg.stat().st_size >= 10_000:
+                    if hi_scene.get("audio") != filename:
+                        hi_scene["audio"] = filename
+                        changed = True
+                    continue
                 spoken = _clean_hindi_text(hi_scene["text"])
                 audio = tts.generate(spoken, sid=sid, speed=0.94)
                 if not audio.samples:
@@ -535,6 +540,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate mastered narration tracks.")
     parser.add_argument("--lang", choices=["en", "hi", "all"], default="en")
     parser.add_argument("--hi-sid", type=int, default=33, help="Kokoro speaker ID for Hindi (31=hf_alpha, 33=hm_omega)")
+    parser.add_argument("--skip-existing", action="store_true", help="Skip clips that already exist on disk")
     args = parser.parse_args()
 
     module_paths = sorted(CONTENT_DIR.glob("*.json"))
@@ -544,7 +550,7 @@ def main() -> None:
     if args.lang in ("en", "all"):
         total += generate_english(modules)
     if args.lang in ("hi", "all"):
-        total += generate_hindi(modules, sid=args.hi_sid)
+        total += generate_hindi(modules, sid=args.hi_sid, skip_existing=args.skip_existing)
     print(f"Generated {total} mastered OGG narration files cleanly.")
 
 

@@ -5,10 +5,16 @@
   display: grid;
   grid-template-rows: minmax(9.5rem, 1fr) minmax(0, auto);
   background: var(--theatre);
+  isolation: isolate;
+}
+
+.theatre-backdrop {
+  z-index: 0;
 }
 
 .cloth {
   position: relative;
+  z-index: 1;
   min-height: 0;
   touch-action: pan-y;
 }
@@ -58,6 +64,8 @@
 }
 
 .band {
+  position: relative;
+  z-index: 1;
   display: grid;
   align-content: start;
   gap: var(--space-3);
@@ -71,6 +79,9 @@
   margin: 0 auto;
   padding: clamp(0.875rem, 2.5vw, 1.5rem) clamp(1rem, 3vw, 1.5rem)
     max(var(--space-3), env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgb(28 17 12 / 0.62) 0%, rgb(22 13 9 / 0.84) 100%);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgb(242 194 107 / 0.14);
 }
 
 .band-rail {
