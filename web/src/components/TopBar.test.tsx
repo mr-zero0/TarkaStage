@@ -118,3 +118,22 @@ test("a language is named in its own words where the browser knows them, in Engl
   expect(languageLabel("qqq")).toEqual({ name: "qqq", lang: "en" });
   expect(languageLabel("not a code")).toEqual({ name: "not a code", lang: "en" });
 });
+
+test("top-right Google Translate pill stays visible across modes without adding images or icons", async () => {
+  languagesAre(["en"]);
+
+  const { container } = render(<TopBar address={LESSON} />);
+  await settle();
+
+  const translator = pill("Translate Powered by Google");
+  expect(translator.value).toBe("en");
+  expect(container.textContent).toContain("Powered by Google");
+  expect(translator.closest("[translate='no']")).not.toBeNull();
+
+  fireEvent.change(translator, { target: { value: "hi" } });
+  expect(translator.value).toBe("hi");
+  expect(document.cookie).toContain("googtrans=/en/hi");
+  expect(container.querySelector("svg, img, [class*='icon' i], [class*='speaker' i]")).toBeNull();
+
+  fireEvent.change(translator, { target: { value: "en" } });
+});

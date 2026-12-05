@@ -161,3 +161,20 @@ def test_summary_falls_back_to_english_and_says_so():
     summary = module_summary(sample(), LanguageCode.TAMIL)
 
     assert (summary["title"], summary["language"]) == ("The Ship of Theseus", "en")
+
+
+def test_translated_view_swaps_sources_timeline_and_deeper_notes_when_present():
+    data = valid_module()
+    data["sources"] = [{"work": "Life of Theseus", "author": "Plutarch"}]
+    data["timeline"] = [{"period": "c. 100 CE", "event": "Plutarch records the story."}]
+    data["deeper_notes"] = "English deeper note."
+    data["translations"]["hi"]["sources"] = [{"work": "थीसियस का जीवन", "author": "प्लूटार्क"}]
+    data["translations"]["hi"]["timeline"] = [{"period": "लगभग 100 ईस्वी", "event": "प्लूटार्क ने कथा लिखी।"}]
+    data["translations"]["hi"]["deeper_notes"] = "हिन्दी अतिरिक्त टिप्पणी।"
+    module = PhilosophyModule.model_validate(data)
+
+    view = module_view(module, Mode.INTERACTIVE, LanguageCode.HINDI)
+
+    assert view["sources"] == [{"work": "थीसियस का जीवन", "author": "प्लूटार्क"}]
+    assert view["timeline"] == [{"period": "लगभग 100 ईस्वी", "event": "प्लूटार्क ने कथा लिखी।"}]
+    assert view["deeper_notes"] == "हिन्दी अतिरिक्त टिप्पणी।"

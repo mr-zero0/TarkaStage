@@ -4,48 +4,124 @@
   "category": "school",
   "tradition": "Indian",
   "title": "The Rope and the Snake",
-  "one_line_hook": "Many fears come from misreading what is right in front of us.",
-  "everyday_analogy": "In a dim room, a coat draped over a chair looks like a stranger until you switch on the lamp.",
+  "one_line_hook": "Much of our deepest panic grows not from real threats, but from what dim fear projects onto ordinary reality before we look clearly.",
+  "everyday_analogy": "Walking into a darkened hallway at midnight, a long winter coat hanging silently over a hallway hook can stop your breath like a lurking stranger. In that split second your fear feels totally real, your pulse leaps, and your hands sweat—until one click of the hallway light dissolves the intruder cleanly back into wool and buttons. Indian Vedanta uses the famous rope-and-snake example to explore how clear awareness ends imagined suffering without fighting anything real.",
   "core_steps": [
     {
       "id": "at-dusk",
-      "text": "In Advaita Vedanta, teachers use a simple story about walking home at dusk. In the dim light, you spot a coiled shape on the path and freeze.",
-      "visual": { "kind": "rope-snake", "params": { "clarity": 10, "fear": true } }
+      "text": "Teachers in the non-dual Indian tradition of Advaita Vedanta illustrated illusion with a quiet evening walk at twilight. Coming around a bend under pale fading light, you spot a twisted coil stretched across the path and instantly stop cold.",
+      "visual": {
+        "kind": "rope-snake",
+        "params": {
+          "clarity": 10,
+          "fear": true
+        }
+      }
     },
     {
       "id": "the-fear",
-      "text": "Your heart races because you feel sure it is a venomous snake ready to strike. Every shiver comes from a mistake in the dark, not from a real snake.",
-      "visual": { "kind": "rope-snake", "params": { "clarity": 20, "fear": true } }
+      "text": "Fear jumps before reason can check: your imagination sketches fangs, raised scales, and danger coiled right before your shoes. Yet all that panic springs completely from misreading a harmless shape—nothing venomous was ever hiding there.",
+      "visual": {
+        "kind": "rope-snake",
+        "params": {
+          "clarity": 20,
+          "fear": true
+        }
+      }
     },
     {
       "id": "bring-a-lamp",
-      "text": "Now raise a bright lamp over the path and look closely. The hood vanishes, and only an ordinary piece of coiled rope lies on the ground.",
-      "visual": { "kind": "rope-snake", "params": { "clarity": 70, "fear": false } },
-      "parameter": { "name": "clarity", "min": 0, "max": 100, "step": 10, "default": 70 }
+      "text": "Slide lamp clarity steadily higher to flood the shadowed trail with warm golden light and inspect what actually sits at your feet. Under bright attention, the imaginary hood vanishes instantly into simple braided hemp resting quietly in the dust.",
+      "visual": {
+        "kind": "rope-snake",
+        "params": {
+          "clarity": 70,
+          "fear": false
+        }
+      },
+      "parameter": {
+        "name": "clarity",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "default": 70
+      }
     },
     {
       "id": "seeing-clearly",
-      "text": "Nothing had to be killed or chased away—only clear seeing was missing. When confusion lifts, what remains was calm all along.",
-      "visual": { "kind": "rope-snake", "params": { "clarity": 100, "fear": false } }
+      "text": "Notice the profound secret behind the lesson: nobody had to grab a stick or banish a snake, because confusion disappears the moment clear seeing arrives. When hurried fear softens into steady observation, life reveals far less hostility than anxiety invented.",
+      "visual": {
+        "kind": "rope-snake",
+        "params": {
+          "clarity": 100,
+          "fear": false
+        }
+      }
     }
   ],
   "interactive_challenge": {
     "kind": "decision",
-    "prompt": "A friend sends a short, blunt message and you feel sure they are angry at you. What fits this lesson?",
-    "visual": { "kind": "rope-snake", "params": { "clarity": 45, "fear": true, "stance": "asks" } },
+    "prompt": "A close colleague sends a terse three-word reply in the evening, and an uneasy certainty grows that they secretly resent you. How do you lift the dusk shadow?",
+    "visual": {
+      "kind": "rope-snake",
+      "params": {
+        "clarity": 45,
+        "fear": true,
+        "stance": "asks"
+      }
+    },
     "options": [
       {
         "id": "react-in-dark",
         "label": "Send an angry reply before checking what happened",
-        "feedback": "Reacting in dim guesswork fights the snake your worry invented, not the real moment.",
-        "visual": { "kind": "rope-snake", "params": { "clarity": 10, "fear": true, "stance": "dark" } }
+        "feedback": "Firing off a defensive message attacks the imaginary serpent sketched by late-night worry rather than the real person. Arguing with guesses inside dim confusion frequently creates real friction where only a rushed commute existed.",
+        "visual": {
+          "kind": "rope-snake",
+          "params": {
+            "clarity": 10,
+            "fear": true,
+            "stance": "dark"
+          }
+        }
       },
       {
         "id": "bring-light",
         "label": "Ask calmly tomorrow to see what was really going on",
-        "feedback": "Bringing clear light often turns a scary story back into an ordinary busy evening.",
-        "visual": { "kind": "rope-snake", "params": { "clarity": 95, "fear": false, "stance": "clear" } }
+        "feedback": "Stepping toward morning clarity replaces runaway assumptions with direct human check-in, like bringing a bright lamp onto the path. Often a short message turns out to be an overloaded afternoon rather than any broken bond.",
+        "visual": {
+          "kind": "rope-snake",
+          "params": {
+            "clarity": 95,
+            "fear": false,
+            "stance": "clear"
+          }
+        }
       }
     ]
-  }
+  },
+  "sources": [
+    {
+      "work": "Mandukya Karika (Ch. II-III)",
+      "author": "Gaudapada",
+      "period": "c. 6th c. CE",
+      "note": "Introduces the rope-and-snake analogy (rajju-sarpa nyaya) for mistaking reality."
+    },
+    {
+      "work": "Brahma Sutra Bhashya (Adhyasa Bhashya) & Vivekachudamani",
+      "author": "Adi Shankara",
+      "period": "c. 8th c. CE",
+      "note": "Analyzes superimposition (adhyasa) and how clear seeing dissolves false fear instantly."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "c. 6th c. CE",
+      "event": "Gaudapada shapes systematic non-dual Advaita reasoning with perceptual analogies."
+    },
+    {
+      "period": "c. 8th c. CE",
+      "event": "Adi Shankara popularizes the twilight rope-and-snake inquiry across India."
+    }
+  ],
+  "deeper_notes": "In Advaita Vedanta, the rope never became a snake—fear sprang purely from projection (adhyasa) in dim light. Bringing calm attention clears the illusion without needing to battle an imagined threat."
 }

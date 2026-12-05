@@ -4,48 +4,124 @@
   "category": "school",
   "tradition": "Chinese",
   "title": "Wu Wei: Effortless Flow",
-  "one_line_hook": "Pushing harder can snap what a gentler move handles with ease.",
-  "everyday_analogy": "A swimmer who fights a river current head-on tires out fast. Angling gently with the stream carries you across.",
+  "one_line_hook": "Forceful struggle snaps against changing tides, while attentive flexibility discovers effortless strength right inside the grain of things.",
+  "everyday_analogy": "Think of a swimmer caught in a brisk river current or someone wrenching a stuck wooden drawer: muscling harder head-on drains all your strength and risks cracking the wood clean off. Angling smoothly across the stream—or easing the drawer with one gentle wiggle—moves with the physics already present and arrives with half the fatigue. Classic Daoism calls this skillful grace wu wei: effective, unforced action matched cleanly to the living moment.",
   "core_steps": [
     {
       "id": "fighting-the-wind",
-      "text": "Ancient Chinese Daoist thinkers noticed how rigid things break in a gale. A stiff wooden post resists every gust until strong force splits it in two.",
-      "visual": { "kind": "river-bamboo", "params": { "force": 90, "wind": true } }
+      "text": "Early Chinese Daoist philosophers Laozi and Zhuangzi noticed how rigid structures fare when ferocious autumn storms sweep the hillside. Thick oak posts stand stiff and proud against every gust until mounting pressure fractures them clean across the grain.",
+      "visual": {
+        "kind": "river-bamboo",
+        "params": {
+          "force": 90,
+          "wind": true
+        }
+      }
     },
     {
       "id": "bending-bamboo",
-      "text": "Beside it, hollow bamboo bends smoothly with the wind and springs back whole. Daoists call this alignment wu wei—acting without needless strain.",
-      "visual": { "kind": "river-bamboo", "params": { "force": 15, "wind": true } }
+      "text": "Standing beside the same wind, supple bamboo yields gracefully with every wave of air and rises completely unbroken the instant storms pass. Daoists named this effortless alignment wu wei—not passive surrender, but intelligence free of bruised ego and frantic strain.",
+      "visual": {
+        "kind": "river-bamboo",
+        "params": {
+          "force": 15,
+          "wind": true
+        }
+      }
     },
     {
       "id": "water-and-stone",
-      "text": "Water looks soft, yet it finds every opening and shapes hard stone over time. Slide force down to watch tension settle into steady flow.",
-      "visual": { "kind": "river-bamboo", "params": { "force": 50, "wind": true } },
-      "parameter": { "name": "force", "min": 0, "max": 100, "step": 10, "default": 50 }
+      "text": "Water seeks the lowest channel with zero vanity or clash, yet over centuries its quiet persistence smooths granite valleys and feeds entire landscapes. Slide strain gently downward to watch tension relax into smooth, continuous rhythm.",
+      "visual": {
+        "kind": "river-bamboo",
+        "params": {
+          "force": 50,
+          "wind": true
+        }
+      },
+      "parameter": {
+        "name": "force",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "default": 50
+      }
     },
     {
       "id": "right-timing",
-      "text": "Effortless action does not mean sitting idle. It means moving with the grain of the moment instead of hammering a locked door.",
-      "visual": { "kind": "river-bamboo", "params": { "force": 10, "wind": false } }
+      "text": "Like Zhuangzi's master woodcarver gliding his blade effortlessly through natural joints instead of hacking straight across bone, real mastery wastes almost no motion. Moving cleanly with natural timing lets difficult work unfold smoothly without turning life into a clenched fist.",
+      "visual": {
+        "kind": "river-bamboo",
+        "params": {
+          "force": 10,
+          "wind": false
+        }
+      }
     }
   ],
   "interactive_challenge": {
     "kind": "decision",
-    "prompt": "You cannot fall asleep before an early morning trip. What fits wu wei?",
-    "visual": { "kind": "river-bamboo", "params": { "force": 65, "wind": true, "stance": "asks" } },
+    "prompt": "Midnight passes before a dawn flight, yet trying fiercely to command yourself asleep only leaves your mind racing faster. What fits wu wei?",
+    "visual": {
+      "kind": "river-bamboo",
+      "params": {
+        "force": 65,
+        "wind": true,
+        "stance": "asks"
+      }
+    },
     "options": [
       {
         "id": "force-sleep",
         "label": "Clench your eyes and order yourself to sleep right now",
-        "feedback": "Forcing sleep pulls your mind tighter, like pushing directly against a heavy river.",
-        "visual": { "kind": "river-bamboo", "params": { "force": 100, "wind": true, "stance": "forced" } }
+        "feedback": "Demanding rest through clenched willpower treats sleep like a battle, signaling vigilance to your nervous system and driving drowsiness farther away. Trying harder against natural calm creates the very tension keeping you awake.",
+        "visual": {
+          "kind": "river-bamboo",
+          "params": {
+            "force": 100,
+            "wind": true,
+            "stance": "forced"
+          }
+        }
       },
       {
         "id": "calm-breath",
         "label": "Stop fighting, read a quiet page, and let rest return",
-        "feedback": "Stepping out of the tug-of-war lets natural calm do its work on its own.",
-        "visual": { "kind": "river-bamboo", "params": { "force": 10, "wind": false, "stance": "flow" } }
+        "feedback": "Releasing the struggle lowers inner resistance so drowsiness gently returns along its own natural tide. Like resting quietly against a stream's flow, stepping out of self-fighting restores ease without strain.",
+        "visual": {
+          "kind": "river-bamboo",
+          "params": {
+            "force": 10,
+            "wind": false,
+            "stance": "flow"
+          }
+        }
       }
     ]
-  }
+  },
+  "sources": [
+    {
+      "work": "Dao De Jing (Ch. 2, 8, 37, 76)",
+      "author": "Laozi (trad.)",
+      "period": "c. 4th c. BCE",
+      "note": "Celebrates yielding strength like water and bamboo rather than brittle coercion."
+    },
+    {
+      "work": "Zhuangzi (Inner Chapters)",
+      "author": "Zhuangzi",
+      "period": "c. 4th-3rd c. BCE",
+      "note": "Illustrates effortless alignment through parables of skilled craft and nature."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "c. 4th c. BCE",
+      "event": "Early Dao De Jing manuscripts teach governance and living through non-forcing (wu wei)."
+    },
+    {
+      "period": "c. 4th-3rd c. BCE",
+      "event": "Zhuangzi depicts spontaneity attuned to the natural grain of situations."
+    }
+  ],
+  "deeper_notes": "Wu wei means non-forcing action, not passivity. Much like swimming with a river current instead of thrashing against it, it pairs deep skill with timing and humility."
 }

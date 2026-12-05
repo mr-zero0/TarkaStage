@@ -4,47 +4,121 @@
   "category": "school",
   "tradition": "Greek",
   "title": "Stoic Control",
-  "one_line_hook": "Put your effort where you have a say. Let go of the rest.",
-  "everyday_analogy": "You can study hard for the exam. You cannot choose the questions.",
+  "one_line_hook": "Sort life cleanly into what obeys your choices and what does not—then pour all your strength where you hold real say.",
+  "everyday_analogy": "Think about preparing for a major exam or interview: how carefully you study, sleep, and frame your answers rests in your hands, while the exact questions printed on the page belong to chance. Most exhaustion comes from wrestling fiercely with things you cannot command—traffic, other people's moods, or yesterday's mistakes—while neglecting your own next move. Stoic philosophy restores clarity by drawing one crisp boundary before every frustration: what is actually mine to steer right now?",
   "core_steps": [
     {
       "id": "the-test",
-      "text": "Long ago, a teacher named Epictetus taught the Stoic way of thinking. It starts with one test for every worry: is this up to me?",
-      "visual": { "kind": "two-piles", "params": { "sorted": 0 } }
+      "text": "Born enslaved in ancient Hierapolis before becoming a famed Roman teacher, Epictetus opened his handbook with one practical rule for inner calm. Before worrying over any event, draw a line in the sand and ask: does this depend completely on me, or not?",
+      "visual": {
+        "kind": "two-piles",
+        "params": {
+          "sorted": 0
+        }
+      }
     },
     {
       "id": "up-to-you",
-      "text": "Some things are up to you. Your opinions, your choices, your actions.",
-      "visual": { "kind": "two-piles", "params": { "sorted": 3 } }
+      "text": "In the first pile belong only your own mind and character: the judgments you form, the values you honor, what you choose to pursue, and how kindly you act. No outside storm or stroke of luck can force you to hold a dishonest opinion or abandon self-respect against your will.",
+      "visual": {
+        "kind": "two-piles",
+        "params": {
+          "sorted": 3
+        }
+      }
     },
     {
       "id": "not-up-to-you",
-      "text": "Other things are not up to you. Your body's health, your belongings, what people say about you.",
-      "visual": { "kind": "two-piles", "params": { "sorted": 6 } }
+      "text": "Everything else—sudden illness, inherited wealth, public praise, changing weather, and other people's reactions—falls into the second pile outside your full command. You can influence these outcomes with care, yet tying your peace of mind to guaranteeing them hands your serenity over to luck.",
+      "visual": {
+        "kind": "two-piles",
+        "params": {
+          "sorted": 6
+        }
+      }
     },
     {
       "id": "where-effort-goes",
-      "text": "Epictetus's advice: spend your effort on what is up to you. Meet the rest calmly, as it comes.",
-      "visual": { "kind": "two-piles", "params": { "sorted": 6, "effort_on_mine": 50 } },
-      "parameter": { "name": "effort_on_mine", "min": 0, "max": 100, "step": 10, "default": 50 }
+      "text": "Slide your effort across the piles to watch attention shift away from external noise back toward steadiness of mind. By meeting what happens outside cleanly while crafting thoughtful responses inside, energy once wasted on anger turns directly into capable action.",
+      "visual": {
+        "kind": "two-piles",
+        "params": {
+          "sorted": 6,
+          "effort_on_mine": 50
+        }
+      },
+      "parameter": {
+        "name": "effort_on_mine",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "default": 50
+      }
     }
   ],
   "interactive_challenge": {
     "kind": "decision",
-    "prompt": "Your train is late and you will miss a meeting. What fits the Stoic test?",
+    "prompt": "A stalled signal delays your morning train, threatening a crucial meeting you cannot physically teleport into. How does the Stoic rule guide your next move?",
     "options": [
       {
         "id": "stay-angry",
         "label": "Stay angry at the train",
-        "feedback": "The delay is not up to you. The anger changes nothing about the train and only costs you.",
-        "visual": { "kind": "two-piles", "params": { "sorted": 6, "effort_on_mine": 0 } }
+        "feedback": "Fuming at railway schedules pours finite strength into the unchosen pile, altering zero signals while clouding your focus. When you demand reality obey expectations outside your say, frustration doubles the disruption.",
+        "visual": {
+          "kind": "two-piles",
+          "params": {
+            "sorted": 6,
+            "effort_on_mine": 0
+          }
+        }
       },
       {
         "id": "act-on-yours",
         "label": "Call ahead, then use the wait",
-        "feedback": "You acted on what is up to you: the call, and how you spend the time.",
-        "visual": { "kind": "two-piles", "params": { "sorted": 6, "effort_on_mine": 100 } }
+        "feedback": "Notice how quickly anxiety settles once effort lands squarely inside your own pile: clear notice respects everyone waiting, and calm preparation turns dead time into momentum. Accept the unchosen delay smoothly so your best attention arrives ready for whatever comes next.",
+        "visual": {
+          "kind": "two-piles",
+          "params": {
+            "sorted": 6,
+            "effort_on_mine": 100
+          }
+        }
       }
     ]
-  }
+  },
+  "sources": [
+    {
+      "work": "Enchiridion (Handbook, Ch. 1 & 5)",
+      "author": "Epictetus (compiled by Arrian)",
+      "period": "c. 125 CE",
+      "note": "Opens with the boundary between things within our power (choices, judgments) and things outside it."
+    },
+    {
+      "work": "Discourses (Book I)",
+      "author": "Epictetus",
+      "period": "c. 108 CE",
+      "note": "Explains how inner freedom comes from guarding reasoned choice (prohairesis)."
+    },
+    {
+      "work": "Meditations",
+      "author": "Marcus Aurelius",
+      "period": "c. 170-180 CE",
+      "note": "Applies Stoic self-command to public duty and daily setbacks."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "c. 300 BCE",
+      "event": "Zeno of Citium founds Stoicism at the Painted Porch in Athens."
+    },
+    {
+      "period": "c. 50-135 CE",
+      "event": "Born enslaved, Epictetus teaches practical Stoic ethics in Rome and Nicopolis."
+    },
+    {
+      "period": "c. 170-180 CE",
+      "event": "Marcus Aurelius writes private Stoic reminders in Meditations."
+    }
+  ],
+  "deeper_notes": "Classical Stoicism does not ask people to feel nothing. It distinguishes involuntary first reactions from deliberate judgment, turning anxious energy away from luck and toward steady action."
 }

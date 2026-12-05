@@ -1,6 +1,9 @@
 import { motion, useReducedMotion } from "motion/react";
+import { useEffect } from "react";
 
 import type { Lesson } from "../api/modules";
+import { resyncGoogleTranslate } from "../translate";
+import { GoDeeper } from "./GoDeeper";
 import { Link } from "./Link";
 
 /** A language's English name, for a sentence written in English. */
@@ -40,6 +43,11 @@ export function LanguageNote({ requested, served, about }: LanguageNoteProps) {
 export function LessonHeader({ lesson, listAddress }: { lesson: Lesson; listAddress: string }) {
   const language = lesson?.language || "en";
   const reduced = useReducedMotion();
+
+  useEffect(() => {
+    resyncGoogleTranslate();
+  }, [lesson?.slug]);
+
   return (
     <article className="lesson">
       <Link className="back" href={listAddress}>
@@ -66,6 +74,7 @@ export function LessonHeader({ lesson, listAddress }: { lesson: Lesson; listAddr
         served={[lesson?.language ?? ""]}
         about="lesson"
       />
+      {lesson ? <GoDeeper lesson={lesson} /> : null}
     </article>
   );
 }

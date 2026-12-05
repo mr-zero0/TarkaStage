@@ -16,7 +16,7 @@ export function startEngine(
   initial: StageFrame,
   onFrame: (frame: StageFrame) => void,
 ): Engine {
-  const renderer = createRenderer(canvas, kind.look);
+  let renderer = createRenderer(canvas, kind.look);
   const motion = new Motion<StageFrame>(initial);
   const still =
     typeof window.matchMedia === "function" &&
@@ -24,15 +24,19 @@ export function startEngine(
   const started = performance.now();
   let request = 0;
   let stale = true;
+  let lost = false;
 
   const schedule = (): void => {
-    if (request === 0 && renderer.kind !== "none" && !document.hidden) {
+    if (request === 0 && !lost && renderer.kind !== "none" && !document.hidden) {
       request = requestAnimationFrame(tick);
     }
   };
 
   const tick = (now: number): void => {
     request = 0;
+    if (lost) {
+      return;
+    }
     const frame = motion.at(now);
     const moving = !motion.settled(now);
     const redraw = stale || moving;
@@ -54,6 +58,9 @@ export function startEngine(
   };
 
   const resize = (): void => {
+    if (lost) {
+      return;
+    }
     const box = canvas.getBoundingClientRect();
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
     renderer.resize(
@@ -64,9 +71,25 @@ export function startEngine(
     schedule();
   };
 
+  const onContextLost = (event: Event): void => {
+    event.preventDefault();
+    lost = true;
+    cancelAnimationFrame(request);
+    request = 0;
+  };
+
+  const onContextRestored = (): void => {
+    renderer.dispose();
+    renderer = createRenderer(canvas, kind.look);
+    lost = false;
+    resize();
+  };
+
   const observer = typeof ResizeObserver === "function" ? new ResizeObserver(resize) : null;
   observer?.observe(canvas);
   document.addEventListener("visibilitychange", schedule);
+  canvas.addEventListener("webglcontextlost", onContextLost);
+  canvas.addEventListener("webglcontextrestored", onContextRestored);
   resize();
 
   return {
@@ -82,6 +105,8 @@ export function startEngine(
       request = 0;
       observer?.disconnect();
       document.removeEventListener("visibilitychange", schedule);
+      canvas.removeEventListener("webglcontextlost", onContextLost);
+      canvas.removeEventListener("webglcontextrestored", onContextRestored);
       renderer.dispose();
     },
   };

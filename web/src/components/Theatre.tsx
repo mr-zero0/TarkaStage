@@ -1,14 +1,15 @@
 import { motion, useReducedMotion } from "motion/react";
-import { type PointerEvent, useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { type PointerEvent, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { type Address, buildAddress } from "../address";
 import type { Lesson, Scene } from "../api/modules";
-import BlurText from "../reactbits/BlurText";
 import { Stage } from "../stage/Stage";
 import type { StageFrame } from "../stage/motion";
 import type { AnyScene } from "../stage/scenes";
+import { resyncGoogleTranslate } from "../translate";
 import { useArrivalFocus, useKeepFocus } from "../useKeepFocus";
 import { Answers, challengePicture } from "./Challenge";
+import { GoDeeper } from "./GoDeeper";
 import { LanguageNote } from "./LessonHeader";
 import { Link } from "./Link";
 
@@ -116,6 +117,10 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
   );
   useLayoutEffect(() => showReadout(target), [showReadout, target]);
 
+  useEffect(() => {
+    resyncGoogleTranslate();
+  }, [lesson.slug, step, picked]);
+
   const onClothPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.target instanceof Element && event.target.closest("a, button")) {
       swipeStart.current = null;
@@ -184,18 +189,15 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
             data-role="card"
             aria-live="polite"
           >
-            <BlurText
-              // No scene id can hold a question mark, so the two kinds of key cannot clash.
+            <motion.p
               key={asking ? `?${picked ?? ""}` : scene?.id}
-              text={words}
-              trigger="load"
-              direction="bottom"
-              delay={55}
-              stepDuration={0.28}
-              blur={8}
-              distance={12}
               className="card-text"
-            />
+              initial={reduced ? false : { opacity: 0, filter: "blur(8px)", y: 12 }}
+              animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+              transition={reduced ? { duration: 0 } : { duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {words}
+            </motion.p>
           </div>
         ) : (
           <motion.div
@@ -263,11 +265,12 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
             ) : null}
             {step < lastStep ? (
               <button type="button" onClick={() => go(step + 1)}>
-                {step < 0 ? "Begin" : "Next"}
+                <span key={step < 0 ? "begin" : "next"}>{step < 0 ? "Begin" : "Next"}</span>
               </button>
             ) : null}
           </div>
         </div>
+        <GoDeeper lesson={lesson} />
       </div>
     </main>
   );

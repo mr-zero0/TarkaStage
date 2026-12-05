@@ -4,48 +4,134 @@
   "category": "thought",
   "tradition": "Modern",
   "title": "The Greatest Good",
-  "one_line_hook": "Should a hard moral choice aim at the best overall result for the most people?",
-  "everyday_analogy": "A town clinic with one box of medicine sends it to a flooded street of fifty families instead of a block with two.",
+  "one_line_hook": "Should urgent moral dilemmas focus strictly on producing the largest overall well-being and least suffering—even when every choice hurts?",
+  "everyday_analogy": "Imagine a rural clinic holding one emergency case of insulin during a storm: dispatching the bike courier down a flooded lane with fifty ill families saves far more lives than turning toward one stranded house with two. Counting total suffering and relief looks unmistakably humane when resources run thin. Yet the famous Trolley Problem exposes where pure scorekeeping clashes sharply with our gut sense of personal responsibility.",
   "core_steps": [
     {
       "id": "counting-wellbeing",
-      "text": "Thinkers like Jeremy Bentham and John Stuart Mill judged actions by their real results. The right path, they argued, brings the most well-being and least harm overall.",
-      "visual": { "kind": "split-track", "params": { "switched": false, "car_pos": 15 } }
+      "text": "Reformers Jeremy Bentham and John Stuart Mill founded Utilitarianism on a radical principle: judge laws and acts not by tradition alone, but by real happiness created and harm prevented. Every person's joy or pain counts equally—no one's comfort outweighs five others by status.",
+      "visual": {
+        "kind": "split-track",
+        "params": {
+          "switched": false,
+          "car_pos": 15
+        }
+      }
     },
     {
       "id": "the-fork",
-      "text": "Imagine a runaway rail cart rolling toward five workers on the main track. You stand beside a lever that can turn it onto a side track with only one worker.",
-      "visual": { "kind": "split-track", "params": { "switched": false, "car_pos": 35 } }
+      "text": "Philosopher Philippa Foot sharpened the dilemma with an unforgettable railway fork: an out-of-control trolley barrels down a main track toward five crew workers ahead. Right beside your hand sits a heavy steel switch leading onto a spur where only one lone worker stands.",
+      "visual": {
+        "kind": "split-track",
+        "params": {
+          "switched": false,
+          "car_pos": 35
+        }
+      }
     },
     {
       "id": "pulling-the-lever",
-      "text": "Slide the cart along the switched rail to weigh both paths. Saving five at the cost of one looks clear in numbers, yet steering harm onto someone feels heavy.",
-      "visual": { "kind": "split-track", "params": { "switched": true, "car_pos": 60 } },
-      "parameter": { "name": "car_pos", "min": 0, "max": 100, "step": 10, "default": 60 }
+      "text": "Slide the cart along the diverted track to weigh pure outcomes side by side under unforgiving time pressure. Five lives preserved at the cost of one looks unmistakably decisive in arithmetic, yet consciously flipping steel toward an unsuspecting worker wakes a deep moral chill.",
+      "visual": {
+        "kind": "split-track",
+        "params": {
+          "switched": true,
+          "car_pos": 60
+        }
+      },
+      "parameter": {
+        "name": "car_pos",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "default": 60
+      }
     },
     {
       "id": "beyond-numbers",
-      "text": "Real decisions must weigh fairness and trust alongside raw counts. This puzzle shows why outcomes matter—and why numbers alone feel unsettling.",
-      "visual": { "kind": "split-track", "params": { "switched": false, "car_pos": 50 } }
+      "text": "Comparing consequences forces public decisions—from hospital triage to disaster relief—to confront real trade-offs instead of hiding behind habit. At the same time, noticing our hesitation reminds us why human rights and fairness must always sit beside outcome spreadsheets.",
+      "visual": {
+        "kind": "split-track",
+        "params": {
+          "switched": false,
+          "car_pos": 50
+        }
+      }
     }
   ],
   "interactive_challenge": {
     "kind": "decision",
-    "prompt": "One rescue van can reach either one stranded driver or a school bus of thirty children first. What fits the greatest-good view?",
-    "visual": { "kind": "split-track", "params": { "switched": false, "car_pos": 40, "stance": "asks" } },
+    "prompt": "One storm-response ambulance can clear either one stalled car or an overturned school bus carrying thirty children first, returning right after. How does the greatest-good principle decide?",
+    "visual": {
+      "kind": "split-track",
+      "params": {
+        "switched": false,
+        "car_pos": 40,
+        "stance": "asks"
+      }
+    },
     "options": [
       {
         "id": "first-call",
         "label": "Help the single driver first only because their call arrived earlier",
-        "feedback": "Ignoring how many people face harm helps one sooner while leaving thirty waiting in danger.",
-        "visual": { "kind": "split-track", "params": { "switched": false, "car_pos": 90, "stance": "main" } }
+        "feedback": "Treating first-come queues as sacred under extreme scarcity delays vital shelter for thirty children just for procedural neatness. Utilitarian ethics asks responders to direct urgent aid where suffering drops steepest.",
+        "visual": {
+          "kind": "split-track",
+          "params": {
+            "switched": false,
+            "car_pos": 90,
+            "stance": "main"
+          }
+        }
       },
       {
         "id": "save-thirty",
         "label": "Reach the thirty children first, then assist the driver right after",
-        "feedback": "Aiming limited help where it prevents the largest harm puts total well-being first.",
-        "visual": { "kind": "split-track", "params": { "switched": true, "car_pos": 90, "stance": "side" } }
+        "feedback": "Prioritizing thirty vulnerable passengers immediately reduces total danger across the whole community before looping straight back for the driver. Emergency triage puts impartial human well-being first when every minute matters.",
+        "visual": {
+          "kind": "split-track",
+          "params": {
+            "switched": true,
+            "car_pos": 90,
+            "stance": "side"
+          }
+        }
       }
     ]
-  }
+  },
+  "sources": [
+    {
+      "work": "An Introduction to the Principles of Morals and Legislation",
+      "author": "Jeremy Bentham",
+      "period": "1789",
+      "note": "Proposes weighing laws and acts by overall well-being created and suffering prevented."
+    },
+    {
+      "work": "Utilitarianism",
+      "author": "John Stuart Mill",
+      "period": "1861",
+      "note": "Refines the Greatest Happiness Principle around quality and fairness of well-being."
+    },
+    {
+      "work": "The Problem of Abortion and the Doctrine of the Double Effect",
+      "author": "Philippa Foot",
+      "period": "1967",
+      "note": "Introduces the runaway trolley dilemma to test outcomes against direct harm."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "1789",
+      "event": "Jeremy Bentham outlines classical utilitarian reform in London."
+    },
+    {
+      "period": "1861",
+      "event": "John Stuart Mill publishes Utilitarianism."
+    },
+    {
+      "period": "1967",
+      "event": "Philippa Foot introduces the trolley thought experiment in moral philosophy."
+    }
+  ],
+  "deeper_notes": "The trolley dilemma reveals why everyday ethics feels torn between utilitarian outcomes (saving five over one) and duty-based limits against actively redirecting lethal harm onto an uninvolved person."
 }

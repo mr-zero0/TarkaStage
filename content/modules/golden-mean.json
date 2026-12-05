@@ -4,54 +4,131 @@
   "category": "philosopher",
   "tradition": "Greek",
   "title": "The Golden Mean",
-  "one_line_hook": "Good character lives in balance, between too little and too much.",
-  "everyday_analogy": "Too little salt makes soup bland, and too much ruins the pot. The right pinch sits in between.",
+  "one_line_hook": "Virtue is not a rigid formula—excellent character finds the living balance between cowardly deficiency and reckless excess.",
+  "everyday_analogy": "Think about seasoning a simmering soup or voicing an honest critique: starve the pot of salt and it tastes flat, dump the whole jar in and nobody can eat it. Good timing and good character behave much the same way—they depend on sensing what this real moment asks for, neither holding back in timidity nor barging ahead without restraint. Aristotle saw ethics as practical artistry learned through balanced everyday habit rather than abstract extremes.",
   "core_steps": [
     {
       "id": "aristotle-rule",
-      "text": "The Greek thinker Aristotle noticed that healthy habits avoid both extremes. He called this balanced middle point the Golden Mean.",
-      "visual": { "kind": "balance-scale", "params": { "boldness": 50, "settled": false } }
+      "text": "In the Nicomachean Ethics, Aristotle observed that thriving character works like athletic health—destroyed alike by starvation and overstrain. Virtually every human strength forms a poised Golden Mean tuned carefully between two opposing flaws.",
+      "visual": {
+        "kind": "balance-scale",
+        "params": {
+          "boldness": 50,
+          "settled": false
+        }
+      }
     },
     {
       "id": "too-little",
-      "text": "Take courage when facing a hard task. Running away from every risk is cowardice, which leaves you stuck.",
-      "visual": { "kind": "balance-scale", "params": { "boldness": 10, "settled": true } }
+      "text": "When caution freezes into avoidance, courage collapses into cowardice, leaving urgent promises broken and vital paths untaken. Starving any good impulse out of fear shrinks life down until even tiny risks look overwhelming.",
+      "visual": {
+        "kind": "balance-scale",
+        "params": {
+          "boldness": 10,
+          "settled": true
+        }
+      }
     },
     {
       "id": "too-much",
-      "text": "Jumping into danger with zero thought is recklessness, not bravery. Both extremes miss the mark.",
-      "visual": { "kind": "balance-scale", "params": { "boldness": 90, "settled": true } }
+      "text": "Swing all the way past confidence and bravery mutates into rashness—charging straight into harm just to prove boldness while overlooking people at stake. Excess looks fearless from afar, yet wastes strength blindly and ignores real stakes.",
+      "visual": {
+        "kind": "balance-scale",
+        "params": {
+          "boldness": 90,
+          "settled": true
+        }
+      }
     },
     {
       "id": "finding-balance",
-      "text": "True courage stands between fear and foolishness, fitting the moment. Slide boldness to find where the beam levels out.",
-      "visual": { "kind": "balance-scale", "params": { "boldness": 50, "settled": true } },
-      "parameter": { "name": "boldness", "min": 0, "max": 100, "step": 5, "default": 50 }
+      "text": "Slide boldness to level Aristotle's beam right between timidity and folly, tailored to the situation before you. Because different moments demand different proportions, wise judgment means aiming accurately at the right measure, right time, and right spirit.",
+      "visual": {
+        "kind": "balance-scale",
+        "params": {
+          "boldness": 50,
+          "settled": true
+        }
+      },
+      "parameter": {
+        "name": "boldness",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 50
+      }
     }
   ],
   "interactive_challenge": {
     "kind": "decision",
-    "prompt": "A friend asks for honest feedback on work that needs real fixing. What fits Aristotle's balance?",
-    "visual": { "kind": "balance-scale", "params": { "boldness": 50, "settled": true, "stance": "asks" } },
+    "prompt": "A close friend shares draft work full of real flaws right before a deadline and asks sincerely for your view. What shows Aristotle's balanced courage?",
+    "visual": {
+      "kind": "balance-scale",
+      "params": {
+        "boldness": 50,
+        "settled": true,
+        "stance": "asks"
+      }
+    },
     "options": [
       {
         "id": "say-nothing",
         "label": "Say it is perfect to avoid awkwardness",
-        "feedback": "Hiding the truth out of fear leans toward too little honesty and leaves your friend unprepared.",
-        "visual": { "kind": "balance-scale", "params": { "boldness": 15, "settled": true, "stance": "under" } }
+        "feedback": "Polite flattery avoids momentary discomfort yet leaves your friend walking blind into real criticism tomorrow. Honesty without spine tips toward deficiency when loyalty truly needed clarity.",
+        "visual": {
+          "kind": "balance-scale",
+          "params": {
+            "boldness": 15,
+            "settled": true,
+            "stance": "under"
+          }
+        }
       },
       {
         "id": "be-harsh",
         "label": "Tear the work apart without care",
-        "feedback": "Bluntness without kindness tips into the other extreme and closes the listener down.",
-        "visual": { "kind": "balance-scale", "params": { "boldness": 85, "settled": true, "stance": "over" } }
+        "feedback": "Unfiltered bluntness masquerading as honesty crushes morale and turns useful edits into defensive resentment. Speaking truth without proportion fails kindness and effectiveness alike.",
+        "visual": {
+          "kind": "balance-scale",
+          "params": {
+            "boldness": 85,
+            "settled": true,
+            "stance": "over"
+          }
+        }
       },
       {
         "id": "kind-and-honest",
         "label": "Name what works and what needs fixing, kindly",
-        "feedback": "Honest care sits right in the middle: clear enough to help, gentle enough to hear.",
-        "visual": { "kind": "balance-scale", "params": { "boldness": 50, "settled": true, "stance": "mean" } }
+        "feedback": "Balanced candor honors both truth and friendship: pointing out real strengths alongside concrete repairs gives your friend confidence and direction. Notice how the Golden Mean asks for thoughtful care rather than easy extremes.",
+        "visual": {
+          "kind": "balance-scale",
+          "params": {
+            "boldness": 50,
+            "settled": true,
+            "stance": "mean"
+          }
+        }
       }
     ]
-  }
+  },
+  "sources": [
+    {
+      "work": "Nicomachean Ethics (Book II, Ch. 6-9)",
+      "author": "Aristotle",
+      "period": "c. 340 BCE",
+      "note": "Defines excellence of character as a reasoned balance tuned between deficiency and excess."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "384-322 BCE",
+      "event": "Aristotle studies with Plato and later establishes the Lyceum in Athens."
+    },
+    {
+      "period": "c. 340 BCE",
+      "event": "His ethics lectures circulate as the Nicomachean Ethics."
+    }
+  ],
+  "deeper_notes": "Aristotle's Golden Mean is never a rigid arithmetic midpoint. Practical wisdom (phronesis) judges what courage, honesty, or generosity genuinely fits the real person and situation."
 }

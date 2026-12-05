@@ -58,6 +58,18 @@ export interface Allows {
   captions: boolean;
 }
 
+export interface SourceCitation {
+  work: string;
+  author?: string;
+  period?: string;
+  note?: string;
+}
+
+export interface TimelineEntry {
+  period: string;
+  event: string;
+}
+
 export interface Lesson {
   slug: string;
   category?: string;
@@ -71,6 +83,9 @@ export interface Lesson {
   allows?: Allows;
   coreSteps: Scene[];
   interactiveChallenge?: Challenge;
+  sources?: SourceCitation[];
+  timeline?: TimelineEntry[];
+  deeperNotes?: string;
 }
 
 // Carries the status only: the page writes its own message and never shows the server's text.

@@ -4,54 +4,137 @@
   "category": "school",
   "tradition": "Indian",
   "title": "The Middle Way",
-  "one_line_hook": "Steady clarity comes from balanced care, not harsh extremes.",
-  "everyday_analogy": "If you wind a guitar string too loose, it only buzzes. If you wind it too tight, it snaps.",
+  "one_line_hook": "Clarity blooms neither when we spoil every impulse nor when we punish ourselves—steady wisdom tunes attention like an instrument string.",
+  "everyday_analogy": "Anyone tuning a sitar or guitar knows the exact boundary between useless noise and disaster: wind the peg too slack and the string flaps dull against the fretboard, crank it furiously tight and the steel snaps in your hand. Daily focus, rest, and discipline follow the exact same law. Buddhist wisdom calls this poised tuning the Middle Way—nourishing your body cleanly while guiding your mind without self-torture or drift.",
   "core_steps": [
     {
       "id": "two-extremes",
-      "text": "Long ago in India, Siddhartha tried living in royal luxury, then tried starving himself in the woods. Neither extreme brought calm understanding.",
-      "visual": { "kind": "sitar-string", "params": { "tension": 50, "tuned": false } }
+      "text": "Before his awakening in northern India, Siddhartha Gautama tested two rival paths: palace indulgence that numbed reflection and brutal forest fasting that weakened him to bone. Both extremes left him trapped inside unrest because neither answered why craving and suffering keep spinning.",
+      "visual": {
+        "kind": "sitar-string",
+        "params": {
+          "tension": 50,
+          "tuned": false
+        }
+      }
     },
     {
       "id": "too-loose",
-      "text": "Chasing every passing craving leaves the mind slack, like a string with no tension. It cannot hold a clear note.",
-      "visual": { "kind": "sitar-string", "params": { "tension": 10, "tuned": true } }
+      "text": "When we indulge every stray impulse, attention dissolves into distraction and restlessness just like a loose string buzzing softly out of pitch. Chasing constant comfort promises relief, yet leaves inner resolve unsteady when hardships arrive.",
+      "visual": {
+        "kind": "sitar-string",
+        "params": {
+          "tension": 10,
+          "tuned": true
+        }
+      }
     },
     {
       "id": "too-tight",
-      "text": "Punishing yourself with harsh strain pulls the mind too tight. Like an overwound string, it wears down and breaks.",
-      "visual": { "kind": "sitar-string", "params": { "tension": 92, "tuned": true } }
+      "text": "Swinging angrily to harsh self-denial treats the body like an enemy, driving anxiety and pride tighter under the surface. Like a wire stretched close to snapping, rigid punishment mistakes suffering itself for wisdom and soon collapses in burnout.",
+      "visual": {
+        "kind": "sitar-string",
+        "params": {
+          "tension": 92,
+          "tuned": true
+        }
+      }
     },
     {
       "id": "the-right-tune",
-      "text": "The Buddha taught the Middle Way: care for your body and train your mind without indulgence or cruelty. Slide tension to tune the string until it rings clear.",
-      "visual": { "kind": "sitar-string", "params": { "tension": 50, "tuned": true } },
-      "parameter": { "name": "tension", "min": 0, "max": 100, "step": 5, "default": 50 }
+      "text": "Slide string tension cleanly into resonance to hear how balanced care brings clear, lasting music from calm discipline. Walking the Middle Way pairs wholesome rest with gentle persistence so mindfulness deepens day by day.",
+      "visual": {
+        "kind": "sitar-string",
+        "params": {
+          "tension": 50,
+          "tuned": true
+        }
+      },
+      "parameter": {
+        "name": "tension",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 50
+      }
     }
   ],
   "interactive_challenge": {
     "kind": "decision",
-    "prompt": "You want to build a lasting study habit without burning out. What fits the Middle Way?",
-    "visual": { "kind": "sitar-string", "params": { "tension": 50, "tuned": true, "stance": "asks" } },
+    "prompt": "You want to master a complex craft over months without losing joy or grinding down into burnout. Which rhythm reflects the Middle Way?",
+    "visual": {
+      "kind": "sitar-string",
+      "params": {
+        "tension": 50,
+        "tuned": true,
+        "stance": "asks"
+      }
+    },
     "options": [
       {
         "id": "skip-when-tired",
         "label": "Study only whenever a stray burst of excitement arrives",
-        "feedback": "Waiting for stray moods leaves the string slack and the habit silent.",
-        "visual": { "kind": "sitar-string", "params": { "tension": 15, "tuned": true, "stance": "slack" } }
+        "feedback": "Relying purely on fleeting moods lets weeks pass untouched and leaves skill half-formed. Slackness feels gentle today yet starves real growth over time.",
+        "visual": {
+          "kind": "sitar-string",
+          "params": {
+            "tension": 15,
+            "tuned": true,
+            "stance": "slack"
+          }
+        }
       },
       {
         "id": "all-night-push",
         "label": "Force four sleepless hours every night no matter what",
-        "feedback": "Over-tightening brings exhaustion fast and snaps the rhythm you tried to build.",
-        "visual": { "kind": "sitar-string", "params": { "tension": 90, "tuned": true, "stance": "tight" } }
+        "feedback": "Pushing past exhaustion trades clear comprehension for fog and brittle stress. Just as an over-twisted peg breaks its string, grim strain turns curiosity into dread.",
+        "visual": {
+          "kind": "sitar-string",
+          "params": {
+            "tension": 90,
+            "tuned": true,
+            "stance": "tight"
+          }
+        }
       },
       {
         "id": "steady-daily",
         "label": "Keep one focused hour daily with real rest afterward",
-        "feedback": "Balanced effort and real rest keep the string in tune day after day.",
-        "visual": { "kind": "sitar-string", "params": { "tension": 50, "tuned": true, "stance": "tuned" } }
+        "feedback": "Consistent daily practice paired with honest sleep honors both body and purpose without extremism. Steadiness carries you farther than heroics precisely because you can sustain it cheerfully tomorrow.",
+        "visual": {
+          "kind": "sitar-string",
+          "params": {
+            "tension": 50,
+            "tuned": true,
+            "stance": "tuned"
+          }
+        }
       }
     ]
-  }
+  },
+  "sources": [
+    {
+      "work": "Dhammacakkappavattana Sutta (SN 56.11)",
+      "author": "Early Buddhist Pali Canon",
+      "period": "c. 5th-4th c. BCE",
+      "note": "Records Siddhartha Gautama's first teaching setting out the Middle Way between indulgence and self-harm."
+    },
+    {
+      "work": "Sona Sutta (AN 6.55)",
+      "author": "Early Buddhist Pali Canon",
+      "period": "c. 5th-4th c. BCE",
+      "note": "Uses the tuned lute (vina) string to illustrate steady, balanced effort."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "c. 5th-4th c. BCE",
+      "event": "Siddhartha Gautama teaches the Middle Way after testing luxury and harsh fasting."
+    },
+    {
+      "period": "c. 2nd-3rd c. CE",
+      "event": "Nagarjuna expands Middle Way philosophy (Madhyamaka) on interdependence."
+    }
+  ],
+  "deeper_notes": "Like a string tuned neither slack nor ready to snap, the Middle Way guides both everyday balance and philosophical clarity—avoiding careless drift on one side and rigid extremes on the other."
 }

@@ -140,12 +140,27 @@ class ChallengeTranslation(Schema):
     options: dict[str, OptionTranslation] = {}
 
 
+class TimelineEntry(Schema):
+    period: Text
+    event: Text
+
+
+class SourceCitation(Schema):
+    work: Text
+    author: Text | None = None
+    period: Text | None = None
+    note: Text | None = None
+
+
 class Translation(Schema):
     title: Text
     one_line_hook: Text
     everyday_analogy: Text
     core_steps: dict[str, SceneTranslation]
     interactive_challenge: ChallengeTranslation
+    sources: list[SourceCitation] | None = Field(default=None, min_length=1)
+    timeline: list[TimelineEntry] | None = Field(default=None, min_length=1)
+    deeper_notes: Text | None = None
 
 
 class PhilosophyModule(Schema):
@@ -158,6 +173,9 @@ class PhilosophyModule(Schema):
     everyday_analogy: Text
     core_steps: list[Scene] = Field(min_length=3, max_length=5)
     interactive_challenge: Decision | SliderChallenge = Field(discriminator="kind")
+    sources: list[SourceCitation] | None = Field(default=None, min_length=1)
+    timeline: list[TimelineEntry] | None = Field(default=None, min_length=1)
+    deeper_notes: Text | None = None
     translations: dict[LanguageCode, Translation] = {}
 
     @field_validator("core_steps")

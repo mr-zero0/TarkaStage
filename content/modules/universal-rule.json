@@ -4,48 +4,118 @@
   "category": "philosopher",
   "tradition": "Modern",
   "title": "Kant's Moral Test",
-  "one_line_hook": "Before acting, ask whether the world still works if everyone acts that way.",
-  "everyday_analogy": "If one neighbor skips maintaining the shared wooden bridge, it holds. If everyone skips, the bridge collapses.",
+  "one_line_hook": "Right choices hold up cleanly when turned into a universal rule anyone could live by—never quietly relying on others keeping rules you break.",
+  "everyday_analogy": "Think of a quiet neighborhood sharing one footbridge across a creek: if one person secretly skips shoveling winter ice while neighbors keep clearing it, they coast cleanly across for free. Yet the moment everyone claims that exact personal exemption, ice piles waist-high and the bridge becomes impassable for everyone including the cheater. Immanuel Kant turned this crisp fairness check into a gold standard for everyday integrity.",
   "core_steps": [
     {
       "id": "the-rule",
-      "text": "The German thinker Immanuel Kant built a quick check for tricky choices. Ask yourself: would this still make sense if everyone did the exact same thing?",
-      "visual": { "kind": "town-bridge", "params": { "cheaters": 0, "rule": true } }
+      "text": "The Enlightenment philosopher Immanuel Kant sought a clear moral compass independent of mood or private advantage. His Categorical Imperative asks simply: act only on a principle you could rationally wish became a universal law for every human being.",
+      "visual": {
+        "kind": "town-bridge",
+        "params": {
+          "cheaters": 0,
+          "rule": true
+        }
+      }
     },
     {
       "id": "one-shortcut",
-      "text": "Suppose one person makes a promise they never plan to keep. That single shortcut seems to work only because most other people keep their word.",
-      "visual": { "kind": "town-bridge", "params": { "cheaters": 1, "rule": true } }
+      "text": "Suppose someone tells a convenient lie when borrowing money they never intend to repay, expecting others to trust their word. Notice the hidden contradiction: that single cheat survives solely because millions of honest neighbors still uphold promise-keeping.",
+      "visual": {
+        "kind": "town-bridge",
+        "params": {
+          "cheaters": 1,
+          "rule": true
+        }
+      }
     },
     {
       "id": "everyone-does-it",
-      "text": "Now slide the shortcut count up to see what happens when everyone breaks promises. Soon trust drops out, and nobody believes a promise at all.",
-      "visual": { "kind": "town-bridge", "params": { "cheaters": 3, "rule": false } },
-      "parameter": { "name": "cheaters", "min": 0, "max": 5, "step": 1, "default": 3 }
+      "text": "Slide shortcut-takers upward across the town bridge to see what collapses when breaking promises turns universal. Once everyone expects empty words, trust dissolves completely and promises stop working for the cheat too—proving the shortcut contradicts itself.",
+      "visual": {
+        "kind": "town-bridge",
+        "params": {
+          "cheaters": 3,
+          "rule": false
+        }
+      },
+      "parameter": {
+        "name": "cheaters",
+        "min": 0,
+        "max": 5,
+        "step": 1,
+        "default": 3
+      }
     },
     {
       "id": "respect-people",
-      "text": "Kant added a second test: never use a person merely as a tool for your own goal. Every person deserves honest respect, even when shortcuts feel easier.",
-      "visual": { "kind": "town-bridge", "params": { "cheaters": 0, "rule": false } }
+      "text": "Kant stated a sweeping partner rule alongside universal fairness: always treat human beings—yourself and neighbors alike—as priceless ends in themselves, never as mere tools or stepping stones. Respecting dignity means refusing to carve special loopholes just because nobody is watching.",
+      "visual": {
+        "kind": "town-bridge",
+        "params": {
+          "cheaters": 0,
+          "rule": false
+        }
+      }
     }
   ],
   "interactive_challenge": {
     "kind": "decision",
-    "prompt": "You find a wallet with cash and an ID on an empty park bench. What passes Kant's test?",
-    "visual": { "kind": "town-bridge", "params": { "cheaters": 2, "rule": true, "stance": "asks" } },
+    "prompt": "Walking past an empty park bench at dusk, you find a stranger's dropped wallet holding cash beside a clear home ID. Which choice survives Kant's universal rule?",
+    "visual": {
+      "kind": "town-bridge",
+      "params": {
+        "cheaters": 2,
+        "rule": true,
+        "stance": "asks"
+      }
+    },
     "options": [
       {
         "id": "keep-wallet",
         "label": "Keep the cash since nobody saw you pick it up",
-        "feedback": "If everyone kept lost wallets, nobody could ever count on honesty from a stranger again.",
-        "visual": { "kind": "town-bridge", "params": { "cheaters": 5, "rule": false, "stance": "broken" } }
+        "feedback": "Making 'keep any unguarded wallet' a universal law destroys social trust across town—you yourself could never walk calmly hoping strangers would return yours. Relying on being unseen merely grants yourself a selfish exception.",
+        "visual": {
+          "kind": "town-bridge",
+          "params": {
+            "cheaters": 5,
+            "rule": false,
+            "stance": "broken"
+          }
+        }
       },
       {
         "id": "return-wallet",
         "label": "Return the wallet intact to its owner",
-        "feedback": "A world where everyone returns lost belongings stays safe and trustworthy for you too.",
-        "visual": { "kind": "town-bridge", "params": { "cheaters": 0, "rule": true, "stance": "kept" } }
+        "feedback": "Returning lost property scales coherently into a world anyone would gladly inhabit and respects the owner as an equal person rather than a windfall. Integrity means acting on standards worthy of standing in plain daylight.",
+        "visual": {
+          "kind": "town-bridge",
+          "params": {
+            "cheaters": 0,
+            "rule": true,
+            "stance": "kept"
+          }
+        }
       }
     ]
-  }
+  },
+  "sources": [
+    {
+      "work": "Groundwork of the Metaphysics of Morals (Sections I-II)",
+      "author": "Immanuel Kant",
+      "period": "1785",
+      "note": "Tests any action's rule (maxim) by asking whether it can consistently be willed as a universal law."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "1724-1804",
+      "event": "Immanuel Kant lives and teaches philosophy in Konigsberg during the Enlightenment."
+    },
+    {
+      "period": "1785",
+      "event": "Publishes Groundwork of the Metaphysics of Morals introducing the Categorical Imperative."
+    }
+  ],
+  "deeper_notes": "Kant pairs universalizability with a second rule: never treat yourself or another human being merely as a disposable tool, but always as a person of equal dignity."
 }

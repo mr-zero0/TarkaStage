@@ -4,54 +4,132 @@
   "category": "philosopher",
   "tradition": "Greek",
   "title": "Plato's Cave",
-  "one_line_hook": "What feels like the whole world may be only shadows on a wall.",
-  "everyday_analogy": "If you only ever saw a puppet show from the front row, you would think the shadows were the real people.",
+  "one_line_hook": "What feels undeniably real inside familiar habits may only be secondhand shadows flickering across a dimly lit wall.",
+  "everyday_analogy": "Imagine growing up knowing the ocean solely through three-second clips on a cracked phone screen—never feeling salt wind, vast horizons, or rolling tides. If someone handed you a boat and led you down to the coast, the glare of open noon sun would sting your eyes before the real sea amazed you. Plato's famous allegory warns how easily comfortable echo chambers pass off distorted reflections as the whole truth.",
   "core_steps": [
     {
       "id": "the-wall",
-      "text": "The Greek thinker Plato pictured people sitting inside a dark cave, facing a stone wall. All their lives, they see only shadows moving across the stone.",
-      "visual": { "kind": "cave", "params": { "daylight": 0, "freed": false } }
+      "text": "In the Republic, the Athenian philosopher Plato asked readers to picture prisoners chained since childhood inside a deep subterranean cavern. Facing only the blank stone wall ahead, they assume the faint silhouettes drifting before them are solid, living creatures.",
+      "visual": {
+        "kind": "cave",
+        "params": {
+          "daylight": 0,
+          "freed": false
+        }
+      }
     },
     {
       "id": "the-puppets",
-      "text": "Behind them, a fire burns and wooden shapes pass in front of the flame. The shadows look real only because the watchers have never seen anything else.",
-      "visual": { "kind": "cave", "params": { "daylight": 20, "freed": false } }
+      "text": "High behind them blazes a roaring hearth fire while unseen carriers parade carved statues along a parapet, casting giant shadows onto the rock. Because those prisoners never heard an echo traced to its speaker, prizes go to whoever predicts the next shadow fastest.",
+      "visual": {
+        "kind": "cave",
+        "params": {
+          "daylight": 20,
+          "freed": false
+        }
+      }
     },
     {
       "id": "stepping-out",
-      "text": "Suppose one watcher turns around, walks past the fire, and steps outside. At first the bright sun hurts, then real trees and sky come into view.",
-      "visual": { "kind": "cave", "params": { "daylight": 60, "freed": true } },
-      "parameter": { "name": "daylight", "min": 0, "max": 100, "step": 10, "default": 60 }
+      "text": "Slide daylight higher to release one watcher, turn them around past the blinding flames, and lead them up the rough climb into open afternoon sky. At first sunlight hurts eyes raised in darkness, until gradually reflections give way to real trees, stars, and the sun itself.",
+      "visual": {
+        "kind": "cave",
+        "params": {
+          "daylight": 60,
+          "freed": true
+        }
+      },
+      "parameter": {
+        "name": "daylight",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "default": 60
+      }
     },
     {
       "id": "going-back",
-      "text": "When she walks back inside to tell her friends, her eyes struggle in the dark again. Plato asks us to test our everyday habits before calling them the whole truth.",
-      "visual": { "kind": "cave", "params": { "daylight": 35, "freed": true, "return_inside": true } }
+      "text": "True education for Plato is never pouring answers into empty heads, but gently turning the whole soul toward deeper reality—even when climbing back down feels clumsy at first. When our neighbor still trusts dim shadows, curiosity and compassion unlock doors far better than ridicule.",
+      "visual": {
+        "kind": "cave",
+        "params": {
+          "daylight": 35,
+          "freed": true,
+          "return_inside": true
+        }
+      }
     }
   ],
   "interactive_challenge": {
     "kind": "decision",
-    "prompt": "You spot a clearer explanation than the easy rumor everyone repeats. What fits Plato's cave?",
-    "visual": { "kind": "cave", "params": { "daylight": 50, "freed": true, "stance": "asks" } },
+    "prompt": "You uncover first-hand evidence that disproves a cozy rumor everyone around your table loves repeating. How do you step beyond the cave?",
+    "visual": {
+      "kind": "cave",
+      "params": {
+        "daylight": 50,
+        "freed": true,
+        "stance": "asks"
+      }
+    },
     "options": [
       {
         "id": "stay-in-shadows",
         "label": "Keep repeating the easy rumor",
-        "feedback": "Staying comfortable in the dark feels safe, yet shadows never show what makes them.",
-        "visual": { "kind": "cave", "params": { "daylight": 5, "freed": false, "stance": "shadows" } }
+        "feedback": "Nodding along wins quick social warmth at the price of trading real understanding for borrowed illusions. Familiarity feels safe only until real events expose how thin those wall silhouettes were.",
+        "visual": {
+          "kind": "cave",
+          "params": {
+            "daylight": 5,
+            "freed": false,
+            "stance": "shadows"
+          }
+        }
       },
       {
         "id": "step-into-light",
         "label": "Look closer at the source, even if it feels strange",
-        "feedback": "Testing what stands behind appearances takes effort at first, then opens up the wider world.",
-        "visual": { "kind": "cave", "params": { "daylight": 100, "freed": true, "stance": "outside" } }
+        "feedback": "Facing unfamiliar facts stings our habits at first, just like noon glare hurts sheltered eyes. Questioning first assumptions is how independent inquiry replaces secondhand noise with grounded truth.",
+        "visual": {
+          "kind": "cave",
+          "params": {
+            "daylight": 100,
+            "freed": true,
+            "stance": "outside"
+          }
+        }
       },
       {
         "id": "share-patiently",
         "label": "Share what you learned gently with others",
-        "feedback": "Plato noted that eyes used to dimness need patience, not mockery, when seeing something new.",
-        "visual": { "kind": "cave", "params": { "daylight": 75, "freed": true, "stance": "share" } }
+        "feedback": "Remembering how blinding sudden sunlight felt, you invite friends outward step by step rather than mocking their confusion. Wisdom becomes transformative when paired with the patience to guide others safely up the slope.",
+        "visual": {
+          "kind": "cave",
+          "params": {
+            "daylight": 75,
+            "freed": true,
+            "stance": "share"
+          }
+        }
       }
     ]
-  }
+  },
+  "sources": [
+    {
+      "work": "The Republic (Book VII, 514a-520a)",
+      "author": "Plato",
+      "period": "c. 375 BCE",
+      "note": "Uses the shadow cave dialogue between Socrates and Glaucon to examine illusion and inquiry."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "c. 387 BCE",
+      "event": "Plato founds the Academy in Athens as a center for reasoned inquiry."
+    },
+    {
+      "period": "c. 375 BCE",
+      "event": "Plato writes The Republic, pairing the Cave with the Divided Line and Sun."
+    }
+  ],
+  "deeper_notes": "For Plato, true learning is not memorizing trivia inside a comfort zone—it is turning the whole attention around (periagoge) from secondhand shadows to examined reality, then returning to help others."
 }

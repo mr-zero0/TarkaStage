@@ -1,9 +1,11 @@
 import { motion, useReducedMotion } from "motion/react";
-import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { type Address, buildAddress } from "../address";
 import type { Lesson, Scene } from "../api/modules";
+import { resyncGoogleTranslate } from "../translate";
 import { useArrivalFocus, useKeepFocus } from "../useKeepFocus";
+import { GoDeeper } from "./GoDeeper";
 import { LanguageNote } from "./LessonHeader";
 import { Link } from "./Link";
 
@@ -41,6 +43,10 @@ export function Listening({ lesson, scenes, address, listAddress }: ListeningPro
   const reduced = useReducedMotion();
   useArrivalFocus(page);
   useKeepFocus(partBlock, part);
+
+  useEffect(() => {
+    resyncGoogleTranslate();
+  }, [lesson.slug, part, wordsOn]);
 
   const scene = scenes[part];
   const language = lesson.language || "en";
@@ -127,7 +133,7 @@ export function Listening({ lesson, scenes, address, listAddress }: ListeningPro
         <>
           {/* Read out by a screen reader only when there is no sound for it to talk over. */}
           <div className="part" ref={partBlock} tabIndex={-1} aria-live={sound ? "off" : "polite"}>
-            <p className="part-count">
+            <p className="part-count" key={part}>
               Part {part + 1} of {scenes.length}
             </p>
             {sound ? null : (
@@ -194,7 +200,7 @@ export function Listening({ lesson, scenes, address, listAddress }: ListeningPro
                   whileTap={reduced ? undefined : { scale: 0.96 }}
                   onClick={toggle}
                 >
-                  {playing ? "Pause" : "Play"}
+                  <span key={playing ? "pause" : "play"}>{playing ? "Pause" : "Play"}</span>
                 </motion.button>
               </div>
               <div className="scrub">
@@ -279,6 +285,7 @@ export function Listening({ lesson, scenes, address, listAddress }: ListeningPro
           ) : null}
         </>
       ) : null}
+      <GoDeeper lesson={lesson} />
     </main>
   );
 }

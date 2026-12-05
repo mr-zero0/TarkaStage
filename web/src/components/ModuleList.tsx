@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { type Address, buildAddress } from "../address";
 import { getModules } from "../api/modules";
@@ -10,6 +10,7 @@ import {
 } from "../reactbits/CircularCarousel";
 import { buildPhilosophyPoster } from "../reactbits/philosophyArt";
 import { SpotlightCard } from "../reactbits/SpotlightCard";
+import { resyncGoogleTranslate } from "../translate";
 import { navigate } from "../useAddress";
 import { useRequest } from "../useRequest";
 import { LanguageNote } from "./LessonHeader";
@@ -77,6 +78,10 @@ export function ModuleList({ address }: { address: Address }) {
 
   const safeFocused = visible.length > 0 ? Math.min(focusedIndex, visible.length - 1) : 0;
   const focused = visible[safeFocused];
+
+  useEffect(() => {
+    resyncGoogleTranslate();
+  }, [safeFocused, activeTradition]);
 
   const selectTradition = (next: string) => {
     setTradition(next);
@@ -306,7 +311,7 @@ export function ModuleList({ address }: { address: Address }) {
                       </button>
                     </div>
 
-                    <div className="carousel-dock-copy">
+                    <div key={focused.id} className="carousel-dock-copy">
                       <div className="carousel-dock-meta">
                         <TraditionGlyph kind={focused.tradition} />
                         <span>

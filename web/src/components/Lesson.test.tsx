@@ -481,3 +481,23 @@ test("swiping horizontally across the stage moves between steps on touch devices
   fireEvent.pointerUp(cloth, { clientX: 280, clientY: 164, pointerId: 1 });
   expect(screen.getByRole("button", { name: "Begin" })).toBeDefined();
 });
+
+test("Go Deeper keeps sources hidden until toggled and respects the No audio guard", async () => {
+  serve({
+    ...SHIP,
+    deeper_notes: "Numerical versus qualitative identity.",
+    timeline: [{ period: "c. 100 CE", event: "Plutarch records the ship debate." }],
+    sources: [{ work: "Life of Theseus", author: "Plutarch" }],
+  });
+  window.history.replaceState(null, "", "/?module=the-ship&mode=no_audio");
+  render(<Lesson address={ADDRESS} />);
+
+  const toggle = await screen.findByRole("button", { name: /Go Deeper/ });
+  expect(screen.queryByText(/Plutarch records/)).toBeNull();
+
+  fireEvent.click(toggle);
+
+  expect(screen.getByText(/Numerical versus qualitative identity/)).toBeDefined();
+  expect(screen.getByText(/Life of Theseus/)).toBeDefined();
+  expect(document.querySelector(FORBIDDEN_IN_NO_AUDIO)).toBeNull();
+});

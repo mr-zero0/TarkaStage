@@ -4,48 +4,130 @@
   "category": "school",
   "tradition": "Existential",
   "title": "Making Your Own Meaning",
-  "one_line_hook": "You arrive with no fixed script—your own daily choices write what life means.",
-  "everyday_analogy": "A coffee mug is built for a job before it leaves the kiln. A human arrives like an open notebook—you write the pages yourself.",
+  "one_line_hook": "Nothing stamps your purpose ahead of time—you exist first and author meaning through authentic everyday decisions and care.",
+  "everyday_analogy": "A steel espresso spoon comes off the factory floor with its purpose carved in advance—to stir tiny cups—before it ever exists in the world. Humans arrive completely backwards from tools: born onto Earth with zero instruction manual printed into our palms, every commitment, friendship, and refusal writes who we become in real time. Existentialism turns that daunting freedom from panic into authorship.",
   "core_steps": [
     {
       "id": "blank-page",
-      "text": "Existential thinkers like Jean-Paul Sartre said we exist first and decide our purpose afterward. No hidden blueprint forces who you must become before you choose.",
-      "visual": { "kind": "mountain-boulder", "params": { "climb": 10, "carved": false } }
+      "text": "Writing in twentieth-century Paris, Jean-Paul Sartre summarized existentialism in one startling motto: 'existence precedes essence'. First you show up awake in the world, and only afterward through countless real choices do you define what your life stands for.",
+      "visual": {
+        "kind": "mountain-boulder",
+        "params": {
+          "climb": 10,
+          "carved": false
+        }
+      }
     },
     {
       "id": "heavy-hill",
-      "text": "Albert Camus pictured Sisyphus pushing a stone up a steep hill every day. Even when life feels repetitive, how you meet the climb belongs to you.",
-      "visual": { "kind": "mountain-boulder", "params": { "climb": 45, "carved": false } }
+      "text": "Albert Camus captured this human condition through Sisyphus, endlessly rolling a boulder up a barren cliff only to watch it tumble back down each evening. Even when external routines feel stubbornly absurd or fixed, how lucidly you face the slope belongs entirely to you.",
+      "visual": {
+        "kind": "mountain-boulder",
+        "params": {
+          "climb": 45,
+          "carved": false
+        }
+      }
     },
     {
       "id": "owning-the-climb",
-      "text": "Slide climb to roll the stone toward the ridge. Choosing your own effort turns an uphill chore into a step you stand behind.",
-      "visual": { "kind": "mountain-boulder", "params": { "climb": 70, "carved": true } },
-      "parameter": { "name": "climb", "min": 0, "max": 100, "step": 10, "default": 70 }
+      "text": "Slide uphill effort toward the ridge to watch passive drift sharpen into deliberate, self-chosen commitment. For Camus, owning each step transforms mechanical drudgery into quiet rebellion and authentic joy—one must imagine Sisyphus happy.",
+      "visual": {
+        "kind": "mountain-boulder",
+        "params": {
+          "climb": 70,
+          "carved": true
+        }
+      },
+      "parameter": {
+        "name": "climb",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "default": 70
+      }
     },
     {
       "id": "freedom-and-care",
-      "text": "Freedom means dropping excuses: small everyday decisions quietly shape your character. In fair weather or rough climbs, you choose who shows up.",
-      "visual": { "kind": "mountain-boulder", "params": { "climb": 100, "carved": true } }
+      "text": "Sartre warned against 'bad faith'—pretending social titles, expectations, or past regrets leave us powerless puppets with zero room to move. Authentic responsibility sets nobody free from gravity, yet restores genuine dignity to every honest morning choice.",
+      "visual": {
+        "kind": "mountain-boulder",
+        "params": {
+          "climb": 100,
+          "carved": true
+        }
+      }
     }
   ],
   "interactive_challenge": {
     "kind": "decision",
-    "prompt": "Everyone expects you to follow a safe path you dislike, leaving no room for what you value. What fits existentialism?",
-    "visual": { "kind": "mountain-boulder", "params": { "climb": 50, "carved": false, "stance": "asks" } },
+    "prompt": "Family status and polite applause urge you into a prestigious safe career that leaves everything you deeply care about untouched. What honors existential freedom?",
+    "visual": {
+      "kind": "mountain-boulder",
+      "params": {
+        "climb": 50,
+        "carved": false,
+        "stance": "asks"
+      }
+    },
     "options": [
       {
         "id": "blame-script",
         "label": "Follow the script and tell yourself you had no say",
-        "feedback": "Blaming expectations hides the freedom you actually held every step of the way.",
-        "visual": { "kind": "mountain-boulder", "params": { "climb": 15, "carved": false, "stance": "script" } }
+        "feedback": "Shrugging that 'everyone forced me into this' illustrates bad faith—trading authentic freedom for the comfort of pretending you had no steering wheel. Conformity feels frictionless yet leaves your own page unwritten.",
+        "visual": {
+          "kind": "mountain-boulder",
+          "params": {
+            "climb": 15,
+            "carved": false,
+            "stance": "script"
+          }
+        }
       },
       {
         "id": "choose-path",
         "label": "Weigh the risks honestly and commit to a path you own",
-        "feedback": "Accepting responsibility for your choice—risks included—is how freedom becomes real meaning.",
-        "visual": { "kind": "mountain-boulder", "params": { "climb": 100, "carved": true, "stance": "owned" } }
+        "feedback": "Choosing with eyes wide open to both trade-offs and effort turns unscripted life into genuine authorship. Whether calm or steep tomorrow, stepping into responsibility makes the meaning unmistakably yours.",
+        "visual": {
+          "kind": "mountain-boulder",
+          "params": {
+            "climb": 100,
+            "carved": true,
+            "stance": "owned"
+          }
+        }
       }
     ]
-  }
+  },
+  "sources": [
+    {
+      "work": "Existentialism Is a Humanism",
+      "author": "Jean-Paul Sartre",
+      "period": "1945 (pub. 1946)",
+      "note": "Argues that existence precedes essence—people define their meaning through real choices."
+    },
+    {
+      "work": "The Myth of Sisyphus",
+      "author": "Albert Camus",
+      "period": "1942",
+      "note": "Finds lucid dignity in facing an absurd, unscripted world without false consolations."
+    },
+    {
+      "work": "The Ethics of Ambiguity",
+      "author": "Simone de Beauvoir",
+      "period": "1947",
+      "note": "Connects personal freedom directly with responsibility for others' freedom."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "1942",
+      "event": "Albert Camus publishes The Myth of Sisyphus during wartime France."
+    },
+    {
+      "period": "1945-1947",
+      "event": "Sartre and Beauvoir articulate post-war existentialism in Paris."
+    }
+  ],
+  "deeper_notes": "When Sartre wrote that humans are 'condemned to be free,' he meant we cannot escape responsibility by hiding behind excuses or fixed labels—even refusing to choose is a choice."
 }

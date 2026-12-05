@@ -385,3 +385,35 @@ def test_slider_challenge_translation_needs_only_a_prompt():
     module = PhilosophyModule.model_validate(data)
 
     assert module.translations[LanguageCode.HINDI].interactive_challenge.options == {}
+
+
+def test_sources_timeline_and_deeper_notes_validate_cleanly():
+    data = valid_module()
+    data["sources"] = [
+        {"work": "Life of Theseus", "author": "Plutarch", "period": "c. 100 CE"},
+    ]
+    data["timeline"] = [
+      {"period": "c. 100 CE", "event": "Plutarch records the ship paradox."},
+    ]
+    data["deeper_notes"] = "Separates numerical identity from shared material."
+
+    module = PhilosophyModule.model_validate(data)
+    dumped = module.model_dump(mode="json", exclude_none=True)
+
+    assert dumped["sources"] == data["sources"]
+    assert dumped["timeline"] == data["timeline"]
+    assert dumped["deeper_notes"] == data["deeper_notes"]
+
+
+def test_empty_sources_or_timeline_is_rejected():
+    for field in ("sources", "timeline"):
+        data = valid_module()
+        data[field] = []
+        assert_rejected(data, at=(field,))
+
+
+def test_unknown_source_field_is_rejected():
+    data = valid_module()
+    data["sources"] = [{"work": "Life of Theseus", "publisher": "Unknown"}]
+
+    assert_rejected(data, at=("sources", 0, "publisher"))

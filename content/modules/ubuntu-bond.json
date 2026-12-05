@@ -4,48 +4,130 @@
   "category": "school",
   "tradition": "African",
   "title": "Ubuntu: Shared Humanity",
-  "one_line_hook": "Each person grows brighter by caring for the circle around them.",
-  "everyday_analogy": "Lighting your friend's candle from yours does not dim your own flame. It only makes the room brighter.",
+  "one_line_hook": "A person becomes truly whole only through kinship with others—compassion lifts the community and the giver together.",
+  "everyday_analogy": "Imagine sitting inside a dim room holding a lit beeswax candle: bending over to kindle your neighbor's unlit wick costs your flame nothing while suddenly warming the entire table. Across language, friendship, and mutual care, human identity grows richer when shared rather than hoarded behind locked doors. The Southern African ethic of Ubuntu sees generosity not as self-loss, but as discovering who we truly are together.",
   "core_steps": [
     {
       "id": "one-alone",
-      "text": "Across Southern Africa, Ubuntu teaches that nobody becomes fully human completely alone. A single tiny lantern warms only one small spot.",
-      "visual": { "kind": "shared-flame", "params": { "shared": 1, "circle": false } }
+      "text": "Rooted in Nguni philosophy across Southern Africa, Ubuntu rests on the celebrated insight: 'Umuntu ngumuntu ngabantu'—a person is a person through other people. Isolated from mutual recognition, a single guarded flame sheds scarce warmth across the dark.",
+      "visual": {
+        "kind": "shared-flame",
+        "params": {
+          "shared": 1,
+          "circle": false
+        }
+      }
     },
     {
       "id": "passing-the-flame",
-      "text": "When you pass a spark to a neighbor, your own light stays just as strong. Together, two lights reach corners neither could reach alone.",
-      "visual": { "kind": "shared-flame", "params": { "shared": 2, "circle": true } }
+      "text": "Unlike hoarding coins or scarcity where your neighbor's gain shrinks your store, sharing courage, skill, and goodwill leaves your own light un-dimmed. Two friendly flames standing side by side illuminate dark corners neither individual could reach solo.",
+      "visual": {
+        "kind": "shared-flame",
+        "params": {
+          "shared": 2,
+          "circle": true
+        }
+      }
     },
     {
       "id": "the-circle",
-      "text": "Slide shared lights to pass the flame around the circle. Watch how giving light never takes warmth away from the giver.",
-      "visual": { "kind": "shared-flame", "params": { "shared": 3, "circle": true } },
-      "parameter": { "name": "shared", "min": 1, "max": 5, "step": 1, "default": 3 }
+      "text": "Slide shared lights upward to carry warmth from person to person around the circle until the entire space glows evenly. Ubuntu transforms personal ambition into collective stewardship where dignifying strangers strengthens your own footing.",
+      "visual": {
+        "kind": "shared-flame",
+        "params": {
+          "shared": 3,
+          "circle": true
+        }
+      },
+      "parameter": {
+        "name": "shared",
+        "min": 1,
+        "max": 5,
+        "step": 1,
+        "default": 3
+      }
     },
     {
       "id": "we-are",
-      "text": "In plain words, Ubuntu means I am because we are. Steadying someone else's step steadies the ground under your feet too.",
-      "visual": { "kind": "shared-flame", "params": { "shared": 5, "circle": true } }
+      "text": "Desmond Tutu often noted that harmony means seeing your neighbor's dignity woven inseparably into yours: I thrive securely only as we thrive fairly. In families, classrooms, and cities alike, shared humanity turns fragile survival into genuine belonging.",
+      "visual": {
+        "kind": "shared-flame",
+        "params": {
+          "shared": 5,
+          "circle": true
+        }
+      }
     }
   ],
   "interactive_challenge": {
     "kind": "decision",
-    "prompt": "A classmate struggles with a topic you already understand before an exam. What fits Ubuntu?",
-    "visual": { "kind": "shared-flame", "params": { "shared": 3, "circle": true, "stance": "asks" } },
+    "prompt": "Right before finals week, a struggling classmate asks to walk through one tough concept you have already mastered cleanly. What fits Ubuntu?",
+    "visual": {
+      "kind": "shared-flame",
+      "params": {
+        "shared": 3,
+        "circle": true,
+        "stance": "asks"
+      }
+    },
     "options": [
       {
         "id": "guard-notes",
         "label": "Keep your notes hidden so you stay ahead",
-        "feedback": "Guarding a small spark keeps others in the dark without making your own mind brighter.",
-        "visual": { "kind": "shared-flame", "params": { "shared": 1, "circle": false, "stance": "alone" } }
+        "feedback": "Turning study into a lonely hoarding game leaves your classmate stranded while depriving you of testing your own grasp aloud. Shrinking circles rarely breed thriving minds or lasting trust.",
+        "visual": {
+          "kind": "shared-flame",
+          "params": {
+            "shared": 1,
+            "circle": false,
+            "stance": "alone"
+          }
+        }
       },
       {
         "id": "explain-together",
         "label": "Walk through the tough part together until it clicks",
-        "feedback": "Sharing what you learned sharpens your own grasp and brightens the whole room.",
-        "visual": { "kind": "shared-flame", "params": { "shared": 5, "circle": true, "stance": "shared" } }
+        "feedback": "Teaching openly reinforces your own understanding while brightening someone else's confidence at zero cost to yourself. Like passing candle flames around a table, shared clarity expands the circle for everyone.",
+        "visual": {
+          "kind": "shared-flame",
+          "params": {
+            "shared": 5,
+            "circle": true,
+            "stance": "shared"
+          }
+        }
       }
     ]
-  }
+  },
+  "sources": [
+    {
+      "work": "Nguni Proverb: Umuntu ngumuntu ngabantu",
+      "author": "Southern African Oral Tradition",
+      "period": "Traditional",
+      "note": "Expresses relational personhood: a person becomes fully human through community with others."
+    },
+    {
+      "work": "No Future Without Forgiveness",
+      "author": "Desmond Tutu",
+      "period": "1999",
+      "note": "Articulates Ubuntu in restorative justice, reconciliation, and shared dignity."
+    },
+    {
+      "work": "African Philosophy Through Ubuntu",
+      "author": "Mogobe B. Ramose",
+      "period": "1999",
+      "note": "Examines Ubuntu as an ethical and philosophical framework of mutual belonging."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "Oral Tradition",
+      "event": "Ubuntu anchors hospitality, solidarity, and community peacemaking across Southern Africa."
+    },
+    {
+      "period": "1990s",
+      "event": "Ubuntu informs South Africa's Truth and Reconciliation Commission and dignity jurisprudence."
+    }
+  ],
+  "deeper_notes": "Whereas solitary individualism begins with an isolated mind, Ubuntu begins with relatedness: my dignity, courage, and well-being grow alongside the dignity of those around me."
 }

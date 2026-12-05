@@ -156,3 +156,13 @@ def test_file_saved_with_a_byte_order_mark_still_loads(tmp_path):
     (tmp_path / "ship-of-theseus.json").write_text(text, encoding="utf-8-sig")
 
     assert list(load_modules(tmp_path)) == ["ship-of-theseus"]
+
+
+def test_every_shipped_module_carries_sources_timeline_and_deeper_notes(shipped):
+    missing = [
+        module.id
+        for module in shipped.values()
+        if not module.sources or len(module.timeline or []) < 2 or not module.deeper_notes
+    ]
+
+    assert missing == []

@@ -4,48 +4,116 @@
   "category": "thought",
   "tradition": "Indian",
   "title": "Karma and Duty",
-  "one_line_hook": "Do your work with care. Hold the result lightly.",
-  "everyday_analogy": "A farmer can plough, sow and water. The farmer cannot order the rain.",
+  "one_line_hook": "Give your finest craft to the action before you, while holding applause, prizes, and unpredictable outcomes lightly.",
+  "everyday_analogy": "Think of a diligent farmer planting mango saplings before the monsoon: clearing stones, digging rich soil, and watering faithfully each dawn lie fully within human hands. Yet no farmer can command when clouds burst or guarantee a heavy sweet harvest after unseasonal frost. The philosophy of Nishkama Karma—selfless, absorbed action—frees you from the anxiety of outcomes so you can love the craft itself without giving up in discouragement.",
   "core_steps": [
     {
       "id": "the-gita",
-      "text": "The Bhagavad Gita is a holy book from India, told as a poem about a hard choice. One of its best-known lessons is about karma, which means action.",
-      "visual": { "kind": "seed-tree", "params": { "growth": 0 } }
+      "text": "Spoken on the eve of a heartbreaking conflict in India's Bhagavad Gita, this timeless teaching examines why anxiety paralyzes good work. When our eyes lock anxiously onto rewards, every small setback triggers panic and tempts us to quit.",
+      "visual": {
+        "kind": "seed-tree",
+        "params": {
+          "growth": 0
+        }
+      }
     },
     {
       "id": "your-part",
-      "text": "Think of a farmer with a mango seed. Planting and watering are the farmer's duty: the work that is the farmer's to do.",
-      "visual": { "kind": "seed-tree", "params": { "growth": 0.3 } },
-      "parameter": { "name": "growth", "min": 0, "max": 1, "step": 0.1, "default": 0.3 }
+      "text": "Imagine tending a young seed from soil to sprout, dragging growth upward to nurture the sapling step by step. Preparing fertile earth, choosing right action, and watering with full attention define your sphere of dharma—work done carefully because it deserves to be done well.",
+      "visual": {
+        "kind": "seed-tree",
+        "params": {
+          "growth": 0.3
+        }
+      },
+      "parameter": {
+        "name": "growth",
+        "min": 0,
+        "max": 1,
+        "step": 0.1,
+        "default": 0.3
+      }
     },
     {
       "id": "not-your-part",
-      "text": "Sweet fruit also needs sun, rain and time. The farmer cannot order those.",
-      "visual": { "kind": "seed-tree", "params": { "growth": 0.7, "weather": true } }
+      "text": "No orchard blossoms by effort alone, for sunshine, passing storms, timing, and countless wider forces cooperate behind every fruit. Trying to force certainty over results turns dedicated labor into tense bargaining with tomorrow.",
+      "visual": {
+        "kind": "seed-tree",
+        "params": {
+          "growth": 0.7,
+          "weather": true
+        }
+      }
     },
     {
       "id": "the-lesson",
-      "text": "So the Gita says: the work is yours to do, but the fruit is not yours to claim. And giving up the work is not the answer.",
-      "visual": { "kind": "seed-tree", "params": { "growth": 1, "fruit": true } }
+      "text": "The Gita captures this wisdom in a famous pair: you hold every right to sincere action, yet zero ownership over its distant fruits. True non-attachment never excuses laziness—it replaces brittle ego-driven worry with quiet, unshakeable steadiness.",
+      "visual": {
+        "kind": "seed-tree",
+        "params": {
+          "growth": 1,
+          "fruit": true
+        }
+      }
     }
   ],
   "interactive_challenge": {
     "kind": "decision",
-    "prompt": "This year the mangoes are few and small. What fits the Gita's lesson?",
-    "visual": { "kind": "seed-tree", "params": { "growth": 1, "fruit": "few", "farmer": "asks" } },
+    "prompt": "Despite steady care through the season, hail leaves your mango harvest sparse and small this year. What response reflects Karma Yoga?",
+    "visual": {
+      "kind": "seed-tree",
+      "params": {
+        "growth": 1,
+        "fruit": "few",
+        "farmer": "asks"
+      }
+    },
     "options": [
       {
         "id": "stop-farming",
         "label": "Stop farming",
-        "feedback": "The lesson warns against this too. Giving up the work is not the answer.",
-        "visual": { "kind": "seed-tree", "params": { "growth": 1, "fruit": "few", "farmer": "leaves" } }
+        "feedback": "Abandoning your post when applause or profit dips reveals that reward, not integrity, was steering your hands all along. Walking away out of disappointment still leaves you bound by outcome-chasing.",
+        "visual": {
+          "kind": "seed-tree",
+          "params": {
+            "growth": 1,
+            "fruit": "few",
+            "farmer": "leaves"
+          }
+        }
       },
       {
         "id": "tend-again",
         "label": "Tend the tree again next year",
-        "feedback": "You kept the work and let go of the worry about the fruit. That is the lesson.",
-        "visual": { "kind": "seed-tree", "params": { "growth": 1, "fruit": "few", "farmer": "waters" } }
+        "feedback": "Tending the roots cleanly after a lean season unites excellence of craft with inner freedom from results. When you love doing faithful work without hoarding the trophy, failure cannot break your resolve.",
+        "visual": {
+          "kind": "seed-tree",
+          "params": {
+            "growth": 1,
+            "fruit": "few",
+            "farmer": "waters"
+          }
+        }
       }
     ]
-  }
+  },
+  "sources": [
+    {
+      "work": "Bhagavad Gita (Ch. 2.47 & Ch. 3)",
+      "author": "Vyasa (trad.)",
+      "period": "c. 2nd c. BCE-2nd c. CE",
+      "note": "Teaches Nishkama Karma: wholehearted action guided by duty without anxious clinging to results."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "c. 6th-3rd c. BCE",
+      "event": "Early Upanishads link intentional deed (karma) to inner motive and awareness."
+    },
+    {
+      "period": "c. 2nd c. BCE-2nd c. CE",
+      "event": "The Bhagavad Gita frames selfless duty (karma yoga) amidst moral dilemma."
+    }
+  ],
+  "deeper_notes": "Karma literally means action, not passive fate. In the Gita's counsel, focusing on craft and responsibility frees action from fear of setbacks you cannot wholly control."
 }

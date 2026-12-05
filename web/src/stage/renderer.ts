@@ -129,6 +129,9 @@ function webglRenderer(
       gl.viewport(0, 0, width, height);
     },
     draw(list, frame, seconds, still) {
+      if (typeof gl.isContextLost === "function" && gl.isContextLost()) {
+        return;
+      }
       if (list) {
         drawMask(maskContext, list);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mask);
@@ -144,6 +147,9 @@ function webglRenderer(
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     },
     dispose() {
+      if (typeof gl.isContextLost === "function" && gl.isContextLost()) {
+        return;
+      }
       gl.deleteTexture(texture);
       gl.deleteBuffer(quad);
       gl.deleteProgram(program);

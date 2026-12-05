@@ -4,53 +4,130 @@
   "category": "thought",
   "tradition": "Greek",
   "title": "The Ship of Theseus",
-  "one_line_hook": "If every part of a thing is replaced, is it still the same thing?",
-  "everyday_analogy": "You replace your phone's screen, then its battery, then its back cover. Is it still the phone you bought?",
+  "one_line_hook": "If every single part of a thing is gradually replaced over time, does its true identity stay in its ongoing story, its pattern, or its original matter?",
+  "everyday_analogy": "Imagine repairing your favorite smartphone year after year—first swapping the cracked screen, then a worn battery, then the frame, and finally the logic board. On the outside it still holds your photos, your habits, and your name, even though not one original screw remains inside. Ancient Greek thinkers asked this same puzzle about persistence: when people, cities, or objects constantly change their parts, what makes anything stay 'the same' across time?",
   "core_steps": [
     {
       "id": "old-ship",
-      "text": "Long ago, a hero named Theseus sailed home in a wooden ship. His city kept the ship for a very long time.",
-      "visual": { "kind": "ship", "params": { "new_planks": 0 } }
+      "text": "The Greek biographer Plutarch tells of the wooden ship in which the hero Theseus sailed home to Athens, kept safely in the harbor for generations as a living monument. From its keel to its oars, every timber carried the pride and memory of that original voyage.",
+      "visual": {
+        "kind": "ship",
+        "params": {
+          "new_planks": 0
+        }
+      }
     },
     {
       "id": "one-plank",
-      "text": "After some years, one plank rots. Workers swap it for a new one.",
-      "visual": { "kind": "ship", "params": { "new_planks": 1 } }
+      "text": "As decades passed, sea salt softened the oak planks, so shipwrights pried out one rotten board and fitted a fresh piece in its place. Hardly anyone in the harbor doubted that this careful repair kept the very same historic ship afloat.",
+      "visual": {
+        "kind": "ship",
+        "params": {
+          "new_planks": 1
+        }
+      }
     },
     {
       "id": "all-planks",
-      "text": "Year after year, they swap more planks. One day, no old wood is left.",
-      "visual": { "kind": "ship", "params": { "new_planks": 30 } },
-      "parameter": { "name": "new_planks", "min": 0, "max": 30, "step": 1, "default": 30 }
+      "text": "Century after century, workers swapped plank after plank until not a single sliver of the original timber survived aboard. Drag the slider through the repairs to watch how continuous change leaves every board replaced while the vessel itself never vanished.",
+      "visual": {
+        "kind": "ship",
+        "params": {
+          "new_planks": 30
+        }
+      },
+      "parameter": {
+        "name": "new_planks",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "default": 30
+      }
     },
     {
       "id": "second-ship",
-      "text": "Now suppose someone saved every old plank and built a ship from them. There are two ships.",
-      "visual": { "kind": "ship", "params": { "new_planks": 30, "second_ship": true } }
+      "text": "Centuries later, Thomas Hobbes added an even sharper twist: imagine a collector saved every discarded old plank and bolted them back together in a dry dock. Now two ships sit side by side—one carrying the unbroken history, and the other carrying every original piece of wood.",
+      "visual": {
+        "kind": "ship",
+        "params": {
+          "new_planks": 30,
+          "second_ship": true
+        }
+      }
     }
   ],
   "interactive_challenge": {
     "kind": "decision",
-    "prompt": "Which one is the ship of Theseus?",
+    "prompt": "After all thirty planks are replaced and the old wood is reassembled beside the harbor vessel, which one truly deserves the name Ship of Theseus?",
     "options": [
       {
         "id": "repaired-ship",
         "label": "The repaired ship",
-        "feedback": "You follow the ship's story. It was repaired bit by bit and never stopped being a ship, so for you it stayed the same one.",
-        "visual": { "kind": "ship", "params": { "new_planks": 30, "second_ship": true, "look_at": "repaired" } }
+        "feedback": "You prioritize continuity of history, function, and form over raw physical material—just like human bodies that renew their cells while remaining the same person. Identity lives in the unbroken thread of a story, not only its frozen ingredients.",
+        "visual": {
+          "kind": "ship",
+          "params": {
+            "new_planks": 30,
+            "second_ship": true,
+            "look_at": "repaired"
+          }
+        }
       },
       {
         "id": "old-planks-ship",
         "label": "The ship built from old planks",
-        "feedback": "You follow the material. For you, the first wood is the first ship.",
-        "visual": { "kind": "ship", "params": { "new_planks": 30, "second_ship": true, "look_at": "rebuilt" } }
+        "feedback": "You anchor sameness in original physical substance: the atoms and grain touched during the hero's voyage belong uniquely to the first vessel. From a museum or material view, assembling those preserved timbers restores the authentic artifact.",
+        "visual": {
+          "kind": "ship",
+          "params": {
+            "new_planks": 30,
+            "second_ship": true,
+            "look_at": "rebuilt"
+          }
+        }
       },
       {
         "id": "no-single-answer",
         "label": "There is no single answer",
-        "feedback": "Thinkers have argued about this for about two thousand years. The puzzle shows that \"the same\" can mean more than one thing.",
-        "visual": { "kind": "ship", "params": { "new_planks": 30, "second_ship": true, "look_at": "both" } }
+        "feedback": "For over two thousand years, philosophers noticed that 'same' splits into competing ideas: shared matter, continuous form, and practical convention. When we argue about identity—in teams, traditions, or ourselves—we often assume two different meanings of continuity at once.",
+        "visual": {
+          "kind": "ship",
+          "params": {
+            "new_planks": 30,
+            "second_ship": true,
+            "look_at": "both"
+          }
+        }
       }
     ]
-  }
+  },
+  "sources": [
+    {
+      "work": "Parallel Lives: Life of Theseus (23.1)",
+      "author": "Plutarch",
+      "period": "c. 100 CE",
+      "note": "Records how Athenians debated whether Theseus's continually repaired ship stayed the same vessel."
+    },
+    {
+      "work": "De Corpore (Part II, Ch. 11)",
+      "author": "Thomas Hobbes",
+      "period": "1655",
+      "note": "Introduces the second vessel built from discarded planks, splitting continuous form from original matter."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "c. 4th c. BCE-1st c. CE",
+      "event": "Greek thinkers debate persistence using Athens's preserved ceremonial ship."
+    },
+    {
+      "period": "c. 100 CE",
+      "event": "Plutarch records the classic identity paradox in Life of Theseus."
+    },
+    {
+      "period": "1655",
+      "event": "Thomas Hobbes adds the puzzle of rebuilding a second ship from saved timber."
+    }
+  ],
+  "deeper_notes": "Philosophers separate numerical identity (remaining the very same individual thing over time) from qualitative identity (sharing identical materials). That tension still shapes law, restoration, and questions about personal memory."
 }

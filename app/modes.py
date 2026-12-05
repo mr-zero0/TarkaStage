@@ -40,6 +40,16 @@ def _translate(view: dict, translation: Translation) -> None:
         words = translation.interactive_challenge.options[option["id"]]
         option["label"] = words.label
         option["feedback"] = words.feedback
+    if translation.sources is not None:
+        view["sources"] = [
+            source.model_dump(mode="json", exclude_none=True) for source in translation.sources
+        ]
+    if translation.timeline is not None:
+        view["timeline"] = [
+            entry.model_dump(mode="json", exclude_none=True) for entry in translation.timeline
+        ]
+    if translation.deeper_notes is not None:
+        view["deeper_notes"] = translation.deeper_notes
 
 
 def module_view(module: PhilosophyModule, mode: Mode, language: LanguageCode) -> dict:
