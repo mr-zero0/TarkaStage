@@ -1,28 +1,33 @@
-"""Generate studio-normalized English .ogg narration tracks for all TarkaStage modules.
+"""Generate studio-normalized English and Hindi .ogg narration tracks for TarkaStage.
 
-Uses the Apache-2.0 sherpa-onnx + kokoro-en-v0_19 model cached under .narration/models/
-and masters each clip with FFmpeg EBU R128 loudness normalization (-16 LUFS) into
-static/audio/en/<module_id>/<scene_id>.ogg.
+Uses Apache-2.0 sherpa-onnx + Kokoro models cached under .narration/models/
+(kokoro-en-v0_19 for English, kokoro-multi-lang-v1_0 for Hindi) and masters each
+clip with FFmpeg EBU R128 loudness normalization (-16 LUFS) into
+static/audio/<lang>/<module_id>/<scene_id>.ogg.
 
 Run using the narration virtualenv:
-    .narration\\.venv\\Scripts\\python.exe scripts/generate_narration.py
+    .narration\\.venv\\Scripts\\python.exe scripts/generate_narration.py --lang hi
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import subprocess
 import tempfile
+import unicodedata
 import wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT_DIR = ROOT / "content" / "modules"
-AUDIO_OUT = ROOT / "static" / "audio" / "en"
-MODEL_DIR = ROOT / ".narration" / "models" / "kokoro-en-v0_19"
-BASE_LEXICON = MODEL_DIR / "lexicon-us-en.txt"
-MERGED_LEXICON = MODEL_DIR / "lexicon-tarkastage.txt"
+AUDIO_ROOT = ROOT / "static" / "audio"
+EN_MODEL_DIR = ROOT / ".narration" / "models" / "kokoro-en-v0_19"
+HI_MODEL_DIR = ROOT / ".narration" / "models" / "kokoro-multi-lang-v1_0"
+BASE_LEXICON = EN_MODEL_DIR / "lexicon-us-en.txt"
+MERGED_EN_LEXICON = EN_MODEL_DIR / "lexicon-tarkastage.txt"
+HI_LEXICON = HI_MODEL_DIR / "lexicon-tarkastage-hi.txt"
 
 # Explicit Misaki IPA pronunciations for proper names and non-dictionary philosophy terms.
 CUSTOM_IPA: dict[str, str] = {
@@ -147,8 +152,237 @@ def build_lexicon(texts: list[str]) -> Path:
     if missing:
         raise RuntimeError(f"Unmapped words missing phonemes: {missing}")
 
-    MERGED_LEXICON.write_text("\n".join(lines_out) + "\n", encoding="utf-8")
-    return MERGED_LEXICON
+    MERGED_EN_LEXICON.write_text("\n".join(lines_out) + "\n", encoding="utf-8")
+    return MERGED_EN_LEXICON
+
+
+HI_CONSONANTS: dict[str, str] = {
+    "क": "k",
+    "ख": "kʰ",
+    "ग": "ɡ",
+    "घ": "ɡʰ",
+    "ङ": "ŋ",
+    "च": "ʧ",
+    "छ": "ʧʰ",
+    "ज": "ʤ",
+    "झ": "ʤʰ",
+    "ञ": "ɲ",
+    "ट": "ʈ",
+    "ठ": "ʈʰ",
+    "ड": "ɖ",
+    "ढ": "ɖʰ",
+    "ण": "ɳ",
+    "त": "t",
+    "थ": "tʰ",
+    "द": "d",
+    "ध": "dʰ",
+    "न": "n",
+    "प": "p",
+    "फ": "pʰ",
+    "ब": "b",
+    "भ": "bʰ",
+    "म": "m",
+    "य": "j",
+    "र": "ɾ",
+    "ल": "l",
+    "व": "ʋ",
+    "श": "ʃ",
+    "ष": "ʂ",
+    "स": "s",
+    "ह": "h",
+    "\u0958": "q",
+    "\u0959": "x",
+    "\u095a": "ɣ",
+    "\u095b": "z",
+    "\u095c": "ɽ",
+    "\u095d": "ɽʰ",
+    "\u095e": "f",
+    "\u095f": "j",
+}
+HI_NUKTA_MAP: dict[str, str] = {
+    "क": "q",
+    "ख": "x",
+    "ग": "ɣ",
+    "ज": "z",
+    "ड": "ɽ",
+    "ढ": "ɽʰ",
+    "फ": "f",
+    "य": "j",
+}
+HI_INDEP_VOWELS: dict[str, str] = {
+    "अ": "ə",
+    "आ": "ɑː",
+    "इ": "ɪ",
+    "ई": "iː",
+    "उ": "ʊ",
+    "ऊ": "uː",
+    "ऋ": "ɾɪ",
+    "ए": "eː",
+    "ऐ": "ɛː",
+    "ओ": "oː",
+    "औ": "ɔː",
+    "ऑ": "ɔː",
+    "ऍ": "ɛː",
+}
+HI_MATRAS: dict[str, str] = {
+    "ा": "ɑː",
+    "ि": "ɪ",
+    "ी": "iː",
+    "ु": "ʊ",
+    "ू": "uː",
+    "ृ": "ɾɪ",
+    "े": "eː",
+    "ै": "ɛː",
+    "ो": "oː",
+    "ौ": "ɔː",
+    "ॉ": "ɔː",
+    "ॅ": "ɛː",
+}
+HI_NASAL_BY_PLACE: dict[str, str] = {
+    "क": "ŋ",
+    "ख": "ŋ",
+    "ग": "ŋ",
+    "घ": "ŋ",
+    "च": "ɲ",
+    "छ": "ɲ",
+    "ज": "ɲ",
+    "झ": "ɲ",
+    "ट": "ɳ",
+    "ठ": "ɳ",
+    "ड": "ɳ",
+    "ढ": "ɳ",
+    "ण": "ɳ",
+    "त": "n",
+    "थ": "n",
+    "द": "n",
+    "ध": "n",
+    "न": "n",
+    "प": "m",
+    "फ": "m",
+    "ब": "m",
+    "भ": "m",
+    "म": "m",
+}
+HI_HALANT = "्"
+HI_NUKTA = "़"
+HI_ANUSVARA = "ं"
+HI_CHANDRA = "ँ"
+HI_VISARGA = "ः"
+DEVANAGARI_WORD_RE = re.compile(r"[\u0900-\u0963\u0966-\u097F]+")
+
+
+def _clean_hindi_text(text: str) -> str:
+    """Normalize Hindi punctuation so words match the Devanagari lexicon cleanly."""
+    cleaned = text.replace("’", "").replace("‘", "").replace("—", ", ").replace("–", ", ")
+    cleaned = cleaned.replace("-", " ").replace("।", ".").replace("॥", ".")
+    cleaned = re.sub(r"(?<!\w)'|'(?!\w)", "", cleaned)
+    return cleaned
+
+
+def _hindi_word_to_ipa(word: str) -> str:
+    """Convert a normalized Hindi Devanagari word to space-separated Kokoro IPA tokens."""
+    w = unicodedata.normalize("NFC", word)
+    # Tokenize into (kind, value, base_char) entries: C=consonant, V=vowel, M=matra, H=halant, N=nasal, S=visarga.
+    tokens: list[tuple[str, str, str]] = []
+    i = 0
+    while i < len(w):
+        ch = w[i]
+        if i + 1 < len(w) and w[i + 1] == HI_NUKTA and ch in HI_NUKTA_MAP:
+            tokens.append(("C", HI_NUKTA_MAP[ch], ch))
+            i += 2
+        elif ch in HI_CONSONANTS:
+            tokens.append(("C", HI_CONSONANTS[ch], ch))
+            i += 1
+        elif ch in HI_INDEP_VOWELS:
+            tokens.append(("V", HI_INDEP_VOWELS[ch], ch))
+            i += 1
+        elif ch in HI_MATRAS:
+            tokens.append(("M", HI_MATRAS[ch], ch))
+            i += 1
+        elif ch == HI_HALANT:
+            tokens.append(("H", "", ch))
+            i += 1
+        elif ch in (HI_ANUSVARA, HI_CHANDRA):
+            tokens.append(("N", "", ch))
+            i += 1
+        elif ch == HI_VISARGA:
+            tokens.append(("S", "h", ch))
+            i += 1
+        else:
+            i += 1
+
+    # Expand common conjuncts (क्ष, त्र, ज्ञ, श्र) after halant tokenization.
+    expanded: list[tuple[str, str, str]] = []
+    idx = 0
+    while idx < len(tokens):
+        if (
+            idx + 2 < len(tokens)
+            and tokens[idx][0] == "C"
+            and tokens[idx + 1][0] == "H"
+            and tokens[idx + 2][0] == "C"
+        ):
+            c1, c2 = tokens[idx][2], tokens[idx + 2][2]
+            if (c1, c2) == ("ज", "ञ"):
+                expanded.extend([("C", "ɡ", c1), ("H", "", HI_HALANT), ("C", "j", c2)])
+                idx += 3
+                continue
+            if (c1, c2) == ("क", "ष"):
+                expanded.extend([("C", "k", c1), ("H", "", HI_HALANT), ("C", "ʂ", c2)])
+                idx += 3
+                continue
+        expanded.append(tokens[idx])
+        idx += 1
+
+    out: list[str] = []
+    n = len(expanded)
+    for j, (kind, val, _base) in enumerate(expanded):
+        nxt = expanded[j + 1] if j + 1 < n else None
+        if kind == "V":
+            out.append(val)
+        elif kind == "C":
+            out.append(val)
+            if nxt and nxt[0] in ("H", "M"):
+                continue
+            is_final = (j == n - 1) or (j == n - 2 and nxt is not None and nxt[0] == "N")
+            prev_halant = j >= 2 and expanded[j - 1][0] == "H"
+            # Medial schwa deletion: drop inherent schwa before an open syllable carrying a full vowel,
+            # except before retroflex flap ड़/ढ़ where keeping light schwa preserves clarity.
+            medial_drop = (
+                not is_final
+                and not prev_halant
+                and j >= 1
+                and expanded[j - 1][0] in ("C", "V", "M")
+                and j + 2 < n
+                and expanded[j + 1][0] == "C"
+                and expanded[j + 1][2] not in ("ड", "ढ", "\u095c", "\u095d")
+                and expanded[j + 2][0] == "M"
+            )
+            if not is_final and not medial_drop:
+                out.append("ə")
+            elif is_final and prev_halant and j >= 3 and expanded[j - 2][2] != "र":
+                # Keep light final schwa only after non-rhotic clusters; drop for र्क etc.
+                out.append("ə")
+        elif kind == "M":
+            out.append(val)
+        elif kind == "N":
+            if nxt and nxt[0] == "C" and nxt[2] in HI_NASAL_BY_PLACE and _base == HI_ANUSVARA:
+                out.append(HI_NASAL_BY_PLACE[nxt[2]])
+            else:
+                out.append("̃")
+        elif kind == "S":
+            out.append(val)
+
+    return " ".join(list("".join(out)))
+
+
+def build_hindi_lexicon(texts: list[str]) -> Path:
+    words_needed: set[str] = set()
+    for text in texts:
+        for word in DEVANAGARI_WORD_RE.findall(_clean_hindi_text(text)):
+            words_needed.add(word)
+    lines = [f"{word} {_hindi_word_to_ipa(word)}" for word in sorted(words_needed)]
+    HI_LEXICON.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return HI_LEXICON
 
 
 def _write_wav(path: Path, samples: list[float], sample_rate: int) -> None:
@@ -164,20 +398,40 @@ def _write_wav(path: Path, samples: list[float], sample_rate: int) -> None:
         wf.writeframes(pcm.tobytes())
 
 
-def main() -> None:
+def _master_ogg(wav_path: Path, out_ogg: Path) -> None:
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-v",
+            "error",
+            "-i",
+            str(wav_path),
+            "-af",
+            "highpass=f=75,aresample=48000,loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=in:d=0.04,areverse,afade=t=in:d=0.06,areverse",
+            "-c:a",
+            "libopus",
+            "-b:a",
+            "64k",
+            str(out_ogg),
+        ],
+        check=True,
+    )
+    if out_ogg.stat().st_size < 10_000:
+        raise RuntimeError(f"Generated audio too small ({out_ogg.stat().st_size} bytes): {out_ogg}")
+
+
+def generate_english(modules: list[tuple[Path, dict]]) -> int:
     import sherpa_onnx
 
-    module_paths = sorted(CONTENT_DIR.glob("*.json"))
-    modules = [(p, json.loads(p.read_text(encoding="utf-8"))) for p in module_paths]
     all_texts = [scene["text"] for _, mod in modules for scene in mod["core_steps"]]
-
     lexicon_path = build_lexicon(all_texts)
     cfg = sherpa_onnx.OfflineTtsConfig(
         model=sherpa_onnx.OfflineTtsModelConfig(
             kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(
-                model=str(MODEL_DIR / "model.onnx"),
-                voices=str(MODEL_DIR / "voices.bin"),
-                tokens=str(MODEL_DIR / "tokens.txt"),
+                model=str(EN_MODEL_DIR / "model.onnx"),
+                voices=str(EN_MODEL_DIR / "voices.bin"),
+                tokens=str(EN_MODEL_DIR / "tokens.txt"),
                 lexicon=str(lexicon_path),
             ),
             num_threads=4,
@@ -189,7 +443,7 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
         for json_path, mod in modules:
-            mod_dir = AUDIO_OUT / mod["id"]
+            mod_dir = AUDIO_ROOT / "en" / mod["id"]
             mod_dir.mkdir(parents=True, exist_ok=True)
             changed = False
 
@@ -199,42 +453,99 @@ def main() -> None:
                 spoken = _clean_text(scene["text"])
                 audio = tts.generate(spoken, sid=3, speed=0.94)
                 if not audio.samples:
-                    raise RuntimeError(f"Empty synthesis for {mod['id']}/{scene['id']}")
+                    raise RuntimeError(f"Empty synthesis for en/{mod['id']}/{scene['id']}")
 
-                wav_path = tmp / f"{mod['id']}_{scene['id']}.wav"
+                wav_path = tmp / f"en_{mod['id']}_{scene['id']}.wav"
                 _write_wav(wav_path, audio.samples, audio.sample_rate)
-
-                subprocess.run(
-                    [
-                        "ffmpeg",
-                        "-y",
-                        "-v",
-                        "error",
-                        "-i",
-                        str(wav_path),
-                        "-af",
-                        "highpass=f=75,aresample=48000,loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=in:d=0.04,areverse,afade=t=in:d=0.06,areverse",
-                        "-c:a",
-                        "libopus",
-                        "-b:a",
-                        "64k",
-                        str(out_ogg),
-                    ],
-                    check=True,
-                )
-                if out_ogg.stat().st_size < 10_000:
-                    raise RuntimeError(f"Generated audio too small ({out_ogg.stat().st_size} bytes): {out_ogg}")
+                _master_ogg(wav_path, out_ogg)
 
                 if scene.get("audio") != filename:
                     scene["audio"] = filename
                     changed = True
                 count += 1
-                print(f"[{count:02d}] {out_ogg.relative_to(ROOT)} ({out_ogg.stat().st_size // 1024} KB)")
+                print(f"[en {count:02d}] {out_ogg.relative_to(ROOT)} ({out_ogg.stat().st_size // 1024} KB)")
 
             if changed:
                 json_path.write_text(json.dumps(mod, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return count
 
-    print(f"Generated {count} mastered OGG narration files cleanly.")
+
+def generate_hindi(modules: list[tuple[Path, dict]], sid: int = 33) -> int:
+    import sherpa_onnx
+
+    hindi_modules = [
+        (p, mod) for p, mod in modules if "hi" in mod.get("translations", {})
+    ]
+    all_texts = [
+        scene["text"]
+        for _, mod in hindi_modules
+        for scene in mod["translations"]["hi"]["core_steps"].values()
+    ]
+    lexicon_path = build_hindi_lexicon(all_texts)
+    cfg = sherpa_onnx.OfflineTtsConfig(
+        model=sherpa_onnx.OfflineTtsModelConfig(
+            kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(
+                model=str(HI_MODEL_DIR / "model.onnx"),
+                voices=str(HI_MODEL_DIR / "voices.bin"),
+                tokens=str(HI_MODEL_DIR / "tokens.txt"),
+                lexicon=str(lexicon_path),
+                data_dir=str(HI_MODEL_DIR / "espeak-ng-data"),
+                lang="hi",
+            ),
+            num_threads=4,
+        )
+    )
+    tts = sherpa_onnx.OfflineTts(cfg)
+
+    count = 0
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmp = Path(tmpdir)
+        for json_path, mod in hindi_modules:
+            mod_dir = AUDIO_ROOT / "hi" / mod["id"]
+            mod_dir.mkdir(parents=True, exist_ok=True)
+            changed = False
+            hi_steps = mod["translations"]["hi"]["core_steps"]
+
+            for scene in mod["core_steps"]:
+                scene_id = scene["id"]
+                hi_scene = hi_steps[scene_id]
+                filename = f"{scene_id}.ogg"
+                out_ogg = mod_dir / filename
+                spoken = _clean_hindi_text(hi_scene["text"])
+                audio = tts.generate(spoken, sid=sid, speed=0.94)
+                if not audio.samples:
+                    raise RuntimeError(f"Empty synthesis for hi/{mod['id']}/{scene_id}")
+
+                wav_path = tmp / f"hi_{mod['id']}_{scene_id}.wav"
+                _write_wav(wav_path, audio.samples, audio.sample_rate)
+                _master_ogg(wav_path, out_ogg)
+
+                if hi_scene.get("audio") != filename:
+                    hi_scene["audio"] = filename
+                    changed = True
+                count += 1
+                print(f"[hi {count:02d}] {out_ogg.relative_to(ROOT)} ({out_ogg.stat().st_size // 1024} KB)")
+
+            if changed:
+                json_path.write_text(json.dumps(mod, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return count
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate mastered narration tracks.")
+    parser.add_argument("--lang", choices=["en", "hi", "all"], default="en")
+    parser.add_argument("--hi-sid", type=int, default=33, help="Kokoro speaker ID for Hindi (31=hf_alpha, 33=hm_omega)")
+    args = parser.parse_args()
+
+    module_paths = sorted(CONTENT_DIR.glob("*.json"))
+    modules = [(p, json.loads(p.read_text(encoding="utf-8"))) for p in module_paths]
+
+    total = 0
+    if args.lang in ("en", "all"):
+        total += generate_english(modules)
+    if args.lang in ("hi", "all"):
+        total += generate_hindi(modules, sid=args.hi_sid)
+    print(f"Generated {total} mastered OGG narration files cleanly.")
 
 
 if __name__ == "__main__":

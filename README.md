@@ -15,10 +15,11 @@ Interactive plain-language philosophy web application explaining philosophers, t
   - *Existential:* Making Your Own Meaning
 - **Interactive Shadow-Theatre & Motion UI:** Custom 60 FPS WebGL2 shadow-theatre puppet stages with interactive variable sliders, moral dilemma challenges, a WebGL2 `<Antigravity />` particle hero, and a full-bleed 3D `<CircularCarousel />`.
 - **Three Strict Sensory Modes:**
-  - `interactive` — full animated stages, plain-language cards, sliders, and decision challenges
-  - `audio_only` — distraction-free listening interface (walks scenes gracefully in text until audio packs are added)
+  - `interactive` — full animated WebGL2 stages, plain-language cards, sliders, decision challenges, collapsible `"Go Deeper"` citations/timelines (`FR-3.3`), and opt-in `"Sound on"` voiceover + Web Audio cues
+  - `audio_only` — distraction-free listening room playing **60 mastered `.ogg` narration tracks** (all 48 English scenes + 12 starter Hindi scenes) with harmonic waveform visuals, `-10s` / `+10s` jumps, and `0.85×` / `1×` / `1.25×` playback speed
   - `no_audio` — strict silent visual reading with zero audio elements, triggers, captions, subtitles, or transcripts in the DOM
-- **Multilingual Support:** Built for English plus all 22 Scheduled Languages of India and global languages via a top-right **Translate · Powered by Google** selector (with offline/server-side `translations{}` schema support ready in `app/models.py`).
+- **SEO & Crawlability:** Clean `/lessons/<slug>` SSR-enriched routes with per-lesson Open Graph / Twitter cards, `LearningResource` JSON-LD structured data, dynamic `/sitemap.xml`, `/robots.txt`, and fallback `<noscript>` content.
+- **Multilingual Support:** Ships curated offline Hindi (`hi`) translations, localized Hindi fallback notices/`Go Deeper` headings, and `static/audio/hi/` narration across 3 starter lessons (*The Ship of Theseus*, *Stoic Control*, *Karma and Duty*), alongside live page translation across all 22 Scheduled Languages of India and global languages via **Translate · Powered by Google**.
 
 ## Prerequisites
 
@@ -50,16 +51,17 @@ For frontend development with hot reload alongside the API:
 npm run dev --prefix web
 ```
 
-Lessons are directly addressable via query parameters:
+Lessons are directly addressable via query parameters or clean SEO lesson URLs:
 
 ```
 /?module=<slug>&scene=<scene_id>&mode=<interactive|audio_only|no_audio>&lang=<code>
+/lessons/<slug>
 ```
 
 ## Running Tests & Type Checks
 
 ```powershell
-# Backend API, schema, content, and cross-mode isolation tests
+# Backend API, schema, content, SEO, and cross-mode isolation tests
 .venv\Scripts\pytest.exe -q
 
 # Frontend TypeScript check + production Vite bundle
@@ -67,21 +69,29 @@ npm run build --prefix web
 
 # Frontend Vitest + Testing Library unit & mode-guard suite
 npm test --prefix web
+
+# Real Chromium Playwright E2E, WebGL2 + 2D fallback, 4x CPU-throttled FPS telemetry, SEO, and a11y suite
+npm run test:e2e --prefix web
 ```
 
 ## Project Layout
 
 ```text
-app/                FastAPI backend, Pydantic v2 models, mode rules, audio resolver
-content/modules/    Hand-authored JSON lessons across 12 traditions & schools
+app/                FastAPI backend, Pydantic v2 models, mode rules, audio & SEO routes
+content/modules/    Hand-authored JSON lessons across 12 traditions & schools (plus starter Hindi pack)
 docs/               Master specification (SPEC.md) and brand guide (BRAND.md)
-tests/              Pytest suites for content, models, API, audio, and mode isolation
+scripts/            Offline Apache-2.0 narration generator (--lang en|hi|all, sherpa-onnx + FFmpeg)
+static/audio/       Mastered .ogg narration packs per language (en/, hi/) and module
+tests/              Pytest suites for content, models, API, audio, SEO, and mode isolation
 web/src/            React + TypeScript SPA, WebGL2 stages, Motion.dev transitions, tests
+web/e2e/            Playwright real-browser cross-mode, stage, FPS telemetry, SEO, and a11y specs
 ```
 
-## API Endpoints
+## API & SEO Endpoints
 
 - `GET /health` — Server health check
+- `GET /robots.txt` & `GET /sitemap.xml` — Dynamic crawler instructions and lesson sitemap
+- `GET /lessons/<slug>` — SEO-enriched lesson entry with JSON-LD & `<noscript>` content
 - `GET /api/modules?lang=en` — Summary list of philosophy modules
 - `GET /api/module?slug=<slug>&mode=<mode>&lang=<lang>` — Full lesson payload filtered by strict mode rules
 - `GET /api/languages` — Languages with curated offline module translations registered

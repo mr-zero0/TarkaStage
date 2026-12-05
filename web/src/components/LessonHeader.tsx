@@ -24,10 +24,24 @@ interface LanguageNoteProps {
   about: "lesson" | "list";
 }
 
+const LANGUAGE_NOTE_COPY: Record<string, { lesson: string; list: string }> = {
+  hi: {
+    lesson: "यह पाठ अभी हिन्दी में उपलब्ध नहीं है। इसे अंग्रेज़ी में दिखाया जा रहा है।",
+    list: "जो पाठ अभी हिन्दी में उपलब्ध नहीं हैं, वे अंग्रेज़ी में दिखाए गए हैं।",
+  },
+};
+
 /** One line that says English is shown because the asked-for language has no text yet. */
 export function LanguageNote({ requested, served, about }: LanguageNoteProps) {
   if (!requested || served.every((language) => !language || language === requested)) {
     return null;
+  }
+  if (Object.hasOwn(LANGUAGE_NOTE_COPY, requested)) {
+    return (
+      <p className="language-note" role="note" lang={requested}>
+        {LANGUAGE_NOTE_COPY[requested][about]}
+      </p>
+    );
   }
   const name = englishName(requested);
   return (

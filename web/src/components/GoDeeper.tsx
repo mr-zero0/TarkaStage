@@ -4,6 +4,19 @@ import { useEffect, useId, useState } from "react";
 import type { Lesson } from "../api/modules";
 import { resyncGoogleTranslate } from "../translate";
 
+const DEEPER_HEADINGS: Record<string, { notes: string; timeline: string; sources: string }> = {
+  en: {
+    notes: "Study note",
+    timeline: "Historical timeline",
+    sources: "Primary sources",
+  },
+  hi: {
+    notes: "अध्ययन टिप्पणी",
+    timeline: "ऐतिहासिक समयरेखा",
+    sources: "मूल स्रोत",
+  },
+};
+
 /**
  * FR-3.3: Scholarly sources, historical timelines, and deeper notes stay hidden behind
  * a subtle toggle until the reader explicitly opens them.
@@ -17,6 +30,10 @@ export function GoDeeper({ lesson }: { lesson: Lesson }) {
   const timeline = lesson.timeline ?? [];
   const notes = lesson.deeperNotes;
   const hasContent = Boolean(notes || sources.length > 0 || timeline.length > 0);
+  const language = lesson.language || "en";
+  const headings = Object.hasOwn(DEEPER_HEADINGS, language)
+    ? DEEPER_HEADINGS[language]
+    : DEEPER_HEADINGS.en;
 
   useEffect(() => {
     setOpen(false);
@@ -59,14 +76,14 @@ export function GoDeeper({ lesson }: { lesson: Lesson }) {
         >
           {notes ? (
             <div className="deeper-group">
-              <h2>Study note</h2>
+              <h2>{headings.notes}</h2>
               <p>{notes}</p>
             </div>
           ) : null}
 
           {timeline.length > 0 ? (
             <div className="deeper-group">
-              <h2>Historical timeline</h2>
+              <h2>{headings.timeline}</h2>
               <ul className="deeper-list">
                 {timeline.map((entry, index) => (
                   <li key={`${entry.period}-${index}`}>
@@ -79,7 +96,7 @@ export function GoDeeper({ lesson }: { lesson: Lesson }) {
 
           {sources.length > 0 ? (
             <div className="deeper-group">
-              <h2>Primary sources</h2>
+              <h2>{headings.sources}</h2>
               <ul className="deeper-list">
                 {sources.map((source, index) => {
                   const meta = [source.author, source.period].filter(Boolean).join(", ");

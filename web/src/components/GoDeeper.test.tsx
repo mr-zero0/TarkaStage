@@ -67,3 +67,12 @@ test("collapses again when switching to a different lesson", () => {
     "false",
   );
 });
+
+test("renders localized Go Deeper section headings when lesson language is Hindi", () => {
+  render(<GoDeeper lesson={{ ...RICH, language: "hi", requestedLanguage: "hi" }} />);
+  fireEvent.click(screen.getByRole("button", { name: /Go Deeper/ }));
+
+  expect(screen.getByRole("heading", { name: "अध्ययन टिप्पणी" })).toBeDefined();
+  expect(screen.getByRole("heading", { name: "ऐतिहासिक समयरेखा" })).toBeDefined();
+  expect(screen.getByRole("heading", { name: "मूल स्रोत" })).toBeDefined();
+});

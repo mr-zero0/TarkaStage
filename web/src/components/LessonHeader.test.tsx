@@ -52,3 +52,15 @@ test("displays tradition and category metadata when present", () => {
 
   expect(screen.getByText("Greek · thought")).toBeDefined();
 });
+
+test("localizes the fallback language-note notice in Hindi when Hindi is requested", () => {
+  render(
+    <LessonHeader lesson={{ ...LESSON, requestedLanguage: "hi" }} listAddress="/?lang=hi" />,
+  );
+
+  const note = screen.getByRole("note");
+  expect(note.getAttribute("lang")).toBe("hi");
+  expect(note.textContent).toBe(
+    "यह पाठ अभी हिन्दी में उपलब्ध नहीं है। इसे अंग्रेज़ी में दिखाया जा रहा है।",
+  );
+});

@@ -131,6 +131,36 @@ test("Google Translate pill persists selected language across route transitions"
   await expect(page.getByRole("combobox", { name: "Translate Powered by Google" })).toHaveValue("hi");
 });
 
+test("native Language pill serves starter Hindi lessons and localized Hindi fallback notices", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+
+  const langSelect = page.getByRole("combobox", { name: "Language" });
+  await expect(langSelect).toBeVisible();
+  await langSelect.selectOption("hi");
+
+  await expect(page.getByRole("note")).toHaveAttribute("lang", "hi");
+  await expect(page.getByRole("note")).toContainText("जो पाठ अभी हिन्दी में उपलब्ध नहीं हैं");
+
+  await page.goto("/?module=ship-of-theseus&mode=no_audio&lang=hi");
+  await expect(page.getByRole("heading", { level: 1, name: "थीसियस का जहाज़" })).toBeVisible();
+  await expect(page.getByRole("note")).toHaveCount(0);
+
+  await page.goto("/?module=ship-of-theseus&mode=audio_only&lang=hi");
+  await expect(page.getByRole("heading", { level: 1, name: "थीसियस का जहाज़" })).toBeVisible();
+  await expect(page.locator("audio")).toHaveAttribute(
+    "src",
+    "/api/audio?slug=ship-of-theseus&scene=old-ship&lang=hi",
+  );
+
+  await page.goto("/?module=platos-cave&mode=no_audio&lang=hi");
+  await expect(page.getByRole("heading", { level: 1, name: "Plato's Cave" })).toBeVisible();
+  await expect(page.getByRole("note")).toHaveAttribute("lang", "hi");
+  await expect(page.getByRole("note")).toContainText("यह पाठ अभी हिन्दी में उपलब्ध नहीं है");
+});
+
 const ALL_SLUGS = [
   "ship-of-theseus",
   "stoic-control",
@@ -205,26 +235,28 @@ test("all 12 philosophy stages draw non-empty visuals in non-WebGL 2D flat fallb
     await page.getByRole("button", { name: "Begin" }).click();
     await expect(page.locator("canvas.stage")).toBeVisible();
 
-    const drawnPixels = await page.evaluate(() => {
-      const canvas = document.querySelector("canvas.stage") as HTMLCanvasElement | null;
-      const ctx = canvas?.getContext("2d");
-      if (!canvas || !ctx || canvas.width < 2 || canvas.height < 2) {
-        return 0;
-      }
-      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-      const firstR = data[0];
-      const firstG = data[1];
-      const firstB = data[2];
-      let distinct = 0;
-      for (let i = 0; i < data.length; i += 40) {
-        if (data[i] !== firstR || data[i + 1] !== firstG || data[i + 2] !== firstB) {
-          distinct += 1;
-        }
-      }
-      return distinct;
-    });
-
-    expect(drawnPixels, `${slug} flat 2D stage should draw visible non-uniform art`).toBeGreaterThan(20);
+    await expect
+      .poll(async () =>
+        page.evaluate(() => {
+          const canvas = document.querySelector("canvas.stage") as HTMLCanvasElement | null;
+          const ctx = canvas?.getContext("2d");
+          if (!canvas || !ctx || canvas.width < 2 || canvas.height < 2) {
+            return 0;
+          }
+          const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          const firstR = data[0];
+          const firstG = data[1];
+          const firstB = data[2];
+          let distinct = 0;
+          for (let i = 0; i < data.length; i += 40) {
+            if (data[i] !== firstR || data[i + 1] !== firstG || data[i + 2] !== firstB) {
+              distinct += 1;
+            }
+          }
+          return distinct;
+        }),
+      )
+      .toBeGreaterThan(20);
   }
 
   expect(errors).toEqual([]);
@@ -335,4 +367,75 @@ test("accessibility landmarks, control names, keyboard carousel/slider flow, and
   await slider.focus();
   await page.keyboard.press("ArrowLeft");
   await expect(page.locator(".scrub output")).toHaveText("29 / 30");
+});
+
+test("CPU-throttled (4x) mobile FPS telemetry stays smooth across Antigravity, CircularCarousel, and WebGL stage", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+
+  const measureFps = () =>
+    page.evaluate(
+      () =>
+        new Promise<{ frames: number; fps: number; avgMs: number; p95Ms: number; maxMs: number }>(
+          (resolve) => {
+            const deltas: number[] = [];
+            let last = 0;
+            const step = (now: number) => {
+              if (last > 0) {
+                deltas.push(now - last);
+              }
+              last = now;
+              if (deltas.length >= 30) {
+                const total = deltas.reduce((acc, d) => acc + d, 0);
+                const sorted = [...deltas].sort((a, b) => a - b);
+                const p95 = sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95))];
+                resolve({
+                  frames: deltas.length,
+                  fps: Number(((deltas.length * 1000) / total).toFixed(1)),
+                  avgMs: Number((total / deltas.length).toFixed(2)),
+                  p95Ms: Number(p95.toFixed(2)),
+                  maxMs: Number(sorted[sorted.length - 1].toFixed(2)),
+                });
+                return;
+              }
+              requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+          },
+        ),
+    );
+
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+  try {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await expect(page.locator(".hero-field canvas")).toBeVisible();
+    const heroTelemetry = await measureFps();
+
+    await page.locator(".carousel-stage-shell").scrollIntoViewIfNeeded();
+    await expect(page.locator(".philosophy-carousel")).toBeVisible();
+    const carouselTelemetry = await measureFps();
+
+    await page.goto("/?module=ship-of-theseus&mode=interactive");
+    await expect(page.locator("canvas.stage")).toBeVisible();
+    await page.getByRole("button", { name: "Begin" }).click();
+    const stageTelemetry = await measureFps();
+
+    console.info(
+      `[FPS 4x CPU @ 390x844] hero=${JSON.stringify(heroTelemetry)} carousel=${JSON.stringify(carouselTelemetry)} stage=${JSON.stringify(stageTelemetry)}`,
+    );
+
+    for (const metric of [heroTelemetry, carouselTelemetry, stageTelemetry]) {
+      expect(metric.frames).toBe(30);
+      expect(metric.avgMs).toBeLessThan(80);
+      expect(metric.fps).toBeGreaterThanOrEqual(15);
+    }
+  } finally {
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
+  }
+
+  expect(errors).toEqual([]);
 });

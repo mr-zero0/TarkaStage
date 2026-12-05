@@ -59,11 +59,26 @@ def test_shipped_answers_arrive_with_their_pictures_and_setting_names_unchanged(
     ] == [0, 100]
 
 
-def test_shipped_content_is_in_english_only():
-    response = TestClient(create_app()).get("/api/languages")
+def test_shipped_content_lists_english_and_hindi():
+    app_client = TestClient(create_app())
+    response = app_client.get("/api/languages")
 
     assert response.status_code == 200
-    assert response.json() == ["en"]
+    assert response.json() == ["en", "hi"]
+
+    hindi_modules = app_client.get("/api/modules", params={"lang": "hi"}).json()
+    by_slug = {item["slug"]: item for item in hindi_modules}
+    assert by_slug["ship-of-theseus"]["language"] == "hi"
+    assert by_slug["ship-of-theseus"]["title"] == "थीसियस का जहाज़"
+    assert by_slug["stoic-control"]["language"] == "hi"
+    assert by_slug["karma-and-duty"]["language"] == "hi"
+    assert by_slug["platos-cave"]["language"] == "en"
+
+    lesson = app_client.get(
+        "/api/module", params={"slug": "ship-of-theseus", "mode": "no_audio", "lang": "hi"}
+    ).json()
+    assert (lesson["requested_language"], lesson["language"]) == ("hi", "hi")
+    assert lesson["title"] == "थीसियस का जहाज़"
 
 
 def test_languages_with_content_are_listed(client):

@@ -42,4 +42,5 @@ web/test-results/
 # 16.       feat(home-ui): add WebGL2 Antigravity backdrop and 3D CircularCarousel
 # 17.       feat(i18n): add Google Translate bar, elaborated content, Go Deeper, and README
 # 18.       feat(narration): add English OGG studio tracks, SEO routes, and Playwright E2E suite
+# 19.       feat(i18n): add starter Hindi pack, contract tests, and mobile FPS telemetry
 # ==============================================================================

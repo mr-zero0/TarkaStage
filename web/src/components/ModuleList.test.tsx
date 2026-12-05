@@ -59,6 +59,19 @@ test("says so in one line when lessons are shown in English for another language
   );
 });
 
+test("localizes the list fallback language-note notice in Hindi when some lessons stay English", async () => {
+  vi.stubGlobal("fetch", vi.fn(async () => answer(LIST)));
+
+  render(<ModuleList address={{ module: null, scene: null, mode: "interactive", lang: "hi" }} />);
+  await screen.findByRole("link", { name: /The Ship of Theseus/ });
+
+  const note = screen.getByRole("note");
+  expect(note.getAttribute("lang")).toBe("hi");
+  expect(note.textContent).toBe(
+    "जो पाठ अभी हिन्दी में उपलब्ध नहीं हैं, वे अंग्रेज़ी में दिखाए गए हैं।",
+  );
+});
+
 test("says so when there are no lessons", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => answer([])));
 

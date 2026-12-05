@@ -180,3 +180,43 @@ def test_every_shipped_scene_resolves_english_audio_file_on_disk(shipped):
     ]
 
     assert missing == []
+
+
+def test_every_hindi_translated_scene_resolves_hindi_audio_file_on_disk(shipped):
+    missing = [
+        f"{module.id}/hi/{scene.id}"
+        for module in shipped.values()
+        if LanguageCode.HINDI in module.translations
+        for scene in module.core_steps
+        if audio_file(AUDIO_DIR, module, scene.id, LanguageCode.HINDI) is None
+    ]
+
+    assert missing == []
+
+
+def test_starter_hindi_translations_follow_sentence_and_deeper_rules(shipped):
+    starters = {"ship-of-theseus", "stoic-control", "karma-and-duty"}
+    assert starters.issubset(
+        {module.id for module in shipped.values() if LanguageCode.HINDI in module.translations}
+    )
+
+    sentence_end = r"""[.!?।]+["')]*(?=\s|$)"""
+    too_long = []
+    missing_deeper = []
+    for module in shipped.values():
+        hindi = module.translations.get(LanguageCode.HINDI)
+        if hindi is None:
+            continue
+        for scene_id, scene in hindi.core_steps.items():
+            if len(re.findall(sentence_end, scene.text)) > 2:
+                too_long.append(f"{module.id}/hi/{scene_id}")
+        if len(re.findall(sentence_end, hindi.interactive_challenge.prompt)) > 2:
+            too_long.append(f"{module.id}/hi/prompt")
+        for option_id, option in hindi.interactive_challenge.options.items():
+            if len(re.findall(sentence_end, option.feedback)) > 2:
+                too_long.append(f"{module.id}/hi/{option_id}")
+        if not hindi.sources or len(hindi.timeline or []) < 2 or not hindi.deeper_notes:
+            missing_deeper.append(module.id)
+
+    assert too_long == []
+    assert missing_deeper == []

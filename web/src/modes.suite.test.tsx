@@ -6,9 +6,60 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 
 import { App } from "./App";
+import { sceneFor } from "./stage/scenes";
 import { FORBIDDEN_IN_NO_AUDIO } from "./test-guard";
 
 type Mode = "interactive" | "audio_only" | "no_audio";
+
+interface RawScene {
+  id: string;
+  text: string;
+  audio?: string;
+  visual: { kind: string; params: Record<string, number | string | boolean> };
+  parameter?: { name: string; min: number; max: number; step: number; default: number };
+}
+
+interface RawOption {
+  id: string;
+  label: string;
+  feedback: string;
+  visual?: { kind: string; params: Record<string, number | string | boolean> };
+}
+
+interface RawTranslation {
+  title: string;
+  one_line_hook: string;
+  everyday_analogy: string;
+  core_steps: Record<string, { text: string; audio?: string }>;
+  interactive_challenge: {
+    prompt: string;
+    options?: Record<string, { label: string; feedback: string }>;
+  };
+  sources?: { work: string; author?: string; period?: string; note?: string }[];
+  timeline?: { period: string; event: string }[];
+  deeper_notes?: string;
+}
+
+interface RawModule {
+  id: string;
+  slug: string;
+  category: string;
+  tradition: string;
+  title: string;
+  one_line_hook: string;
+  everyday_analogy: string;
+  core_steps: RawScene[];
+  interactive_challenge: {
+    kind: string;
+    prompt: string;
+    visual?: { kind: string; params: Record<string, number | string | boolean> };
+    options?: RawOption[];
+  };
+  sources?: { work: string; author?: string; period?: string; note?: string }[];
+  timeline?: { period: string; event: string }[];
+  deeper_notes?: string;
+  translations?: Record<string, RawTranslation>;
+}
 
 /** PRD 2.2, copied by hand from docs/SPEC.md and not from the code under test. */
 const ALLOWS: Record<Mode, { visuals: boolean; audio: boolean; captions: boolean }> = {
@@ -24,116 +75,50 @@ const SHOWS: Record<Mode, { stages: number; player: boolean }> = {
   no_audio: { stages: 1, player: false },
 };
 
-// The lesson list and one lesson, copied from the real server's answers for the shipped content.
-const LIST = [
-  {
-    id: "karma-and-duty",
-    slug: "karma-and-duty",
-    category: "thought",
-    tradition: "Indian",
-    title: "Karma and Duty",
-    one_line_hook: "Do your work with care. Hold the result lightly.",
-    language: "en",
-  },
-  {
-    id: "ship-of-theseus",
-    slug: "ship-of-theseus",
-    category: "thought",
-    tradition: "Greek",
-    title: "The Ship of Theseus",
-    one_line_hook: "If every part of a thing is replaced, is it still the same thing?",
-    language: "en",
-  },
-  {
-    id: "stoic-control",
-    slug: "stoic-control",
-    category: "school",
-    tradition: "Greek",
-    title: "Stoic Control",
-    one_line_hook: "Put your effort where you have a say. Let go of the rest.",
-    language: "en",
-  },
+// Real shipped content from content/modules/*.json so frontend contract tests track actual JSON files.
+const RAW_MODULE_MAP = import.meta.glob<RawModule>("../../content/modules/*.json", {
+  eager: true,
+  import: "default",
+});
+
+const MODULES: RawModule[] = Object.keys(RAW_MODULE_MAP)
+  .sort()
+  .map((path) => RAW_MODULE_MAP[path]);
+
+const MODULES_BY_SLUG: Record<string, RawModule> = Object.fromEntries(
+  MODULES.map((mod) => [mod.slug, mod]),
+);
+
+const LANGUAGES = [
+  "en",
+  ...Array.from(
+    new Set(MODULES.flatMap((mod) => Object.keys(mod.translations ?? {}))),
+  ).sort(),
 ];
 
-const SHIP = {
-  id: "ship-of-theseus",
-  slug: "ship-of-theseus",
-  category: "thought",
-  tradition: "Greek",
-  title: "The Ship of Theseus",
-  one_line_hook: "If every part of a thing is replaced, is it still the same thing?",
-  everyday_analogy:
-    "You replace your phone's screen, then its battery, then its back cover. Is it still the phone you bought?",
-  core_steps: [
-    {
-      id: "old-ship",
-      text: "Long ago, a hero named Theseus sailed home in a wooden ship. His city kept the ship for a very long time.",
-      visual: { kind: "ship", params: { new_planks: 0 } },
-    },
-    {
-      id: "one-plank",
-      text: "After some years, one plank rots. Workers swap it for a new one.",
-      visual: { kind: "ship", params: { new_planks: 1 } },
-    },
-    {
-      id: "all-planks",
-      text: "Year after year, they swap more planks. One day, no old wood is left.",
-      visual: { kind: "ship", params: { new_planks: 30 } },
-      parameter: { name: "new_planks", min: 0, max: 30, step: 1, default: 30 },
-    },
-    {
-      id: "second-ship",
-      text: "Now suppose someone saved every old plank and built a ship from them. There are two ships.",
-      visual: { kind: "ship", params: { new_planks: 30, second_ship: true } },
-    },
-  ],
-  interactive_challenge: {
-    kind: "decision",
-    prompt: "Which one is the ship of Theseus?",
-    options: [
-      {
-        id: "repaired-ship",
-        label: "The repaired ship",
-        feedback:
-          "You follow the ship's story. It was repaired bit by bit and never stopped being a ship, so for you it stayed the same one.",
-        visual: {
-          kind: "ship",
-          params: { new_planks: 30, second_ship: true, look_at: "repaired" },
-        },
-      },
-      {
-        id: "old-planks-ship",
-        label: "The ship built from old planks",
-        feedback: "You follow the material. For you, the first wood is the first ship.",
-        visual: {
-          kind: "ship",
-          params: { new_planks: 30, second_ship: true, look_at: "rebuilt" },
-        },
-      },
-      {
-        id: "no-single-answer",
-        label: "There is no single answer",
-        feedback:
-          'Thinkers have argued about this for about two thousand years. The puzzle shows that "the same" can mean more than one thing.',
-        visual: { kind: "ship", params: { new_planks: 30, second_ship: true, look_at: "both" } },
-      },
-    ],
-  },
-};
+function summaryFor(mod: RawModule, lang: string) {
+  const tr = lang !== "en" ? mod.translations?.[lang] : undefined;
+  return {
+    id: mod.id,
+    slug: mod.slug,
+    category: mod.category,
+    tradition: mod.tradition,
+    title: tr ? tr.title : mod.title,
+    one_line_hook: tr ? tr.one_line_hook : mod.one_line_hook,
+    language: tr ? lang : "en",
+  };
+}
+
+const SHIP = MODULES_BY_SLUG["ship-of-theseus"];
 
 /** Every state of a lesson on the stage, in the order a reader meets them. */
 const STATES = [
   "the opening",
-  "scene old-ship",
-  "scene one-plank",
-  "scene all-planks",
-  "scene second-ship",
+  ...SHIP.core_steps.map((scene) => `scene ${scene.id}`),
   "the question",
-  "answer repaired-ship",
-  "answer old-planks-ship",
-  "answer no-single-answer",
+  ...(SHIP.interactive_challenge.options ?? []).map((option) => `answer ${option.id}`),
 ];
-const PARTS = ["part 1", "part 2", "part 3", "part 4"];
+const PARTS = SHIP.core_steps.map((_, index) => `part ${index + 1}`);
 
 /** An answer the server never sends, to test that the page does not lean on the server alone. */
 interface Wrong {
@@ -143,20 +128,43 @@ interface Wrong {
   allows?: Mode;
 }
 
-/** The lesson as the server sends it for a mode. */
-function answerFor(mode: Mode, wrong: Wrong = {}) {
+/** The lesson as the server sends it for a mode, derived from real content JSON. */
+function answerFor(mod: RawModule, mode: Mode, lang = "en", wrong: Wrong = {}) {
   const allows = ALLOWS[wrong.allows ?? mode];
+  const tr = lang !== "en" ? mod.translations?.[lang] : undefined;
+  const served = tr ? lang : "en";
+  const { translations: _omit, ...base } = mod;
   return {
     mode,
     allows,
-    requested_language: "en",
-    language: "en",
-    ...SHIP,
-    core_steps: SHIP.core_steps.map((scene) =>
-      allows.audio || wrong.sound
-        ? { ...scene, audio: `/api/audio?slug=ship-of-theseus&scene=${scene.id}&lang=en` }
-        : scene,
-    ),
+    requested_language: lang,
+    language: served,
+    ...base,
+    ...(tr
+      ? {
+          title: tr.title,
+          one_line_hook: tr.one_line_hook,
+          everyday_analogy: tr.everyday_analogy,
+          sources: tr.sources ?? base.sources,
+          timeline: tr.timeline ?? base.timeline,
+          deeper_notes: tr.deeper_notes ?? base.deeper_notes,
+          interactive_challenge: {
+            ...base.interactive_challenge,
+            prompt: tr.interactive_challenge.prompt,
+            options: base.interactive_challenge.options?.map((option) => {
+              const translatedOption = tr.interactive_challenge.options?.[option.id];
+              return translatedOption ? { ...option, ...translatedOption } : option;
+            }),
+          },
+        }
+      : {}),
+    core_steps: mod.core_steps.map(({ audio: _rawAudio, ...scene }) => {
+      const text = tr ? (tr.core_steps[scene.id]?.text ?? scene.text) : scene.text;
+      const hasTranslatedAudio = tr ? Boolean(tr.core_steps[scene.id]?.audio) : true;
+      return (allows.audio && hasTranslatedAudio) || wrong.sound
+        ? { ...scene, text, audio: `/api/audio?slug=${mod.slug}&scene=${scene.id}&lang=${served}` }
+        : { ...scene, text };
+    }),
   };
 }
 
@@ -168,14 +176,22 @@ function serve(wrongInNoAudio: Wrong = {}): string[] {
     vi.fn(async (url: string) => {
       asked.push(url);
       if (url.startsWith("/api/modules")) {
-        return new Response(JSON.stringify(LIST));
+        const lang = new URLSearchParams(url.split("?")[1] ?? "").get("lang") ?? "en";
+        return new Response(JSON.stringify(MODULES.map((mod) => summaryFor(mod, lang))));
       }
       if (url.startsWith("/api/languages")) {
-        return new Response(JSON.stringify(["en"]));
+        return new Response(JSON.stringify(LANGUAGES));
       }
-      const mode = new URLSearchParams(url.split("?")[1]).get("mode") as Mode;
+      const params = new URLSearchParams(url.split("?")[1]);
+      const slug = params.get("slug") ?? "ship-of-theseus";
+      const mode = (params.get("mode") ?? "interactive") as Mode;
+      const lang = params.get("lang") ?? "en";
+      const mod = MODULES_BY_SLUG[slug];
+      if (!mod) {
+        return new Response(JSON.stringify({ detail: "not found" }), { status: 404 });
+      }
       return new Response(
-        JSON.stringify(answerFor(mode, mode === "no_audio" ? wrongInNoAudio : {})),
+        JSON.stringify(answerFor(mod, mode, lang, mode === "no_audio" ? wrongInNoAudio : {})),
       );
     }),
   );
@@ -249,7 +265,7 @@ async function walkStage(check: (where: string) => void) {
   }
   expect(screen.getByText(SHIP.interactive_challenge.prompt)).toBeDefined();
   check("the question");
-  for (const option of SHIP.interactive_challenge.options) {
+  for (const option of SHIP.interactive_challenge.options ?? []) {
     press(option.label);
     expect(screen.getByText(option.feedback)).toBeDefined();
     check(`answer ${option.id}`);
@@ -431,4 +447,68 @@ test("turning Sound on in Interactive mode and switching to No audio immediately
   expect(sound.getAttribute("src")).toBeNull();
   expect(document.querySelector("audio")).toBeNull();
   expect(forbidden()).toBeNull();
+});
+
+test("all shipped content/modules/*.json satisfy frontend stage, slider, and challenge contracts", () => {
+  expect(MODULES.length).toBe(12);
+  for (const mod of MODULES) {
+    expect(mod.core_steps.length).toBeGreaterThanOrEqual(3);
+    for (const scene of mod.core_steps) {
+      expect(sceneFor(scene.visual.kind), `${mod.id}/${scene.id}`).toBeDefined();
+      if (scene.parameter) {
+        expect(scene.parameter.min).toBeLessThan(scene.parameter.max);
+        expect(scene.parameter.step).toBeGreaterThan(0);
+        expect(scene.parameter.default).toBeGreaterThanOrEqual(scene.parameter.min);
+        expect(scene.parameter.default).toBeLessThanOrEqual(scene.parameter.max);
+      }
+    }
+    if (mod.interactive_challenge.kind === "decision") {
+      expect((mod.interactive_challenge.options ?? []).length).toBeGreaterThanOrEqual(2);
+      if (mod.interactive_challenge.visual) {
+        expect(sceneFor(mod.interactive_challenge.visual.kind)).toBeDefined();
+      }
+      for (const option of mod.interactive_challenge.options ?? []) {
+        if (option.visual) {
+          expect(sceneFor(option.visual.kind)).toBeDefined();
+        }
+      }
+    }
+  }
+});
+
+test.each(MODULES.map((mod) => [mod.slug, mod] as const))(
+  "real module %s opens cleanly in No audio with stage, Go Deeper, and zero forbidden elements",
+  async (slug, mod) => {
+    serve();
+    window.history.replaceState(null, "", `/?module=${slug}&mode=no_audio`);
+    const view = render(<App />);
+
+    const heading = await screen.findByRole("heading", { level: 1, name: mod.title });
+    expect(heading).toBeDefined();
+    expect(stages()).toBe(1);
+    expect(screen.getByRole("button", { name: "Begin" })).toBeDefined();
+    expect(screen.getByRole("button", { name: /Go Deeper/ })).toBeDefined();
+    expect(forbidden()).toBeNull();
+    view.unmount();
+  },
+);
+
+test("starter Hindi modules render real translations and untranslated modules show localized Hindi notice", async () => {
+  serve();
+  window.history.replaceState(null, "", "/?module=ship-of-theseus&mode=no_audio&lang=hi");
+  const hindiView = render(<App />);
+
+  await screen.findByRole("heading", { level: 1, name: "थीसियस का जहाज़" });
+  expect(screen.queryByRole("note")).toBeNull();
+  hindiView.unmount();
+
+  window.history.replaceState(null, "", "/?module=platos-cave&mode=no_audio&lang=hi");
+  const fallbackView = render(<App />);
+  await screen.findByRole("heading", { level: 1, name: "Plato's Cave" });
+  const note = screen.getByRole("note");
+  expect(note.getAttribute("lang")).toBe("hi");
+  expect(note.textContent).toBe(
+    "यह पाठ अभी हिन्दी में उपलब्ध नहीं है। इसे अंग्रेज़ी में दिखाया जा रहा है।",
+  );
+  fallbackView.unmount();
 });
