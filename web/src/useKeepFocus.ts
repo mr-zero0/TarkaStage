@@ -1,4 +1,4 @@
-import { type RefObject, useEffect, useRef } from "react";
+import { type RefObject, useEffect, useLayoutEffect, useRef } from "react";
 
 import { takeArrival } from "./useAddress";
 
@@ -30,9 +30,10 @@ export function useKeepFocus(target: RefObject<HTMLElement | null>, change: unkn
  * For a page the reader reached without a reload: once it is ready it takes the focus, so the
  * keyboard and a screen reader start at the new page. A fresh load is left to the browser, and
  * so is a control that still holds the focus, such as a pill that was just used.
+ * The focus moves as the page is drawn, not a moment after, so nothing can act in between.
  */
 export function useArrivalFocus(target: RefObject<HTMLElement | null>, ready = true): void {
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (ready && takeArrival() && focusIsLost()) {
       target.current?.focus();
     }

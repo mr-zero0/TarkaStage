@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { beforeEach, expect, test } from "vitest";
 
 import { navigate, takeArrival } from "./useAddress";
@@ -98,4 +98,32 @@ test("a page opened by a fresh load takes no focus", () => {
   render(<Arrival />);
 
   expect(document.activeElement).toBe(document.body);
+});
+
+/** A page whose content arrives a moment after it is asked for, as a lesson's does. */
+function Late() {
+  const [arrived, setArrived] = useState(false);
+  useEffect(() => {
+    void Promise.resolve().then(() => setArrived(true));
+  }, []);
+  return arrived ? <Arrival /> : <p>Loading</p>;
+}
+
+test("a page that arrives late holds the focus at the instant it appears, not a moment after", async () => {
+  navigate("/?module=the-ship");
+  let holderAtArrival: Element | null | undefined;
+  // Looks at the focus in the same instant the page is added, before anything else can run.
+  const watcher = new MutationObserver(() => {
+    const page = screen.queryByRole("main", { name: "New page" });
+    if (page && holderAtArrival === undefined) {
+      holderAtArrival = document.activeElement;
+    }
+  });
+  watcher.observe(document.body, { childList: true, subtree: true });
+
+  render(<Late />);
+  const page = await screen.findByRole("main", { name: "New page" });
+  watcher.disconnect();
+
+  expect(holderAtArrival).toBe(page);
 });
