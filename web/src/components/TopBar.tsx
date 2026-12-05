@@ -8,8 +8,6 @@ const MODES: readonly { mode: Mode; name: string }[] = [
   { mode: "audio_only", name: "Audio only" },
   { mode: "no_audio", name: "No audio" },
 ];
-// Audio-only is not offered until there is something to listen to.
-const NOT_OFFERED: Mode = "audio_only";
 
 /**
  * A language's name for the pill, and the language that name is written in: its own words
@@ -52,13 +50,11 @@ export function TopBar({ address }: { address: Address }) {
           }
         }}
       >
-        {MODES.filter(({ mode }) => mode !== NOT_OFFERED || mode === address.mode).map(
-          ({ mode, name }) => (
-            <option key={mode} value={mode}>
-              {name}
-            </option>
-          ),
-        )}
+        {MODES.map(({ mode, name }) => (
+          <option key={mode} value={mode}>
+            {name}
+          </option>
+        ))}
       </select>
       {languages.length > 1 ? (
         <select

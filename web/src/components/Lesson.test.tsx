@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 
+import { FORBIDDEN_IN_NO_AUDIO } from "../test-guard";
 import { Lesson } from "./Lesson";
 
 const SHIP = {
@@ -317,22 +318,39 @@ test("a lesson whose closing question has no answers to pick ends at its last sc
   expect(screen.queryByRole("button", { name: "Next" })).toBeNull();
 });
 
-test("a mode that allows no pictures shows the lesson's title, hook and analogy without a stage", async () => {
+test("a mode that allows no pictures gets the listening view: the title and the part, without a stage", async () => {
   serve({ ...SHIP, mode: "audio_only", allows: { visuals: false, audio: true, captions: true } });
 
   render(<Lesson address={{ ...ADDRESS, mode: "audio_only" }} />);
 
   expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe("The Ship of Theseus");
-  expect(screen.getByText(SHIP.everyday_analogy)).toBeDefined();
+  expect(screen.getByText("Part 1 of 3")).toBeDefined();
   expect(document.querySelector("canvas")).toBeNull();
   expect(screen.queryByRole("button", { name: "Begin" })).toBeNull();
 });
 
+test("a part's sound address from the server reaches the player", async () => {
+  serve({
+    ...SHIP,
+    mode: "audio_only",
+    allows: { visuals: false, audio: true, captions: true },
+    core_steps: SHIP.core_steps.map((scene) => ({
+      ...scene,
+      audio: `/api/audio?slug=the-ship&scene=${scene.id}&lang=en`,
+    })),
+  });
+
+  render(<Lesson address={{ ...ADDRESS, mode: "audio_only" }} />);
+  await screen.findByRole("button", { name: "Play" });
+
+  expect(document.querySelector("audio")?.getAttribute("src")).toBe(
+    "/api/audio?slug=the-ship&scene=old-ship&lang=en",
+  );
+});
+
 test("in no-audio mode the lesson page holds no sound, caption or speaker element", async () => {
-  // A guard for the step that adds sound: none of these may ever be rendered in this mode.
-  const forbidden =
-    "audio, video, track, [class*='caption' i], [class*='subtitle' i], [class*='transcript' i], " +
-    "[class*='speaker' i], [aria-label*='caption' i], [aria-label*='speaker' i]";
+  // A guard for any step that adds sound: none of these may ever be rendered in this mode.
+  const forbidden = FORBIDDEN_IN_NO_AUDIO;
   serve({ ...ASKING, mode: "no_audio", allows: { visuals: true, audio: false, captions: false } });
 
   render(<Lesson address={{ ...ADDRESS, scene: "all-planks" }} />);

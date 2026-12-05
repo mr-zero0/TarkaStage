@@ -30,6 +30,8 @@ export interface Scene {
   text: string;
   visual: Visual;
   parameter?: SceneParameter;
+  /** Where this part's sound is fetched from. Left out when the mode or the content has none. */
+  audio?: string;
 }
 
 export interface Answer {

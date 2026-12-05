@@ -1,0 +1,76 @@
+/* The listening view: no stage, so the player is the one thing lit. */
+.part {
+  margin-top: var(--space-4);
+}
+
+.part-count {
+  margin: 0;
+  color: var(--cloth-muted);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+}
+
+.listening .card-text {
+  max-width: 34rem;
+  margin-top: var(--space-3);
+}
+
+.player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-top: var(--space-4);
+}
+
+/* A lamp to press: round, and large enough to find without looking for it. */
+.play {
+  flex: none;
+  width: 5.5rem;
+  height: 5.5rem;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.0625rem;
+}
+
+.play:focus-visible {
+  border-radius: 50%;
+}
+
+/* On a phone the scrubber drops below the button instead of shrinking to a stub. */
+.player .scrub {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.clock {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.listening .moves {
+  margin-top: var(--space-4);
+}
+
+.show-words {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch);
+  margin-top: var(--space-3);
+  color: var(--cloth-muted);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.show-words input {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--lamp);
+}
+
+.listening input:focus-visible {
+  outline: 2px solid var(--lamp);
+  outline-offset: 4px;
+}

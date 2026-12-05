@@ -7,6 +7,7 @@ import { useArrivalFocus } from "../useKeepFocus";
 import { useRequest } from "../useRequest";
 import { LessonHeader } from "./LessonHeader";
 import { Link } from "./Link";
+import { Listening } from "./Listening";
 import { Theatre } from "./Theatre";
 
 /** A lesson page without a stage. Reached without a reload, it takes the keyboard focus. */
@@ -62,12 +63,17 @@ export function Lesson({ address }: { address: Address & { module: string } }) {
   const scenes = lesson?.coreSteps ?? [];
   // The server says what the reader's mode allows. An answer that does not say allows pictures.
   const pictures = lesson?.allows?.visuals ?? true;
+  // A mode without pictures is listened to, or read part by part where there is no sound yet.
+  if (!pictures) {
+    return (
+      <Listening lesson={lesson} scenes={scenes} address={address} listAddress={listAddress} />
+    );
+  }
   // One stage per lesson: every scene must be of the same kind, and that kind must be built.
   const kindName = scenes[0]?.visual?.kind;
-  const kind =
-    pictures && scenes.every((scene) => scene?.visual?.kind === kindName)
-      ? sceneFor(kindName)
-      : undefined;
+  const kind = scenes.every((scene) => scene?.visual?.kind === kindName)
+    ? sceneFor(kindName)
+    : undefined;
 
   return kind ? (
     <Theatre

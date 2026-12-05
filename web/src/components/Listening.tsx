@@ -1,0 +1,214 @@
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
+
+import { type Address, buildAddress } from "../address";
+import type { Lesson, Scene } from "../api/modules";
+import { useArrivalFocus, useKeepFocus } from "../useKeepFocus";
+import { LanguageNote } from "./LessonHeader";
+import { Link } from "./Link";
+
+interface ListeningProps {
+  lesson: Lesson;
+  scenes: Scene[];
+  address: Address & { module: string };
+  listAddress: string;
+}
+
+/** Seconds the way a player shows them: 0:07. */
+function clock(seconds: number): string {
+  const whole = Math.floor(seconds);
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
+}
+
+/** A lesson to listen to: its title, the part being played, and the player. No pictures. */
+export function Listening({ lesson, scenes, address, listAddress }: ListeningProps) {
+  const last = scenes.length - 1;
+  // The closing question has no sound, so an address at the question opens on the last part.
+  const [part, setPart] = useState(() =>
+    Math.max(0, address.challenge ? last : scenes.findIndex((scene) => scene.id === address.scene)),
+  );
+  const [playing, setPlaying] = useState(false);
+  const [time, setTime] = useState(0);
+  const [length, setLength] = useState(0);
+  const [failed, setFailed] = useState(false);
+  // Whether the words show is kept here and nowhere else: not in the address, not in storage.
+  const [wordsOn, setWordsOn] = useState(false);
+  const audio = useRef<HTMLAudioElement>(null);
+  // What the listener last asked for, so that sound carries on from one part into the next.
+  const listening = useRef(false);
+  const page = useRef<HTMLElement>(null);
+  const partBlock = useRef<HTMLDivElement>(null);
+  useArrivalFocus(page);
+  useKeepFocus(partBlock, part);
+
+  const scene = scenes[part];
+  const language = lesson.language || "en";
+  const allows = lesson.allows;
+  // The server says whether this mode may make sound, and the page's own mode has the last
+  // word: in No audio nothing here makes sound or a caption, whatever the answer says (FR-2.3).
+  // A part with no sound file, or with one that did not load, is read instead: a missing
+  // track is a normal state, not an error.
+  const sound =
+    address.mode !== "no_audio" && allows?.audio && !failed ? scene?.audio : undefined;
+
+  const go = useCallback(
+    (next: number) => {
+      setPart(next);
+      setTime(0);
+      setLength(0);
+      setFailed(false);
+      window.history.replaceState(null, "", buildAddress({ ...address, scene: scenes[next].id }));
+    },
+    [scenes, address],
+  );
+
+  // The sound's address is handed to the element here, not in the markup, so that every way
+  // of leaving it (another part, another mode, another page) stops and unloads it at once.
+  useLayoutEffect(() => {
+    const element = audio.current;
+    if (!element || !sound) {
+      return undefined;
+    }
+    element.src = sound;
+    if (listening.current) {
+      // A play that is cut short, as when the listener moves on, is not an error.
+      element.play().catch(() => {});
+    }
+    return () => {
+      element.pause();
+      element.removeAttribute("src");
+      element.load();
+    };
+  }, [sound]);
+
+  const toggle = () => {
+    const element = audio.current;
+    if (!element) {
+      return;
+    }
+    listening.current = element.paused;
+    if (element.paused) {
+      // The browser may refuse, or the listener may move on first: neither is an error.
+      element.play().catch(() => {});
+    } else {
+      element.pause();
+    }
+  };
+
+  return (
+    <main className="page lesson listening" ref={page} tabIndex={-1} aria-label={lesson.title}>
+      <Link className="back" href={listAddress}>
+        All lessons
+      </Link>
+      <h1 lang={language}>{lesson.title}</h1>
+      <LanguageNote
+        requested={lesson.requestedLanguage ?? ""}
+        served={[lesson.language ?? ""]}
+        about="lesson"
+      />
+
+      {scene ? (
+        <>
+          {/* Read out by a screen reader only when there is no sound for it to talk over. */}
+          <div className="part" ref={partBlock} tabIndex={-1} aria-live={sound ? "off" : "polite"}>
+            <p className="part-count">
+              Part {part + 1} of {scenes.length}
+            </p>
+            {sound ? null : (
+              <p className="card-text" lang={language}>
+                {scene.text}
+              </p>
+            )}
+          </div>
+
+          {sound ? (
+            <div className="player">
+              <audio
+                ref={audio}
+                preload="metadata"
+                onPlay={() => setPlaying(true)}
+                onPause={() => setPlaying(false)}
+                onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
+                onDurationChange={(event) => {
+                  const seconds = event.currentTarget.duration;
+                  setLength(Number.isFinite(seconds) ? seconds : 0);
+                }}
+                onEnded={() => {
+                  if (part < last) {
+                    go(part + 1);
+                  } else {
+                    // The lesson is over. The button is set here, not left to whether the
+                    // browser reports a pause of its own at the end.
+                    listening.current = false;
+                    setPlaying(false);
+                  }
+                }}
+                onError={() => setFailed(true)}
+              />
+              <button type="button" className="play" onClick={toggle}>
+                {playing ? "Pause" : "Play"}
+              </button>
+              <div className="scrub">
+                <input
+                  type="range"
+                  aria-label="Position in this part"
+                  aria-valuetext={`${clock(time)} of ${clock(length)}`}
+                  min={0}
+                  max={length}
+                  step="any"
+                  value={time}
+                  onChange={(event) => {
+                    const to = Number(event.target.value);
+                    if (audio.current) {
+                      audio.current.currentTime = to;
+                    }
+                    setTime(to);
+                  }}
+                />
+                <span className="clock">
+                  {clock(time)} / {clock(length)}
+                </span>
+              </div>
+            </div>
+          ) : null}
+
+          <div className="moves">
+            {part > 0 ? (
+              <button type="button" className="quiet-button" onClick={() => go(part - 1)}>
+                Previous part
+              </button>
+            ) : null}
+            {part < last ? (
+              // One lit button at a time: Play when there is sound, Next part when there is none.
+              <button
+                type="button"
+                className={sound ? "quiet-button" : undefined}
+                onClick={() => go(part + 1)}
+              >
+                Next part
+              </button>
+            ) : null}
+          </div>
+
+          {sound && allows?.captions ? (
+            <>
+              <label className="show-words">
+                <input
+                  type="checkbox"
+                  checked={wordsOn}
+                  onChange={(event) => setWordsOn(event.target.checked)}
+                />
+                Show the words
+              </label>
+              {wordsOn ? (
+                // Named a caption on purpose: the no-audio guard looks for that name.
+                <p className="card-text caption" lang={language}>
+                  {scene.text}
+                </p>
+              ) : null}
+            </>
+          ) : null}
+        </>
+      ) : null}
+    </main>
+  );
+}

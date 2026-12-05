@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 
 import { App } from "./App";
+import { FORBIDDEN_IN_NO_AUDIO } from "./test-guard";
 import { takeArrival } from "./useAddress";
 
 const LIST = [
@@ -141,6 +142,66 @@ test("the old mode's lesson is off the page before the new mode's is asked for",
   await screen.findByText(LESSON.everyday_analogy);
 
   expect(oldLessonStillShown).toBe(false);
+});
+
+/** One lesson as the server sends it for Audio only (with sound) and for No audio (without). */
+function serveWithSound() {
+  const scenes = ["old-ship", "one-plank"].map((id, planks) => ({
+    id,
+    text: `Scene ${planks + 1}.`,
+    visual: { kind: "ship", params: { new_planks: planks } },
+  }));
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string) => {
+      if (url.startsWith("/api/modules")) {
+        return new Response(JSON.stringify(LIST));
+      }
+      const listening = url.includes("mode=audio_only");
+      return new Response(
+        JSON.stringify({
+          ...LESSON,
+          allows: { visuals: !listening, audio: listening, captions: listening },
+          core_steps: listening
+            ? scenes.map((scene) => ({
+                ...scene,
+                audio: `/api/audio?slug=the-ship&scene=${scene.id}&lang=en`,
+              }))
+            : scenes,
+        }),
+      );
+    }),
+  );
+}
+
+test("switching from Audio only to No audio stops the sound at once and unloads it", async () => {
+  serveWithSound();
+  window.history.replaceState(null, "", "/?module=the-ship&mode=audio_only");
+  render(<App />);
+  fireEvent.click(await screen.findByRole("button", { name: "Play" }));
+  const sound = document.querySelector("audio") as HTMLAudioElement;
+  expect(sound.paused).toBe(false);
+
+  fireEvent.change(screen.getByRole("combobox", { name: "Mode" }), { target: { value: "no_audio" } });
+
+  // FR-2.1: before the new mode's lesson has even arrived.
+  expect(sound.paused).toBe(true);
+  expect(sound.getAttribute("src")).toBeNull();
+});
+
+test("switching from Audio only with the words on to No audio leaves no sound or caption element", async () => {
+  const forbidden = FORBIDDEN_IN_NO_AUDIO;
+  serveWithSound();
+  window.history.replaceState(null, "", "/?module=the-ship&mode=audio_only");
+  render(<App />);
+  fireEvent.click(await screen.findByRole("checkbox", { name: "Show the words" }));
+  expect(document.querySelector("[class*='caption' i]")).not.toBeNull();
+
+  fireEvent.change(screen.getByRole("combobox", { name: "Mode" }), { target: { value: "no_audio" } });
+  expect(document.querySelector(forbidden)).toBeNull();
+
+  await screen.findByRole("button", { name: "Begin" });
+  expect(document.querySelector(forbidden)).toBeNull();
 });
 
 test("a lesson with a stage takes the keyboard focus too when it is reached without a reload", async () => {

@@ -22,23 +22,13 @@ const pill = (name: string) => screen.getByRole("combobox", { name }) as HTMLSel
 const choices = (select: HTMLSelectElement): (string | null)[] =>
   [...select.options].map((option) => option.textContent);
 
-test("the mode pill shows the address's mode and offers the two modes that work today", async () => {
+test("the mode pill shows the address's mode and offers all three modes", async () => {
   languagesAre(["en"]);
 
   render(<TopBar address={{ ...LESSON, mode: "no_audio" }} />);
   await settle();
 
   expect(pill("Mode").value).toBe("no_audio");
-  expect(choices(pill("Mode"))).toEqual(["Interactive", "No audio"]);
-});
-
-test("a mode typed into the address that the pill does not offer still shows as the current one", async () => {
-  languagesAre(["en"]);
-
-  render(<TopBar address={{ ...LESSON, mode: "audio_only" }} />);
-  await settle();
-
-  expect(pill("Mode").value).toBe("audio_only");
   expect(choices(pill("Mode"))).toEqual(["Interactive", "Audio only", "No audio"]);
 });
 
