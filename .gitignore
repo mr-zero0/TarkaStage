@@ -45,4 +45,5 @@ web/test-results/
 # 19.       feat(i18n): add starter Hindi pack, contract tests, and mobile FPS telemetry
 # 20.       feat(prod): complete Hindi pack, harden audio security, and add WebGL2 backdrops
 # 21.       feat(audio-sync): add synced word captions, 18 bilingual modules, and unified carousel
+# 22.       feat(content): expand to 26 bilingual modules and 208 cued OGG narration tracks
 # ==============================================================================

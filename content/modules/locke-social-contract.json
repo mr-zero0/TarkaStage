@@ -1,0 +1,326 @@
+{
+  "id": "locke-social-contract",
+  "slug": "locke-social-contract",
+  "category": "philosopher",
+  "tradition": "Modern",
+  "title": "Locke's Consent of Citizens",
+  "one_line_hook": "Government does not own people by birthright; citizens lend limited trust to rulers solely to protect everyone's equal life, liberty, and fair fruits.",
+  "everyday_analogy": "Imagine neighbors pooling money to hire a night watchman so nobody loses sleep guarding the gate alone. The watchman borrows your key purely as a trustee—if they lock out residents or raid the pantry, the agreement voids automatically. John Locke applied this crisp common sense to modern democracy and human rights.",
+  "core_steps": [
+    {
+      "id": "unequal-crown",
+      "text": "For centuries monarchs claimed 'divine right'—arguing subjects owed blind obedience regardless of cruelty. Writing amidst seventeenth-century upheaval, John Locke dismantled the claim that rulers are born with saddles on others' backs.",
+      "visual": {
+        "kind": "civic-charter",
+        "params": {
+          "consent": 10
+        }
+      },
+      "audio": "unequal-crown.ogg",
+      "cues": [
+        {
+          "text": "For centuries monarchs claimed 'divine right'—arguing subjects owed blind obedience regardless of cruelty. ",
+          "start": 0.0,
+          "end": 6.213
+        },
+        {
+          "text": "Writing amidst seventeenth-century upheaval, ",
+          "start": 6.433,
+          "end": 8.92
+        },
+        {
+          "text": "John Locke dismantled the claim that rulers are born with saddles on others' backs.",
+          "start": 9.03,
+          "end": 13.292
+        }
+      ]
+    },
+    {
+      "id": "natural-equality",
+      "text": "Locke argued that before any parliament sits, every human possesses natural rights to life, bodily liberty, and the honest fruit of their labor. Because no person owns another by nature, peaceful authority can arise only by mutual consent.",
+      "visual": {
+        "kind": "civic-charter",
+        "params": {
+          "consent": 45
+        }
+      },
+      "audio": "natural-equality.ogg",
+      "cues": [
+        {
+          "text": "Locke argued that before any parliament sits, ",
+          "start": 0.0,
+          "end": 2.624
+        },
+        {
+          "text": "every human possesses natural rights to life, bodily liberty, ",
+          "start": 2.734,
+          "end": 6.743
+        },
+        {
+          "text": "and the honest fruit of their labor. ",
+          "start": 6.853,
+          "end": 8.588
+        },
+        {
+          "text": "Because no person owns another by nature, ",
+          "start": 8.808,
+          "end": 11.157
+        },
+        {
+          "text": "peaceful authority can arise only by mutual consent.",
+          "start": 11.267,
+          "end": 14.529
+        }
+      ]
+    },
+    {
+      "id": "balance-the-trust",
+      "text": "Slide civic consent upward to shift authority from lone decree into balanced shared charter pillars. Notice how rule of law grows steadier and brighter the moment public power answers openly to ordinary citizens.",
+      "visual": {
+        "kind": "civic-charter",
+        "params": {
+          "consent": 70
+        }
+      },
+      "parameter": {
+        "name": "consent",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "default": 70
+      },
+      "audio": "balance-the-trust.ogg",
+      "cues": [
+        {
+          "text": "Slide civic consent upward to shift authority from lone decree into balanced shared charter pillars. ",
+          "start": 0.0,
+          "end": 5.608
+        },
+        {
+          "text": "Notice how rule of law grows steadier and brighter the moment public power answers openly to ordinary citizens.",
+          "start": 5.828,
+          "end": 11.827
+        }
+      ]
+    },
+    {
+      "id": "fiduciary-limit",
+      "text": "Power under a social contract is a fiduciary trust, never a blank check. Whenever officials violate basic liberties instead of protecting them, Locke maintained citizens retain the moral authority to replace them peacefully or reclaim rule.",
+      "visual": {
+        "kind": "civic-charter",
+        "params": {
+          "consent": 95
+        }
+      },
+      "audio": "fiduciary-limit.ogg",
+      "cues": [
+        {
+          "text": "Power under a social contract is a fiduciary trust, ",
+          "start": 0.0,
+          "end": 3.375
+        },
+        {
+          "text": "never a blank check. ",
+          "start": 3.485,
+          "end": 4.627
+        },
+        {
+          "text": "Whenever officials violate basic liberties instead of protecting them, ",
+          "start": 4.847,
+          "end": 8.614
+        },
+        {
+          "text": "Locke maintained citizens retain the moral authority to replace them peacefully or reclaim rule.",
+          "start": 8.724,
+          "end": 14.024
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "A neighborhood housing committee originally elected to maintain shared paths suddenly bans residents from inspecting its finances or voting on new rules. How does Locke's social contract diagnose this?",
+    "visual": {
+      "kind": "civic-charter",
+      "params": {
+        "consent": 30,
+        "stance": "asks"
+      }
+    },
+    "options": [
+      {
+        "id": "obey-authority",
+        "label": "Accept the ban because once someone holds office, residents owe permanent compliance",
+        "feedback": "Treating delegated office as absolute ownership flips Locke's principle upside down. Unchecked trustees quickly replace public service with private privilege.",
+        "visual": {
+          "kind": "civic-charter",
+          "params": {
+            "consent": 5,
+            "stance": "decree"
+          }
+        }
+      },
+      {
+        "id": "recall-by-consent",
+        "label": "Challenge the rule publicly using the charter, audit the trust, and reconstitute accountable leadership",
+        "feedback": "Authority borrowed from residents remains accountable to residents every single day. Enforcing transparency honors both equal liberty and lawful civic order.",
+        "visual": {
+          "kind": "civic-charter",
+          "params": {
+            "consent": 92,
+            "stance": "charter"
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "Two Treatises of Government (Second Treatise) & A Letter Concerning Toleration",
+      "author": "John Locke",
+      "period": "1689",
+      "note": "Establishes natural rights, government by consent of the governed, separation of powers, and religious toleration."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "1632-1704",
+      "event": "John Locke writes foundational works of empiricism, religious toleration, and constitutional democracy."
+    },
+    {
+      "period": "1689",
+      "event": "Publishes Two Treatises of Government, shaping modern bills of rights and constitutional limits on power."
+    }
+  ],
+  "deeper_notes": "Locke also pioneered religious toleration—arguing conscience cannot be coerced by law, so diverse beliefs should coexist peacefully under equal civic protection.",
+  "translations": {
+    "hi": {
+      "title": "लॉक का नागरिक अनुबंध",
+      "one_line_hook": "शासन जन्मसिद्ध अधिकार से लोगों का मालिक नहीं होता; नागरिक अपने समान जीवन, स्वतंत्रता और श्रम-फल की रक्षा के लिए सीमित विश्वास सौंपते हैं।",
+      "everyday_analogy": "मान लीजिए पड़ोसी मिलकर एक रात के चौकीदार को रखते हैं ताकि हर किसी को गेट पर अकेले न जागना पड़े। चौकीदार आपकी चाबी केवल अमानत की तरह रखता है—अगर वह निवासियों को ही बाहर बंद कर दे या भंडार लूटने लगे, तो समझौता तुरंत टूट जाता है। जॉन लॉक ने इसी साफ़ समझ को आधुनिक लोकतंत्र और मानवाधिकारों का आधार बनाया।",
+      "core_steps": {
+        "unequal-crown": {
+          "text": "सदियों तक राजाओं ने दैवी अधिकार का दावा किया कि प्रजा को अन्याय के बावजूद आँख मूँदकर आज्ञा माननी होगी। सत्रहवीं सदी के उथल-पुथल भरे दौर में जॉन लॉक ने इस विचार को तोड़ा कि कुछ लोग दूसरों पर शासन करने के लिए जन्मे हैं।",
+          "audio": "unequal-crown.ogg",
+          "cues": [
+            {
+              "text": "सदियों तक राजाओं ने दैवी अधिकार का दावा किया कि प्रजा को अन्याय के बावजूद आँख मूँदकर आज्ञा माननी होगी। ",
+              "start": 0.0,
+              "end": 8.629
+            },
+            {
+              "text": "सत्रहवीं सदी के उथल-पुथल भरे दौर में जॉन लॉक ने इस विचार को तोड़ा कि कुछ लोग दूसरों पर शासन करने के लिए जन्मे हैं।",
+              "start": 8.849,
+              "end": 17.431
+            }
+          ]
+        },
+        "natural-equality": {
+          "text": "लॉक ने तर्क दिया कि किसी भी संसद से पहले हर मनुष्य के पास जीवन, शारीरिक स्वतंत्रता और अपने ईमानदार श्रम के फल का स्वाभाविक अधिकार होता है। क्योंकि प्रकृति से कोई किसी का स्वामी नहीं, इसलिए वैध अधिकार केवल आपसी सहमति से उपज सकता है।",
+          "audio": "natural-equality.ogg",
+          "cues": [
+            {
+              "text": "लॉक ने तर्क दिया कि किसी भी संसद से पहले हर मनुष्य के पास जीवन, ",
+              "start": 0.0,
+              "end": 4.964
+            },
+            {
+              "text": "शारीरिक स्वतंत्रता और अपने ईमानदार श्रम के फल का स्वाभाविक अधिकार होता है। ",
+              "start": 5.074,
+              "end": 10.993
+            },
+            {
+              "text": "क्योंकि प्रकृति से कोई किसी का स्वामी नहीं, ",
+              "start": 11.213,
+              "end": 14.363
+            },
+            {
+              "text": "इसलिए वैध अधिकार केवल आपसी सहमति से उपज सकता है।",
+              "start": 14.473,
+              "end": 18.593
+            }
+          ]
+        },
+        "balance-the-trust": {
+          "text": "अकेले फ़रमान से सत्ता को संतुलित साझा विधान स्तंभों में बदलते देखने के लिए नागरिक सहमति का स्लाइडर बढ़ाएँ। देखें कि जब लोक-शक्ति खुले तौर पर साधारण नागरिकों के प्रति जवाबदेह होती है, तो विधि का शासन अधिक स्थिर चमकता है।",
+          "audio": "balance-the-trust.ogg",
+          "cues": [
+            {
+              "text": "अकेले फ़रमान से सत्ता को संतुलित साझा विधान स्तंभों में बदलते देखने के लिए नागरिक सहमति का स्लाइडर बढ़ाएँ। ",
+              "start": 0.0,
+              "end": 8.269
+            },
+            {
+              "text": "देखें कि जब लोक-शक्ति खुले तौर पर साधारण नागरिकों के प्रति जवाबदेह होती है, ",
+              "start": 8.489,
+              "end": 14.333
+            },
+            {
+              "text": "तो विधि का शासन अधिक स्थिर चमकता है।",
+              "start": 14.443,
+              "end": 17.436
+            }
+          ]
+        },
+        "fiduciary-limit": {
+          "text": "सामाजिक अनुबंध के अंतर्गत सत्ता एक अमानत है, कभी भी मनमानी की खुली छूट नहीं। जब अधिकारी बुनियादी आज़ादियों की रक्षा के बजाय उनका उल्लंघन करें, तो लॉक के अनुसार नागरिकों को उन्हें बदलने का नैतिक अधिकार रहता है।",
+          "audio": "fiduciary-limit.ogg",
+          "cues": [
+            {
+              "text": "सामाजिक अनुबंध के अंतर्गत सत्ता एक अमानत है, ",
+              "start": 0.0,
+              "end": 3.84
+            },
+            {
+              "text": "कभी भी मनमानी की खुली छूट नहीं। ",
+              "start": 3.95,
+              "end": 6.631
+            },
+            {
+              "text": "जब अधिकारी बुनियादी आज़ादियों की रक्षा के बजाय उनका उल्लंघन करें, ",
+              "start": 6.851,
+              "end": 12.081
+            },
+            {
+              "text": "तो लॉक के अनुसार नागरिकों को उन्हें बदलने का नैतिक अधिकार रहता है।",
+              "start": 12.191,
+              "end": 17.186
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "साझा रास्तों की देखरेख के लिए चुनी गई एक मोहल्ला समिति अचानक निवासियों को खाते देखने या नए नियमों पर मतदान करने से रोक देती है। लॉक का सामाजिक अनुबंध इसे कैसे देखता है?",
+        "options": {
+          "obey-authority": {
+            "label": "रोक को मान लें क्योंकि एक बार पद मिलने पर नागरिकों को स्थायी आज्ञापालन करना चाहिए",
+            "feedback": "सौंपे गए पद को पूर्ण स्वामित्व मान लेना लॉक के सिद्धांत को उलट देता है। जवाबदेही से मुक्त न्यासी जल्दी ही जनसेवा की जगह निजी स्वार्थ बैठा लेते हैं।"
+          },
+          "recall-by-consent": {
+            "label": "नियमावली के आधार पर खुलेआम पारदर्शिता की माँग करें, हिसाब जाँचें और जवाबदेह नेतृत्व फिर चुनें",
+            "feedback": "निवासियों से उधार ली गई शक्ति हर दिन उन्हीं के प्रति उत्तरदायी रहती है। पारदर्शिता लागू करना समान स्वतंत्रता और वैध नागरिक व्यवस्था दोनों का सम्मान करता है।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "टू ट्रीटाइज़ेज़ ऑफ़ गवर्नमेंट एवं सहिष्णुता पर पत्र",
+          "author": "जॉन लॉक",
+          "period": "1689",
+          "note": "प्राकृतिक अधिकारों, शासितों की सहमति, शक्तियों के विभाजन और धार्मिक सहिष्णुता का प्रतिपादन करती हैं।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "1632–1704",
+          "event": "जॉन लॉक अनुभववाद, धार्मिक सहिष्णुता और संवैधानिक लोकतंत्र की आधारभूत रचनाएँ लिखते हैं।"
+        },
+        {
+          "period": "1689",
+          "event": "'टू ट्रीटाइज़ेज़ ऑफ़ गवर्नमेंट' प्रकाशित होती है जो आधुनिक संविधानों और अधिकार-पत्रों को दिशा देती है।"
+        }
+      ],
+      "deeper_notes": "लॉक ने धार्मिक सहिष्णुता पर भी बल दिया कि अंतरात्मा पर क़ानून से ज़ोर नहीं चलाया जा सकता और विविध आस्थाएँ समान नागरिक सुरक्षा में साथ रह सकती हैं।"
+    }
+  }
+}

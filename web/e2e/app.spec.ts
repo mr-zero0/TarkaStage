@@ -20,13 +20,13 @@ test("home renders hero, full-bleed carousel, aligned top-right pills, and zero 
   await expect(page.getByRole("list", { name: "Philosophies index" })).toBeVisible();
 
   const itemsCount = await page.locator("ul[aria-label='Philosophies index'] li").count();
-  expect(itemsCount).toBe(18);
+  expect(itemsCount).toBe(26);
 
   // Filter by tradition and return to All.
   await page.getByRole("tab", { name: "Greek" }).click();
-  expect(await page.locator("ul[aria-label='Philosophies index'] li").count()).toBe(5);
+  expect(await page.locator("ul[aria-label='Philosophies index'] li").count()).toBe(8);
   await page.getByRole("tab", { name: "All" }).click();
-  expect(await page.locator("ul[aria-label='Philosophies index'] li").count()).toBe(18);
+  expect(await page.locator("ul[aria-label='Philosophies index'] li").count()).toBe(26);
 
   // Verify top-right Mode & Translate pills align cleanly on the same row.
   const modeBox = await page.getByRole("combobox", { name: "Mode" }).boundingBox();
@@ -131,7 +131,7 @@ test("Google Translate pill persists selected language across route transitions"
   await expect(page.getByRole("combobox", { name: "Translate Powered by Google" })).toHaveValue("hi");
 });
 
-test("native Language pill serves all 12 Hindi lessons, Hindi audio, and strict /api/audio no_audio guard", async ({
+test("native Language pill serves all 26 Hindi lessons, Hindi audio, and strict /api/audio no_audio guard", async ({
   page,
   request,
 }) => {
@@ -166,7 +166,7 @@ test("native Language pill serves all 12 Hindi lessons, Hindi audio, and strict 
   await expect(page.getByRole("note")).toContainText("This lesson is not in Tamil yet");
 });
 
-test("carousel spotlight navigation, Philosophers section, and prefers-reduced-motion work cleanly without errors", async ({
+test("combined Philosophies / Philosophers carousel toggle, spotlight navigation, and prefers-reduced-motion work cleanly", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -176,7 +176,9 @@ test("carousel spotlight navigation, Philosophers section, and prefers-reduced-m
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
 
+  // Only one carousel is shown initially under Philosophies.
   await page.locator(".carousel-dock").scrollIntoViewIfNeeded();
+  await expect(page.locator(".carousel-stage-shell")).toHaveCount(1);
   const firstTitle = await page.locator(".carousel-dock-title").textContent();
   await page.getByRole("button", { name: "Next philosophy" }).click();
   await expect(page.locator(".carousel-dock-title")).not.toHaveText(firstTitle ?? "");
@@ -184,13 +186,15 @@ test("carousel spotlight navigation, Philosophers section, and prefers-reduced-m
   await page.getByRole("button", { name: "Previous philosophy" }).click();
   await expect(page.locator(".carousel-dock-title")).toHaveText(firstTitle ?? "");
 
-  // Philosophers dedicated carousel section displays 9 thinkers and updates spotlight explanations.
-  await page.locator(".philosophers-dock").scrollIntoViewIfNeeded();
-  expect(await page.locator("ul[aria-label='Philosophers index'] li").count()).toBe(9);
-  const firstPhilTitle = await page.locator(".philosophers-dock-title").textContent();
+  // Toggle smoothly to Philosophers: only the 14 Philosophers carousel renders.
+  await page.getByRole("tab", { name: /Philosophers/ }).click();
+  await expect(page.locator(".carousel-stage-shell")).toHaveCount(1);
+  await expect(page.locator("ul[aria-label='Philosophies index']")).toHaveCount(0);
+  await expect(page.locator("ul[aria-label='Philosophers index'] li")).toHaveCount(14);
+  const firstPhilTitle = await page.locator(".carousel-dock-title").textContent();
   await page.getByRole("button", { name: "Next philosopher" }).click();
-  await expect(page.locator(".philosophers-dock-title")).not.toHaveText(firstPhilTitle ?? "");
-  await expect(page.locator(".philosophers-dock-hook")).not.toBeEmpty();
+  await expect(page.locator(".carousel-dock-title")).not.toHaveText(firstPhilTitle ?? "");
+  await expect(page.locator(".carousel-dock-hook")).not.toBeEmpty();
 
   await page.goto("/?module=ship-of-theseus&mode=no_audio");
   await expect(page.locator("canvas.stage")).toBeVisible();
@@ -233,9 +237,17 @@ const ALL_SLUGS = [
   "shankara-nonduality",
   "descartes-doubt",
   "simone-de-beauvoir",
+  "atheism-naturalism",
+  "theism-sacred-order",
+  "nietzsche-overcoming",
+  "locke-social-contract",
+  "hume-cause-and-habit",
+  "diogenes-cynicism",
+  "epicurus-garden",
+  "skepticism-epoche",
 ];
 
-test("all 18 philosophy stages render cleanly in WebGL2 and recover from context loss", async ({
+test("all 26 philosophy stages render cleanly in WebGL2 and recover from context loss", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -254,7 +266,7 @@ test("all 18 philosophy stages render cleanly in WebGL2 and recover from context
     await page.keyboard.press("ArrowRight");
     await expect(page.getByRole("button", { name: "Back" })).toBeVisible();
   }
-  expect(seenBackdrops.size).toBe(18);
+  expect(seenBackdrops.size).toBe(26);
 
   // Simulate GPU WebGL context loss and restoration on the final stage.
   const result = await page.evaluate(() => {
@@ -272,7 +284,7 @@ test("all 18 philosophy stages render cleanly in WebGL2 and recover from context
   expect(errors).toEqual([]);
 });
 
-test("all 12 philosophy stages draw non-empty visuals in non-WebGL 2D flat fallback", async ({
+test("all 26 philosophy stages draw non-empty visuals in non-WebGL 2D flat fallback", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -479,7 +491,7 @@ test("CPU-throttled (4x) mobile FPS telemetry stays smooth across Antigravity, C
     await expect(page.locator(".hero-field canvas")).toBeVisible();
     const heroTelemetry = await measureFps();
 
-    await page.locator(".carousel-stage-shell:not(.philosophers-stage-shell)").scrollIntoViewIfNeeded();
+    await page.locator(".carousel-stage-shell").scrollIntoViewIfNeeded();
     await expect(page.locator(".philosophy-carousel")).toBeVisible();
     const carouselTelemetry = await measureFps();
 

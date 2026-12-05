@@ -202,6 +202,65 @@ const MOTIFS: Record<string, string> = {
     <circle cx="260" cy="285" r="22" fill="#f2c26b"/>
     <circle cx="370" cy="295" r="20" fill="#f6ebd5"/>
   `,
+  "atheism-naturalism": `
+    <circle cx="348" cy="176" r="18" fill="#f2c26b"/>
+    <circle cx="288" cy="138" r="7" fill="#f6ebd5"/>
+    <circle cx="395" cy="235" r="9" fill="#f6ebd5"/>
+    <circle cx="316" cy="252" r="6" fill="#d98a3c"/>
+    <rect x="130" y="290" width="160" height="32" rx="12" transform="rotate(-24 210 306)" fill="#180d08" stroke="#f2c26b" stroke-width="2.5"/>
+    <circle cx="272" cy="272" r="20" fill="#f2c26b"/>
+    <path d="M90 438 L185 330 L248 438" fill="none" stroke="#c9b79a" stroke-width="4" stroke-linecap="round"/>
+  `,
+  "theism-sacred-order": `
+    <circle cx="260" cy="138" r="56" fill="#f2c26b" fill-opacity="0.28"/>
+    <circle cx="260" cy="138" r="28" fill="#fff2d0"/>
+    <path d="M260 166 L156 300 M260 166 L260 310 M260 166 L364 300" stroke="#f2c26b" stroke-opacity="0.55" stroke-width="2.5"/>
+    <circle cx="156" cy="316" r="22" fill="#a63a2b" stroke="#f2c26b" stroke-width="2"/>
+    <circle cx="260" cy="326" r="24" fill="#f6ebd5"/>
+    <circle cx="364" cy="316" r="22" fill="#d98a3c" stroke="#f2c26b" stroke-width="2"/>
+  `,
+  "nietzsche-overcoming": `
+    <circle cx="330" cy="158" r="64" fill="#f2c26b" fill-opacity="0.34"/>
+    <circle cx="330" cy="158" r="34" fill="#f2c26b"/>
+    <path d="M40 445 L185 280 L280 218 L390 345 L480 445 Z" fill="#180d08" stroke="#a63a2b" stroke-width="3"/>
+    <path d="M245 148 Q285 118 320 144" fill="none" stroke="#f6ebd5" stroke-width="4" stroke-linecap="round"/>
+  `,
+  "locke-social-contract": `
+    <rect x="112" y="176" width="296" height="22" rx="6" fill="#f6ebd5"/>
+    <rect x="136" y="198" width="28" height="190" rx="5" fill="#a63a2b"/>
+    <rect x="208" y="198" width="28" height="190" rx="5" fill="#d98a3c"/>
+    <rect x="284" y="198" width="28" height="190" rx="5" fill="#f2c26b"/>
+    <rect x="356" y="198" width="28" height="190" rx="5" fill="#f6ebd5"/>
+    <rect x="92" y="388" width="336" height="26" rx="8" fill="#180d08" stroke="#f2c26b" stroke-width="2"/>
+  `,
+  "hume-cause-and-habit": `
+    <rect x="76" y="366" width="368" height="26" rx="6" fill="#180d08" stroke="#f2c26b" stroke-width="2"/>
+    <circle cx="195" cy="332" r="34" fill="#f6ebd5"/>
+    <circle cx="322" cy="332" r="34" fill="#a63a2b" stroke="#f2c26b" stroke-width="2"/>
+    <path d="M195 256 Q260 198 325 256" fill="none" stroke="#f2c26b" stroke-width="4" stroke-dasharray="10 8"/>
+  `,
+  "diogenes-cynicism": `
+    <circle cx="290" cy="170" r="68" fill="#f2c26b" fill-opacity="0.3"/>
+    <circle cx="290" cy="170" r="30" fill="#fff2d0"/>
+    <rect x="282" y="200" width="16" height="225" fill="#180d08" stroke="#f2c26b" stroke-width="2"/>
+    <rect x="148" y="328" width="106" height="96" rx="14" fill="#a63a2b" stroke="#f2c26b" stroke-width="2"/>
+  `,
+  "epicurus-garden": `
+    <ellipse cx="190" cy="164" rx="52" ry="18" transform="rotate(-20 190 164)" fill="#f2c26b" fill-opacity="0.72"/>
+    <ellipse cx="326" cy="158" rx="52" ry="18" transform="rotate(20 326 158)" fill="#f6ebd5" fill-opacity="0.72"/>
+    <rect x="136" y="348" width="248" height="22" rx="6" fill="#180d08" stroke="#f2c26b" stroke-width="2"/>
+    <circle cx="260" cy="322" r="24" fill="#d98a3c"/>
+    <circle cx="152" cy="272" r="20" fill="#f6ebd5"/>
+    <circle cx="368" cy="272" r="20" fill="#f6ebd5"/>
+  `,
+  "skepticism-epoche": `
+    <circle cx="260" cy="148" r="56" fill="#f2c26b" fill-opacity="0.24"/>
+    <circle cx="260" cy="148" r="28" fill="#f6ebd5"/>
+    <rect x="248" y="210" width="24" height="215" fill="#180d08" stroke="#f2c26b" stroke-width="2"/>
+    <rect x="116" y="220" width="288" height="16" rx="6" fill="#f6ebd5"/>
+    <circle cx="144" cy="294" r="34" fill="#a63a2b"/>
+    <circle cx="376" cy="294" r="34" fill="#d98a3c"/>
+  `,
 };
 
 const TRADITION_FALLBACK: Record<string, string> = {
@@ -210,6 +269,7 @@ const TRADITION_FALLBACK: Record<string, string> = {
   Chinese: MOTIFS["wu-wei"],
   African: MOTIFS["ubuntu-bond"],
   Modern: MOTIFS["universal-rule"],
+  Global: MOTIFS["theism-sacred-order"],
   Existential: MOTIFS["existential-choice"],
 };
 

@@ -22,6 +22,14 @@ test("every kind of scene the lessons use has a stage", () => {
     "ocean-waves",
     "mirror-doubt",
     "jazz-stage",
+    "cosmos-lens",
+    "first-spark",
+    "dawn-summit",
+    "civic-charter",
+    "billiard-habit",
+    "daylight-lantern",
+    "quiet-garden",
+    "horizon-poise",
   ]) {
     const scene = sceneFor(kind);
     expect(scene).toBeDefined();

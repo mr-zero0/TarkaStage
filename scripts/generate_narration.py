@@ -32,25 +32,45 @@ HI_LEXICON = HI_MODEL_DIR / "lexicon-tarkastage-hi.txt"
 # Explicit Misaki IPA pronunciations for proper names and non-dictionary philosophy terms.
 CUSTOM_IPA: dict[str, str] = {
     "adi": "ˈ ɑ d i",
+    "amor": "ɑ m ˈ ɔ ɹ",
     "anicca": "ʌ n ˈ i ʧ ə",
+    "apelles": "ə p ˈ ɛ l i z",
+    "aquinas": "ə k w ˈ I n ə s",
     "aristotle's": "ˈ ɛ ɹ ə s t ɑ ɾ ə l z",
+    "ataraxia": "ˌ æ ɾ ə ɹ ˈ æ k s i ə",
     "beauvoir": "b O v w ˈ ɑ ɹ",
     "bentham": "b ˈ ɛ n θ ə m",
+    "bertrand": "b ˈ ɜ ɹ t ɹ ə n d",
     "bhagavad": "b ˈ ʌ ɡ ə v ə d",
+    "billiard": "b ˈ ɪ l j ə ɹ d",
+    "carries": "k ˈ ɛ ɹ i z",
     "centuries": "s ˈ ɛ n ʧ ə ɹ i z",
+    "charvaka": "ʧ ɑ ɹ v ˈ ɑ k ə",
     "cities": "s ˈ ɪ ɾ i z",
     "daoist": "d ˈ W ɪ s t",
     "daoists": "d ˈ W ɪ s t s",
     "de": "d ə",
     "desmond": "d ˈ ɛ z m ə n d",
+    "empiricus": "ɛ m p ˈ ɪ ɹ ɪ k ə s",
+    "epoche": "ɛ p ə k ˈ A",
     "families": "f ˈ æ m ə l i z",
+    "fati": "f ˈ ɑ ɾ i",
+    "friedrich": "f ɹ ˈ i d ɹ ɪ k",
+    "galaxies": "ɡ ˈ æ l ə k s i z",
     "gautama": "ɡ ˈ W t ə m ə",
+    "ghazali": "ɡ ə z ˈ ɑ l i",
     "hierapolis": "h ˌ I ə ɹ ˈ æ p ə l ɪ s",
     "hobbes": "h ˈ ɑ b z",
+    "hume": "h j ˈ u m",
     "immanuel": "ɪ m ˈ æ n j u ə l",
     "india's": "ˈ ɪ n d i ə z",
+    "isostheneia": "ˌ I s ɑ s θ ə n ˈ A ə",
     "jeremy": "ʤ ˈ ɛ ɹ ə m i",
     "laozi": "l ˈ W d z ˌ ʌ",
+    "liberties": "l ˈ ɪ b ə ɹ ɾ i z",
+    "locke": "l ˈ ɑ k",
+    "luxuries": "l ˈ ʌ ɡ ʒ ə ɹ i z",
+    "necessities": "n ə s ˈ ɛ s ə ɾ i z",
     "neighbor's": "n ˈ A b ə ɹ z",
     "ngabantu": "ŋ ɡ ɑ b ˈ ɑ n t u",
     "ngumuntu": "ŋ ɡ u m ˈ u n t u",
@@ -62,16 +82,21 @@ CUSTOM_IPA: dict[str, str] = {
     "person's": "p ˈ ɜ ɹ s ə n z",
     "philippa": "f ə l ˈ ɪ p ə",
     "pried": "p ɹ ˈ I d",
+    "ramanuja": "ɹ ˈ ɑ m ɑ n ʊ ʤ ə",
     "rene": "ɹ ə n ˈ A",
     "root": "ɹ ˈ u t",
     "rooted": "ɹ ˈ u ɾ ɪ d",
+    "russell": "ɹ ˈ ʌ s ə l",
     "sartre": "s ˈ ɑ ɹ t ɹ ə",
     "shankara": "ʃ ˈ ʌ ŋ k ə ɹ ə",
     "siddhartha": "s ɪ d ˈ ɑ ɹ θ ə",
     "simone": "s ɪ m ˈ O n",
+    "skeptikos": "s k ˈ ɛ p t ɪ k O s",
     "tighter": "t ˈ I ɾ ə ɹ",
     "umuntu": "u m ˈ u n t u",
     "un": "ˈ ʌ n",
+    "unborrowed": "ʌ n b ˈ ɑ ɹ O d",
+    "vedantin": "v A d ˈ ɑ n t ɪ n",
     "zhuangzi": "ʤ w ˈ ɑ ŋ d z ˌ ʌ",
     "zhuangzi's": "ʤ w ˈ ɑ ŋ d z ˌ ʌ z",
 }
@@ -563,7 +588,7 @@ def _master_ogg(wav_path: Path, out_ogg: Path) -> None:
         raise RuntimeError(f"Generated audio too small ({out_ogg.stat().st_size} bytes): {out_ogg}")
 
 
-def generate_english(modules: list[tuple[Path, dict]]) -> int:
+def generate_english(modules: list[tuple[Path, dict]], skip_existing: bool = False) -> int:
     import sherpa_onnx
 
     all_texts = [scene["text"] for _, mod in modules for scene in mod["core_steps"]]
@@ -592,6 +617,16 @@ def generate_english(modules: list[tuple[Path, dict]]) -> int:
             for scene in mod["core_steps"]:
                 filename = f"{scene['id']}.ogg"
                 out_ogg = mod_dir / filename
+                if (
+                    skip_existing
+                    and out_ogg.is_file()
+                    and out_ogg.stat().st_size >= 10_000
+                    and scene.get("cues")
+                ):
+                    if scene.get("audio") != filename:
+                        scene["audio"] = filename
+                        changed = True
+                    continue
                 wav_path = tmp / f"en_{mod['id']}_{scene['id']}.wav"
                 cues = _synthesize_cued_scene(
                     tts,
@@ -708,7 +743,7 @@ def main() -> None:
 
     total = 0
     if args.lang in ("en", "all"):
-        total += generate_english(modules)
+        total += generate_english(modules, skip_existing=args.skip_existing)
     if args.lang in ("hi", "all"):
         total += generate_hindi(modules, sid=args.hi_sid, skip_existing=args.skip_existing)
     print(f"Generated {total} mastered OGG narration files cleanly.")

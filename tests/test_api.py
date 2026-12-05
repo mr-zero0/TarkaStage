@@ -51,6 +51,14 @@ def test_shipped_modules_are_listed():
         "shankara-nonduality",
         "descartes-doubt",
         "simone-de-beauvoir",
+        "atheism-naturalism",
+        "theism-sacred-order",
+        "nietzsche-overcoming",
+        "locke-social-contract",
+        "hume-cause-and-habit",
+        "diogenes-cynicism",
+        "epicurus-garden",
+        "skepticism-epoche",
     } == {module["id"] for module in response.json()}
 
 
@@ -73,7 +81,7 @@ def test_shipped_content_lists_english_and_hindi():
     assert response.json() == ["en", "hi"]
 
     hindi_modules = app_client.get("/api/modules", params={"lang": "hi"}).json()
-    assert len(hindi_modules) == 18
+    assert len(hindi_modules) == 26
     assert all(item["language"] == "hi" for item in hindi_modules)
     by_slug = {item["slug"]: item for item in hindi_modules}
     assert by_slug["ship-of-theseus"]["title"] == "थीसियस का जहाज़"

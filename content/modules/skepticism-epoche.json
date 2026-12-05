@@ -1,0 +1,321 @@
+{
+  "id": "skepticism-epoche",
+  "slug": "skepticism-epoche",
+  "category": "school",
+  "tradition": "Greek",
+  "title": "Skepticism: The Quiet Pause",
+  "one_line_hook": "When competing arguments pull with equal force, rushing into fierce certainty multiplies stress—pausing judgment brings calm freedom.",
+  "everyday_analogy": "Think of weighing two rival weather models predicting completely opposite winds before tomorrow's boat race, while neighbors scream passionately for both sides. Classical Greek Skeptics noticed that stepping back to say 'both cases currently tie—I suspend final judgment (epoche)' relieves anxious fanaticism. Strangely enough, quiet peace (ataraxia) walks in right behind intellectual modesty.",
+  "core_steps": [
+    {
+      "id": "clashing-dogmas",
+      "text": "Rival philosophical schools in ancient Mediterranean squares shouted confident absolute claims about invisible reality, fate, and ultimate truth. Pyrrho and Sextus Empiricus noticed that every fierce school sounded airtight only until another equally clever school opposed it.",
+      "visual": {
+        "kind": "horizon-poise",
+        "params": {
+          "poise": 10
+        }
+      },
+      "audio": "clashing-dogmas.ogg",
+      "cues": [
+        {
+          "text": "Rival philosophical schools in ancient Mediterranean squares shouted confident absolute claims about invisible reality, fate, ",
+          "start": 0.0,
+          "end": 8.123
+        },
+        {
+          "text": "and ultimate truth. ",
+          "start": 8.233,
+          "end": 9.377
+        },
+        {
+          "text": "Pyrrho and Sextus Empiricus noticed that every fierce school sounded airtight only until another equally clever school opposed it.",
+          "start": 9.597,
+          "end": 17.279
+        }
+      ]
+    },
+    {
+      "id": "equal-weight",
+      "text": "Ancient skeptics weren't stubborn deniers claiming nothing is true; the Greek word skeptikos meant 'careful inquirer.' Whenever evidence for two opposing doctrines balances evenly—isostheneia—Skeptics calmly withhold final verdict rather than pretending certainty.",
+      "visual": {
+        "kind": "horizon-poise",
+        "params": {
+          "poise": 45
+        }
+      },
+      "audio": "equal-weight.ogg",
+      "cues": [
+        {
+          "text": "Ancient skeptics weren't stubborn deniers claiming nothing is true; ",
+          "start": 0.0,
+          "end": 3.26
+        },
+        {
+          "text": "the Greek word skeptikos meant 'careful inquirer.' ",
+          "start": 3.37,
+          "end": 6.249
+        },
+        {
+          "text": "Whenever evidence for two opposing doctrines balances evenly—isostheneia—Skeptics calmly withhold final verdict rather than pretending certainty.",
+          "start": 6.359,
+          "end": 15.247
+        }
+      ]
+    },
+    {
+      "id": "find-the-poise",
+      "text": "Slide poise upward to let frantically wobbling judgment pans settle gently level across the still horizon. Notice that suspending rash verdicts—epoche—does not freeze life; you still follow appearances, kindness, and practical crafts daily.",
+      "visual": {
+        "kind": "horizon-poise",
+        "params": {
+          "poise": 70
+        }
+      },
+      "parameter": {
+        "name": "poise",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "default": 70
+      },
+      "audio": "find-the-poise.ogg",
+      "cues": [
+        {
+          "text": "Slide poise upward to let frantically wobbling judgment pans settle gently level across the still horizon. ",
+          "start": 0.0,
+          "end": 5.793
+        },
+        {
+          "text": "Notice that suspending rash verdicts—epoche—does not freeze life; ",
+          "start": 6.013,
+          "end": 9.994
+        },
+        {
+          "text": "you still follow appearances, kindness, ",
+          "start": 10.104,
+          "end": 12.266
+        },
+        {
+          "text": "and practical crafts daily.",
+          "start": 12.376,
+          "end": 13.896
+        }
+      ]
+    },
+    {
+      "id": "serene-wonder",
+      "text": "Like painter Apelles accidentally flinging his sponge and creating the exact sea foam he failed to force with his brush, Sextus wrote that dropping anxious dogma opens unforced peace—ataraxia. Keeping curiosity open turns debate from warfare back into learning.",
+      "visual": {
+        "kind": "horizon-poise",
+        "params": {
+          "poise": 95
+        }
+      },
+      "audio": "serene-wonder.ogg",
+      "cues": [
+        {
+          "text": "Like painter Apelles accidentally flinging his sponge and creating the exact sea foam he failed to force with his brush, ",
+          "start": 0.0,
+          "end": 6.642
+        },
+        {
+          "text": "Sextus wrote that dropping anxious dogma opens unforced peace—ataraxia. ",
+          "start": 6.752,
+          "end": 11.82
+        },
+        {
+          "text": "Keeping curiosity open turns debate from warfare back into learning.",
+          "start": 12.04,
+          "end": 16.068
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "Two early medical studies contradict each other sharply while a noisy thread demands everyone pick an absolute champion tonight. What honors classical Skepticism?",
+    "visual": {
+      "kind": "horizon-poise",
+      "params": {
+        "poise": 30,
+        "stance": "asks"
+      }
+    },
+    "options": [
+      {
+        "id": "pick-loudest-side",
+        "label": "Declare one early study unshakeable truth and mock anyone asking further questions",
+        "feedback": "Mistaking incomplete evidence for final certainty creates brittle dogma and pointless tribal heat. Classical skeptics warned how often anxious certainty embarrasses itself tomorrow.",
+        "visual": {
+          "kind": "horizon-poise",
+          "params": {
+            "poise": 5,
+            "stance": "tilted"
+          }
+        }
+      },
+      {
+        "id": "suspend-and-inquire",
+        "label": "Acknowledge evenly matched evidence openly, avoid hype, and continue careful inquiry patiently",
+        "feedback": "Practicing epoche saves your energy from dogmatic shouting while keeping fair investigation alive. Humility leaves room for clearer evidence to speak when it arrives.",
+        "visual": {
+          "kind": "horizon-poise",
+          "params": {
+            "poise": 92,
+            "stance": "level"
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "Outlines of Pyrrhonism (Book I)",
+      "author": "Sextus Empiricus",
+      "period": "c. 2nd century CE",
+      "note": "Details the skeptical cycle of balanced opposition (isostheneia), suspension of judgment (epoche), and ensuing tranquility (ataraxia)."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "c. 360-270 BCE",
+      "event": "Pyrrho of Elis pioneers skeptical equanimity after encountering diverse traditions during journeys through Asia."
+    },
+    {
+      "period": "c. 160-210 CE",
+      "event": "Physician Sextus Empiricus systematizes Pyrrhonian Skepticism in Outlines of Pyrrhonism."
+    }
+  ],
+  "deeper_notes": "Academic Skeptics weighed probabilities carefully while Pyrrhonian Skeptics stayed pure open-ended inquirers—together inventing modern critical humility.",
+  "translations": {
+    "hi": {
+      "title": "संदेहवाद: शांत ठहराव",
+      "one_line_hook": "जब विरोधी तर्क बराबर ज़ोर से खींचें, तो जल्दबाज़ी में अटल निश्चितता चुनना तनाव बढ़ाता है—निर्णय को थोड़ा रोकना शांत स्वतंत्रता लाता है।",
+      "everyday_analogy": "नाव दौड़ से पहले दो मौसम मॉडल बिल्कुल उल्टी हवाएँ बताएँ और किनारे पर भीड़ दोनों के समर्थन में चिल्लाने लगे। प्राचीन यूनानी संदेहवादियों ने देखा कि एक कदम पीछे हटकर यह कहना कि अभी दोनों पक्ष बराबर हैं—मैं अंतिम निर्णय रोकता हूँ—अंधी कट्टरता से बचाता है। विचित्र पर सच है कि बौद्धिक विनम्रता के ठीक पीछे शांत चित्त चला आता है।",
+      "core_steps": {
+        "clashing-dogmas": {
+          "text": "प्राचीन भूमध्यसागरीय चौकों में विरोधी दार्शनिक स्कूल अदृश्य सत्य और नियति पर बड़े अटल दावे उछालते थे। पिरो और सेक्स्टस एम्पिरिकस ने देखा कि हर कड़ा सिद्धांत तभी तक अजेय लगता है जब तक उसके बराबर चतुर विरोधी तर्क सामने न आ जाए।",
+          "audio": "clashing-dogmas.ogg",
+          "cues": [
+            {
+              "text": "प्राचीन भूमध्यसागरीय चौकों में विरोधी दार्शनिक स्कूल अदृश्य सत्य और नियति पर बड़े अटल दावे उछालते थे। ",
+              "start": 0.0,
+              "end": 7.729
+            },
+            {
+              "text": "पिरो और सेक्स्टस एम्पिरिकस ने देखा कि हर कड़ा सिद्धांत तभी तक अजेय लगता है जब तक उसके बराबर चतुर विरोधी तर्क सामने न आ जाए।",
+              "start": 7.949,
+              "end": 17.536
+            }
+          ]
+        },
+        "equal-weight": {
+          "text": "प्राचीन संदेहवादी अड़ियल नकारने वाले नहीं थे; यूनानी शब्द स्केप्टिकोस का अर्थ था सावधान अन्वेषक। जब दो विरोधी मतों के पक्ष में समान बल के तर्क दिखें, तो वे झूठी निश्चितता ओढ़ने के बजाय शांत भाव से निर्णय टाल देते थे।",
+          "audio": "equal-weight.ogg",
+          "cues": [
+            {
+              "text": "प्राचीन संदेहवादी अड़ियल नकारने वाले नहीं थे; ",
+              "start": 0.0,
+              "end": 3.385
+            },
+            {
+              "text": "यूनानी शब्द स्केप्टिकोस का अर्थ था सावधान अन्वेषक। ",
+              "start": 3.495,
+              "end": 7.527
+            },
+            {
+              "text": "जब दो विरोधी मतों के पक्ष में समान बल के तर्क दिखें, ",
+              "start": 7.747,
+              "end": 11.731
+            },
+            {
+              "text": "तो वे झूठी निश्चितता ओढ़ने के बजाय शांत भाव से निर्णय टाल देते थे।",
+              "start": 11.841,
+              "end": 17.173
+            }
+          ]
+        },
+        "find-the-poise": {
+          "text": "डगमगाते तराज़ू के पलड़ों को शांत क्षितिज पर समतल होते देखने के लिए संतुलन का स्लाइडर बढ़ाएँ। जल्दबाज़ फ़ैसला रोकने का अर्थ जीवन रोकना नहीं है; आप रोज़मर्रा के अनुभव, दया और व्यावहारिक कौशल के साथ सहज चलते रहते हैं।",
+          "audio": "find-the-poise.ogg",
+          "cues": [
+            {
+              "text": "डगमगाते तराज़ू के पलड़ों को शांत क्षितिज पर समतल होते देखने के लिए संतुलन का स्लाइडर बढ़ाएँ। ",
+              "start": 0.0,
+              "end": 7.59
+            },
+            {
+              "text": "जल्दबाज़ फ़ैसला रोकने का अर्थ जीवन रोकना नहीं है; ",
+              "start": 7.81,
+              "end": 11.548
+            },
+            {
+              "text": "आप रोज़मर्रा के अनुभव, ",
+              "start": 11.658,
+              "end": 13.686
+            },
+            {
+              "text": "दया और व्यावहारिक कौशल के साथ सहज चलते रहते हैं।",
+              "start": 13.796,
+              "end": 17.462
+            }
+          ]
+        },
+        "serene-wonder": {
+          "text": "सेक्स्टस ने लिखा कि जैसे चित्रकार के ब्रश छोड़ने पर संयोग से सागर का सही झाग बन गया, वैसे ही कट्टर हठ छोड़ते ही सहज शांति मिल जाती है। जिज्ञासा खुली रखने से बहस लड़ाई के बजाय सीखने का मंच बनती है।",
+          "audio": "serene-wonder.ogg",
+          "cues": [
+            {
+              "text": "सेक्स्टस ने लिखा कि जैसे चित्रकार के ब्रश छोड़ने पर संयोग से सागर का सही झाग बन गया, ",
+              "start": 0.0,
+              "end": 6.415
+            },
+            {
+              "text": "वैसे ही कट्टर हठ छोड़ते ही सहज शांति मिल जाती है। ",
+              "start": 6.525,
+              "end": 10.433
+            },
+            {
+              "text": "जिज्ञासा खुली रखने से बहस लड़ाई के बजाय सीखने का मंच बनती है।",
+              "start": 10.653,
+              "end": 15.644
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "दो शुरुआती चिकित्सा अध्ययन एक-दूसरे से ठीक उल्टा नतीजा दिखाते हैं और ऑनलाइन बहस आज रात ही एक पक्का विजेता चुनने की ज़िद कर रही है। शास्त्रीय संदेहवाद किसे चुनता है?",
+        "options": {
+          "pick-loudest-side": {
+            "label": "एक शुरुआती अध्ययन को अटल सत्य घोषित करें और सवाल पूछने वालों का मज़ाक़ उड़ाएँ",
+            "feedback": "अधूरे साक्ष्य को अंतिम सत्य मान लेना भंगुर हठ और व्यर्थ टकराव पैदा करता है। संदेहवादी चेताते थे कि जल्दबाज़ निश्चितता अक्सर कल ही गलत साबित हो जाती है।"
+          },
+          "suspend-and-inquire": {
+            "label": "बराबर तर्कों को खुले मन से स्वीकार करें, शोर से बचें और धैर्यपूर्वक आगे की जाँच जारी रखें",
+            "feedback": "निर्णय को थोड़ा विराम देना आपकी ऊर्जा को व्यर्थ चिल्लाहट से बचाकर निष्पक्ष खोज को जीवित रखता है। विनम्रता आने वाले साफ़ प्रमाण के लिए जगह खुली रखती है।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "आउटलाइंस ऑफ़ पिरोनिज़्म (भाग I)",
+          "author": "सेक्स्टस एम्पिरिकस",
+          "period": "लगभग दूसरी सदी ईस्वी",
+          "note": "समान बल के विरोधी तर्कों, निर्णय-स्थगन ('एपोखे') और उससे उपजने वाली शांति ('अटाराक्सिया') का व्यवस्थित वर्णन करती है।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "लगभग 360–270 ईसा पूर्व",
+          "event": "एलिस के पिरो एशिया यात्राओं के विविध अनुभवों के बाद संदेहवादी समभाव की शुरुआत करते हैं।"
+        },
+        {
+          "period": "लगभग 160–210 ईस्वी",
+          "event": "चिकित्सक सेक्स्टस एम्पिरिकस पिरोनियाई संदेहवाद को सुव्यवस्थित ग्रंथ में सँजोते हैं।"
+        }
+      ],
+      "deeper_notes": "प्राचीन संदेहवाद ने आधुनिक वैज्ञानिक विनम्रता की नींव रखी कि जब तक ठोस प्रमाण न बढ़े, किसी विचार पर अंधा हठ नहीं करना चाहिए।"
+    }
+  }
+}

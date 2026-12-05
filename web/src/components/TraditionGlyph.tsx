@@ -109,6 +109,12 @@ export function TraditionGlyph({ kind }: { kind: string }) {
           />
           <circle cx="12" cy="7.5" r="2" fill="var(--dye-red, #a63a2b)" />
         </>
+      ) : key === "global" ? (
+        <>
+          <circle cx="12" cy="12" r="7.5" stroke="var(--cloth, #f6ebd5)" strokeWidth="1.7" />
+          <ellipse cx="12" cy="12" rx="3.4" ry="7.5" stroke="var(--lamp, #f2c26b)" strokeWidth="1.5" />
+          <path d="M4.8 12H19.2" stroke="var(--dye-red, #a63a2b)" strokeWidth="1.6" strokeLinecap="round" />
+        </>
       ) : key === "existential" ? (
         <>
           <path

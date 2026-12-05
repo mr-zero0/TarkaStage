@@ -181,6 +181,78 @@ export const LESSON_THEMES: Readonly<Record<string, LessonTheme>> = {
     glowCss: "rgb(245 189 102 / 0.17)",
     secondaryCss: "rgb(194 82 92 / 0.2)",
   },
+  "atheism-naturalism": {
+    id: "obsidian-cosmos",
+    mode: 18,
+    base: "#0f141e",
+    primary: [0.94, 0.78, 0.46],
+    secondary: [0.28, 0.56, 0.82],
+    glowCss: "rgb(240 199 117 / 0.16)",
+    secondaryCss: "rgb(71 143 209 / 0.2)",
+  },
+  "theism-sacred-order": {
+    id: "sanctuary-radiance",
+    mode: 19,
+    base: "#1b140d",
+    primary: [0.98, 0.84, 0.49],
+    secondary: [0.72, 0.38, 0.2],
+    glowCss: "rgb(250 214 125 / 0.2)",
+    secondaryCss: "rgb(184 97 51 / 0.19)",
+  },
+  "nietzsche-overcoming": {
+    id: "zarathustra-dawn",
+    mode: 20,
+    base: "#191014",
+    primary: [0.97, 0.71, 0.34],
+    secondary: [0.74, 0.24, 0.34],
+    glowCss: "rgb(247 181 87 / 0.18)",
+    secondaryCss: "rgb(189 61 87 / 0.2)",
+  },
+  "locke-social-contract": {
+    id: "civic-rotunda",
+    mode: 21,
+    base: "#13171d",
+    primary: [0.949, 0.761, 0.42],
+    secondary: [0.38, 0.58, 0.66],
+    glowCss: "rgb(242 194 107 / 0.16)",
+    secondaryCss: "rgb(97 148 168 / 0.19)",
+  },
+  "hume-cause-and-habit": {
+    id: "induction-arcs",
+    mode: 22,
+    base: "#111814",
+    primary: [0.95, 0.78, 0.44],
+    secondary: [0.3, 0.58, 0.45],
+    glowCss: "rgb(242 199 112 / 0.17)",
+    secondaryCss: "rgb(77 148 115 / 0.19)",
+  },
+  "diogenes-cynicism": {
+    id: "noonday-courtyard",
+    mode: 23,
+    base: "#1d140c",
+    primary: [0.98, 0.83, 0.46],
+    secondary: [0.68, 0.34, 0.19],
+    glowCss: "rgb(250 212 117 / 0.19)",
+    secondaryCss: "rgb(173 87 48 / 0.18)",
+  },
+  "epicurus-garden": {
+    id: "olive-breeze",
+    mode: 24,
+    base: "#121810",
+    primary: [0.91, 0.78, 0.44],
+    secondary: [0.39, 0.56, 0.34],
+    glowCss: "rgb(232 199 112 / 0.16)",
+    secondaryCss: "rgb(99 143 87 / 0.19)",
+  },
+  "skepticism-epoche": {
+    id: "still-scales",
+    mode: 25,
+    base: "#15141c",
+    primary: [0.94, 0.79, 0.49],
+    secondary: [0.46, 0.48, 0.68],
+    glowCss: "rgb(240 201 125 / 0.17)",
+    secondaryCss: "rgb(117 122 173 / 0.18)",
+  },
 };
 
 const FALLBACK_THEMES = Object.values(LESSON_THEMES);
@@ -376,7 +448,7 @@ void main() {
     float core = exp(-dot(p, p) * 6.0);
     col = uSecondary * facets * 0.28 + uPrimary * core * 0.44;
     alpha = clamp(facets * 0.3 + core * 0.42, 0.0, 0.74);
-  } else {
+  } else if (uMode < 17.5) {
     // 17: Shared Stage Spotlights (simone-de-beauvoir)
     float s1 = exp(-dot(p - vec2(-0.24 * aspect, 0.05), p - vec2(-0.24 * aspect, 0.05)) * 7.5);
     float s2 = exp(-dot(p - vec2(0.0, -0.06), p - vec2(0.0, -0.06)) * 7.5);
@@ -384,6 +456,58 @@ void main() {
     float pulse = 0.85 + 0.15 * sin(t * 1.2);
     col = (uPrimary * (s1 + s3) + mix(uPrimary, uSecondary, 0.55) * s2 * 1.2) * 0.36 * pulse;
     alpha = clamp((s1 + s2 + s3) * 0.32, 0.0, 0.75);
+  } else if (uMode < 18.5) {
+    // 18: Deep Nebula & Star Parallax (atheism-naturalism)
+    vec2 g1 = p * 7.5 + vec2(t * 0.05, -t * 0.03);
+    vec2 f1 = fract(g1) - 0.5;
+    float s = step(0.8, hash(floor(g1))) * exp(-dot(f1, f1) * 48.0);
+    float neb = smoothstep(0.32, 0.85, noise(p * 2.1 + vec2(0.0, t * 0.08)));
+    col = uPrimary * s * 0.65 + uSecondary * neb * 0.34;
+    alpha = clamp(s * 0.55 + neb * 0.36, 0.0, 0.74);
+  } else if (uMode < 19.5) {
+    // 19: Cathedral Sunburst & Sanctuary Crown (theism-sacred-order)
+    float r = length(p - vec2(0.0, -0.25));
+    float corona = exp(-r * r * 5.2) * (0.85 + 0.15 * sin(t * 0.9));
+    float rays = pow(0.5 + 0.5 * cos(atan(p.y + 0.25, p.x) * 8.0 + t * 0.2), 3.0) * exp(-r * 1.4);
+    col = uPrimary * (corona * 0.52 + rays * 0.22) + uSecondary * rays * 0.24;
+    alpha = clamp(corona * 0.45 + rays * 0.32, 0.0, 0.76);
+  } else if (uMode < 20.5) {
+    // 20: Alpine Crimson Sunburst (nietzsche-overcoming)
+    float crest = 0.06 * abs(p.x) - 0.24 + 0.04 * sin(p.x * 3.5);
+    float ridge = smoothstep(0.04, -0.05, p.y - crest);
+    float solar = exp(-dot(p - vec2(0.18, 0.04 * sin(t * 0.5)), p - vec2(0.18, 0.04 * sin(t * 0.5))) * 5.5);
+    col = uPrimary * solar * 0.48 + uSecondary * ridge * 0.32;
+    alpha = clamp(solar * 0.42 + ridge * 0.3, 0.0, 0.75);
+  } else if (uMode < 21.5) {
+    // 21: Rotunda Pillar Rhythm (locke-social-contract)
+    float pillars = pow(0.5 + 0.5 * cos(p.x * 13.0), 5.0) * exp(-abs(p.y) * 2.1);
+    float seal = exp(-dot(p, p) * 6.5);
+    col = uSecondary * pillars * 0.3 + uPrimary * seal * 0.42;
+    alpha = clamp(pillars * 0.3 + seal * 0.36, 0.0, 0.72);
+  } else if (uMode < 22.5) {
+    // 22: Causal Trajectory Arcs (hume-cause-and-habit)
+    float a1 = exp(-abs(p.y - 0.14 * sin(p.x * 2.8 - t * 1.1)) * 16.0);
+    float a2 = exp(-abs(p.y + 0.08 * cos(p.x * 4.2 - t * 0.9)) * 18.0);
+    col = uPrimary * a1 * 0.42 + uSecondary * a2 * 0.34;
+    alpha = clamp((a1 + a2) * 0.36, 0.0, 0.72);
+  } else if (uMode < 23.5) {
+    // 23: Bright Noonday Agora Wash (diogenes-cynicism)
+    float noon = exp(-dot(p - vec2(0.0, 0.12 * sin(t * 0.4)), p - vec2(0.0, 0.12 * sin(t * 0.4))) * 3.8);
+    float grain = noise(p * 3.5 + vec2(t * 0.1, 0.0));
+    col = uPrimary * noon * 0.46 + uSecondary * grain * 0.16;
+    alpha = clamp(noon * 0.45 + grain * 0.14, 0.0, 0.72);
+  } else if (uMode < 24.5) {
+    // 24: Olive Grove Dappled Shade (epicurus-garden)
+    float leaf = noise(p * 3.2 + vec2(t * 0.14, -t * 0.08)) * noise(p * 2.4 - vec2(t * 0.09, t * 0.11));
+    float warm = smoothstep(0.18, 0.62, leaf);
+    col = mix(uSecondary, uPrimary, warm) * warm * 0.48;
+    alpha = clamp(warm * 0.46, 0.0, 0.72);
+  } else {
+    // 25: Level Twilight Poise (skepticism-epoche)
+    float band = exp(-abs(p.y - 0.02 * sin(t * 0.6)) * 12.0);
+    float ring = exp(-abs(length(p) - 0.28) * 16.0);
+    col = uPrimary * band * 0.4 + uSecondary * ring * 0.36;
+    alpha = clamp(band * 0.36 + ring * 0.34, 0.0, 0.72);
   }
 
   fragColor = vec4(col, clamp(alpha, 0.0, 0.8));

@@ -1,0 +1,321 @@
+{
+  "id": "theism-sacred-order",
+  "slug": "theism-sacred-order",
+  "category": "school",
+  "tradition": "Global",
+  "title": "Theism: Ground of Being",
+  "one_line_hook": "Philosophical theism asks why anything exists at all instead of nothing, tracing borrowed existence back to one unborrowed, conscious Source.",
+  "everyday_analogy": "Imagine discovering a chain of railway carriages rolling along a track—none of them able to pull itself unless a locomotive ahead supplies motion. Even if you added a thousand more passive carriages, nothing moves without an engine that pulls without being pulled. Classical theists—from Thomas Aquinas and Al-Ghazali to Ramanuja—reasoned similarly from dependent reality to a sustaining Divine Ground.",
+  "core_steps": [
+    {
+      "id": "contingent-chain",
+      "text": "Look around any room and notice every object you see—chairs, trees, mountains, galaxies—could easily not have existed and depends on prior conditions. Classical theism begins by wondering why a whole chain of dependent things exists rather than sheer emptiness.",
+      "visual": {
+        "kind": "first-spark",
+        "params": {
+          "depth": 10
+        }
+      },
+      "audio": "contingent-chain.ogg",
+      "cues": [
+        {
+          "text": "Look around any room and notice every object you see—chairs, trees, mountains, ",
+          "start": 0.0,
+          "end": 4.861
+        },
+        {
+          "text": "galaxies—could easily not have existed and depends on prior conditions. ",
+          "start": 4.971,
+          "end": 8.989
+        },
+        {
+          "text": "Classical theism begins by wondering why a whole chain of dependent things exists rather than sheer emptiness.",
+          "start": 9.209,
+          "end": 15.078
+        }
+      ]
+    },
+    {
+      "id": "borrowed-light",
+      "text": "Thinkers across traditions—Thomas Aquinas, Al-Ghazali, and Indian Vedantin Ramanuja—argued that an endless string of borrowed lamps still leaves every bulb dark unless an unborrowed source shines within them. They distinguish a finite thing inside the universe from God as the sustaining Ground of Being itself.",
+      "visual": {
+        "kind": "first-spark",
+        "params": {
+          "depth": 45
+        }
+      },
+      "audio": "borrowed-light.ogg",
+      "cues": [
+        {
+          "text": "Thinkers across traditions—Thomas Aquinas, Al-Ghazali, ",
+          "start": 0.0,
+          "end": 3.619
+        },
+        {
+          "text": "and Indian Vedantin Ramanuja—argued that an endless string of borrowed lamps still leaves every bulb dark unless an unborrowed source shines within them. ",
+          "start": 3.729,
+          "end": 12.656
+        },
+        {
+          "text": "They distinguish a finite thing inside the universe from God as the sustaining Ground of Being itself.",
+          "start": 12.876,
+          "end": 17.753
+        }
+      ]
+    },
+    {
+      "id": "trace-to-source",
+      "text": "Slide depth upward to trace ripples of finite causes back toward the steady luminous origin fueling the entire field. Notice that in philosophical theism, the Creator is not one more link in the chain, but the reason any chain exists.",
+      "visual": {
+        "kind": "first-spark",
+        "params": {
+          "depth": 70
+        }
+      },
+      "parameter": {
+        "name": "depth",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "default": 70
+      },
+      "audio": "trace-to-source.ogg",
+      "cues": [
+        {
+          "text": "Slide depth upward to trace ripples of finite causes back toward the steady luminous origin fueling the entire field. ",
+          "start": 0.0,
+          "end": 6.944
+        },
+        {
+          "text": "Notice that in philosophical theism, ",
+          "start": 7.165,
+          "end": 9.224
+        },
+        {
+          "text": "the Creator is not one more link in the chain, ",
+          "start": 9.334,
+          "end": 11.898
+        },
+        {
+          "text": "but the reason any chain exists.",
+          "start": 12.008,
+          "end": 13.741
+        }
+      ]
+    },
+    {
+      "id": "reverence-and-meaning",
+      "text": "For classical theists, consciousness, mathematical lawfulness, and moral awe are not cosmic accidents—they reflect kinship with a purposeful, loving Reality. Whether through prayer, contemplation, or justice, faith interprets life as a gift held in trust.",
+      "visual": {
+        "kind": "first-spark",
+        "params": {
+          "depth": 95
+        }
+      },
+      "audio": "reverence-and-meaning.ogg",
+      "cues": [
+        {
+          "text": "For classical theists, consciousness, mathematical lawfulness, ",
+          "start": 0.0,
+          "end": 3.58
+        },
+        {
+          "text": "and moral awe are not cosmic accidents—they reflect kinship with a purposeful, loving Reality. ",
+          "start": 3.69,
+          "end": 9.656
+        },
+        {
+          "text": "Whether through prayer, contemplation, or justice, ",
+          "start": 9.876,
+          "end": 12.613
+        },
+        {
+          "text": "faith interprets life as a gift held in trust.",
+          "start": 12.723,
+          "end": 15.372
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "Two friends debate how the universe works: one imagines God as a magician patching physics gaps, while the other views God as what sustains physical laws themselves. Which view reflects classical philosophical theism?",
+    "visual": {
+      "kind": "first-spark",
+      "params": {
+        "depth": 30,
+        "stance": "asks"
+      }
+    },
+    "options": [
+      {
+        "id": "god-of-gaps",
+        "label": "Treat God solely as an explanation for phenomena science has not solved yet",
+        "feedback": "Shrinking the Divine into temporary scientific gaps vanishes whenever new discoveries arrive. Great classical theists saw cosmic order itself—not ignorance—as pointing toward a sustaining Creator.",
+        "visual": {
+          "kind": "first-spark",
+          "params": {
+            "depth": 5,
+            "stance": "gap"
+          }
+        }
+      },
+      {
+        "id": "sustaining-ground",
+        "label": "See physical science and the Ground of Being operating at different levels: how parts behave versus why reality exists",
+        "feedback": "Separating natural mechanisms from ultimate metaphysical grounding honors both honest science and deep spiritual wonder. A painting's chemistry never competes with the artist's intention.",
+        "visual": {
+          "kind": "first-spark",
+          "params": {
+            "depth": 92,
+            "stance": "illuminated"
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "Summa Theologiae (Five Ways) & Sri Bhashya",
+      "author": "Thomas Aquinas & Ramanuja",
+      "period": "11th-13th centuries CE",
+      "note": "Explores cosmological contingency, rational order, and the Creator as the sustaining Ground of all existence."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "c. 1017-1137 CE",
+      "event": "Ramanuja teaches Vishishtadvaita theism in South India, uniting devotion, cosmic dependence, and philosophical reason."
+    },
+    {
+      "period": "1265-1274 CE",
+      "event": "Thomas Aquinas composes the Five Ways in Summa Theologiae analyzing motion, contingency, and order."
+    }
+  ],
+  "deeper_notes": "Comparing philosophical theism beside philosophical atheism clarifies philosophy's deepest question: is mind fundamental to reality, or did mind emerge out of non-conscious matter?",
+  "translations": {
+    "hi": {
+      "title": "आस्तिकता: सृष्टि का आधार",
+      "one_line_hook": "दार्शनिक आस्तिकता पूछती है कि शून्य के बजाय कुछ है ही क्यों, और उधार के अस्तित्व को एक स्वयंभू चेतन मूल स्रोत तक ले जाती है।",
+      "everyday_analogy": "रेल की पटरी पर चलते डिब्बों की श्रृंखला सोचिए—कोई भी डिब्बा तब तक खुद नहीं चल सकता जब तक आगे इंजन गति न दे। आप हज़ार डिब्बे और जोड़ लें, पर बिना ऐसे इंजन के कुछ नहीं हिलेगा जो किसी और से खिंचे बिना खींच सके। थॉमस एक्विनास, अल-ग़ज़ाली और रामानुजाचार्य जैसे आस्तिक चिंतकों ने निर्भर जगत से एक आधारभूत दिव्य सत्ता तक ऐसा ही तर्क रखा।",
+      "core_steps": {
+        "contingent-chain": {
+          "text": "किसी भी कमरे में चारों ओर देखें—कुर्सी, वृक्ष, पर्वत, आकाशगंगाएँ—हर वस्तु पूर्व परिस्थितियों पर निर्भर है और न भी हो सकती थी। शास्त्रीय आस्तिकता इसी विस्मय से शुरू होती है कि निर्भर चीज़ों की पूरी श्रृंखला का अस्तित्व है ही क्यों।",
+          "audio": "contingent-chain.ogg",
+          "cues": [
+            {
+              "text": "किसी भी कमरे में चारों ओर देखें—कुर्सी, वृक्ष, पर्वत, ",
+              "start": 0.0,
+              "end": 4.325
+            },
+            {
+              "text": "आकाशगंगाएँ—हर वस्तु पूर्व परिस्थितियों पर निर्भर है और न भी हो सकती थी। ",
+              "start": 4.435,
+              "end": 9.488
+            },
+            {
+              "text": "शास्त्रीय आस्तिकता इसी विस्मय से शुरू होती है कि निर्भर चीज़ों की पूरी श्रृंखला का अस्तित्व है ही क्यों।",
+              "start": 9.708,
+              "end": 17.102
+            }
+          ]
+        },
+        "borrowed-light": {
+          "text": "थॉमस एक्विनास, अल-ग़ज़ाली और वेदांती रामानुजाचार्य जैसे विचारकों ने तर्क दिया कि उधार की रोशनी वाले अनगिनत दीप भी तब तक अंधेरे रहेंगे जब तक भीतर एक स्वयंप्रभ स्रोत न हो। वे ईश्वर को ब्रह्मांड के भीतर एक वस्तु नहीं, बल्कि अस्तित्व मात्र का आधार मानते हैं।",
+          "audio": "borrowed-light.ogg",
+          "cues": [
+            {
+              "text": "थॉमस एक्विनास, अल-ग़ज़ाली और वेदांती रामानुजाचार्य जैसे विचारकों ने तर्क दिया कि उधार की रोशनी वाले अनगिनत दीप भी तब तक अंधेरे रहेंगे जब तक भीतर एक स्वयंप्रभ स्रोत न हो। ",
+              "start": 0.0,
+              "end": 13.402
+            },
+            {
+              "text": "वे ईश्वर को ब्रह्मांड के भीतर एक वस्तु नहीं, ",
+              "start": 13.622,
+              "end": 17.107
+            },
+            {
+              "text": "बल्कि अस्तित्व मात्र का आधार मानते हैं।",
+              "start": 17.217,
+              "end": 20.378
+            }
+          ]
+        },
+        "trace-to-source": {
+          "text": "सीमित कारणों की तरंगों को पूरे क्षेत्र को ऊर्जा देने वाले स्थिर प्रकाशमान मूल तक देखने के लिए गहराई का स्लाइडर बढ़ाएँ। ध्यान दें कि दार्शनिक आस्तिकता में सृष्टा श्रृंखला की एक और कड़ी नहीं, बल्कि श्रृंखला के होने का कारण है।",
+          "audio": "trace-to-source.ogg",
+          "cues": [
+            {
+              "text": "सीमित कारणों की तरंगों को पूरे क्षेत्र को ऊर्जा देने वाले स्थिर प्रकाशमान मूल तक देखने के लिए गहराई का स्लाइडर बढ़ाएँ। ",
+              "start": 0.0,
+              "end": 8.833
+            },
+            {
+              "text": "ध्यान दें कि दार्शनिक आस्तिकता में सृष्टा श्रृंखला की एक और कड़ी नहीं, ",
+              "start": 9.053,
+              "end": 14.304
+            },
+            {
+              "text": "बल्कि श्रृंखला के होने का कारण है।",
+              "start": 14.414,
+              "end": 17.052
+            }
+          ]
+        },
+        "reverence-and-meaning": {
+          "text": "शास्त्रीय आस्तिकों के लिए चेतना, ब्रह्मांड के गणितीय नियम और नैतिक विस्मय संयोग नहीं हैं—वे एक सचेतन और करुणामय परम सत्य से संबंध दर्शाते हैं। प्रार्थना, चिंतन या न्याय के माध्यम से आस्था जीवन को एक पवित्र धरोहर मानती है।",
+          "audio": "reverence-and-meaning.ogg",
+          "cues": [
+            {
+              "text": "शास्त्रीय आस्तिकों के लिए चेतना, ",
+              "start": 0.0,
+              "end": 2.378
+            },
+            {
+              "text": "ब्रह्मांड के गणितीय नियम और नैतिक विस्मय संयोग नहीं हैं—वे एक सचेतन और करुणामय परम सत्य से संबंध दर्शाते हैं। ",
+              "start": 2.488,
+              "end": 10.986
+            },
+            {
+              "text": "प्रार्थना, चिंतन या न्याय के माध्यम से आस्था जीवन को एक पवित्र धरोहर मानती है।",
+              "start": 11.206,
+              "end": 16.845
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "दो मित्र बहस करते हैं: एक ईश्वर को विज्ञान की अनसुलझी पहेलियाँ भरने वाला जादूगर मानता है, जबकि दूसरा उन्हें भौतिक नियमों का ही आधार मानता है। शास्त्रीय दार्शनिक आस्तिकता किसके निकट है?",
+        "options": {
+          "god-of-gaps": {
+            "label": "ईश्वर को केवल उन्हीं रहस्यों का उत्तर मानना जिन्हें विज्ञान अभी समझा नहीं पाया है",
+            "feedback": "दिव्य सत्ता को अस्थायी वैज्ञानिक कमियों में समेटने से हर नई खोज के साथ आस्था सिमटती जाती है। महान आस्तिक चिंतकों ने अज्ञान को नहीं, बल्कि सृष्टि की सुव्यवस्थित सत्ता को परम आधार का संकेत माना।"
+          },
+          "sustaining-ground": {
+            "label": "विज्ञान और परम आधार को अलग स्तरों पर देखना: चीज़ें कैसे काम करती हैं बनाम अस्तित्व क्यों है",
+            "feedback": "प्राकृतिक कार्य-कारण और तात्विक आधार में अंतर करना ईमानदार विज्ञान और आध्यात्मिक विस्मय दोनों का सम्मान करता है। चित्र के रंगों का रसायन कभी चित्रकार के आशय का विरोधी नहीं होता।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "सुम्मा थियोलॉजिका एवं श्रीभाष्य",
+          "author": "थॉमस एक्विनास एवं रामानुजाचार्य",
+          "period": "ग्यारहवीं–तेरहवीं सदी ईस्वी",
+          "note": "जगत की सापेक्षता, तर्कसंगत व्यवस्था और समस्त अस्तित्व के आधार रूप परम तत्व का विवेचन करती हैं।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "लगभग 1017–1137 ईस्वी",
+          "event": "दक्षिण भारत में रामानुजाचार्य विशिष्टाद्वैत आस्तिक दर्शन का प्रतिपादन करते हैं।"
+        },
+        {
+          "period": "1265–1274 ईस्वी",
+          "event": "थॉमस एक्विनास 'सुम्मा थियोलॉजिका' में अस्तित्व और कारण के पाँच दार्शनिक मार्ग लिखते हैं।"
+        }
+      ],
+      "deeper_notes": "दार्शनिक आस्तिकता और नास्तिकता को साथ रखकर देखना दर्शन के सबसे गहरे प्रश्न को स्पष्ट करता है: क्या चेतना सृष्टि की मूल है, या अचेतन पदार्थ से उभरी है?"
+    }
+  }
+}

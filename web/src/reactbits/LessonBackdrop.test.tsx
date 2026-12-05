@@ -28,6 +28,14 @@ const ALL_SLUGS = [
   "shankara-nonduality",
   "descartes-doubt",
   "simone-de-beauvoir",
+  "atheism-naturalism",
+  "theism-sacred-order",
+  "nietzsche-overcoming",
+  "locke-social-contract",
+  "hume-cause-and-habit",
+  "diogenes-cynicism",
+  "epicurus-garden",
+  "skepticism-epoche",
 ];
 
 test("every shipped philosophy slug maps to a unique shader mode and backdrop id", () => {
@@ -39,8 +47,8 @@ test("every shipped philosophy slug maps to a unique shader mode and backdrop id
     ids.add(theme.id);
     modes.add(theme.mode);
   }
-  expect(ids.size).toBe(18);
-  expect(modes.size).toBe(18);
+  expect(ids.size).toBe(26);
+  expect(modes.size).toBe(26);
 });
 
 test("LessonBackdrop renders an aria-hidden decorative canvas without forbidden no-audio elements", () => {

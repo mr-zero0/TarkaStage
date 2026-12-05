@@ -1,0 +1,301 @@
+{
+  "id": "atheism-naturalism",
+  "slug": "atheism-naturalism",
+  "category": "school",
+  "tradition": "Global",
+  "title": "Atheism: Reason Without Creed",
+  "one_line_hook": "Atheism trusts observable evidence and human empathy rather than supernatural claims, finding wonder in a real cosmos we inspect openly.",
+  "everyday_analogy": "Suppose a friend tells you an invisible porcelain teapot orbits quietly between Earth and Mars, too tiny for any telescope to catch. Bertrand Russell noted that not believing an unsupported claim needs no leap of arrogance—it simply asks evidence before certainty. From ancient Indian Charvaka empiricists to modern secular humanists, philosophical atheism roots morality in shared human joy and suffering right here.",
+  "core_steps": [
+    {
+      "id": "unseen-claim",
+      "text": "Thinkers across eras—from India's Charvaka naturalists and Greek Epicureans to modern logician Bertrand Russell—questioned claims of hidden realms beyond observation. Philosophical atheism is simply the conclusion that available evidence has not established the existence of gods.",
+      "visual": {
+        "kind": "cosmos-lens",
+        "params": {
+          "clarity": 10
+        }
+      },
+      "audio": "unseen-claim.ogg",
+      "cues": [
+        {
+          "text": "Thinkers across eras—from India's Charvaka naturalists and Greek Epicureans to modern logician Bertrand Russell—questioned claims of hidden realms beyond observation. ",
+          "start": 0.0,
+          "end": 10.342
+        },
+        {
+          "text": "Philosophical atheism is simply the conclusion that available evidence has not established the existence of gods.",
+          "start": 10.562,
+          "end": 17.104
+        }
+      ]
+    },
+    {
+      "id": "burden-of-proof",
+      "text": "Russell illustrated this point with his famous celestial teapot: whoever asserts an extraordinary unseen entity carries the duty to show sound evidence. Doubting an unverified story does not claim omniscience—it keeps honesty ahead of wishful thinking.",
+      "visual": {
+        "kind": "cosmos-lens",
+        "params": {
+          "clarity": 45
+        }
+      },
+      "audio": "burden-of-proof.ogg",
+      "cues": [
+        {
+          "text": "Russell illustrated this point with his famous celestial teapot: ",
+          "start": 0.0,
+          "end": 3.576
+        },
+        {
+          "text": "whoever asserts an extraordinary unseen entity carries the duty to show sound evidence. ",
+          "start": 3.686,
+          "end": 8.905
+        },
+        {
+          "text": "Doubting an unverified story does not claim omniscience—it keeps honesty ahead of wishful thinking.",
+          "start": 9.125,
+          "end": 14.753
+        }
+      ]
+    },
+    {
+      "id": "focus-the-lens",
+      "text": "Slide empirical clarity upward to clear misty myths off the night sky and focus cleanly on measurable stars through the lens. Notice how letting go of invented fears leaves curiosity sharp, open, and deeply respectful of real nature.",
+      "visual": {
+        "kind": "cosmos-lens",
+        "params": {
+          "clarity": 70
+        }
+      },
+      "parameter": {
+        "name": "clarity",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "default": 70
+      },
+      "audio": "focus-the-lens.ogg",
+      "cues": [
+        {
+          "text": "Slide empirical clarity upward to clear misty myths off the night sky and focus cleanly on measurable stars through the lens. ",
+          "start": 0.0,
+          "end": 7.459
+        },
+        {
+          "text": "Notice how letting go of invented fears leaves curiosity sharp, open, ",
+          "start": 7.679,
+          "end": 12.206
+        },
+        {
+          "text": "and deeply respectful of real nature.",
+          "start": 12.316,
+          "end": 14.363
+        }
+      ]
+    },
+    {
+      "id": "earthly-kindness",
+      "text": "A common worry asks how people stay ethical without cosmic threats or celestial rewards waiting after death. Humanist atheists answer that kindness needs no bribe: reducing real pain and nurturing living neighbors is already priceless on its own.",
+      "visual": {
+        "kind": "cosmos-lens",
+        "params": {
+          "clarity": 95
+        }
+      },
+      "audio": "earthly-kindness.ogg",
+      "cues": [
+        {
+          "text": "A common worry asks how people stay ethical without cosmic threats or celestial rewards waiting after death. ",
+          "start": 0.0,
+          "end": 5.883
+        },
+        {
+          "text": "Humanist atheists answer that kindness needs no bribe: ",
+          "start": 6.103,
+          "end": 9.438
+        },
+        {
+          "text": "reducing real pain and nurturing living neighbors is already priceless on its own.",
+          "start": 9.548,
+          "end": 14.153
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "A severe drought hits two neighboring valleys, and local leaders debate why crops failed and how to recover. Which response matches philosophical atheism and naturalism?",
+    "visual": {
+      "kind": "cosmos-lens",
+      "params": {
+        "clarity": 30,
+        "stance": "asks"
+      }
+    },
+    "options": [
+      {
+        "id": "blame-omen",
+        "label": "Assume invisible spirits grew angry and focus solely on appeasement rituals",
+        "feedback": "Treating unverified omens as facts diverts scarce energy away from measurable causes. Naturalists ask what testable physical patterns—like soil moisture and deforestation—actually explain the crisis.",
+        "visual": {
+          "kind": "cosmos-lens",
+          "params": {
+            "clarity": 5,
+            "stance": "mist"
+          }
+        }
+      },
+      {
+        "id": "investigate-and-aid",
+        "label": "Study rainfall and watershed data openly while organizing shared relief for affected families",
+        "feedback": "Combining evidence-based investigation with immediate human solidarity reflects secular reason at its best. Caring for neighbors stands solidly on shared vulnerability rather than fear of punishment.",
+        "visual": {
+          "kind": "cosmos-lens",
+          "params": {
+            "clarity": 92,
+            "stance": "clear"
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "Why I Am Not a Christian & Is There a God?",
+      "author": "Bertrand Russell",
+      "period": "1927-1952",
+      "note": "Articulates the burden of proof ('Russell's Teapot') and grounds secular ethics in sympathy, reason, and evidence."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "c. 6th century BCE",
+      "event": "Charvaka / Lokayata thinkers in India pioneer empirical skepticism and earthly naturalism."
+    },
+    {
+      "period": "1952",
+      "event": "Bertrand Russell frames the celestial teapot analogy explaining why extraordinary claims require evidence."
+    }
+  ],
+  "deeper_notes": "Atheism spans many traditions—from ancient Lokayata empiricism to modern secular humanism—united not by bleak cynicism, but by valuing honest inquiry and this finite life.",
+  "translations": {
+    "hi": {
+      "title": "नास्तिकता: प्रमाण आधारित विवेक",
+      "one_line_hook": "नास्तिकता अलौकिक दावों के बजाय प्रत्यक्ष प्रमाण और मानवीय करुणा पर भरोसा करती है, और खुले परीक्षण योग्य ब्रह्मांड में सौंदर्य खोजती है।",
+      "everyday_analogy": "कल्पना कीजिए कि कोई मित्र कहे कि पृथ्वी और मंगल के बीच एक अदृश्य चीनी मिट्टी की केतली घूम रही है जिसे कोई दूरबीन नहीं देख सकती। बर्ट्रेंड रसेल ने कहा कि बिना सबूत की बात न मानना कोई घमंड नहीं है—वह बस विश्वास से पहले प्रमाण माँगना है। प्राचीन भारत के चार्वाक चिंतकों से लेकर आधुनिक मानवतावादियों तक, दार्शनिक नास्तिकता नैतिकता को यहीं के जीवंत सुख-दुख में देखती है।",
+      "core_steps": {
+        "unseen-claim": {
+          "text": "प्राचीन भारत के चार्वाक प्रकृतिवादियों से लेकर यूनानी एपिक्यूरस और आधुनिक तर्कशास्त्री बर्ट्रेंड रसेल तक अनेक चिंतकों ने अदृश्य लोकों के दावों पर प्रश्न उठाए। दार्शनिक नास्तिकता यही कहती है कि उपलब्ध प्रमाण किसी ईश्वर के अस्तित्व को सिद्ध नहीं करते।",
+          "audio": "unseen-claim.ogg",
+          "cues": [
+            {
+              "text": "प्राचीन भारत के चार्वाक प्रकृतिवादियों से लेकर यूनानी एपिक्यूरस और आधुनिक तर्कशास्त्री बर्ट्रेंड रसेल तक अनेक चिंतकों ने अदृश्य लोकों के दावों पर प्रश्न उठाए। ",
+              "start": 0.0,
+              "end": 11.974
+            },
+            {
+              "text": "दार्शनिक नास्तिकता यही कहती है कि उपलब्ध प्रमाण किसी ईश्वर के अस्तित्व को सिद्ध नहीं करते।",
+              "start": 12.194,
+              "end": 19.104
+            }
+          ]
+        },
+        "burden-of-proof": {
+          "text": "रसेल ने अपनी प्रसिद्ध आकाशीय केतली के उदाहरण से स्पष्ट किया कि असाधारण दावा करने वाले पर ही ठोस प्रमाण दिखाने का दायित्व होता है। अपरीक्षित कथा पर संदेह करने का अर्थ सर्वज्ञ होने का दावा नहीं, बल्कि इच्छा के आगे ईमानदारी चुनना है।",
+          "audio": "burden-of-proof.ogg",
+          "cues": [
+            {
+              "text": "रसेल ने अपनी प्रसिद्ध आकाशीय केतली के उदाहरण से स्पष्ट किया कि असाधारण दावा करने वाले पर ही ठोस प्रमाण दिखाने का दायित्व होता है। ",
+              "start": 0.0,
+              "end": 10.437
+            },
+            {
+              "text": "अपरीक्षित कथा पर संदेह करने का अर्थ सर्वज्ञ होने का दावा नहीं, ",
+              "start": 10.657,
+              "end": 15.174
+            },
+            {
+              "text": "बल्कि इच्छा के आगे ईमानदारी चुनना है।",
+              "start": 15.284,
+              "end": 18.352
+            }
+          ]
+        },
+        "focus-the-lens": {
+          "text": "रात के आकाश से धुंधले मिथक हटाकर दूरबीन से स्पष्ट तारों को देखने के लिए प्रमाण-स्पष्टता का स्लाइडर बढ़ाएँ। देखें कि कल्पित भय छूटते ही जिज्ञासा अधिक शांत, खुली और प्रकृति के प्रति संवेदनशील हो जाती है।",
+          "audio": "focus-the-lens.ogg",
+          "cues": [
+            {
+              "text": "रात के आकाश से धुंधले मिथक हटाकर दूरबीन से स्पष्ट तारों को देखने के लिए प्रमाण-स्पष्टता का स्लाइडर बढ़ाएँ। ",
+              "start": 0.0,
+              "end": 9.053
+            },
+            {
+              "text": "देखें कि कल्पित भय छूटते ही जिज्ञासा अधिक शांत, ",
+              "start": 9.273,
+              "end": 13.057
+            },
+            {
+              "text": "खुली और प्रकृति के प्रति संवेदनशील हो जाती है।",
+              "start": 13.167,
+              "end": 16.734
+            }
+          ]
+        },
+        "earthly-kindness": {
+          "text": "अक्सर पूछा जाता है कि परलोक के दंड या पुरस्कार के बिना मनुष्य नैतिक कैसे रहेंगे। मानवतावादी नास्तिक उत्तर देते हैं कि करुणा को किसी रिश्वत की ज़रूरत नहीं: जीवित पड़ोसियों की पीड़ा घटाना अपने आप में अमूल्य है।",
+          "audio": "earthly-kindness.ogg",
+          "cues": [
+            {
+              "text": "अक्सर पूछा जाता है कि परलोक के दंड या पुरस्कार के बिना मनुष्य नैतिक कैसे रहेंगे। ",
+              "start": 0.0,
+              "end": 5.94
+            },
+            {
+              "text": "मानवतावादी नास्तिक उत्तर देते हैं कि करुणा को किसी रिश्वत की ज़रूरत नहीं: ",
+              "start": 6.16,
+              "end": 11.586
+            },
+            {
+              "text": "जीवित पड़ोसियों की पीड़ा घटाना अपने आप में अमूल्य है।",
+              "start": 11.696,
+              "end": 15.737
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "दो पड़ोसी घाटियों में भीषण सूखा पड़ता है और लोग फसल खराब होने का कारण और उपाय खोज रहे हैं। दार्शनिक नास्तिकता और प्रकृतिवाद से कौन-सा कदम मेल खाता है?",
+        "options": {
+          "blame-omen": {
+            "label": "मान लें कि अदृश्य शक्तियाँ नाराज़ हैं और सारा ध्यान केवल तुष्टिकरण पर लगाएँ",
+            "feedback": "बिना परखे अपशकुन को सत्य मान लेना कीमती ऊर्जा को वास्तविक कारणों से भटकाता है। प्रकृतिवादी पूछते हैं कि वर्षा, मिट्टी की नमी और जल-स्रोत जैसे जाँचे जा सकने वाले तथ्य क्या बताते हैं।"
+          },
+          "investigate-and-aid": {
+            "label": "वर्षा और जल-चक्र के आँकड़ों की वैज्ञानिक जाँच करें और प्रभावित परिवारों के लिए साझा सहायता जुटाएँ",
+            "feedback": "प्रमाण-आधारित जाँच को तत्काल मानवीय सहयोग के साथ जोड़ना तार्किक विवेक का श्रेष्ठ रूप है। पड़ोसी की परवाह किसी भय पर नहीं, बल्कि साझी संवेदना पर टिकी होती है।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "व्हाई आई एम नॉट अ क्रिश्चियन एवं रसेल की केतली निबंध",
+          "author": "बर्ट्रेंड रसेल",
+          "period": "1927–1952",
+          "note": "प्रमाण के दायित्व को स्पष्ट करते हैं और नैतिकता को सहानुभूति, तर्क व प्रत्यक्ष साक्ष्य पर आधारित करते हैं।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "लगभग छठी सदी ईसा पूर्व",
+          "event": "भारत में चार्वाक और लोकायत चिंतक प्रत्यक्ष प्रमाण और प्रकृतिवाद की नींव रखते हैं।"
+        },
+        {
+          "period": "1952",
+          "event": "बर्ट्रेंड रसेल असाधारण दावों के प्रमाण-भार को समझाने के लिए आकाशीय केतली का उदाहरण देते हैं।"
+        }
+      ],
+      "deeper_notes": "नास्तिकता प्राचीन लोकायत अनुभववाद से आधुनिक धर्मनिरपेक्ष मानवतावाद तक फैली है—जिसका आधार निराशा नहीं, बल्कि ईमानदार खोज और इस जीवन की गरिमा है।"
+    }
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "id": "diogenes-cynicism",
+  "slug": "diogenes-cynicism",
+  "category": "philosopher",
+  "tradition": "Greek",
+  "title": "Diogenes & Cynicism",
+  "one_line_hook": "True freedom belongs not to whoever collects the tallest palace of trophies, but to whoever needs the fewest illusions to stand honest in daylight.",
+  "everyday_analogy": "Imagine tossing away your only wooden drinking cup the moment you watch a child scoop clear water effortlessly with cupped hands. Diogenes of Sinope—founder of classical Greek Cynicism—walked through crowded squares carrying a lit lantern at noon just to expose how rarely status-chasers stop to live honestly. When wealth fails to own you, nobody can buy your voice.",
+  "core_steps": [
+    {
+      "id": "crowded-glitter",
+      "text": "Wealthy citizens of ancient Athens competed fiercely over marbled villas, silk robes, and titles whispered across banquets. Yet Diogenes noticed those very prizes turned proud winners anxious, timid toward flatterers, and terrified of losing applause.",
+      "visual": {
+        "kind": "daylight-lantern",
+        "params": {
+          "simplicity": 10
+        }
+      },
+      "audio": "crowded-glitter.ogg",
+      "cues": [
+        {
+          "text": "Wealthy citizens of ancient Athens competed fiercely over marbled villas, silk robes, ",
+          "start": 0.0,
+          "end": 5.646
+        },
+        {
+          "text": "and titles whispered across banquets. ",
+          "start": 5.756,
+          "end": 7.82
+        },
+        {
+          "text": "Yet Diogenes noticed those very prizes turned proud winners anxious, ",
+          "start": 8.04,
+          "end": 11.87
+        },
+        {
+          "text": "timid toward flatterers, ",
+          "start": 11.98,
+          "end": 13.376
+        },
+        {
+          "text": "and terrified of losing applause.",
+          "start": 13.487,
+          "end": 15.192
+        }
+      ]
+    },
+    {
+      "id": "noonday-lantern",
+      "text": "Cynicism—from the Greek word for doglike candor—taught virtue through blunt action rather than dusty lectures. Diogenes carried a bright lamp in noon sunlight, remarking that shiny ornaments rarely conceal an honest, independent human being.",
+      "visual": {
+        "kind": "daylight-lantern",
+        "params": {
+          "simplicity": 40
+        }
+      },
+      "audio": "noonday-lantern.ogg",
+      "cues": [
+        {
+          "text": "Cynicism—from the Greek word for doglike candor—taught virtue through blunt action rather than dusty lectures. ",
+          "start": 0.0,
+          "end": 6.51
+        },
+        {
+          "text": "Diogenes carried a bright lamp in noon sunlight, ",
+          "start": 6.73,
+          "end": 9.114
+        },
+        {
+          "text": "remarking that shiny ornaments rarely conceal an honest, ",
+          "start": 9.224,
+          "end": 12.556
+        },
+        {
+          "text": "independent human being.",
+          "start": 12.666,
+          "end": 14.123
+        }
+      ]
+    },
+    {
+      "id": "shed-the-baggage",
+      "text": "Slide simplicity upward to strip heavy ornamental pedestals down to a fearless lantern under open daylight. Notice how shedding artificial luxuries expands practical breathing room until even emperors hold nothing over you.",
+      "visual": {
+        "kind": "daylight-lantern",
+        "params": {
+          "simplicity": 70
+        }
+      },
+      "parameter": {
+        "name": "simplicity",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "default": 70
+      },
+      "audio": "shed-the-baggage.ogg",
+      "cues": [
+        {
+          "text": "Slide simplicity upward to strip heavy ornamental pedestals down to a fearless lantern under open daylight. ",
+          "start": 0.0,
+          "end": 6.13
+        },
+        {
+          "text": "Notice how shedding artificial luxuries expands practical breathing room until even emperors hold nothing over you.",
+          "start": 6.35,
+          "end": 12.839
+        }
+      ]
+    },
+    {
+      "id": "citizen-of-world",
+      "text": "When Alexander the Great supposedly asked what royal favor Diogenes desired, the ragged thinker replied simply: 'Stand out of my sunlight.' Calling himself a 'cosmopolitan'—a citizen of the whole world—Diogenes placed plain dignity above local pride.",
+      "visual": {
+        "kind": "daylight-lantern",
+        "params": {
+          "simplicity": 95
+        }
+      },
+      "audio": "citizen-of-world.ogg",
+      "cues": [
+        {
+          "text": "When Alexander the Great supposedly asked what royal favor Diogenes desired, ",
+          "start": 0.0,
+          "end": 4.535
+        },
+        {
+          "text": "the ragged thinker replied simply: ",
+          "start": 4.646,
+          "end": 6.532
+        },
+        {
+          "text": "'Stand out of my sunlight.' ",
+          "start": 6.642,
+          "end": 8.024
+        },
+        {
+          "text": "Calling himself a 'cosmopolitan'—a citizen of the whole world—Diogenes placed plain dignity above local pride.",
+          "start": 8.134,
+          "end": 14.794
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "You can accept a bloated prestige committee role that demands cheering questionable decisions, or protect simple evenings for honest independent work. Which echoes Diogenes' Cynicism?",
+    "visual": {
+      "kind": "daylight-lantern",
+      "params": {
+        "simplicity": 30,
+        "stance": "asks"
+      }
+    },
+    "options": [
+      {
+        "id": "chase-fancy-title",
+        "label": "Take the fancy badge and nod quietly along with every convenient flattery",
+        "feedback": "Trading free speech for decorative status is the exact leash Diogenes laughed out of Athens. Fancy titles cost far more peace than they ever repay.",
+        "visual": {
+          "kind": "daylight-lantern",
+          "params": {
+            "simplicity": 5,
+            "stance": "gilded"
+          }
+        }
+      },
+      {
+        "id": "guard-plain-speech",
+        "label": "Decline the hollow badge, travel light, and keep your voice honest in plain daylight",
+        "feedback": "Choosing independence over applause embodies classical Cynic strength—lightness without bitterness. Needing fewer illusions leaves you free to speak truth kindly and plainly.",
+        "visual": {
+          "kind": "daylight-lantern",
+          "params": {
+            "simplicity": 92,
+            "stance": "free"
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "Lives and Opinions of Eminent Philosophers (Book VI: Diogenes & the Cynics)",
+      "author": "Diogenes Laertius",
+      "period": "c. 3rd century CE (recording 4th century BCE accounts)",
+      "note": "Preserves the sharpest stories of Diogenes of Sinope: voluntary simplicity, fearless candor (parrhesia), and world citizenship."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "c. 412-323 BCE",
+      "event": "Diogenes of Sinope practices radical simplicity and public truth-telling in Athens and Corinth."
+    },
+    {
+      "period": "4th century BCE onward",
+      "event": "Ancient Cynicism inspires Zeno of Citium and lays direct groundwork for Stoic inner independence."
+    }
+  ],
+  "deeper_notes": "Ancient Cynicism meant radical truthfulness and self-sufficiency—the direct opposite of modern sour 'cynicism' that merely sneers while chasing comfort.",
+  "translations": {
+    "hi": {
+      "title": "डायोजिनीज़ और सादगी",
+      "one_line_hook": "सच्ची स्वतंत्रता महल या पदक बटोरने वाले के पास नहीं, बल्कि उसके पास होती है जिसे दिन के उजाले में सीधा खड़ा रहने के लिए सबसे कम दिखावे की ज़रूरत हो।",
+      "everyday_analogy": "कल्पना कीजिए कि एक बच्चे को अंजलि से साफ़ पानी पीते देखकर आप अपना एकमात्र लकड़ी का प्याला भी छोड़ दें। यूनानी सिनिक धारा के प्रणेता डायोजिनीज़ भरी दोपहरी में जलती लालटेन लेकर बाज़ार में घूमते थे ताकि दिखा सकें कि पद के पीछे भागती भीड़ में सच्चा इंसान कितना दुर्लभ है। जब वैभव आपको न खरीद सके, तो कोई आपकी आवाज़ भी नहीं दबा सकता।",
+      "core_steps": {
+        "crowded-glitter": {
+          "text": "प्राचीन एथेंस के धनी नागरिक संगमरमर के भवनों, रेशमी वस्त्रों और दावतों की पदवियों के लिए होड़ करते थे। पर डायोजिनीज़ ने देखा कि यही तमगे विजेताओं को चापलूसों के प्रति डरा हुआ और तालियाँ खोने से बेचैन बना देते हैं।",
+          "audio": "crowded-glitter.ogg",
+          "cues": [
+            {
+              "text": "प्राचीन एथेंस के धनी नागरिक संगमरमर के भवनों, ",
+              "start": 0.0,
+              "end": 3.927
+            },
+            {
+              "text": "रेशमी वस्त्रों और दावतों की पदवियों के लिए होड़ करते थे। ",
+              "start": 4.037,
+              "end": 7.752
+            },
+            {
+              "text": "पर डायोजिनीज़ ने देखा कि यही तमगे विजेताओं को चापलूसों के प्रति डरा हुआ और तालियाँ खोने से बेचैन बना देते हैं।",
+              "start": 7.972,
+              "end": 16.95
+            }
+          ]
+        },
+        "noonday-lantern": {
+          "text": "प्राचीन सिनिक दर्शन ने कोरे भाषणों के बजाय सीधी करनी और बेबाक सच से सद्गुण सिखाया। डायोजिनीज़ दोपहर की धूप में लालटेन लेकर चलते थे, मानो दिखाना चाहें कि चमकदार आभूषणों के नीचे भी ईमानदार स्वतंत्र मनुष्य विरले मिलते हैं।",
+          "audio": "noonday-lantern.ogg",
+          "cues": [
+            {
+              "text": "प्राचीन सिनिक दर्शन ने कोरे भाषणों के बजाय सीधी करनी और बेबाक सच से सद्गुण सिखाया। ",
+              "start": 0.0,
+              "end": 6.347
+            },
+            {
+              "text": "डायोजिनीज़ दोपहर की धूप में लालटेन लेकर चलते थे, ",
+              "start": 6.567,
+              "end": 10.398
+            },
+            {
+              "text": "मानो दिखाना चाहें कि चमकदार आभूषणों के नीचे भी ईमानदार स्वतंत्र मनुष्य विरले मिलते हैं।",
+              "start": 10.508,
+              "end": 17.226
+            }
+          ]
+        },
+        "shed-the-baggage": {
+          "text": "भड़कीले दिखावे के मंचों को हटाकर खुली धूप में निडर लालटेन तक सादगी का स्लाइडर बढ़ाएँ। देखें कि बनावटी ज़रूरतें घटने से भीतर कितनी खुली जगह बनती है कि सम्राट भी आपसे कुछ छीन न सकें।",
+          "audio": "shed-the-baggage.ogg",
+          "cues": [
+            {
+              "text": "भड़कीले दिखावे के मंचों को हटाकर खुली धूप में निडर लालटेन तक सादगी का स्लाइडर बढ़ाएँ। ",
+              "start": 0.0,
+              "end": 6.627
+            },
+            {
+              "text": "देखें कि बनावटी ज़रूरतें घटने से भीतर कितनी खुली जगह बनती है कि सम्राट भी आपसे कुछ छीन न सकें।",
+              "start": 6.847,
+              "end": 14.82
+            }
+          ]
+        },
+        "citizen-of-world": {
+          "text": "जब सिकंदर ने पूछा कि उन्हें कौन-सा राजसी उपहार चाहिए, तो फ़कीर डायोजिनीज़ ने सहज कहा: बस मेरी धूप से थोड़ा हटकर खड़े हो जाइए। खुद को विश्व-नागरिक कहकर उन्होंने स्थानीय अहंकार से ऊपर सहज मानवीय गरिमा को रखा।",
+          "audio": "citizen-of-world.ogg",
+          "cues": [
+            {
+              "text": "जब सिकंदर ने पूछा कि उन्हें कौन-सा राजसी उपहार चाहिए, ",
+              "start": 0.0,
+              "end": 4.138
+            },
+            {
+              "text": "तो फ़कीर डायोजिनीज़ ने सहज कहा: ",
+              "start": 4.248,
+              "end": 6.83
+            },
+            {
+              "text": "बस मेरी धूप से थोड़ा हटकर खड़े हो जाइए। ",
+              "start": 6.94,
+              "end": 10.141
+            },
+            {
+              "text": "खुद को विश्व-नागरिक कहकर उन्होंने स्थानीय अहंकार से ऊपर सहज मानवीय गरिमा को रखा।",
+              "start": 10.361,
+              "end": 16.872
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "आपको एक बड़ा प्रतिष्ठा-पद मिल सकता है जहाँ संदिग्ध फ़ैसलों की वाहवाही करनी होगी, या आप सादा समय बचाकर ईमानदार स्वतंत्र काम कर सकते हैं। डायोजिनीज़ की दृष्टि किसे चुनती है?",
+        "options": {
+          "chase-fancy-title": {
+            "label": "चमकदार पदवी ले लें और चुपचाप हर सुविधाजनक चापलूसी में सिर हिलाएँ",
+            "feedback": "सजावटी पद के बदले अपनी स्वतंत्र वाणी गिरवी रखना वही पट्टा है जिस पर डायोजिनीज़ हँसते थे। दिखावटी तमगे जितनी शांति छीनते हैं, उतना लौटाते कभी नहीं।"
+          },
+          "guard-plain-speech": {
+            "label": "खोखले तमगे को विनम्रता से मना करें, हल्के चलें और खुली रोशनी में सच बोलने की आज़ादी रखें",
+            "feedback": "तालियों से अधिक स्वतंत्रता को चुनना शास्त्रीय सिनिक बल का सार है—बिना कड़वाहट के हल्कापन। कम भ्रम पालने वाला व्यक्ति सहजता और साहस से सत्य कह पाता है।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "प्रसिद्ध दार्शनिकों के जीवन एवं विचार (अध्याय VI: डायोजिनीज़)",
+          "author": "डायोजिनीज़ लाएर्शियस",
+          "period": "लगभग तीसरी सदी ईस्वी",
+          "note": "डायोजिनीज़ की स्वैच्छिक सादगी, निडर स्पष्टवादिता और विश्व-नागरिकता के प्रसिद्ध प्रसंग संकलित करती है।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "लगभग 412–323 ईसा पूर्व",
+          "event": "सिनोप के डायोजिनीज़ एथेंस और कोरिंथ में क्रांतिकारी सादगी और सत्य-कथन का अभ्यास करते हैं।"
+        },
+        {
+          "period": "चौथी सदी ईसा पूर्व के बाद",
+          "event": "सिनिक धारा ज़ेनो को प्रेरित करती है और स्टोइक आंतरिक स्वतंत्रता की नींव रखती है।"
+        }
+      ],
+      "deeper_notes": "प्राचीन सिनिक दर्शन का अर्थ सादगी और निर्भय ईमानदारी था—जो आज के कड़वे व्यंग्य वाले अर्थ से बिल्कुल भिन्न है।"
+    }
+  }
+}

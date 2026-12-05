@@ -1,0 +1,321 @@
+{
+  "id": "hume-cause-and-habit",
+  "slug": "hume-cause-and-habit",
+  "category": "philosopher",
+  "tradition": "Modern",
+  "title": "Hume's Habit of Expectation",
+  "one_line_hook": "We see one billiard ball touch another and move next, never the invisible thread of 'necessity'—teaching humility alongside everyday science.",
+  "everyday_analogy": "Think of biting into a thousand loaves of bread that nourished you cleanly every morning. David Hume noticed your expectation that loaf number 1,001 will nourish you too isn't proven by pure deductive math—the sun could still surprise tomorrow. Instead, warm mental habit stitches past patterns into reliable foresight while keeping dogmatism off the table.",
+  "core_steps": [
+    {
+      "id": "rolling-billiards",
+      "text": "When one billiard ball rolls cleanly across green felt and strikes a resting second ball, nobody doubts the second will roll away. Yet Scottish philosopher David Hume asked what our eyes actually witnessed during that split second of impact.",
+      "visual": {
+        "kind": "billiard-habit",
+        "params": {
+          "expectation": 10
+        }
+      },
+      "audio": "rolling-billiards.ogg",
+      "cues": [
+        {
+          "text": "When one billiard ball rolls cleanly across green felt and strikes a resting second ball, ",
+          "start": 0.0,
+          "end": 4.993
+        },
+        {
+          "text": "nobody doubts the second will roll away. ",
+          "start": 5.103,
+          "end": 7.471
+        },
+        {
+          "text": "Yet Scottish philosopher David Hume asked what our eyes actually witnessed during that split second of impact.",
+          "start": 7.691,
+          "end": 13.856
+        }
+      ]
+    },
+    {
+      "id": "invisible-glue",
+      "text": "We observe motion before impact, touch in the middle, and motion afterward—never any mystical secret force compelling the second ball inside our eyeballs. Hume discovered that 'necessary connection' is not painted on the table; it is forged inside us by custom and habit.",
+      "visual": {
+        "kind": "billiard-habit",
+        "params": {
+          "expectation": 45
+        }
+      },
+      "audio": "invisible-glue.ogg",
+      "cues": [
+        {
+          "text": "We observe motion before impact, ",
+          "start": 0.0,
+          "end": 1.853
+        },
+        {
+          "text": "touch in the middle, ",
+          "start": 1.963,
+          "end": 3.051
+        },
+        {
+          "text": "and motion afterward—never any mystical secret force compelling the second ball inside our eyeballs. ",
+          "start": 3.161,
+          "end": 9.211
+        },
+        {
+          "text": "Hume discovered that 'necessary connection' is not painted on the table; ",
+          "start": 9.431,
+          "end": 13.437
+        },
+        {
+          "text": "it is forged inside us by custom and habit.",
+          "start": 13.547,
+          "end": 16.195
+        }
+      ]
+    },
+    {
+      "id": "trace-the-habit",
+      "text": "Slide expectation upward to see how repeated observation strengthens a bright predictive arc across the billiard table. Without custom binding past experience to future guesses, learning from trial and error would vanish completely.",
+      "visual": {
+        "kind": "billiard-habit",
+        "params": {
+          "expectation": 70
+        }
+      },
+      "parameter": {
+        "name": "expectation",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "default": 70
+      },
+      "audio": "trace-the-habit.ogg",
+      "cues": [
+        {
+          "text": "Slide expectation upward to see how repeated observation strengthens a bright predictive arc across the billiard table. ",
+          "start": 0.0,
+          "end": 7.179
+        },
+        {
+          "text": "Without custom binding past experience to future guesses, ",
+          "start": 7.399,
+          "end": 10.726
+        },
+        {
+          "text": "learning from trial and error would vanish completely.",
+          "start": 10.836,
+          "end": 13.757
+        }
+      ]
+    },
+    {
+      "id": "humble-reason",
+      "text": "Seeing induction as learned habit rather than cosmic decree didn't turn Hume against science or daily life. Instead, his mitigated skepticism blends practical confidence with modest openness whenever unexpected evidence knocks.",
+      "visual": {
+        "kind": "billiard-habit",
+        "params": {
+          "expectation": 95
+        }
+      },
+      "audio": "humble-reason.ogg",
+      "cues": [
+        {
+          "text": "Seeing induction as learned habit rather than cosmic decree didn't turn Hume against science or daily life. ",
+          "start": 0.0,
+          "end": 5.897
+        },
+        {
+          "text": "Instead, his mitigated skepticism blends practical confidence with modest openness whenever unexpected evidence knocks.",
+          "start": 6.117,
+          "end": 13.499
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "A startup software rule passed smoothly for ninety-nine routine days, then behaves strangely on an unusual holiday date. What mirrors Hume's view of inductive reasoning?",
+    "visual": {
+      "kind": "billiard-habit",
+      "params": {
+        "expectation": 30,
+        "stance": "asks"
+      }
+    },
+    "options": [
+      {
+        "id": "dismiss-anomaly",
+        "label": "Ignore the anomaly because ninety-nine sunny tests logically guarantee eternal obedience",
+        "feedback": "Past repetition breeds confidence, never airtight logical certainty that future inputs stay identical. Hume showed why mistaking habit for ironclad proof blinds teams to new cases.",
+        "visual": {
+          "kind": "billiard-habit",
+          "params": {
+            "expectation": 5,
+            "stance": "blind"
+          }
+        }
+      },
+      {
+        "id": "update-evidence",
+        "label": "Trust the rule provisionally while testing edge conditions and revising quickly when facts diverge",
+        "feedback": "Using well-earned patterns practically without turning them into rigid dogma captures Hume's philosophical balance cleanly. Experience teaches best when curiosity stays alert for exceptions.",
+        "visual": {
+          "kind": "billiard-habit",
+          "params": {
+            "expectation": 92,
+            "stance": "alert"
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "An Enquiry Concerning Human Understanding (Sections IV-VII & XII)",
+      "author": "David Hume",
+      "period": "1748",
+      "note": "Frames the problem of induction: causal expectation rests on custom and repeated observation rather than a priori deduction."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "1711-1776",
+      "event": "David Hume leads the Scottish Enlightenment, examining causality, human sympathy, and empirical modesty."
+    },
+    {
+      "period": "1748",
+      "event": "Publishes An Enquiry Concerning Human Understanding, waking Kant and shaping modern philosophy of science."
+    }
+  ],
+  "deeper_notes": "Immanuel Kant famously credited Hume with interrupting his 'dogmatic slumber,' sparking an entire revolution over how minds interpret experience.",
+  "translations": {
+    "hi": {
+      "title": "ह्यूम की कारण-कार्य आदत",
+      "one_line_hook": "हम एक बिलियर्ड गेंद को दूसरी से टकराकर चलते देखते हैं, न कि कोई अदृश्य बंधन—यही बोध विज्ञान और जीवन में विनम्रता सिखाता है।",
+      "everyday_analogy": "सोचिए आपने एक हज़ार बार रोटी खाई और हर सुबह उसने आपका पेट भरा। डेविड ह्यूम ने देखा कि एक हज़ार एकवीं रोटी भी पोषण देगी—यह शुद्ध गणित से सिद्ध नहीं होता; कल प्रकृति चकित कर सकती है। बल्कि अनुभव की शांत मानसिक आदत हमारे अतीत को भविष्य की समझ से जोड़ती है और हठधर्मिता रोकती है।",
+      "core_steps": {
+        "rolling-billiards": {
+          "text": "जब हरी मेज़ पर एक बिलियर्ड गेंद लुढ़ककर रुकी हुई दूसरी गेंद से टकराती है, तो कोई संदेह नहीं करता कि दूसरी गेंद भी लुढ़केगी। पर स्कॉटिश दार्शनिक डेविड ह्यूम ने पूछा कि उस क्षण हमारी आँखों ने वास्तव में क्या देखा।",
+          "audio": "rolling-billiards.ogg",
+          "cues": [
+            {
+              "text": "जब हरी मेज़ पर एक बिलियर्ड गेंद लुढ़ककर रुकी हुई दूसरी गेंद से टकराती है, ",
+              "start": 0.0,
+              "end": 5.418
+            },
+            {
+              "text": "तो कोई संदेह नहीं करता कि दूसरी गेंद भी लुढ़केगी। ",
+              "start": 5.528,
+              "end": 9.302
+            },
+            {
+              "text": "पर स्कॉटिश दार्शनिक डेविड ह्यूम ने पूछा कि उस क्षण हमारी आँखों ने वास्तव में क्या देखा।",
+              "start": 9.522,
+              "end": 15.58
+            }
+          ]
+        },
+        "invisible-glue": {
+          "text": "हम टकराव से पहले गति, बीच में स्पर्श और बाद में दूसरी गेंद की गति देखते हैं—न कि कोई अदृश्य बाध्यकारी शक्ति। ह्यूम ने पाया कि अनिवार्य कार्य-कारण बाहर मेज़ पर नहीं, बल्कि बार-बार देखने की आदत से हमारे भीतर बनता है।",
+          "audio": "invisible-glue.ogg",
+          "cues": [
+            {
+              "text": "हम टकराव से पहले गति, ",
+              "start": 0.0,
+              "end": 1.964
+            },
+            {
+              "text": "बीच में स्पर्श और बाद में दूसरी गेंद की गति देखते हैं—न कि कोई अदृश्य बाध्यकारी शक्ति। ",
+              "start": 2.074,
+              "end": 8.879
+            },
+            {
+              "text": "ह्यूम ने पाया कि अनिवार्य कार्य-कारण बाहर मेज़ पर नहीं, ",
+              "start": 9.099,
+              "end": 13.03
+            },
+            {
+              "text": "बल्कि बार-बार देखने की आदत से हमारे भीतर बनता है।",
+              "start": 13.14,
+              "end": 17.22
+            }
+          ]
+        },
+        "trace-the-habit": {
+          "text": "दोहराए गए अनुभव मेज़ पर अनुमान की चमकदार रेखा कैसे गढ़ते हैं, यह देखने के लिए अपेक्षा का स्लाइडर बढ़ाएँ। यदि अभ्यास अतीत को भविष्य से न जोड़े, तो अनुभव से सीखना ही असंभव हो जाए।",
+          "audio": "trace-the-habit.ogg",
+          "cues": [
+            {
+              "text": "दोहराए गए अनुभव मेज़ पर अनुमान की चमकदार रेखा कैसे गढ़ते हैं, ",
+              "start": 0.0,
+              "end": 4.82
+            },
+            {
+              "text": "यह देखने के लिए अपेक्षा का स्लाइडर बढ़ाएँ। ",
+              "start": 4.93,
+              "end": 7.856
+            },
+            {
+              "text": "यदि अभ्यास अतीत को भविष्य से न जोड़े, ",
+              "start": 8.076,
+              "end": 11.048
+            },
+            {
+              "text": "तो अनुभव से सीखना ही असंभव हो जाए।",
+              "start": 11.158,
+              "end": 14.111
+            }
+          ]
+        },
+        "humble-reason": {
+          "text": "आगमन को आदत मानना ह्यूम को विज्ञान या दैनिक जीवन से विमुख नहीं करता। बल्कि उनका संयमित संदेह व्यावहारिक भरोसे को विनम्र खुलेपन से जोड़ता है ताकि अनपेक्षित प्रमाण आने पर हम तुरंत सीख सकें।",
+          "audio": "humble-reason.ogg",
+          "cues": [
+            {
+              "text": "आगमन को आदत मानना ह्यूम को विज्ञान या दैनिक जीवन से विमुख नहीं करता। ",
+              "start": 0.0,
+              "end": 5.397
+            },
+            {
+              "text": "बल्कि उनका संयमित संदेह व्यावहारिक भरोसे को विनम्र खुलेपन से जोड़ता है ताकि अनपेक्षित प्रमाण आने पर हम तुरंत सीख सकें।",
+              "start": 5.617,
+              "end": 15.312
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "एक सॉफ़्टवेयर नियम निन्यानवे सामान्य दिनों तक ठीक चलता है, फिर एक अनोखी छुट्टी की तारीख़ पर अजीब व्यवहार करता है। ह्यूम की आगमन दृष्टि से कौन-सा उत्तर मेल खाता है?",
+        "options": {
+          "dismiss-anomaly": {
+            "label": "अपवाद को अनदेखा करें क्योंकि निन्यानवे सफल परीक्षण हमेशा के लिए गारंटी देते हैं",
+            "feedback": "बीता दोहराव भरोसा देता है, पर यह तार्किक गारंटी नहीं कि भविष्य की हर परिस्थिति समान रहेगी। ह्यूम ने दिखाया कि आदत को अटल प्रमाण समझ लेना नए मामलों में अंधा कर देता है।"
+          },
+          "update-evidence": {
+            "label": "अनुभव पर व्यावहारिक भरोसा रखते हुए अनोखी स्थितियाँ जाँचें और तथ्य बदलने पर नियम सुधारें",
+            "feedback": "सिद्ध पैटर्न का उपयोग करते हुए उन्हें हठ न बनाना ह्यूम के दार्शनिक संतुलन को दर्शाता है। अनुभव तभी श्रेष्ठ सिखाता है जब अपवादों के प्रति जिज्ञासा जाग्रत रहे।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "एन इन्क्वायरी कन्सर्निंग ह्यूमन अंडरस्टैंडिंग (अध्याय IV–VII, XII)",
+          "author": "डेविड ह्यूम",
+          "period": "1748",
+          "note": "आगमन की समस्या प्रस्तुत करती है कि कार्य-कारण की अपेक्षा तार्किक बाध्यता के बजाय अभ्यास और अनुभव पर टिकी है।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "1711–1776",
+          "event": "डेविड ह्यूम स्कॉटिश प्रबोधन में कार्य-कारण, सहानुभूति और अनुभववादी विनम्रता पर लिखते हैं।"
+        },
+        {
+          "period": "1748",
+          "event": "'एन इन्क्वायरी कन्सर्निंग ह्यूमन अंडरस्टैंडिंग' प्रकाशित होती है जो इमैनुएल कांट और आधुनिक विज्ञान-दर्शन को जगाती है।"
+        }
+      ],
+      "deeper_notes": "इमैनुएल कांट ने प्रसिद्ध रूप से स्वीकार किया कि ह्यूम ने उन्हें अपनी 'अंधविश्वासी नींद' से जगाया।"
+    }
+  }
+}

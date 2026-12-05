@@ -43,7 +43,7 @@ def test_sitemap_xml_lists_root_and_all_lessons(seo_client):
     locs = [el.text for el in root.findall("sm:url/sm:loc", ns)]
     assert "http://testserver/" in locs
     assert "http://testserver/lessons/ship-of-theseus" in locs
-    assert len(locs) == 19
+    assert len(locs) == 27
 
 
 def test_lesson_route_renders_per_module_meta_jsonld_and_noscript(seo_client):

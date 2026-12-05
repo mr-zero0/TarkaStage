@@ -1,0 +1,341 @@
+{
+  "id": "epicurus-garden",
+  "slug": "epicurus-garden",
+  "category": "philosopher",
+  "tradition": "Greek",
+  "title": "Epicurus & the Quiet Garden",
+  "one_line_hook": "True happiness does not grow from chasing luxury feasts; it blooms in modest shelter, unhurried friends, and a calm mind free of needless fear.",
+  "everyday_analogy": "Compare spending three anxious hours fighting traffic for an overpriced gourmet spectacle versus sharing simple toasted bread, olives, and unhurried laughter on a shaded porch with friends who genuinely listen. Epicurus welcomed women, artisans, and enslaved residents into his Athenian Garden to practice joy built on serenity, never excess.",
+  "core_steps": [
+    {
+      "id": "luxury-myth",
+      "text": "Many people wrongly assume 'Epicurean' means stuffing every evening with costly banquets and gilded treats. In reality, Epicurus warned that craving extravagant luxuries spikes anxiety because fragile tastes take endless wealth to satisfy.",
+      "visual": {
+        "kind": "quiet-garden",
+        "params": {
+          "contentment": 10
+        }
+      },
+      "audio": "luxury-myth.ogg",
+      "cues": [
+        {
+          "text": "Many people wrongly assume 'Epicurean' means stuffing every evening with costly banquets and gilded treats. ",
+          "start": 0.0,
+          "end": 5.991
+        },
+        {
+          "text": "In reality, Epicurus warned that craving extravagant luxuries spikes anxiety because fragile tastes take endless wealth to satisfy.",
+          "start": 6.211,
+          "end": 14.307
+        }
+      ]
+    },
+    {
+      "id": "tranquil-needs",
+      "text": "Looking closely at human desire, Epicurus divided wants into natural necessities—clean water, bread, warm friendship—and hollow status cravings that stay forever hungry. Once bodily pain eases and needless fears quiet down, joy arrives gently on its own.",
+      "visual": {
+        "kind": "quiet-garden",
+        "params": {
+          "contentment": 45
+        }
+      },
+      "audio": "tranquil-needs.ogg",
+      "cues": [
+        {
+          "text": "Looking closely at human desire, ",
+          "start": 0.0,
+          "end": 1.856
+        },
+        {
+          "text": "Epicurus divided wants into natural necessities—clean water, bread, ",
+          "start": 1.966,
+          "end": 6.642
+        },
+        {
+          "text": "warm friendship—and hollow status cravings that stay forever hungry. ",
+          "start": 6.752,
+          "end": 10.602
+        },
+        {
+          "text": "Once bodily pain eases and needless fears quiet down, ",
+          "start": 10.822,
+          "end": 13.918
+        },
+        {
+          "text": "joy arrives gently on its own.",
+          "start": 14.028,
+          "end": 15.751
+        }
+      ]
+    },
+    {
+      "id": "tend-the-garden",
+      "text": "Slide contentment upward to soften frantic gilded clatter into an open sunlit garden shared by unhurried companions. Notice how Epicurus placed trustworthy friendship far ahead of fame, wealth, or shiny palaces.",
+      "visual": {
+        "kind": "quiet-garden",
+        "params": {
+          "contentment": 70
+        }
+      },
+      "parameter": {
+        "name": "contentment",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "default": 70
+      },
+      "audio": "tend-the-garden.ogg",
+      "cues": [
+        {
+          "text": "Slide contentment upward to soften frantic gilded clatter into an open sunlit garden shared by unhurried companions. ",
+          "start": 0.0,
+          "end": 7.108
+        },
+        {
+          "text": "Notice how Epicurus placed trustworthy friendship far ahead of fame, wealth, ",
+          "start": 7.328,
+          "end": 12.109
+        },
+        {
+          "text": "or shiny palaces.",
+          "start": 12.219,
+          "end": 13.314
+        }
+      ]
+    },
+    {
+      "id": "calm-present",
+      "text": "Epicurus even soothed dread of death with crystal clarity: where death arrives, you are not there to suffer it, and while you live, death has not arrived. Freed from superstition and frantic ambition, ordinary afternoons shimmer quietly.",
+      "visual": {
+        "kind": "quiet-garden",
+        "params": {
+          "contentment": 95
+        }
+      },
+      "audio": "calm-present.ogg",
+      "cues": [
+        {
+          "text": "Epicurus even soothed dread of death with crystal clarity: ",
+          "start": 0.0,
+          "end": 3.376
+        },
+        {
+          "text": "where death arrives, ",
+          "start": 3.486,
+          "end": 4.545
+        },
+        {
+          "text": "you are not there to suffer it, ",
+          "start": 4.655,
+          "end": 5.964
+        },
+        {
+          "text": "and while you live, ",
+          "start": 6.074,
+          "end": 6.96
+        },
+        {
+          "text": "death has not arrived. ",
+          "start": 7.07,
+          "end": 8.215
+        },
+        {
+          "text": "Freed from superstition and frantic ambition, ",
+          "start": 8.435,
+          "end": 11.051
+        },
+        {
+          "text": "ordinary afternoons shimmer quietly.",
+          "start": 11.161,
+          "end": 13.46
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "After a long year of work, you can upgrade into a grueling hyper-status lifestyle requiring nonstop overtime, or keep your modest apartment with unhurried weekly dinners alongside close friends. What would Epicurus advise?",
+    "visual": {
+      "kind": "quiet-garden",
+      "params": {
+        "contentment": 30,
+        "stance": "asks"
+      }
+    },
+    "options": [
+      {
+        "id": "upgrade-rat-race",
+        "label": "Accept nonstop stress to showcase pricier status symbols",
+        "feedback": "Trading calm evenings and friendship for status ornaments breaks Epicurus' core measure of real well-being. Empty wants multiply exhaustion rather than genuine peace.",
+        "visual": {
+          "kind": "quiet-garden",
+          "params": {
+            "contentment": 5,
+            "stance": "frenzy"
+          }
+        }
+      },
+      {
+        "id": "choose-serene-garden",
+        "label": "Guard modest comfort, nourish loyal friendships, and savor unhurried peaceful presence",
+        "feedback": "Protecting freedom from bodily exhaustion and mental turmoil (ataraxia) captures Epicurus' authentic wisdom. Simple warmth shared safely outlasts every glittering trend.",
+        "visual": {
+          "kind": "quiet-garden",
+          "params": {
+            "contentment": 92,
+            "stance": "serene"
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "Letter to Menoeceus & Principal Doctrines",
+      "author": "Epicurus",
+      "period": "c. 300 BCE",
+      "note": "Explains tranquility (ataraxia), the primacy of friendship, and why modest natural pleasures eclipse anxious luxury."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "341-270 BCE",
+      "event": "Epicurus founds The Garden in Athens, welcoming women, citizens, and enslaved people into peaceful philosophical community."
+    },
+    {
+      "period": "1st century BCE",
+      "event": "Lucretius spreads Epicurean science and tranquility across the Roman world in On the Nature of Things."
+    }
+  ],
+  "deeper_notes": "Contrary to modern food slogans, Epicurus cheerfully ate plain bread, barley porridge, and occasional small cheese—saving fancy feasts purely for rare grateful celebration.",
+  "translations": {
+    "hi": {
+      "title": "एपिक्यूरस का शांत उद्यान",
+      "one_line_hook": "सच्चा सुख महँगे भोग और तड़क-भड़क से नहीं उगता; वह सादे आश्रय, निश्छल मित्रों और अनावश्यक भय से मुक्त शांत मन में खिलता है।",
+      "everyday_analogy": "तीन घंटे भारी ट्रैफ़िक में तनाव झेलकर किसी महँगे दिखावे वाले भोज में जाने की तुलना छायादार आँगन में सच्चे मित्रों के साथ सादी रोटी, जैतून और खुलकर हँसी बाँटने से कीजिए। एपिक्यूरस ने अपने एथेंस के उद्यान में हर वर्ग के लोगों को स्वागत दिया ताकि वे अति के बजाय शांति पर टिका आनंद जी सकें।",
+      "core_steps": {
+        "luxury-myth": {
+          "text": "अक्सर लोग गलती से मान लेते हैं कि एपिक्यूरी होने का अर्थ हर शाम महँगे भोज और विलासिता में डूबना है। वास्तव में एपिक्यूरस ने चेताया कि अत्यधिक विलास की भूख बेचैनी बढ़ाती है क्योंकि नाज़ुक आदतों को पूरा करने में पूरा जीवन खप जाता है।",
+          "audio": "luxury-myth.ogg",
+          "cues": [
+            {
+              "text": "अक्सर लोग गलती से मान लेते हैं कि एपिक्यूरी होने का अर्थ हर शाम महँगे भोज और विलासिता में डूबना है। ",
+              "start": 0.0,
+              "end": 7.731
+            },
+            {
+              "text": "वास्तव में एपिक्यूरस ने चेताया कि अत्यधिक विलास की भूख बेचैनी बढ़ाती है क्योंकि नाज़ुक आदतों को पूरा करने में पूरा जीवन खप जाता है।",
+              "start": 7.951,
+              "end": 18.269
+            }
+          ]
+        },
+        "tranquil-needs": {
+          "text": "मानवीय इच्छाओं को परखते हुए एपिक्यूरस ने साफ़ जल, सादा भोजन और सच्ची मित्रता जैसी प्राकृतिक ज़रूरतों को खोखली प्रतिष्ठा की लालसा से अलग किया। जब शरीर का कष्ट शांत हो और बेवजह डर मिट जाए, तो आनंद सहज ही उतर आता है।",
+          "audio": "tranquil-needs.ogg",
+          "cues": [
+            {
+              "text": "मानवीय इच्छाओं को परखते हुए एपिक्यूरस ने साफ़ जल, ",
+              "start": 0.0,
+              "end": 3.741
+            },
+            {
+              "text": "सादा भोजन और सच्ची मित्रता जैसी प्राकृतिक ज़रूरतों को खोखली प्रतिष्ठा की लालसा से अलग किया। ",
+              "start": 3.851,
+              "end": 11.149
+            },
+            {
+              "text": "जब शरीर का कष्ट शांत हो और बेवजह डर मिट जाए, ",
+              "start": 11.369,
+              "end": 15.043
+            },
+            {
+              "text": "तो आनंद सहज ही उतर आता है।",
+              "start": 15.153,
+              "end": 17.424
+            }
+          ]
+        },
+        "tend-the-garden": {
+          "text": "भड़कीली हड़बड़ी को शांत धूप वाले उद्यान में बदलते देखने के लिए संतोष का स्लाइडर बढ़ाएँ जहाँ मित्र बिना जल्दबाज़ी के साथ बैठते हैं। देखें कि एपिक्यूरस ने भरोसेमंद दोस्ती को प्रसिद्धि, दौलत और महलों से कहीं ऊपर रखा।",
+          "audio": "tend-the-garden.ogg",
+          "cues": [
+            {
+              "text": "भड़कीली हड़बड़ी को शांत धूप वाले उद्यान में बदलते देखने के लिए संतोष का स्लाइडर बढ़ाएँ जहाँ मित्र बिना जल्दबाज़ी के साथ बैठते हैं। ",
+              "start": 0.0,
+              "end": 10.439
+            },
+            {
+              "text": "देखें कि एपिक्यूरस ने भरोसेमंद दोस्ती को प्रसिद्धि, ",
+              "start": 10.659,
+              "end": 14.833
+            },
+            {
+              "text": "दौलत और महलों से कहीं ऊपर रखा।",
+              "start": 14.943,
+              "end": 17.692
+            }
+          ]
+        },
+        "calm-present": {
+          "text": "एपिक्यूरस ने मृत्यु के भय को भी साफ़ तर्क से शांत किया: जब मृत्यु आती है तो आप अनुभव करने के लिए नहीं होते, और जब तक आप जीवित हैं तब तक मृत्यु नहीं है। अंधविश्वास और अंधी महत्वाकांक्षा से मुक्त होकर साधारण दोपहर भी चमक उठती है।",
+          "audio": "calm-present.ogg",
+          "cues": [
+            {
+              "text": "एपिक्यूरस ने मृत्यु के भय को भी साफ़ तर्क से शांत किया: ",
+              "start": 0.0,
+              "end": 3.959
+            },
+            {
+              "text": "जब मृत्यु आती है तो आप अनुभव करने के लिए नहीं होते, ",
+              "start": 4.069,
+              "end": 8.041
+            },
+            {
+              "text": "और जब तक आप जीवित हैं तब तक मृत्यु नहीं है। ",
+              "start": 8.151,
+              "end": 11.421
+            },
+            {
+              "text": "अंधविश्वास और अंधी महत्वाकांक्षा से मुक्त होकर साधारण दोपहर भी चमक उठती है।",
+              "start": 11.641,
+              "end": 17.715
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "मेहनत के एक साल बाद आप लगातार ओवरटाइम वाली महँगी दिखावे की जीवनशैली चुन सकते हैं या सादे घर में करीबी दोस्तों के साथ सुकून भरी शामें बचा सकते हैं। एपिक्यूरस क्या सलाह देंगे?",
+        "options": {
+          "upgrade-rat-race": {
+            "label": "कीमती दिखावे की चीज़ें जताने के लिए लगातार तनाव और थकान चुन लें",
+            "feedback": "दिखावटी पदचिह्नों के लिए शांत शामें और मित्रता गँवाना एपिक्यूरस की वास्तविक सुख-कसौटी को तोड़ता है। बनावटी चाहतें शांति नहीं, केवल थकान बढ़ाती हैं।"
+          },
+          "choose-serene-garden": {
+            "label": "सादा आराम बचाए रखें, सच्ची मित्रता सींचें और निश्चिंत वर्तमान का स्वाद लें",
+            "feedback": "शारीरिक थकान और मानसिक अशांति से मुक्ति बचाना एपिक्यूरस के असली ज्ञान का सार है। सुरक्षित वातावरण में बाँटी गई सरल गरमाहट हर चमकदार चलन से अधिक टिकती है।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "मेनोइसियस के नाम पत्र एवं प्रमुख सिद्धांत",
+          "author": "एपिक्यूरस",
+          "period": "लगभग 300 ईसा पूर्व",
+          "note": "मानसिक प्रशांति ('अटाराक्सिया'), मित्रता की प्रधानता और सादे प्राकृतिक आनंद की महत्ता समझाती हैं।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "341–270 ईसा पूर्व",
+          "event": "एपिक्यूरस एथेंस में शांत दार्शनिक समुदाय के रूप में 'द गार्डन' की स्थापना करते हैं।"
+        },
+        {
+          "period": "पहली सदी ईसा पूर्व",
+          "event": "ल्यूक्रीशियस अपनी काव्य-कृति में रोमन जगत तक एपिक्यूरी प्रकृति-चिंतन और शांति पहुँचाते हैं।"
+        }
+      ],
+      "deeper_notes": "आज के खान-पान विज्ञापनों के उलट, एपिक्यूरस खुशी से जौ का दलिया, सादी रोटी और पानी लेते थे—विशेष पकवान वे कभी-कभार कृतज्ञ उत्सव के लिए रखते थे।"
+    }
+  }
+}

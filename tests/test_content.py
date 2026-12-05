@@ -45,6 +45,14 @@ def test_the_approved_starter_modules_are_shipped(shipped):
         "shankara-nonduality",
         "descartes-doubt",
         "simone-de-beauvoir",
+        "atheism-naturalism",
+        "theism-sacred-order",
+        "nietzsche-overcoming",
+        "locke-social-contract",
+        "hume-cause-and-habit",
+        "diogenes-cynicism",
+        "epicurus-garden",
+        "skepticism-epoche",
     } == set(shipped)
 
 

@@ -6,19 +6,20 @@ Interactive plain-language philosophy web application explaining philosophers, t
 
 ## Features
 
-- **18 Philosophy Lessons across 6 Traditions (including 9 Philosophers):**
-  - *Greek:* The Ship of Theseus, Stoic Control, Plato's Cave, The Golden Mean, Socrates' Honest Question
+- **26 Philosophy Lessons across 6 Traditions (14 Philosophers + Popular Schools & Thoughts):**
+  - *Greek:* The Ship of Theseus, Stoic Control, Plato's Cave, The Golden Mean, Socrates' Honest Question, Diogenes & Cynicism, Epicurus & the Quiet Garden, Skepticism: The Quiet Pause
   - *Indian:* Karma and Duty, The Middle Way, The Rope and the Snake, Buddha's Flowing River, Shankara's Ocean and Waves
   - *Chinese:* Wu Wei: Effortless Flow, Confucius' Courtyard Chimes
   - *African:* Ubuntu: Shared Humanity
-  - *Modern:* Kant's Moral Test, The Greatest Good, Making Your Own Meaning, Descartes' Certainty Check, Beauvoir's Shared Stage
-- **Interactive Shadow-Theatre, Philosophers Carousel & Motion UI:** Custom 60 FPS WebGL2 shadow-theatre puppet stages with 18 unique per-lesson WebGL2 backdrop shaders, interactive variable sliders, moral dilemma challenges, a WebGL2 `<Antigravity />` particle hero, a full-bleed 3D `<CircularCarousel />`, and a dedicated **Philosophers** carousel spotlighting each thinker's core idea and thoughts.
+  - *Modern:* Kant's Moral Test, The Greatest Good, Making Your Own Meaning, Descartes' Certainty Check, Beauvoir's Shared Stage, Nietzsche's Creating Values, Locke's Consent of Citizens, Hume's Habit of Expectation
+  - *Global:* Atheism: Reason Without Creed, Theism: Ground of Being
+- **Interactive Shadow-Theatre, Philosophies/Philosophers Toggle & Motion UI:** Custom 60 FPS WebGL2 shadow-theatre puppet stages with 26 unique per-lesson WebGL2 backdrop shaders, interactive variable sliders, moral dilemma challenges, a WebGL2 `<Antigravity />` particle hero, and one unified full-bleed 3D `<CircularCarousel />` with a smooth animated toggle switching cleanly between **Philosophies** (`26`) and **Philosophers** (`14`).
 - **Three Strict Sensory Modes:**
   - `interactive` — full animated WebGL2 stages, plain-language cards, sliders, decision challenges, collapsible `"Go Deeper"` citations/timelines (`FR-3.3`), and opt-in `"Sound on"` voiceover + Web Audio cues
-  - `audio_only` — distraction-free listening room pairing per-lesson animated WebGL2 backdrops and harmonic auras with **144 mastered `.ogg` narration tracks** (`72` English + `72` Hindi across all 18 lessons), live phrase- and word-synced highlighting under `"Show the words"`, `-10s` / `+10s` jumps, and `0.85×` / `1×` / `1.25×` playback speed
+  - `audio_only` — distraction-free listening room pairing per-lesson animated WebGL2 backdrops and harmonic auras with **208 mastered `.ogg` narration tracks** (`104` English + `104` Hindi across all 26 lessons), live phrase- and word-synced highlighting under `"Show the words"`, `-10s` / `+10s` jumps, and `0.85×` / `1×` / `1.25×` playback speed
   - `no_audio` — strict silent visual reading with zero audio elements, triggers, captions, subtitles, or transcripts in the DOM
 - **SEO & Crawlability:** Clean `/lessons/<slug>` SSR-enriched routes with per-lesson Open Graph / Twitter cards, `LearningResource` JSON-LD structured data, dynamic `/sitemap.xml`, `/robots.txt`, and fallback `<noscript>` content.
-- **Multilingual Support:** Ships complete offline Hindi (`hi`) translations, localized Hindi notices/`Go Deeper` headings, and `static/audio/hi/` narration across all 18 lessons, alongside live page translation across all 22 Scheduled Languages of India and global languages via **Translate · Powered by Google**.
+- **Multilingual Support:** Ships complete offline Hindi (`hi`) translations, localized Hindi notices/`Go Deeper` headings, and `static/audio/hi/` narration across all 26 lessons, alongside live page translation across all 22 Scheduled Languages of India and global languages via **Translate · Powered by Google**.
 
 ## Prerequisites
 
@@ -77,7 +78,7 @@ npm run test:e2e --prefix web
 
 ```text
 app/                FastAPI backend, Pydantic v2 models, mode rules, audio & SEO routes
-content/modules/    Hand-authored JSON lessons across 18 modules & 6 traditions (complete English + Hindi + synced audio cues)
+content/modules/    Hand-authored JSON lessons across 26 modules & 6 traditions (complete English + Hindi + synced audio cues)
 docs/               Master specification (SPEC.md) and brand guide (BRAND.md)
 scripts/            Offline Apache-2.0 narration generator (--lang en|hi|all, sherpa-onnx + FFmpeg)
 static/audio/       Mastered .ogg narration packs per language (en/, hi/) and module

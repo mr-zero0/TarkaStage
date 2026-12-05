@@ -1,0 +1,306 @@
+{
+  "id": "nietzsche-overcoming",
+  "slug": "nietzsche-overcoming",
+  "category": "philosopher",
+  "tradition": "Modern",
+  "title": "Nietzsche's Creating Values",
+  "one_line_hook": "When inherited certainties collapse, refuse passive despair—embrace life fiercely enough to wish every chosen step repeated eternally.",
+  "everyday_analogy": "Imagine a painter whose grand inherited studio guidebooks blow out the window, leaving half the room tempted to drop their brushes in gloom. Friedrich Nietzsche urged the opposite: don't mourn lost scripts—pick up living pigment and paint a work so honest you would gladly live every brushstroke ten thousand times over. Amor fati turns raw difficulty into raw creative fuel.",
+  "core_steps": [
+    {
+      "id": "shaken-pillars",
+      "text": "Friedrich Nietzsche observed nineteenth-century Europe clinging to moral habits whose ancient foundations people quietly stopped believing. His famous cry—'God is dead'—was not a cheer, but a sober warning that nihilism looms whenever borrowed meaning collapses.",
+      "visual": {
+        "kind": "dawn-summit",
+        "params": {
+          "affirmation": 10
+        }
+      },
+      "audio": "shaken-pillars.ogg",
+      "cues": [
+        {
+          "text": "Friedrich Nietzsche observed nineteenth-century Europe clinging to moral habits whose ancient foundations people quietly stopped believing. ",
+          "start": 0.0,
+          "end": 7.252
+        },
+        {
+          "text": "His famous cry—'God is dead'—was not a cheer, ",
+          "start": 7.472,
+          "end": 10.468
+        },
+        {
+          "text": "but a sober warning that nihilism looms whenever borrowed meaning collapses.",
+          "start": 10.578,
+          "end": 14.569
+        }
+      ]
+    },
+    {
+      "id": "nihilism-trap",
+      "text": "Facing emptiness, passive nihilists shrug that nothing matters and retreat into bitter comfort. Nietzsche challenged readers instead to walk past easy cynicism and become authors of new, life-affirming values.",
+      "visual": {
+        "kind": "dawn-summit",
+        "params": {
+          "affirmation": 40
+        }
+      },
+      "audio": "nihilism-trap.ogg",
+      "cues": [
+        {
+          "text": "Facing emptiness, passive nihilists shrug that nothing matters and retreat into bitter comfort. ",
+          "start": 0.0,
+          "end": 5.015
+        },
+        {
+          "text": "Nietzsche challenged readers instead to walk past easy cynicism and become authors of new, life-affirming values.",
+          "start": 5.235,
+          "end": 12.001
+        }
+      ]
+    },
+    {
+      "id": "lift-the-dawn",
+      "text": "Slide affirmation upward to transform cold twilight snow peaks into sunlit alpine altitude. Notice Nietzsche's eternal recurrence test: live today so wholeheartedly that hearing 'you must relive this exact hour forever' sparks joy rather than dread.",
+      "visual": {
+        "kind": "dawn-summit",
+        "params": {
+          "affirmation": 70
+        }
+      },
+      "parameter": {
+        "name": "affirmation",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "default": 70
+      },
+      "audio": "lift-the-dawn.ogg",
+      "cues": [
+        {
+          "text": "Slide affirmation upward to transform cold twilight snow peaks into sunlit alpine altitude. ",
+          "start": 0.0,
+          "end": 5.654
+        },
+        {
+          "text": "Notice Nietzsche's eternal recurrence test: ",
+          "start": 5.874,
+          "end": 8.154
+        },
+        {
+          "text": "live today so wholeheartedly that hearing 'you must relive this exact hour forever' sparks joy rather than dread.",
+          "start": 8.264,
+          "end": 14.241
+        }
+      ]
+    },
+    {
+      "id": "amor-fati",
+      "text": "Self-overcoming never meant bullying weaker neighbors; Nietzsche mocked petty vanity and praised disciplined nobility, art, and love of fate—amor fati. Saying yes to joy and struggle alike builds resilient creative freedom.",
+      "visual": {
+        "kind": "dawn-summit",
+        "params": {
+          "affirmation": 95
+        }
+      },
+      "audio": "amor-fati.ogg",
+      "cues": [
+        {
+          "text": "Self-overcoming never meant bullying weaker neighbors; ",
+          "start": 0.0,
+          "end": 2.961
+        },
+        {
+          "text": "Nietzsche mocked petty vanity and praised disciplined nobility, art, ",
+          "start": 3.071,
+          "end": 7.082
+        },
+        {
+          "text": "and love of fate—amor fati. ",
+          "start": 7.192,
+          "end": 8.908
+        },
+        {
+          "text": "Saying yes to joy and struggle alike builds resilient creative freedom.",
+          "start": 9.128,
+          "end": 12.841
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "After failing a major creative audition that consumed two years of work, a voice inside whispers 'effort is pointless anyway.' How does Nietzsche's philosophy respond?",
+    "visual": {
+      "kind": "dawn-summit",
+      "params": {
+        "affirmation": 30,
+        "stance": "asks"
+      }
+    },
+    "options": [
+      {
+        "id": "surrender-to-gloom",
+        "label": "Swear off big ambitions so disappointment can never sting you again",
+        "feedback": "Hiding from risk surrenders straight into passive nihilism, trading aliveness for numbness. Nietzsche warned that avoiding struggle leaves the soul smaller, never safer.",
+        "visual": {
+          "kind": "dawn-summit",
+          "params": {
+            "affirmation": 5,
+            "stance": "winter"
+          }
+        }
+      },
+      {
+        "id": "forge-new-craft",
+        "label": "Study the sting honestly, fold that hard-won grit into your craft, and build a sharper next chapter",
+        "feedback": "Transforming setback into creative growth embodies amor fati and self-overcoming. You refuse to let pain dictate your worth and instead write richer meaning with it.",
+        "visual": {
+          "kind": "dawn-summit",
+          "params": {
+            "affirmation": 92,
+            "stance": "radiant"
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "The Gay Science & Thus Spoke Zarathustra",
+      "author": "Friedrich Nietzsche",
+      "period": "1882-1885",
+      "note": "Diagnoses looming nihilism and introduces eternal recurrence and amor fati as affirmative tests of living value creation."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "1844-1900",
+      "event": "Friedrich Nietzsche challenges nineteenth-century herd conformity across philosophy, psychology, and aesthetics."
+    },
+    {
+      "period": "1882-1883",
+      "event": "Publishes The Gay Science and Thus Spoke Zarathustra, framing value creation and affirmation of life."
+    }
+  ],
+  "deeper_notes": "Later distortions hijacked Nietzsche's terminology for cruelty; in his own pages, 'overcoming' primarily meant mastering one's own bitterness, laziness, and resentment.",
+  "translations": {
+    "hi": {
+      "title": "नीत्शे का नवमूल्य सृजन",
+      "one_line_hook": "जब उधार की मान्यताएँ ढह जाएँ, तो निराशा के बजाय जीवन को इतने साहस से जिएँ कि हर चुना हुआ क्षण अनंत काल तक दोहराने योग्य लगे।",
+      "everyday_analogy": "एक चित्रकार को सोचिए जिसकी पुरानी नियमावली खिड़की से उड़ जाए और आधे लोग उदास होकर तूलिका फेंक दें। फ़्रेडरिक नीत्शे ने इसके विपरीत कहा: खोई पर्चियों का शोक मत मनाओ—जीवंत रंग उठाओ और ऐसा खरा चित्र रचो जिसे तुम हज़ारों बार फिर जीना चाहो। इसे ही वे 'अमोर फ़ाती' यानी अपने भाग्य से सृजनात्मक प्रेम कहते हैं।",
+      "core_steps": {
+        "shaken-pillars": {
+          "text": "फ़्रेडरिक नीत्शे ने देखा कि उन्नीसवीं सदी का समाज ऐसी नैतिक आदतों से चिपका है जिनकी जड़ों पर लोग भीतर से विश्वास खो चुके हैं। उनकी प्रसिद्ध चेतावनी थी कि उधार का अर्थ ढहने पर शून्यवाद यानी अर्थहीनता का ख़तरा मंडराता है।",
+          "audio": "shaken-pillars.ogg",
+          "cues": [
+            {
+              "text": "फ़्रेडरिक नीत्शे ने देखा कि उन्नीसवीं सदी का समाज ऐसी नैतिक आदतों से चिपका है जिनकी जड़ों पर लोग भीतर से विश्वास खो चुके हैं। ",
+              "start": 0.0,
+              "end": 9.462
+            },
+            {
+              "text": "उनकी प्रसिद्ध चेतावनी थी कि उधार का अर्थ ढहने पर शून्यवाद यानी अर्थहीनता का ख़तरा मंडराता है।",
+              "start": 9.683,
+              "end": 16.826
+            }
+          ]
+        },
+        "nihilism-trap": {
+          "text": "रिक्तता देखकर निष्क्रिय शून्यवादी मान लेते हैं कि कुछ भी मायने नहीं रखता और कड़वे आलस्य में सिमट जाते हैं। नीत्शे ने पाठकों को आसान निंदा से आगे बढ़कर जीवन-समर्थक नए मूल्यों के रचयिता बनने की चुनौती दी।",
+          "audio": "nihilism-trap.ogg",
+          "cues": [
+            {
+              "text": "रिक्तता देखकर निष्क्रिय शून्यवादी मान लेते हैं कि कुछ भी मायने नहीं रखता और कड़वे आलस्य में सिमट जाते हैं। ",
+              "start": 0.0,
+              "end": 8.746
+            },
+            {
+              "text": "नीत्शे ने पाठकों को आसान निंदा से आगे बढ़कर जीवन-समर्थक नए मूल्यों के रचयिता बनने की चुनौती दी।",
+              "start": 8.966,
+              "end": 16.619
+            }
+          ]
+        },
+        "lift-the-dawn": {
+          "text": "सर्द धुंधली चोटियों को उगते सूर्य के शिखर में बदलते देखने के लिए जीवन-स्वीकृति का स्लाइडर बढ़ाएँ। नीत्शे की कसौटी पूछती है: क्या तुम इस क्षण को अनंत बार फिर जीने की बात सुनकर भय के बजाय आनंद से भर उठोगे।",
+          "audio": "lift-the-dawn.ogg",
+          "cues": [
+            {
+              "text": "सर्द धुंधली चोटियों को उगते सूर्य के शिखर में बदलते देखने के लिए जीवन-स्वीकृति का स्लाइडर बढ़ाएँ। ",
+              "start": 0.0,
+              "end": 7.239
+            },
+            {
+              "text": "नीत्शे की कसौटी पूछती है: ",
+              "start": 7.459,
+              "end": 9.73
+            },
+            {
+              "text": "क्या तुम इस क्षण को अनंत बार फिर जीने की बात सुनकर भय के बजाय आनंद से भर उठोगे।",
+              "start": 9.84,
+              "end": 15.912
+            }
+          ]
+        },
+        "amor-fati": {
+          "text": "आत्म-उत्कर्ष का अर्थ कभी दूसरों को दबाना नहीं था; नीत्शे ने ओछे दंभ की निंदा की और कला, अनुशासन तथा अपने भाग्य के प्रति प्रेम की सराहना की। सुख और संघर्ष दोनों को खुले मन से अपनाना सच्ची रचनात्मक आज़ादी गढ़ता है।",
+          "audio": "amor-fati.ogg",
+          "cues": [
+            {
+              "text": "आत्म-उत्कर्ष का अर्थ कभी दूसरों को दबाना नहीं था; ",
+              "start": 0.0,
+              "end": 3.761
+            },
+            {
+              "text": "नीत्शे ने ओछे दंभ की निंदा की और कला, ",
+              "start": 3.871,
+              "end": 6.806
+            },
+            {
+              "text": "अनुशासन तथा अपने भाग्य के प्रति प्रेम की सराहना की। ",
+              "start": 6.916,
+              "end": 11.096
+            },
+            {
+              "text": "सुख और संघर्ष दोनों को खुले मन से अपनाना सच्ची रचनात्मक आज़ादी गढ़ता है।",
+              "start": 11.316,
+              "end": 17.001
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "दो साल की मेहनत के बाद किसी बड़े रचनात्मक चयन में असफलता मिलती है और भीतर आवाज़ आती है कि प्रयास करना ही बेकार है। नीत्शे का दर्शन क्या उत्तर देता है?",
+        "options": {
+          "surrender-to-gloom": {
+            "label": "बड़े सपने देखना छोड़ दें ताकि निराशा फिर कभी चोट न पहुँचा सके",
+            "feedback": "जोखिम से भागना सीधे निष्क्रिय शून्यवाद के सामने घुटने टेकना है, जो जीवंतता के बदले सुन्नपन चुनता है। नीत्शे ने कहा कि संघर्ष से बचना आत्मा को सुरक्षित नहीं, बल्कि छोटा बनाता है।"
+          },
+          "forge-new-craft": {
+            "label": "पीड़ा का ईमानदारी से सामना करें, उस अनुभव को अपनी कला की धार बनाएँ और नया अध्याय रचें",
+            "feedback": "ठोकर को रचनात्मक शक्ति में बदलना आत्म-उत्कर्ष और जीवन-प्रेम का जीता-जागता रूप है। आप दर्द को अपना मूल्य तय करने से रोककर उससे गहरा अर्थ गढ़ते हैं।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "द गे साइंस एवं दस स्पोक ज़राथुस्त्र",
+          "author": "फ़्रेडरिक नीत्शे",
+          "period": "1882–1885",
+          "note": "शून्यवाद की चेतावनी देती हैं और शाश्वत पुनरावृत्ति तथा भाग्य-प्रेम को जीवंत मूल्य-सृजन की कसौटी बनाती हैं।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "1844–1900",
+          "event": "फ़्रेडरिक नीत्शे दर्शन, मनोविज्ञान और सौंदर्यशास्त्र में भीड़-अनुसरण को चुनौती देते हैं।"
+        },
+        {
+          "period": "1882–1883",
+          "event": "'द गे साइंस' और 'दस स्पोक ज़राथुस्त्र' प्रकाशित होती हैं।"
+        }
+      ],
+      "deeper_notes": "बाद के दौर में नीत्शे के शब्दों का दुरुपयोग किया गया; उनके मूल लेखन में उत्कर्ष का अर्थ अपनी कड़वाहट, आलस्य और द्वेष पर विजय पाना है।"
+    }
+  }
+}
