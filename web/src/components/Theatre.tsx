@@ -4,18 +4,21 @@ import { type Address, buildAddress } from "../address";
 import type { Lesson, Scene } from "../api/modules";
 import BlurText from "../reactbits/BlurText";
 import { Stage } from "../stage/Stage";
-import type { Frame } from "../stage/motion";
-import { shipTarget } from "../stage/ship";
+import type { StageFrame } from "../stage/motion";
+import type { AnyScene } from "../stage/scenes";
+import { Link } from "./Link";
 
 interface TheatreProps {
   lesson: Lesson;
   scenes: Scene[];
+  /** The drawing rules shared by every scene of this lesson. */
+  kind: AnyScene;
   address: Address & { module: string };
   listAddress: string;
 }
 
 /** The full-screen lesson: the lit stage above, the scene's card and controls on the dark band. */
-export function Theatre({ lesson, scenes, address, listAddress }: TheatreProps) {
+export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreProps) {
   const [sceneId, setSceneId] = useState<string | null>(address.scene);
   const [slider, setSlider] = useState<number | null>(null);
   const cardId = useId();
@@ -52,36 +55,43 @@ export function Theatre({ lesson, scenes, address, listAddress }: TheatreProps) 
   }, [go, index, scenes.length]);
 
   const target = useMemo(
-    () => shipTarget(scene ? scene.visual.params : null, slider),
-    [scene, slider],
+    () => kind.target(scene ? scene.visual.params : null, slider),
+    [kind, scene, slider],
   );
 
-  const numbers = useMemo(() => new Intl.NumberFormat(lesson.language), [lesson.language]);
   const limit = parameter?.max ?? 0;
-  const showCount = useCallback(
-    (value: number) => {
+  const format = useMemo(
+    () => ({
+      numbers: new Intl.NumberFormat(lesson.language),
+      percent: new Intl.NumberFormat(lesson.language, { style: "percent" }),
+      max: limit,
+    }),
+    [lesson.language, limit],
+  );
+  // The readout is written directly, not through React state, so it can roll with every frame.
+  const showReadout = useCallback(
+    (frame: StageFrame) => {
       if (count.current) {
-        count.current.textContent = `${numbers.format(Math.round(value))} / ${numbers.format(limit)}`;
+        count.current.textContent = kind.readout(frame, format);
       }
     },
-    [numbers, limit],
+    [kind, format],
   );
-  // The count is written directly, not through React state, so it can roll with every frame.
-  useLayoutEffect(() => showCount(target.newPlanks), [showCount, target.newPlanks]);
-  const onFrame = useCallback((frame: Frame) => showCount(frame.newPlanks), [showCount]);
+  useLayoutEffect(() => showReadout(target), [showReadout, target]);
 
   return (
     <main className="theatre">
       <div className="cloth">
         <Stage
+          kind={kind}
           target={target}
           quick={slider !== null}
           label={scene ? scene.text : lesson.title}
-          onFrame={onFrame}
+          onFrame={showReadout}
         />
-        <a className="pill" href={listAddress}>
+        <Link className="pill" href={listAddress}>
           All lessons
-        </a>
+        </Link>
       </div>
 
       <div className="band">

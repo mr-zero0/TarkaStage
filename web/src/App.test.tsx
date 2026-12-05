@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 
 import { App } from "./App";
@@ -50,4 +50,43 @@ test("an address that names a lesson shows that lesson", async () => {
 
   expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe("The Ship of Theseus");
   expect(fetchMock.mock.calls[0][0]).toBe("/api/module?slug=the-ship&mode=no_audio&lang=en");
+});
+
+test("choosing a lesson opens it without loading the page again", async () => {
+  serve();
+  window.history.replaceState(null, "", "/");
+  render(<App />);
+
+  const leftToBrowser = fireEvent.click(
+    await screen.findByRole("link", { name: /The Ship of Theseus/ }),
+  );
+
+  expect(leftToBrowser).toBe(false);
+  await screen.findByText(LESSON.everyday_analogy);
+  expect(window.location.search).toBe("?module=the-ship");
+});
+
+test("All lessons returns to the list without loading the page again", async () => {
+  serve();
+  window.history.replaceState(null, "", "/?module=the-ship");
+  render(<App />);
+
+  const leftToBrowser = fireEvent.click(await screen.findByRole("link", { name: "All lessons" }));
+
+  expect(leftToBrowser).toBe(false);
+  await screen.findByRole("link", { name: /The Ship of Theseus/ });
+  expect(window.location.search).toBe("");
+});
+
+test("the browser's Back and Forward buttons show the page their address names", async () => {
+  serve();
+  window.history.replaceState(null, "", "/");
+  render(<App />);
+  await screen.findByRole("link", { name: /The Ship of Theseus/ });
+
+  // What the browser does on Back or Forward: the address changes, then popstate fires.
+  window.history.replaceState(null, "", "/?module=the-ship");
+  fireEvent.popState(window);
+
+  await screen.findByText(LESSON.everyday_analogy);
 });

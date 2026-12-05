@@ -2,12 +2,11 @@ import { useCallback } from "react";
 
 import { type Address, buildAddress } from "../address";
 import { ApiError, getModule } from "../api/modules";
+import { sceneFor } from "../stage/scenes";
 import { useRequest } from "../useRequest";
 import { LessonHeader } from "./LessonHeader";
+import { Link } from "./Link";
 import { Theatre } from "./Theatre";
-
-/** The visual kinds the stage can draw so far. */
-const STAGED = new Set(["ship"]);
 
 export function Lesson({ address }: { address: Address & { module: string } }) {
   const { module, mode, lang } = address;
@@ -36,7 +35,7 @@ export function Lesson({ address }: { address: Address & { module: string } }) {
         <div className="notice" role="alert">
           <p>{missing ? "This lesson does not exist." : "The lesson did not load."}</p>
           {missing ? (
-            <a href={listAddress}>See all lessons</a>
+            <Link href={listAddress}>See all lessons</Link>
           ) : (
             <button type="button" onClick={retry}>
               Try again
@@ -49,10 +48,20 @@ export function Lesson({ address }: { address: Address & { module: string } }) {
 
   const lesson = request.data;
   const scenes = lesson?.coreSteps ?? [];
-  const staged = scenes.length > 0 && scenes.every((scene) => STAGED.has(scene?.visual?.kind));
+  // One stage per lesson: every scene must be of the same kind, and that kind must be built.
+  const kindName = scenes[0]?.visual?.kind;
+  const kind = scenes.every((scene) => scene?.visual?.kind === kindName)
+    ? sceneFor(kindName)
+    : undefined;
 
-  return staged ? (
-    <Theatre lesson={lesson} scenes={scenes} address={address} listAddress={listAddress} />
+  return kind ? (
+    <Theatre
+      lesson={lesson}
+      scenes={scenes}
+      kind={kind}
+      address={address}
+      listAddress={listAddress}
+    />
   ) : (
     <main className="page">
       <LessonHeader lesson={lesson} listAddress={listAddress} />

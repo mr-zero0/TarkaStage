@@ -20,6 +20,12 @@ uniform vec3 uCamera;
 uniform float uLight;
 uniform float uTime;
 uniform float uStill;
+uniform vec2 uLamp;
+uniform vec2 uPivot;
+uniform vec3 uDye;
+uniform float uSway;
+uniform float uGround;
+uniform float uRain;
 
 in vec2 vUv;
 out vec4 outColor;
@@ -63,6 +69,21 @@ float water(vec2 world, float t) {
   return clamp(far + near, 0.0, 0.92);
 }
 
+// A low mound of earth. It does not sway: only the puppets are held by hand.
+float earth(vec2 level) {
+  float top = 468.0 - 12.0 * cos((level.x - 512.0) * 0.0045);
+  return smoothstep(top - 2.0, top + 2.0, level.y) * 0.97;
+}
+
+float rainfall(vec2 level, float t) {
+  vec2 g = vec2(level.x * 0.085 + level.y * 0.016, level.y * 0.02 - t * 1.7);
+  vec2 cell = floor(g);
+  vec2 f = fract(g);
+  float present = step(0.6, hash(cell));
+  float streak = smoothstep(0.09, 0.0, abs(f.x - 0.5)) * smoothstep(0.0, 0.25, f.y) * smoothstep(1.0, 0.5, f.y);
+  return present * streak;
+}
+
 float motes(vec2 p, float t) {
   float sum = 0.0;
   for (int i = 0; i < 2; i++) {
@@ -85,16 +106,15 @@ void main() {
   float live = 1.0 - uStill;
   float t = uTime;
 
-  // The puppet is held by hand: it sways a little and bobs.
-  float sway = 0.011 * sin(t * 0.9) * live;
+  // The puppets are held by hand: they sway a little and bob.
+  float sway = 0.011 * sin(t * 0.9) * live * uSway;
   mat2 turn = mat2(cos(sway), sin(sway), -sin(sway), cos(sway));
-  vec2 pivot = vec2(512.0, 430.0);
-  vec2 world = (px - 0.5 * uResolution) / (uScale * uCamera.z) + uCamera.xy;
-  world = pivot + turn * (world - pivot);
-  world.y -= 3.0 * sin(t * 1.3) * live;
+  vec2 level = (px - 0.5 * uResolution) / (uScale * uCamera.z) + uCamera.xy;
+  vec2 world = uPivot + turn * (level - uPivot);
+  world.y -= 3.0 * sin(t * 1.3) * live * uSway;
 
   // The lamp behind the cloth.
-  vec2 fromLamp = (screen - vec2(0.5, 0.4)) * vec2(aspect, 1.0);
+  vec2 fromLamp = (screen - uLamp) * vec2(aspect, 1.0);
   float dist2 = dot(fromLamp, fromLamp);
   float flicker = 1.0 + live * (0.03 * sin(t * 9.1) * sin(t * 2.3 + 1.7) + 0.03 * (noise(vec2(t * 2.7, 3.1)) - 0.5));
   float core = exp(-dist2 * 5.5);
@@ -118,10 +138,17 @@ void main() {
   float soft = max(0.0, uCamera.z - 1.0);
   vec3 nearTap = puppets(world, turn, 1.4 + 5.0 * soft, 0.0);
   vec3 farTap = puppets(world, turn, 9.0 + 4.0 * soft, 7.0);
-  float shadow = clamp(nearTap.r * 0.97 + farTap.g * 0.62 + water(world, t * live), 0.0, 1.0);
 
-  vec3 leather = vec3(0.86, 0.27, 0.16);
-  vec3 colour = mix(lit, lit * leather * 1.35, nearTap.b * 0.92);
+  float ground = 0.0;
+  if (uGround > 1.5) {
+    ground = earth(level);
+  } else if (uGround > 0.5) {
+    ground = water(world, t * live);
+  }
+  float rain = uRain * rainfall(level, t * live) * 0.3;
+  float shadow = clamp(nearTap.r * 0.97 + farTap.g * 0.62 + ground + rain, 0.0, 1.0);
+
+  vec3 colour = mix(lit, lit * uDye * 1.35, nearTap.b * 0.92);
   vec3 theatre = vec3(0.141, 0.086, 0.059);
   colour = mix(colour, theatre * (0.75 + 0.6 * light), shadow);
 

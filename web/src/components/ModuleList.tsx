@@ -3,6 +3,7 @@ import { useCallback } from "react";
 import { type Address, buildAddress } from "../address";
 import { getModules } from "../api/modules";
 import { useRequest } from "../useRequest";
+import { Link } from "./Link";
 
 export function ModuleList({ address }: { address: Address }) {
   const { lang } = address;
@@ -39,10 +40,10 @@ export function ModuleList({ address }: { address: Address }) {
     <ul className="lessons">
       {lessons.map((lesson) => (
         <li key={lesson.id}>
-          <a href={buildAddress({ ...address, module: lesson.slug })}>
+          <Link href={buildAddress({ ...address, module: lesson.slug })}>
             <span className="lesson-title">{lesson.title}</span>
             <span className="lesson-hook">{lesson.oneLineHook}</span>
-          </a>
+          </Link>
         </li>
       ))}
     </ul>

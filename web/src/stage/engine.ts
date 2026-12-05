@@ -1,10 +1,10 @@
-import { type Frame, Motion } from "./motion";
+import { Motion, type StageFrame } from "./motion";
 import { createRenderer } from "./renderer";
-import { shipPuppets, transitionMs } from "./ship";
+import type { AnyScene } from "./scenes";
 
 export interface Engine {
   /** quick: follow a control the reader is dragging, instead of playing a beat. */
-  moveTo(target: Frame, quick: boolean): void;
+  moveTo(target: StageFrame, quick: boolean): void;
   stop(): void;
 }
 
@@ -12,11 +12,12 @@ const QUICK_MS = 140;
 
 export function startEngine(
   canvas: HTMLCanvasElement,
-  initial: Frame,
-  onFrame: (frame: Frame) => void,
+  kind: AnyScene,
+  initial: StageFrame,
+  onFrame: (frame: StageFrame) => void,
 ): Engine {
-  const renderer = createRenderer(canvas);
-  const motion = new Motion(initial);
+  const renderer = createRenderer(canvas, kind.look);
+  const motion = new Motion<StageFrame>(initial);
   const still =
     typeof window.matchMedia === "function" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -36,7 +37,7 @@ export function startEngine(
     const moving = !motion.settled(now);
     const redraw = stale || moving;
     renderer.draw(
-      redraw ? shipPuppets(frame) : null,
+      redraw ? kind.puppets(frame) : null,
       frame,
       still ? 0 : (now - started) / 1000,
       still,
@@ -46,7 +47,7 @@ export function startEngine(
     }
     stale = false;
     // A settled picture needs no more frames, except that the lit cloth keeps flickering
-    // and the puppet keeps swaying unless the reader asked for reduced motion.
+    // and the puppets keep swaying unless the reader asked for reduced motion.
     if (moving || (!still && renderer.kind === "webgl")) {
       schedule();
     }
@@ -71,7 +72,7 @@ export function startEngine(
   return {
     moveTo(target, quick) {
       const now = performance.now();
-      const duration = still ? 0 : quick ? QUICK_MS : transitionMs(motion.at(now), target);
+      const duration = still ? 0 : quick ? QUICK_MS : kind.transitionMs(motion.at(now), target);
       motion.retarget(target, now, duration);
       stale = true;
       schedule();

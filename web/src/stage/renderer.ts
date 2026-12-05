@@ -1,7 +1,8 @@
 import { drawFlat, drawMask } from "./draw";
-import type { Frame } from "./motion";
+import type { StageLook } from "./kind";
+import type { StageFrame } from "./motion";
+import { type PuppetList, WORLD } from "./puppet";
 import { FRAGMENT, VERTEX } from "./shader";
-import { type PuppetList, WORLD } from "./ship";
 
 export type RendererKind = "webgl" | "flat" | "none";
 
@@ -9,12 +10,14 @@ export interface StageRenderer {
   readonly kind: RendererKind;
   resize(width: number, height: number): void;
   /** Pass a list only when the puppets changed; null reuses the last one. */
-  draw(list: PuppetList | null, frame: Frame, seconds: number, still: boolean): void;
+  draw(list: PuppetList | null, frame: StageFrame, seconds: number, still: boolean): void;
   dispose(): void;
 }
 
-/** The part of the world the view is fitted to, so the ship fills the screen. */
-const FOCUS = { width: 820, height: 500 };
+const GROUND: Record<StageLook["ground"], number> = { none: 0, water: 1, earth: 2 };
+
+/** The part of the world every screen shows in full: a scene keeps what matters inside it. */
+export const FOCUS = { width: 820, height: 500 };
 /** Mask pixels per world unit: sharp enough for peg holes, small enough to upload each frame. */
 const MASK_DETAIL = 1.5;
 
@@ -57,7 +60,11 @@ function compile(gl: WebGL2RenderingContext, type: number, source: string): WebG
   return shader;
 }
 
-function webglRenderer(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext): StageRenderer {
+function webglRenderer(
+  canvas: HTMLCanvasElement,
+  gl: WebGL2RenderingContext,
+  look: StageLook,
+): StageRenderer {
   const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
   const fragment = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
   const program = gl.createProgram();
@@ -104,9 +111,15 @@ function webglRenderer(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext): S
     light: at("uLight"),
     time: at("uTime"),
     still: at("uStill"),
+    lamp: at("uLamp"),
+    rain: at("uRain"),
   };
   gl.uniform1i(at("uPuppets"), 0);
   gl.uniform2f(at("uWorld"), WORLD.width, WORLD.height);
+  gl.uniform1f(at("uGround"), GROUND[look.ground]);
+  gl.uniform1f(at("uSway"), look.sway);
+  gl.uniform2f(at("uPivot"), look.pivot[0], look.pivot[1]);
+  gl.uniform3f(at("uDye"), look.dye[0], look.dye[1], look.dye[2]);
 
   return {
     kind: "webgl",
@@ -126,6 +139,8 @@ function webglRenderer(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext): S
       gl.uniform1f(uniforms.light, frame.light);
       gl.uniform1f(uniforms.time, seconds);
       gl.uniform1f(uniforms.still, still ? 1 : 0);
+      gl.uniform2f(uniforms.lamp, frame.lampX ?? 0.5, frame.lampY ?? 0.4);
+      gl.uniform1f(uniforms.rain, frame.rain ?? 0);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     },
     dispose() {
@@ -138,7 +153,11 @@ function webglRenderer(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext): S
   };
 }
 
-function flatRenderer(canvas: HTMLCanvasElement, context: CanvasRenderingContext2D): StageRenderer {
+function flatRenderer(
+  canvas: HTMLCanvasElement,
+  context: CanvasRenderingContext2D,
+  look: StageLook,
+): StageRenderer {
   let last: PuppetList = { shapes: [] };
   return {
     kind: "flat",
@@ -150,19 +169,19 @@ function flatRenderer(canvas: HTMLCanvasElement, context: CanvasRenderingContext
       if (list) {
         last = list;
       }
-      drawFlat(context, last, frame, viewScale(canvas.width, canvas.height));
+      drawFlat(context, last, frame, viewScale(canvas.width, canvas.height), look);
     },
     dispose() {},
   };
 }
 
-export function createRenderer(canvas: HTMLCanvasElement): StageRenderer {
+export function createRenderer(canvas: HTMLCanvasElement, look: StageLook): StageRenderer {
   const picked = pickContext(canvas);
   if (picked.kind === "webgl") {
-    return webglRenderer(canvas, picked.context as WebGL2RenderingContext);
+    return webglRenderer(canvas, picked.context as WebGL2RenderingContext, look);
   }
   if (picked.kind === "flat") {
-    return flatRenderer(canvas, picked.context as CanvasRenderingContext2D);
+    return flatRenderer(canvas, picked.context as CanvasRenderingContext2D, look);
   }
   return IDLE;
 }

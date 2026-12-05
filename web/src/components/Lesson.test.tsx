@@ -30,10 +30,28 @@ const SHIP = {
   ],
 };
 
+const UNBUILT = {
+  ...SHIP,
+  title: "Stoic Control",
+  core_steps: [{ id: "the-test", text: "Is this up to me?", visual: { kind: "not-built", params: {} } }],
+};
+
 const PILES = {
   ...SHIP,
   title: "Stoic Control",
-  core_steps: [{ id: "the-test", text: "Is this up to me?", visual: { kind: "two-piles", params: {} } }],
+  core_steps: [
+    {
+      id: "the-test",
+      text: "Is this up to me?",
+      visual: { kind: "two-piles", params: { sorted: 0 } },
+    },
+    {
+      id: "where-effort-goes",
+      text: "Spend your effort on what is up to you.",
+      visual: { kind: "two-piles", params: { sorted: 6, effort_on_mine: 50 } },
+      parameter: { name: "effort_on_mine", min: 0, max: 100, step: 10, default: 50 },
+    },
+  ],
 };
 
 const ADDRESS = { module: "the-ship", scene: null, mode: "no_audio", lang: "en" } as const;
@@ -143,8 +161,21 @@ test("scenes without a parameter show no slider", async () => {
   expect(screen.queryByRole("slider")).toBeNull();
 });
 
-test("a lesson whose visual is not built yet keeps the plain header", async () => {
+test("a two-piles lesson gets the stage, and its effort slider reads as a percentage", async () => {
   serve(PILES);
+
+  render(<Lesson address={{ ...ADDRESS, scene: "where-effort-goes" }} />);
+
+  const slider = await screen.findByRole("slider");
+  expect(screen.getByRole("status").textContent).toBe("50%");
+
+  fireEvent.change(slider, { target: { value: "80" } });
+
+  expect(screen.getByRole("status").textContent).toBe("80%");
+});
+
+test("a lesson whose visual is not built yet keeps the plain header", async () => {
+  serve(UNBUILT);
 
   render(<Lesson address={ADDRESS} />);
 
@@ -161,6 +192,15 @@ test("the theatre links back to the lesson list, keeping the mode", async () => 
   expect(screen.getByRole("link", { name: "All lessons" }).getAttribute("href")).toBe(
     "/?mode=no_audio",
   );
+});
+
+test("the theatre's All lessons link moves to the list without loading the page again", async () => {
+  await openShip();
+
+  const leftToBrowser = fireEvent.click(screen.getByRole("link", { name: "All lessons" }));
+
+  expect(leftToBrowser).toBe(false);
+  expect(window.location.search).toBe("?mode=no_audio");
 });
 
 test("a lesson that does not exist says so and points to the list", async () => {

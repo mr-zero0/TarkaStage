@@ -1,26 +1,10 @@
+import type { SceneKind } from "./kind";
 import { type Frame, clamp01, easeOut } from "./motion";
+import { type PuppetList, type Shape, WORLD, moved, rect } from "./puppet";
 
-export const WORLD = { width: 1024, height: 640 };
+export { type Layer, type PuppetList, type Shape, WORLD } from "./puppet";
+
 export const PLANKS = 30;
-
-/** near: opaque puppet close to the cloth. far: puppet further back, softer. dye: translucent red leather. */
-export type Layer = "near" | "far" | "dye";
-
-export interface Shape {
-  role: string;
-  layer: Layer;
-  alpha: number;
-  /** Polygon as x, y pairs in world units. */
-  points: number[];
-  /** A round hole the light passes through. */
-  hole?: { x: number; y: number; r: number };
-  /** Polygon the shape is cut to, for planks that follow the hull's curve. */
-  clip?: number[];
-}
-
-export interface PuppetList {
-  shapes: Shape[];
-}
 
 const COLUMNS = 10;
 const HULL = { x: 252, y: 330, plankW: 52, plankH: 32 };
@@ -52,37 +36,6 @@ const plankBox = (slot: number): { x: number; y: number } => ({
   x: HULL.x + (slot % COLUMNS) * HULL.plankW,
   y: HULL.y + Math.floor(slot / COLUMNS) * HULL.plankH,
 });
-
-const rect = (x: number, y: number, w: number, h: number): number[] => [
-  x,
-  y,
-  x + w,
-  y,
-  x + w,
-  y + h,
-  x,
-  y + h,
-];
-
-/** Turns the polygon about its own centre, then shifts it. */
-function moved(points: number[], dx: number, dy: number, angle = 0): number[] {
-  const count = points.length / 2;
-  let centreX = 0;
-  let centreY = 0;
-  for (let index = 0; index < points.length; index += 2) {
-    centreX += points[index] / count;
-    centreY += points[index + 1] / count;
-  }
-  const cos = Math.cos(angle);
-  const sin = Math.sin(angle);
-  const result: number[] = [];
-  for (let index = 0; index < points.length; index += 2) {
-    const x = points[index] - centreX;
-    const y = points[index + 1] - centreY;
-    result.push(centreX + x * cos - y * sin + dx, centreY + x * sin + y * cos + dy);
-  }
-  return result;
-}
 
 /** Maps a polygon of the first ship onto the smaller second ship. */
 function onSecondShip(points: number[]): number[] {
@@ -223,3 +176,12 @@ export function shipPuppets(frame: Frame): PuppetList {
 
   return { shapes };
 }
+
+export const SHIP: SceneKind<Frame> = {
+  look: { ground: "water", sway: 1, pivot: [512, 430], dye: [0.86, 0.27, 0.16] },
+  target: shipTarget,
+  puppets: shipPuppets,
+  transitionMs,
+  readout: (frame, { numbers, max }) =>
+    `${numbers.format(Math.round(frame.newPlanks))} / ${numbers.format(max)}`,
+};
