@@ -1,0 +1,57 @@
+{
+  "id": "golden-mean",
+  "slug": "golden-mean",
+  "category": "philosopher",
+  "tradition": "Greek",
+  "title": "The Golden Mean",
+  "one_line_hook": "Good character lives in balance, between too little and too much.",
+  "everyday_analogy": "Too little salt makes soup bland, and too much ruins the pot. The right pinch sits in between.",
+  "core_steps": [
+    {
+      "id": "aristotle-rule",
+      "text": "The Greek thinker Aristotle noticed that healthy habits avoid both extremes. He called this balanced middle point the Golden Mean.",
+      "visual": { "kind": "balance-scale", "params": { "boldness": 50, "settled": false } }
+    },
+    {
+      "id": "too-little",
+      "text": "Take courage when facing a hard task. Running away from every risk is cowardice, which leaves you stuck.",
+      "visual": { "kind": "balance-scale", "params": { "boldness": 10, "settled": true } }
+    },
+    {
+      "id": "too-much",
+      "text": "Jumping into danger with zero thought is recklessness, not bravery. Both extremes miss the mark.",
+      "visual": { "kind": "balance-scale", "params": { "boldness": 90, "settled": true } }
+    },
+    {
+      "id": "finding-balance",
+      "text": "True courage stands between fear and foolishness, fitting the moment. Slide boldness to find where the beam levels out.",
+      "visual": { "kind": "balance-scale", "params": { "boldness": 50, "settled": true } },
+      "parameter": { "name": "boldness", "min": 0, "max": 100, "step": 5, "default": 50 }
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "A friend asks for honest feedback on work that needs real fixing. What fits Aristotle's balance?",
+    "visual": { "kind": "balance-scale", "params": { "boldness": 50, "settled": true, "stance": "asks" } },
+    "options": [
+      {
+        "id": "say-nothing",
+        "label": "Say it is perfect to avoid awkwardness",
+        "feedback": "Hiding the truth out of fear leans toward too little honesty and leaves your friend unprepared.",
+        "visual": { "kind": "balance-scale", "params": { "boldness": 15, "settled": true, "stance": "under" } }
+      },
+      {
+        "id": "be-harsh",
+        "label": "Tear the work apart without care",
+        "feedback": "Bluntness without kindness tips into the other extreme and closes the listener down.",
+        "visual": { "kind": "balance-scale", "params": { "boldness": 85, "settled": true, "stance": "over" } }
+      },
+      {
+        "id": "kind-and-honest",
+        "label": "Name what works and what needs fixing, kindly",
+        "feedback": "Honest care sits right in the middle: clear enough to help, gentle enough to hear.",
+        "visual": { "kind": "balance-scale", "params": { "boldness": 50, "settled": true, "stance": "mean" } }
+      }
+    ]
+  }
+}

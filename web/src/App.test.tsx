@@ -43,7 +43,11 @@ test("the bare address shows the lesson list", async () => {
 
   render(<App />);
 
-  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Philosophy");
+  const heading = screen.getByRole("heading", { level: 1 });
+  expect(heading.textContent).toBe("TarkaStage");
+  const mark = heading.querySelector("svg");
+  expect(mark).not.toBeNull();
+  expect(mark?.getAttribute("aria-hidden")).toBe("true");
   await screen.findByRole("link", { name: /The Ship of Theseus/ });
 });
 

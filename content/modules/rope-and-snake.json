@@ -1,0 +1,51 @@
+{
+  "id": "rope-and-snake",
+  "slug": "rope-and-snake",
+  "category": "school",
+  "tradition": "Indian",
+  "title": "The Rope and the Snake",
+  "one_line_hook": "Many fears come from misreading what is right in front of us.",
+  "everyday_analogy": "In a dim room, a coat draped over a chair looks like a stranger until you switch on the lamp.",
+  "core_steps": [
+    {
+      "id": "at-dusk",
+      "text": "In Advaita Vedanta, teachers use a simple story about walking home at dusk. In the dim light, you spot a coiled shape on the path and freeze.",
+      "visual": { "kind": "rope-snake", "params": { "clarity": 10, "fear": true } }
+    },
+    {
+      "id": "the-fear",
+      "text": "Your heart races because you feel sure it is a venomous snake ready to strike. Every shiver comes from a mistake in the dark, not from a real snake.",
+      "visual": { "kind": "rope-snake", "params": { "clarity": 20, "fear": true } }
+    },
+    {
+      "id": "bring-a-lamp",
+      "text": "Now raise a bright lamp over the path and look closely. The hood vanishes, and only an ordinary piece of coiled rope lies on the ground.",
+      "visual": { "kind": "rope-snake", "params": { "clarity": 70, "fear": false } },
+      "parameter": { "name": "clarity", "min": 0, "max": 100, "step": 10, "default": 70 }
+    },
+    {
+      "id": "seeing-clearly",
+      "text": "Nothing had to be killed or chased away—only clear seeing was missing. When confusion lifts, what remains was calm all along.",
+      "visual": { "kind": "rope-snake", "params": { "clarity": 100, "fear": false } }
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "A friend sends a short, blunt message and you feel sure they are angry at you. What fits this lesson?",
+    "visual": { "kind": "rope-snake", "params": { "clarity": 45, "fear": true, "stance": "asks" } },
+    "options": [
+      {
+        "id": "react-in-dark",
+        "label": "Send an angry reply before checking what happened",
+        "feedback": "Reacting in dim guesswork fights the snake your worry invented, not the real moment.",
+        "visual": { "kind": "rope-snake", "params": { "clarity": 10, "fear": true, "stance": "dark" } }
+      },
+      {
+        "id": "bring-light",
+        "label": "Ask calmly tomorrow to see what was really going on",
+        "feedback": "Bringing clear light often turns a scary story back into an ordinary busy evening.",
+        "visual": { "kind": "rope-snake", "params": { "clarity": 95, "fear": false, "stance": "clear" } }
+      }
+    ]
+  }
+}

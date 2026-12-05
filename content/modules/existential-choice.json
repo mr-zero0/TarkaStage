@@ -1,0 +1,51 @@
+{
+  "id": "existential-choice",
+  "slug": "existential-choice",
+  "category": "school",
+  "tradition": "Existential",
+  "title": "Making Your Own Meaning",
+  "one_line_hook": "You arrive with no fixed script—your own daily choices write what life means.",
+  "everyday_analogy": "A coffee mug is built for a job before it leaves the kiln. A human arrives like an open notebook—you write the pages yourself.",
+  "core_steps": [
+    {
+      "id": "blank-page",
+      "text": "Existential thinkers like Jean-Paul Sartre said we exist first and decide our purpose afterward. No hidden blueprint forces who you must become before you choose.",
+      "visual": { "kind": "mountain-boulder", "params": { "climb": 10, "carved": false } }
+    },
+    {
+      "id": "heavy-hill",
+      "text": "Albert Camus pictured Sisyphus pushing a stone up a steep hill every day. Even when life feels repetitive, how you meet the climb belongs to you.",
+      "visual": { "kind": "mountain-boulder", "params": { "climb": 45, "carved": false } }
+    },
+    {
+      "id": "owning-the-climb",
+      "text": "Slide climb to roll the stone toward the ridge. Choosing your own effort turns an uphill chore into a step you stand behind.",
+      "visual": { "kind": "mountain-boulder", "params": { "climb": 70, "carved": true } },
+      "parameter": { "name": "climb", "min": 0, "max": 100, "step": 10, "default": 70 }
+    },
+    {
+      "id": "freedom-and-care",
+      "text": "Freedom means dropping excuses: small everyday decisions quietly shape your character. In fair weather or rough climbs, you choose who shows up.",
+      "visual": { "kind": "mountain-boulder", "params": { "climb": 100, "carved": true } }
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "Everyone expects you to follow a safe path you dislike, leaving no room for what you value. What fits existentialism?",
+    "visual": { "kind": "mountain-boulder", "params": { "climb": 50, "carved": false, "stance": "asks" } },
+    "options": [
+      {
+        "id": "blame-script",
+        "label": "Follow the script and tell yourself you had no say",
+        "feedback": "Blaming expectations hides the freedom you actually held every step of the way.",
+        "visual": { "kind": "mountain-boulder", "params": { "climb": 15, "carved": false, "stance": "script" } }
+      },
+      {
+        "id": "choose-path",
+        "label": "Weigh the risks honestly and commit to a path you own",
+        "feedback": "Accepting responsibility for your choice—risks included—is how freedom becomes real meaning.",
+        "visual": { "kind": "mountain-boulder", "params": { "climb": 100, "carved": true, "stance": "owned" } }
+      }
+    ]
+  }
+}

@@ -3,7 +3,20 @@ import { expect, test } from "vitest";
 import { sceneFor } from "./scenes";
 
 test("every kind of scene the lessons use has a stage", () => {
-  for (const kind of ["ship", "two-piles", "seed-tree"]) {
+  for (const kind of [
+    "ship",
+    "two-piles",
+    "seed-tree",
+    "cave",
+    "balance-scale",
+    "sitar-string",
+    "rope-snake",
+    "river-bamboo",
+    "shared-flame",
+    "town-bridge",
+    "split-track",
+    "mountain-boulder",
+  ]) {
     expect(sceneFor(kind)).toBeDefined();
   }
 });

@@ -1,0 +1,57 @@
+{
+  "id": "platos-cave",
+  "slug": "platos-cave",
+  "category": "philosopher",
+  "tradition": "Greek",
+  "title": "Plato's Cave",
+  "one_line_hook": "What feels like the whole world may be only shadows on a wall.",
+  "everyday_analogy": "If you only ever saw a puppet show from the front row, you would think the shadows were the real people.",
+  "core_steps": [
+    {
+      "id": "the-wall",
+      "text": "The Greek thinker Plato pictured people sitting inside a dark cave, facing a stone wall. All their lives, they see only shadows moving across the stone.",
+      "visual": { "kind": "cave", "params": { "daylight": 0, "freed": false } }
+    },
+    {
+      "id": "the-puppets",
+      "text": "Behind them, a fire burns and wooden shapes pass in front of the flame. The shadows look real only because the watchers have never seen anything else.",
+      "visual": { "kind": "cave", "params": { "daylight": 20, "freed": false } }
+    },
+    {
+      "id": "stepping-out",
+      "text": "Suppose one watcher turns around, walks past the fire, and steps outside. At first the bright sun hurts, then real trees and sky come into view.",
+      "visual": { "kind": "cave", "params": { "daylight": 60, "freed": true } },
+      "parameter": { "name": "daylight", "min": 0, "max": 100, "step": 10, "default": 60 }
+    },
+    {
+      "id": "going-back",
+      "text": "When she walks back inside to tell her friends, her eyes struggle in the dark again. Plato asks us to test our everyday habits before calling them the whole truth.",
+      "visual": { "kind": "cave", "params": { "daylight": 35, "freed": true, "return_inside": true } }
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "You spot a clearer explanation than the easy rumor everyone repeats. What fits Plato's cave?",
+    "visual": { "kind": "cave", "params": { "daylight": 50, "freed": true, "stance": "asks" } },
+    "options": [
+      {
+        "id": "stay-in-shadows",
+        "label": "Keep repeating the easy rumor",
+        "feedback": "Staying comfortable in the dark feels safe, yet shadows never show what makes them.",
+        "visual": { "kind": "cave", "params": { "daylight": 5, "freed": false, "stance": "shadows" } }
+      },
+      {
+        "id": "step-into-light",
+        "label": "Look closer at the source, even if it feels strange",
+        "feedback": "Testing what stands behind appearances takes effort at first, then opens up the wider world.",
+        "visual": { "kind": "cave", "params": { "daylight": 100, "freed": true, "stance": "outside" } }
+      },
+      {
+        "id": "share-patiently",
+        "label": "Share what you learned gently with others",
+        "feedback": "Plato noted that eyes used to dimness need patience, not mockery, when seeing something new.",
+        "visual": { "kind": "cave", "params": { "daylight": 75, "freed": true, "stance": "share" } }
+      }
+    ]
+  }
+}

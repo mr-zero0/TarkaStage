@@ -1,0 +1,51 @@
+{
+  "id": "ubuntu-bond",
+  "slug": "ubuntu-bond",
+  "category": "school",
+  "tradition": "African",
+  "title": "Ubuntu: Shared Humanity",
+  "one_line_hook": "Each person grows brighter by caring for the circle around them.",
+  "everyday_analogy": "Lighting your friend's candle from yours does not dim your own flame. It only makes the room brighter.",
+  "core_steps": [
+    {
+      "id": "one-alone",
+      "text": "Across Southern Africa, Ubuntu teaches that nobody becomes fully human completely alone. A single tiny lantern warms only one small spot.",
+      "visual": { "kind": "shared-flame", "params": { "shared": 1, "circle": false } }
+    },
+    {
+      "id": "passing-the-flame",
+      "text": "When you pass a spark to a neighbor, your own light stays just as strong. Together, two lights reach corners neither could reach alone.",
+      "visual": { "kind": "shared-flame", "params": { "shared": 2, "circle": true } }
+    },
+    {
+      "id": "the-circle",
+      "text": "Slide shared lights to pass the flame around the circle. Watch how giving light never takes warmth away from the giver.",
+      "visual": { "kind": "shared-flame", "params": { "shared": 3, "circle": true } },
+      "parameter": { "name": "shared", "min": 1, "max": 5, "step": 1, "default": 3 }
+    },
+    {
+      "id": "we-are",
+      "text": "In plain words, Ubuntu means I am because we are. Steadying someone else's step steadies the ground under your feet too.",
+      "visual": { "kind": "shared-flame", "params": { "shared": 5, "circle": true } }
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "A classmate struggles with a topic you already understand before an exam. What fits Ubuntu?",
+    "visual": { "kind": "shared-flame", "params": { "shared": 3, "circle": true, "stance": "asks" } },
+    "options": [
+      {
+        "id": "guard-notes",
+        "label": "Keep your notes hidden so you stay ahead",
+        "feedback": "Guarding a small spark keeps others in the dark without making your own mind brighter.",
+        "visual": { "kind": "shared-flame", "params": { "shared": 1, "circle": false, "stance": "alone" } }
+      },
+      {
+        "id": "explain-together",
+        "label": "Walk through the tough part together until it clicks",
+        "feedback": "Sharing what you learned sharpens your own grasp and brightens the whole room.",
+        "visual": { "kind": "shared-flame", "params": { "shared": 5, "circle": true, "stance": "shared" } }
+      }
+    ]
+  }
+}

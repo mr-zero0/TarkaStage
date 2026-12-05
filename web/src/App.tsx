@@ -1,5 +1,6 @@
 import { useRef } from "react";
 
+import { BrandMark } from "./components/BrandMark";
 import { Lesson } from "./components/Lesson";
 import { ModuleList } from "./components/ModuleList";
 import { TopBar } from "./components/TopBar";
@@ -22,7 +23,10 @@ export function App() {
         <Lesson key={`${module} ${mode} ${lang}`} address={{ ...address, module }} />
       ) : (
         <main className="page" ref={list} tabIndex={-1} aria-label="Lessons">
-          <h1 className="app-name">Philosophy</h1>
+          <h1 className="app-name">
+            <BrandMark className="app-mark" />
+            TarkaStage
+          </h1>
           <ModuleList address={address} />
         </main>
       )}

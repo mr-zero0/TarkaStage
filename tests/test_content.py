@@ -23,7 +23,20 @@ def write(directory: Path, name: str, data: dict) -> None:
 
 
 def test_the_approved_starter_modules_are_shipped(shipped):
-    assert set(shipped) == {"ship-of-theseus", "stoic-control", "karma-and-duty"}
+    assert {
+        "ship-of-theseus",
+        "stoic-control",
+        "karma-and-duty",
+        "platos-cave",
+        "golden-mean",
+        "middle-way",
+        "rope-and-snake",
+        "wu-wei",
+        "ubuntu-bond",
+        "universal-rule",
+        "greatest-good",
+        "existential-choice",
+    } == set(shipped)
 
 
 def test_shipped_cards_have_at_most_two_sentences(shipped):

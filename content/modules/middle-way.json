@@ -1,0 +1,57 @@
+{
+  "id": "middle-way",
+  "slug": "middle-way",
+  "category": "school",
+  "tradition": "Indian",
+  "title": "The Middle Way",
+  "one_line_hook": "Steady clarity comes from balanced care, not harsh extremes.",
+  "everyday_analogy": "If you wind a guitar string too loose, it only buzzes. If you wind it too tight, it snaps.",
+  "core_steps": [
+    {
+      "id": "two-extremes",
+      "text": "Long ago in India, Siddhartha tried living in royal luxury, then tried starving himself in the woods. Neither extreme brought calm understanding.",
+      "visual": { "kind": "sitar-string", "params": { "tension": 50, "tuned": false } }
+    },
+    {
+      "id": "too-loose",
+      "text": "Chasing every passing craving leaves the mind slack, like a string with no tension. It cannot hold a clear note.",
+      "visual": { "kind": "sitar-string", "params": { "tension": 10, "tuned": true } }
+    },
+    {
+      "id": "too-tight",
+      "text": "Punishing yourself with harsh strain pulls the mind too tight. Like an overwound string, it wears down and breaks.",
+      "visual": { "kind": "sitar-string", "params": { "tension": 92, "tuned": true } }
+    },
+    {
+      "id": "the-right-tune",
+      "text": "The Buddha taught the Middle Way: care for your body and train your mind without indulgence or cruelty. Slide tension to tune the string until it rings clear.",
+      "visual": { "kind": "sitar-string", "params": { "tension": 50, "tuned": true } },
+      "parameter": { "name": "tension", "min": 0, "max": 100, "step": 5, "default": 50 }
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "You want to build a lasting study habit without burning out. What fits the Middle Way?",
+    "visual": { "kind": "sitar-string", "params": { "tension": 50, "tuned": true, "stance": "asks" } },
+    "options": [
+      {
+        "id": "skip-when-tired",
+        "label": "Study only whenever a stray burst of excitement arrives",
+        "feedback": "Waiting for stray moods leaves the string slack and the habit silent.",
+        "visual": { "kind": "sitar-string", "params": { "tension": 15, "tuned": true, "stance": "slack" } }
+      },
+      {
+        "id": "all-night-push",
+        "label": "Force four sleepless hours every night no matter what",
+        "feedback": "Over-tightening brings exhaustion fast and snaps the rhythm you tried to build.",
+        "visual": { "kind": "sitar-string", "params": { "tension": 90, "tuned": true, "stance": "tight" } }
+      },
+      {
+        "id": "steady-daily",
+        "label": "Keep one focused hour daily with real rest afterward",
+        "feedback": "Balanced effort and real rest keep the string in tune day after day.",
+        "visual": { "kind": "sitar-string", "params": { "tension": 50, "tuned": true, "stance": "tuned" } }
+      }
+    ]
+  }
+}

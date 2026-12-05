@@ -32,11 +32,20 @@ def test_shipped_modules_are_listed():
     response = TestClient(create_app()).get("/api/modules")
 
     assert response.status_code == 200
-    assert {module["id"] for module in response.json()} == {
+    assert {
         "ship-of-theseus",
         "stoic-control",
         "karma-and-duty",
-    }
+        "platos-cave",
+        "golden-mean",
+        "middle-way",
+        "rope-and-snake",
+        "wu-wei",
+        "ubuntu-bond",
+        "universal-rule",
+        "greatest-good",
+        "existential-choice",
+    } == {module["id"] for module in response.json()}
 
 
 def test_shipped_answers_arrive_with_their_pictures_and_setting_names_unchanged():

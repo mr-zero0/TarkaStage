@@ -37,4 +37,5 @@ web/test-results/
 # 11. [07e] feat(motion-ui): build minimal high-tier canvas/SVG animation stage & interactive controls
 # 12.       fix(focus): move the focus as the page appears, not a moment after
 # 13. [08-09] feat(audio-mode): add audio-only view, no-audio isolation tests, and repo rules
+# 14.       feat(brand): rebrand to TarkaStage and expand to 12 philosophy modules
 # ==============================================================================

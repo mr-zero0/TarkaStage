@@ -28,11 +28,21 @@ body {
 }
 
 .app-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   margin: 0 0 var(--space-5);
-  font-family: var(--font-ui);
-  font-size: 1rem;
+  font-family: var(--font-story);
+  font-size: 1.125rem;
   font-weight: 400;
-  color: var(--cloth-muted);
+  letter-spacing: 0.01em;
+  color: var(--cloth);
+}
+
+.app-mark {
+  flex: none;
+  width: 1.625rem;
+  height: 1.625rem;
 }
 
 a:focus-visible,

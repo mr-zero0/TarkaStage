@@ -1,0 +1,8 @@
+<!-- TarkaStage App Tile — Original geometric artwork (CC0-1.0 / MIT, zero third-party assets) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 32 32" fill="none">
+  <rect x="0.5" y="0.5" width="31" height="31" rx="7" fill="#24160f" stroke="#3b281c" stroke-width="1"/>
+  <circle cx="16" cy="7.8" r="2.9" fill="#f2c26b"/>
+  <path d="M7.5 16Q16 12.2 24.5 16" stroke="#f6ebd5" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M16 14.3V21" stroke="#f6ebd5" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M8.5 26.6Q16 23.8 23.5 26.6" stroke="#a63a2b" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

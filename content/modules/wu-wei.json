@@ -1,0 +1,51 @@
+{
+  "id": "wu-wei",
+  "slug": "wu-wei",
+  "category": "school",
+  "tradition": "Chinese",
+  "title": "Wu Wei: Effortless Flow",
+  "one_line_hook": "Pushing harder can snap what a gentler move handles with ease.",
+  "everyday_analogy": "A swimmer who fights a river current head-on tires out fast. Angling gently with the stream carries you across.",
+  "core_steps": [
+    {
+      "id": "fighting-the-wind",
+      "text": "Ancient Chinese Daoist thinkers noticed how rigid things break in a gale. A stiff wooden post resists every gust until strong force splits it in two.",
+      "visual": { "kind": "river-bamboo", "params": { "force": 90, "wind": true } }
+    },
+    {
+      "id": "bending-bamboo",
+      "text": "Beside it, hollow bamboo bends smoothly with the wind and springs back whole. Daoists call this alignment wu wei—acting without needless strain.",
+      "visual": { "kind": "river-bamboo", "params": { "force": 15, "wind": true } }
+    },
+    {
+      "id": "water-and-stone",
+      "text": "Water looks soft, yet it finds every opening and shapes hard stone over time. Slide force down to watch tension settle into steady flow.",
+      "visual": { "kind": "river-bamboo", "params": { "force": 50, "wind": true } },
+      "parameter": { "name": "force", "min": 0, "max": 100, "step": 10, "default": 50 }
+    },
+    {
+      "id": "right-timing",
+      "text": "Effortless action does not mean sitting idle. It means moving with the grain of the moment instead of hammering a locked door.",
+      "visual": { "kind": "river-bamboo", "params": { "force": 10, "wind": false } }
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "You cannot fall asleep before an early morning trip. What fits wu wei?",
+    "visual": { "kind": "river-bamboo", "params": { "force": 65, "wind": true, "stance": "asks" } },
+    "options": [
+      {
+        "id": "force-sleep",
+        "label": "Clench your eyes and order yourself to sleep right now",
+        "feedback": "Forcing sleep pulls your mind tighter, like pushing directly against a heavy river.",
+        "visual": { "kind": "river-bamboo", "params": { "force": 100, "wind": true, "stance": "forced" } }
+      },
+      {
+        "id": "calm-breath",
+        "label": "Stop fighting, read a quiet page, and let rest return",
+        "feedback": "Stepping out of the tug-of-war lets natural calm do its work on its own.",
+        "visual": { "kind": "river-bamboo", "params": { "force": 10, "wind": false, "stance": "flow" } }
+      }
+    ]
+  }
+}

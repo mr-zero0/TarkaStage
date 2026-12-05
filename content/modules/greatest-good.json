@@ -1,0 +1,51 @@
+{
+  "id": "greatest-good",
+  "slug": "greatest-good",
+  "category": "thought",
+  "tradition": "Modern",
+  "title": "The Greatest Good",
+  "one_line_hook": "Should a hard moral choice aim at the best overall result for the most people?",
+  "everyday_analogy": "A town clinic with one box of medicine sends it to a flooded street of fifty families instead of a block with two.",
+  "core_steps": [
+    {
+      "id": "counting-wellbeing",
+      "text": "Thinkers like Jeremy Bentham and John Stuart Mill judged actions by their real results. The right path, they argued, brings the most well-being and least harm overall.",
+      "visual": { "kind": "split-track", "params": { "switched": false, "car_pos": 15 } }
+    },
+    {
+      "id": "the-fork",
+      "text": "Imagine a runaway rail cart rolling toward five workers on the main track. You stand beside a lever that can turn it onto a side track with only one worker.",
+      "visual": { "kind": "split-track", "params": { "switched": false, "car_pos": 35 } }
+    },
+    {
+      "id": "pulling-the-lever",
+      "text": "Slide the cart along the switched rail to weigh both paths. Saving five at the cost of one looks clear in numbers, yet steering harm onto someone feels heavy.",
+      "visual": { "kind": "split-track", "params": { "switched": true, "car_pos": 60 } },
+      "parameter": { "name": "car_pos", "min": 0, "max": 100, "step": 10, "default": 60 }
+    },
+    {
+      "id": "beyond-numbers",
+      "text": "Real decisions must weigh fairness and trust alongside raw counts. This puzzle shows why outcomes matter—and why numbers alone feel unsettling.",
+      "visual": { "kind": "split-track", "params": { "switched": false, "car_pos": 50 } }
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "One rescue van can reach either one stranded driver or a school bus of thirty children first. What fits the greatest-good view?",
+    "visual": { "kind": "split-track", "params": { "switched": false, "car_pos": 40, "stance": "asks" } },
+    "options": [
+      {
+        "id": "first-call",
+        "label": "Help the single driver first only because their call arrived earlier",
+        "feedback": "Ignoring how many people face harm helps one sooner while leaving thirty waiting in danger.",
+        "visual": { "kind": "split-track", "params": { "switched": false, "car_pos": 90, "stance": "main" } }
+      },
+      {
+        "id": "save-thirty",
+        "label": "Reach the thirty children first, then assist the driver right after",
+        "feedback": "Aiming limited help where it prevents the largest harm puts total well-being first.",
+        "visual": { "kind": "split-track", "params": { "switched": true, "car_pos": 90, "stance": "side" } }
+      }
+    ]
+  }
+}
