@@ -24,22 +24,67 @@
 }
 
 /* A lamp to press: round, and large enough to find without looking for it. */
-.play {
+.play-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
-  width: 5.5rem;
-  height: 5.5rem;
+}
+
+.play-halo {
+  position: absolute;
+  inset: -0.4rem;
+  border-radius: 50%;
+  border: 2px solid rgb(242 194 107 / 0.5);
+  pointer-events: none;
+}
+
+.play-halo-outer {
+  inset: -0.65rem;
+  border-width: 1px;
+  border-color: rgb(242 194 107 / 0.35);
+}
+
+.play {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: clamp(4.5rem, 12vw, 5.5rem);
+  height: clamp(4.5rem, 12vw, 5.5rem);
   padding: 0;
   border-radius: 50%;
   font-size: 1.0625rem;
+  box-shadow: 0 0 1.5rem rgb(242 194 107 / 0.16);
+}
+
+.listening-rail {
+  width: 100%;
+  height: 2px;
+  margin-top: var(--space-4);
+  border-radius: 999px;
+  background: var(--theatre-raised);
+  overflow: hidden;
+}
+
+.listening-rail-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, var(--lamp), var(--dye-red));
+}
+
+.listening-dots {
+  margin-top: var(--space-3);
 }
 
 .play:focus-visible {
   border-radius: 50%;
 }
 
-/* On a phone the scrubber drops below the button instead of shrinking to a stub. */
+/* On a narrow phone the scrubber drops below the button instead of shrinking to a stub. */
 .player .scrub {
-  flex: 1 1 18rem;
+  flex: 1 1 14rem;
   min-width: 0;
 }
 

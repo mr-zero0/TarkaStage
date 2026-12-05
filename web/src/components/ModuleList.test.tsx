@@ -85,3 +85,43 @@ test("a failed load can be tried again", async () => {
   await screen.findByRole("link", { name: /The Ship of Theseus/ });
   expect(fetchMock).toHaveBeenCalledTimes(2);
 });
+
+test("filters lessons by tradition when multiple traditions are present", async () => {
+  const mixed = [
+    ...LIST,
+    {
+      id: "karma-and-duty",
+      slug: "karma-and-duty",
+      category: "thought",
+      tradition: "Indian",
+      title: "Karma and Duty",
+      one_line_hook: "Do your work with care. Hold the result lightly.",
+      language: "en",
+    },
+  ];
+  vi.stubGlobal("fetch", vi.fn(async () => answer(mixed)));
+
+  render(<ModuleList address={{ module: null, scene: null, mode: "interactive", lang: "en" }} />);
+
+  await screen.findByRole("link", { name: /Karma and Duty/ });
+  fireEvent.click(screen.getByRole("tab", { name: "Indian" }));
+
+  expect(screen.queryByRole("link", { name: /The Ship of Theseus/ })).toBeNull();
+  expect(screen.getByRole("link", { name: /Karma and Duty/ })).toBeDefined();
+
+  fireEvent.click(screen.getByRole("tab", { name: "All" }));
+  expect(screen.getByRole("link", { name: /The Ship of Theseus/ })).toBeDefined();
+});
+
+test("each philosophy tile displays a decorative tradition glyph", async () => {
+  vi.stubGlobal("fetch", vi.fn(async () => answer(LIST)));
+
+  const { container } = render(
+    <ModuleList address={{ module: null, scene: null, mode: "interactive", lang: "en" }} />,
+  );
+
+  await screen.findByRole("link", { name: /The Ship of Theseus/ });
+  const glyph = container.querySelector(".lesson-card svg");
+  expect(glyph).not.toBeNull();
+  expect(glyph?.getAttribute("aria-hidden")).toBe("true");
+});

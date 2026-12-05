@@ -88,3 +88,30 @@ test("the stage is given the question's picture, and each picked answer's as it 
   fireEvent.click(screen.getByRole("button", { name: "Stop farming" }));
   expect(latest()).toBe(POOR_CROP.params);
 });
+
+test("displays step progress rail and shared-layout highlight on the picked answer", () => {
+  const { container } = render(
+    <Theatre
+      lesson={{
+        slug: "karma-and-duty",
+        title: "Karma and Duty",
+        oneLineHook: "Do your work with care.",
+        everydayAnalogy: "A farmer cannot order the rain.",
+        language: "en",
+        requestedLanguage: "en",
+        coreSteps: SCENES,
+        interactiveChallenge: question(POOR_CROP),
+      }}
+      scenes={SCENES}
+      kind={recordingKind([])}
+      address={{ module: "karma-and-duty", scene: null, challenge: true, mode: "no_audio", lang: "en" }}
+      listAddress="/"
+    />,
+  );
+
+  expect(container.querySelector(".band-rail-fill")).not.toBeNull();
+  expect(container.querySelector(".answer-glow")).toBeNull();
+
+  fireEvent.click(screen.getByRole("button", { name: "Stop farming" }));
+  expect(container.querySelector(".answer-glow")).not.toBeNull();
+});

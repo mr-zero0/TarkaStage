@@ -464,3 +464,20 @@ test("a failed load can be tried again", async () => {
   await screen.findByRole("button", { name: "Begin" });
   expect(fetchMock).toHaveBeenCalledTimes(2);
 });
+
+test("swiping horizontally across the stage moves between steps on touch devices", async () => {
+  serve(SHIP);
+  window.history.replaceState(null, "", "/?module=the-ship");
+  const { container } = render(<Lesson address={ADDRESS} />);
+
+  await screen.findByRole("button", { name: "Begin" });
+  const cloth = container.querySelector(".cloth") as HTMLElement;
+
+  fireEvent.pointerDown(cloth, { clientX: 280, clientY: 160, pointerId: 1 });
+  fireEvent.pointerUp(cloth, { clientX: 160, clientY: 166, pointerId: 1 });
+  expect(screen.getByText(SHIP.core_steps[0].text)).toBeDefined();
+
+  fireEvent.pointerDown(cloth, { clientX: 160, clientY: 160, pointerId: 1 });
+  fireEvent.pointerUp(cloth, { clientX: 280, clientY: 164, pointerId: 1 });
+  expect(screen.getByRole("button", { name: "Begin" })).toBeDefined();
+});

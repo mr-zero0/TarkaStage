@@ -60,6 +60,8 @@ export interface Allows {
 
 export interface Lesson {
   slug: string;
+  category?: string;
+  tradition?: string;
   title: string;
   oneLineHook: string;
   everydayAnalogy: string;

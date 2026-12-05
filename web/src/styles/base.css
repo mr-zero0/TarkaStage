@@ -7,6 +7,7 @@
 body {
   margin: 0;
   min-height: 100dvh;
+  overflow-x: clip;
   background-color: var(--theatre);
   /* The lamp: one still pool of light above the page. */
   background-image: radial-gradient(
@@ -24,7 +25,7 @@ body {
 .page {
   max-width: var(--measure);
   margin: 0 auto;
-  padding: var(--space-5) var(--space-3) var(--space-6);
+  padding: max(4.5rem, var(--space-5)) clamp(1rem, 3vw, 1.5rem) max(var(--space-6), env(safe-area-inset-bottom));
 }
 
 .app-name {
@@ -59,34 +60,63 @@ select:focus-visible {
 }
 
 /* The mode and language pills: small, top right, on every page. */
+.scroll-beacon {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 10;
+  background: linear-gradient(90deg, var(--lamp), var(--cloth), var(--dye-red));
+  box-shadow: 0 0 12px rgb(242 194 107 / 0.45);
+  pointer-events: none;
+}
+
 .top-bar {
   position: fixed;
-  top: var(--space-3);
-  right: var(--space-3);
-  z-index: 2;
+  top: max(var(--space-2), env(safe-area-inset-top));
+  right: max(var(--space-2), env(safe-area-inset-right));
+  z-index: 3;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--space-2);
   /* Leaves the top left corner to the lesson's own "All lessons" pill. */
-  max-width: calc(100% - 8.5rem);
+  max-width: calc(100% - 7.5rem);
 }
 
 .pill-select {
   appearance: none;
   min-height: var(--touch);
-  padding: 0 2.25rem 0 var(--space-3);
+  max-width: 100%;
+  padding: 0 2.1rem 0 0.9rem;
   border: 0;
   border-radius: 999px;
   /* The small arrow is the only picture on a pill, and it says "more choices", nothing else. */
-  background: rgb(36 22 15 / 0.84)
+  background: rgb(36 22 15 / 0.86)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23f6ebd5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-    no-repeat right 0.9rem center / 0.625rem;
+    no-repeat right 0.85rem center / 0.625rem;
+  backdrop-filter: blur(10px);
   box-shadow: inset 0 0 0 1px var(--theatre-raised);
   color: var(--cloth);
   font-family: var(--font-ui);
   font-size: 0.9375rem;
   cursor: pointer;
+}
+
+@media (min-width: 40rem) {
+  .top-bar {
+    top: max(var(--space-3), env(safe-area-inset-top));
+    right: max(var(--space-3), env(safe-area-inset-right));
+    max-width: calc(100% - 8.5rem);
+  }
+}
+
+@media (max-width: 28rem) {
+  .pill-select {
+    padding: 0 1.85rem 0 0.75rem;
+    font-size: 0.875rem;
+  }
 }
 
 .pill-select:focus-visible {

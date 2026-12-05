@@ -1,15 +1,16 @@
-/* The full-screen lesson: lit cloth above, the theatre's dark band below. */
+/* The full-screen lesson: fluid across mobile, tablet, landscape, and desktop. */
 .theatre {
   position: fixed;
   inset: 0;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(9.5rem, 1fr) minmax(0, auto);
   background: var(--theatre);
 }
 
 .cloth {
   position: relative;
   min-height: 0;
+  touch-action: pan-y;
 }
 
 .stage {
@@ -21,14 +22,16 @@
 
 .pill {
   position: absolute;
-  top: var(--space-3);
-  left: var(--space-3);
+  top: max(var(--space-2), env(safe-area-inset-top));
+  left: max(var(--space-2), env(safe-area-inset-left));
   display: inline-flex;
   align-items: center;
   min-height: var(--touch);
   padding: 0 var(--space-3);
   border-radius: 999px;
-  background: rgb(36 22 15 / 0.84);
+  background: rgb(36 22 15 / 0.86);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px var(--theatre-raised);
   color: var(--cloth);
   font-family: var(--font-ui);
   font-size: 0.9375rem;
@@ -40,17 +43,45 @@
   align-content: start;
   gap: var(--space-3);
   width: 100%;
-  max-width: 46rem;
-  /* A steady height keeps the stage from resizing as the words change. */
-  min-height: 17rem;
+  max-width: 48rem;
+  /* Steady height prevents stage flicker while allowing scroll if options wrap on tiny screens. */
+  min-height: clamp(12.5rem, 26dvh, 16rem);
+  max-height: 62dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   margin: 0 auto;
-  padding: var(--space-4) var(--space-3);
+  padding: clamp(0.875rem, 2.5vw, 1.5rem) clamp(1rem, 3vw, 1.5rem)
+    max(var(--space-3), env(safe-area-inset-bottom));
+}
+
+.band-rail {
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--theatre-raised);
+  overflow: hidden;
+}
+
+.band-rail-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, var(--lamp), var(--dye-red));
 }
 
 .card-text {
   margin: 0;
   font-size: clamp(1.25rem, 1rem + 1.1vw, 1.75rem);
   line-height: 1.35;
+}
+
+.opening-meta {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-ui);
+  font-size: 0.78125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--lamp);
 }
 
 .opening h1 {
@@ -90,10 +121,16 @@
   text-align: right;
 }
 
-/* Room for a feedback line of four rows, so the stage does not jump when an answer is picked. */
+/* Room for a feedback line of three to four rows, so the stage does not jump when an answer is picked. */
 .card.asking {
-  min-height: calc(1.35em * 4);
-  font-size: clamp(1.25rem, 1rem + 1.1vw, 1.75rem);
+  min-height: calc(1.35em * 3);
+  font-size: clamp(1.125rem, 1rem + 1.1vw, 1.75rem);
+}
+
+@media (min-width: 40rem) {
+  .card.asking {
+    min-height: calc(1.35em * 4);
+  }
 }
 
 .answers {
@@ -103,17 +140,34 @@
 }
 
 .answer {
+  position: relative;
+  overflow: hidden;
   background: transparent;
   box-shadow: inset 0 0 0 1px var(--cloth-muted);
   color: var(--cloth);
   text-align: left;
+  transition: box-shadow 160ms ease-out, color 160ms ease-out;
+}
+
+.answer:hover {
+  box-shadow: inset 0 0 0 1px var(--lamp);
 }
 
 /* Filled, not only tinted: the picked answer is told apart by more than its colour. */
 .answer.picked {
-  background: var(--lamp);
-  box-shadow: none;
+  box-shadow: 0 0 1.25rem rgb(242 194 107 / 0.22);
   color: var(--theatre);
+}
+
+.answer-glow {
+  position: absolute;
+  inset: 0;
+  background: var(--lamp);
+}
+
+.answer-label {
+  position: relative;
+  z-index: 1;
 }
 
 .steps {
@@ -134,10 +188,12 @@
   height: 0.5rem;
   border-radius: 50%;
   background: var(--theatre-raised);
+  transition: background-color 180ms ease-out, transform 180ms ease-out;
 }
 
 .dots .on {
   background: var(--lamp);
+  transform: scale(1.2);
 }
 
 .moves {
@@ -151,9 +207,38 @@
   color: var(--cloth);
 }
 
+@media (min-width: 40rem) {
+  .pill {
+    top: max(var(--space-3), env(safe-area-inset-top));
+    left: max(var(--space-3), env(safe-area-inset-left));
+  }
+}
+
 @media (min-width: 48rem) {
   .band {
-    min-height: 15rem;
+    min-height: clamp(14rem, 24dvh, 16rem);
     padding: var(--space-4) var(--space-4) var(--space-5);
+  }
+}
+
+/* Short landscape screens (phones rotated sideways or split view): place stage and words side by side. */
+@media (max-height: 35rem) and (min-width: 34rem) {
+  .theatre {
+    grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .band {
+    min-height: 0;
+    max-height: 100dvh;
+    padding-top: 4.5rem;
+    border-left: 1px solid var(--theatre-raised);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer,
+  .dots span {
+    transition: none;
   }
 }

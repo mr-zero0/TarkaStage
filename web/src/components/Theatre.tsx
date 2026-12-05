@@ -1,4 +1,5 @@
-import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { type PointerEvent, useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { type Address, buildAddress } from "../address";
 import type { Lesson, Scene } from "../api/modules";
@@ -40,6 +41,8 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
   const count = useRef<HTMLOutputElement>(null);
   const page = useRef<HTMLElement>(null);
   const wordsBlock = useRef<HTMLDivElement>(null);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const reduced = useReducedMotion();
   // Reached without a reload, the lesson takes the focus. When a step removes the button that
   // held it (Next at the last step, Back at the first), the focus moves to the new words.
   useArrivalFocus(page);
@@ -113,9 +116,42 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
   );
   useLayoutEffect(() => showReadout(target), [showReadout, target]);
 
+  const onClothPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.target instanceof Element && event.target.closest("a, button")) {
+      swipeStart.current = null;
+      return;
+    }
+    swipeStart.current = { x: event.clientX, y: event.clientY };
+  };
+
+  const onClothPointerUp = (event: PointerEvent<HTMLDivElement>) => {
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    if (!start) {
+      return;
+    }
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4) {
+      return;
+    }
+    if (dx < 0 && step < lastStep) {
+      go(step + 1);
+    } else if (dx > 0 && step >= 0) {
+      go(step - 1);
+    }
+  };
+
   return (
     <main className="theatre" ref={page} tabIndex={-1} aria-label={lesson.title}>
-      <div className="cloth">
+      <div
+        className="cloth"
+        onPointerDown={onClothPointerDown}
+        onPointerUp={onClothPointerUp}
+        onPointerCancel={() => {
+          swipeStart.current = null;
+        }}
+      >
         <Stage
           kind={kind}
           target={target}
@@ -130,6 +166,14 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
 
       {/* The lesson's words are in its own language; the buttons below them are English. */}
       <div className="band" lang={lesson.language || "en"}>
+        <div className="band-rail" aria-hidden="true">
+          <motion.div
+            className="band-rail-fill"
+            initial={false}
+            animate={{ scaleX: step < 0 ? 0 : (step + 1) / (lastStep + 1) }}
+            transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 220, damping: 26 }}
+          />
+        </div>
         {words !== undefined ? (
           // The card is a live region: each new card, and a picked answer's feedback, is read out.
           <div
@@ -154,7 +198,20 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
             />
           </div>
         ) : (
-          <div className="opening" ref={wordsBlock} tabIndex={-1}>
+          <motion.div
+            className="opening"
+            ref={wordsBlock}
+            tabIndex={-1}
+            initial={reduced ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={reduced ? { duration: 0 } : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {lesson.tradition ? (
+              <p className="opening-meta">
+                {lesson.tradition}
+                {lesson.category ? ` · ${lesson.category}` : ""}
+              </p>
+            ) : null}
             <h1>{lesson.title}</h1>
             <p className="hook">{lesson.oneLineHook}</p>
             <p className="analogy">{lesson.everydayAnalogy}</p>
@@ -163,7 +220,7 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
               served={[lesson.language ?? ""]}
               about="lesson"
             />
-          </div>
+          </motion.div>
         )}
 
         {parameter ? (
@@ -188,7 +245,14 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
         <div className="steps" lang="en">
           <div className="dots" aria-hidden="true">
             {Array.from({ length: lastStep + 1 }, (_value, position) => (
-              <span key={position} className={position === step ? "on" : undefined} />
+              <motion.span
+                key={position}
+                className={position === step ? "on" : undefined}
+                animate={
+                  position === step && !reduced ? { scale: 1.25 } : { scale: 1 }
+                }
+                transition={{ type: "spring", stiffness: 360, damping: 24 }}
+              />
             ))}
           </div>
           <div className="moves">

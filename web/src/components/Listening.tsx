@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from "motion/react";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 
 import { type Address, buildAddress } from "../address";
@@ -37,6 +38,7 @@ export function Listening({ lesson, scenes, address, listAddress }: ListeningPro
   const listening = useRef(false);
   const page = useRef<HTMLElement>(null);
   const partBlock = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
   useArrivalFocus(page);
   useKeepFocus(partBlock, part);
 
@@ -60,6 +62,21 @@ export function Listening({ lesson, scenes, address, listAddress }: ListeningPro
     },
     [scenes, address],
   );
+
+  useLayoutEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.target instanceof HTMLInputElement) {
+        return;
+      }
+      if (event.key === "ArrowRight" && part < last) {
+        go(part + 1);
+      } else if (event.key === "ArrowLeft" && part > 0) {
+        go(part - 1);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [go, part, last]);
 
   // The sound's address is handed to the element here, not in the markup, so that every way
   // of leaving it (another part, another mode, another page) stops and unloads it at once.
@@ -114,9 +131,16 @@ export function Listening({ lesson, scenes, address, listAddress }: ListeningPro
               Part {part + 1} of {scenes.length}
             </p>
             {sound ? null : (
-              <p className="card-text" lang={language}>
+              <motion.p
+                key={scene.id}
+                className="card-text"
+                lang={language}
+                initial={reduced ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={reduced ? { duration: 0 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              >
                 {scene.text}
-              </p>
+              </motion.p>
             )}
           </div>
 
@@ -144,9 +168,35 @@ export function Listening({ lesson, scenes, address, listAddress }: ListeningPro
                 }}
                 onError={() => setFailed(true)}
               />
-              <button type="button" className="play" onClick={toggle}>
-                {playing ? "Pause" : "Play"}
-              </button>
+              <div className="play-wrap">
+                {playing && !reduced ? (
+                  <>
+                    <motion.div
+                      className="play-halo"
+                      aria-hidden="true"
+                      initial={{ scale: 0.96, opacity: 0.5 }}
+                      animate={{ scale: [0.98, 1.2, 0.98], opacity: [0.5, 0.12, 0.5] }}
+                      transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+                    />
+                    <motion.div
+                      className="play-halo play-halo-outer"
+                      aria-hidden="true"
+                      initial={{ scale: 1.02, opacity: 0.35 }}
+                      animate={{ scale: [1.02, 1.36, 1.02], opacity: [0.32, 0.04, 0.32] }}
+                      transition={{ duration: 2.2, delay: 0.55, repeat: Infinity, ease: "easeInOut" }}
+                    />
+                  </>
+                ) : null}
+                <motion.button
+                  type="button"
+                  className="play"
+                  whileHover={reduced ? undefined : { scale: 1.03 }}
+                  whileTap={reduced ? undefined : { scale: 0.96 }}
+                  onClick={toggle}
+                >
+                  {playing ? "Pause" : "Play"}
+                </motion.button>
+              </div>
               <div className="scrub">
                 <input
                   type="range"
@@ -170,6 +220,26 @@ export function Listening({ lesson, scenes, address, listAddress }: ListeningPro
               </div>
             </div>
           ) : null}
+
+          <div className="listening-rail" aria-hidden="true">
+            <motion.div
+              className="listening-rail-fill"
+              initial={false}
+              animate={{ scaleX: (part + 1) / scenes.length }}
+              transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 220, damping: 26 }}
+            />
+          </div>
+
+          <div className="dots listening-dots" aria-hidden="true">
+            {scenes.map((item, index) => (
+              <motion.span
+                key={item.id}
+                className={index === part ? "on" : undefined}
+                animate={index === part && !reduced ? { scale: 1.25 } : { scale: 1 }}
+                transition={{ type: "spring", stiffness: 360, damping: 24 }}
+              />
+            ))}
+          </div>
 
           <div className="moves">
             {part > 0 ? (

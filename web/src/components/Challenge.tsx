@@ -1,3 +1,5 @@
+import { motion, useReducedMotion } from "motion/react";
+
 import type { Answer, Challenge, Scene, Visual } from "../api/modules";
 
 /**
@@ -24,19 +26,39 @@ interface AnswersProps {
 
 /** The answers to a closing question. None is marked right or wrong: the content marks none. */
 export function Answers({ prompt, answers, picked, onPick }: AnswersProps) {
+  const reduced = useReducedMotion();
+
   return (
     <div className="answers" role="group" aria-label={prompt}>
-      {answers.map((answer) => (
-        <button
-          key={answer.id}
-          type="button"
-          className={answer.id === picked ? "answer picked" : "answer"}
-          aria-pressed={answer.id === picked}
-          onClick={() => onPick(answer.id === picked ? null : answer.id)}
-        >
-          {answer.label}
-        </button>
-      ))}
+      {answers.map((answer, index) => {
+        const isPicked = answer.id === picked;
+        return (
+          <motion.button
+            key={answer.id}
+            type="button"
+            className={isPicked ? "answer picked" : "answer"}
+            aria-pressed={isPicked}
+            initial={reduced ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            whileHover={reduced ? undefined : { y: -1 }}
+            whileTap={reduced ? undefined : { scale: 0.985 }}
+            transition={
+              reduced ? { duration: 0 } : { duration: 0.22, delay: Math.min(index * 0.04, 0.16) }
+            }
+            onClick={() => onPick(isPicked ? null : answer.id)}
+          >
+            {isPicked ? (
+              <motion.span
+                layoutId="challenge-picked-bg"
+                className="answer-glow"
+                aria-hidden="true"
+                transition={{ type: "spring", stiffness: 380, damping: 28 }}
+              />
+            ) : null}
+            <span className="answer-label">{answer.label}</span>
+          </motion.button>
+        );
+      })}
     </div>
   );
 }

@@ -1,3 +1,5 @@
+import { motion, useReducedMotion } from "motion/react";
+
 import type { Lesson } from "../api/modules";
 import { Link } from "./Link";
 
@@ -37,16 +39,28 @@ export function LanguageNote({ requested, served, about }: LanguageNoteProps) {
 /** A lesson without a stage: its title, hook and analogy as plain text. */
 export function LessonHeader({ lesson, listAddress }: { lesson: Lesson; listAddress: string }) {
   const language = lesson?.language || "en";
+  const reduced = useReducedMotion();
   return (
     <article className="lesson">
       <Link className="back" href={listAddress}>
         All lessons
       </Link>
-      <div lang={language}>
+      <motion.div
+        lang={language}
+        initial={reduced ? false : { opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={reduced ? { duration: 0 } : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {lesson?.tradition ? (
+          <p className="opening-meta">
+            {lesson.tradition}
+            {lesson.category ? ` · ${lesson.category}` : ""}
+          </p>
+        ) : null}
         <h1>{lesson?.title ?? ""}</h1>
-        <p className="hook">{lesson?.oneLineHook ?? ""}</p>
+        <motion.p className="hook">{lesson?.oneLineHook ?? ""}</motion.p>
         <p className="analogy">{lesson?.everydayAnalogy ?? ""}</p>
-      </div>
+      </motion.div>
       <LanguageNote
         requested={lesson?.requestedLanguage ?? ""}
         served={[lesson?.language ?? ""]}

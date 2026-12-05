@@ -41,3 +41,14 @@ test("links back to the lesson list", () => {
     "/?mode=no_audio",
   );
 });
+
+test("displays tradition and category metadata when present", () => {
+  render(
+    <LessonHeader
+      lesson={{ ...LESSON, tradition: "Greek", category: "thought" }}
+      listAddress="/?mode=no_audio"
+    />,
+  );
+
+  expect(screen.getByText("Greek · thought")).toBeDefined();
+});

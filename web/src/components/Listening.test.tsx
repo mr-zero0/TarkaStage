@@ -371,3 +371,25 @@ test("a lesson with no parts shows its title and nothing to play or step through
   expect(screen.queryByText(/^Part /)).toBeNull();
   expect(screen.queryByRole("button")).toBeNull();
 });
+
+test("arrow keys step between parts unless focus is on the scrubber", () => {
+  listen();
+
+  fireEvent.keyDown(window, { key: "ArrowRight" });
+  expect(screen.getByText("Part 2 of 3")).toBeDefined();
+
+  const slider = screen.getByRole("slider", { name: "Position in this part" });
+  fireEvent.keyDown(slider, { key: "ArrowLeft" });
+  expect(screen.getByText("Part 2 of 3")).toBeDefined();
+
+  fireEvent.keyDown(window, { key: "ArrowLeft" });
+  expect(screen.getByText("Part 1 of 3")).toBeDefined();
+});
+
+test("shows step indicator dots matching the parts count", () => {
+  const { container } = listen();
+
+  expect(container.querySelectorAll(".listening .dots span").length).toBe(3);
+  expect(container.querySelector(".listening .dots .on")).not.toBeNull();
+  expect(container.querySelector(".listening-rail-fill")).not.toBeNull();
+});
