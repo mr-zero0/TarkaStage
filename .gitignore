@@ -24,7 +24,8 @@ web/dist/
 # 07a. feat(motion-ui): scaffold React page and module list
 # 07b. feat(motion-ui): add shadow-theatre stage engine and the Ship scene
 # 07c. feat(motion-ui): add the Stoic Control and Karma and Duty scenes
-# 07d. feat(motion-ui): build minimal high-tier canvas/SVG animation stage & interactive controls
+# 07d. feat(motion-ui): add the interactive challenge to each lesson
+# 07e. feat(motion-ui): build minimal high-tier canvas/SVG animation stage & interactive controls
 # 08. feat(audio-mode): build distraction-free audio-only listening interface
 # 09. test(suite): add automated tests for mode isolation, zero captions in no-audio, and API
 # ==============================================================================

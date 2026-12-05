@@ -36,17 +36,20 @@
       {
         "id": "repaired-ship",
         "label": "The repaired ship",
-        "feedback": "You follow the ship's story. It was repaired bit by bit and never stopped being a ship, so for you it stayed the same one."
+        "feedback": "You follow the ship's story. It was repaired bit by bit and never stopped being a ship, so for you it stayed the same one.",
+        "visual": { "kind": "ship", "params": { "new_planks": 30, "second_ship": true, "look_at": "repaired" } }
       },
       {
         "id": "old-planks-ship",
         "label": "The ship built from old planks",
-        "feedback": "You follow the material. For you, the first wood is the first ship."
+        "feedback": "You follow the material. For you, the first wood is the first ship.",
+        "visual": { "kind": "ship", "params": { "new_planks": 30, "second_ship": true, "look_at": "rebuilt" } }
       },
       {
         "id": "no-single-answer",
         "label": "There is no single answer",
-        "feedback": "Thinkers have argued about this for about two thousand years. The puzzle shows that \"the same\" can mean more than one thing."
+        "feedback": "Thinkers have argued about this for about two thousand years. The puzzle shows that \"the same\" can mean more than one thing.",
+        "visual": { "kind": "ship", "params": { "new_planks": 30, "second_ship": true, "look_at": "both" } }
       }
     ]
   }

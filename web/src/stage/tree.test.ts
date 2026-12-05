@@ -189,6 +189,71 @@ test("the tree never touches the farmer, the pot or the water, so their shadows 
   }
 });
 
+const POOR_CROP = { growth: 1, fruit: "few" };
+const ASKED = scene({ ...POOR_CROP, farmer: "asks" });
+const STOPS = scene({ ...POOR_CROP, farmer: "leaves" });
+const TENDS = scene({ ...POOR_CROP, farmer: "waters" });
+const width = (shape: Shape): number => box([shape]).right - box([shape]).left;
+
+test("a poor crop hangs fewer and smaller fruit than a full one", () => {
+  const full = withRoles(TREE.puppets(LESSON), "fruit");
+  const poor = withRoles(TREE.puppets(TENDS), "fruit");
+
+  expect(poor.length).toBeGreaterThan(0);
+  expect(poor.length).toBeLessThan(full.length);
+  expect(Math.max(...poor.map(width))).toBeLessThan(Math.min(...full.map(width)));
+});
+
+test("asked what to do, the farmer holds out a hand and does not water", () => {
+  const idle = box(withRoles(TREE.puppets(GITA), "farmer"));
+  const list = TREE.puppets(ASKED);
+
+  expect(withRoles(list, "water")).toHaveLength(0);
+  expect(box(withRoles(list, "farmer")).right).toBeGreaterThan(idle.right + 10);
+});
+
+test("the farmer who stops turns from the tree, steps away and leaves the pot where it stood", () => {
+  const list = TREE.puppets(STOPS);
+  const stays = box(withRoles(TREE.puppets(TENDS), "farmer"));
+  const goes = box(withRoles(list, "farmer"));
+
+  expect(withRoles(list, "water")).toHaveLength(0);
+  expect(goes.left).toBeLessThan(stays.left - 20);
+  expect(goes.right).toBeLessThan(stays.right);
+  expect(withRoles(list, "pot")).toEqual(withRoles(TREE.puppets(ASKED), "pot"));
+});
+
+test("the farmer who tends again waters the tree", () => {
+  expect(withRoles(TREE.puppets(TENDS), "water").length).toBeGreaterThan(0);
+});
+
+test("the question and its two answers show three different farmers by the same tree", () => {
+  const lists = [ASKED, STOPS, TENDS].map((frame) => TREE.puppets(frame));
+  const farmers = lists.map((list) => JSON.stringify(worker(list)));
+  const plants = lists.map((list) => JSON.stringify([...tree(list), ...withRoles(list, "fruit")]));
+
+  expect(new Set(farmers).size).toBe(3);
+  expect(new Set(plants).size).toBe(1);
+});
+
+test("the challenge pictures keep the stage's rules: in view, inside the mask, shadows apart", () => {
+  for (const frame of [ASKED, STOPS, TENDS]) {
+    const list = TREE.puppets(frame);
+    const view = box(withRoles(list, "farmer", "pot", "trunk", "branch", "leaf", "fruit"));
+    const all = box(list.shapes);
+    const plant = [...tree(list), ...withRoles(list, "fruit")];
+
+    expect(view.left).toBeGreaterThanOrEqual(frame.camX - FOCUS.width / 2 / frame.zoom);
+    expect(view.right).toBeLessThanOrEqual(frame.camX + FOCUS.width / 2 / frame.zoom);
+    expect(view.top).toBeGreaterThanOrEqual(frame.camY - FOCUS.height / 2 / frame.zoom);
+    expect(view.bottom).toBeLessThanOrEqual(frame.camY + FOCUS.height / 2 / frame.zoom);
+    expect(all.left).toBeGreaterThanOrEqual(0);
+    expect(all.right).toBeLessThanOrEqual(WORLD.width);
+    expect(all.bottom).toBeLessThanOrEqual(WORLD.height);
+    expect(worker(list).some((part) => plant.some((shape) => touches(part, shape)))).toBe(false);
+  }
+});
+
 test("the slider value wins over the scene's own growth", () => {
   expect(YOUR_PART.growth).toBeCloseTo(0.3);
   expect(grown(0.8).growth).toBeCloseTo(0.8);

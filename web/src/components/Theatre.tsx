@@ -6,6 +6,7 @@ import BlurText from "../reactbits/BlurText";
 import { Stage } from "../stage/Stage";
 import type { StageFrame } from "../stage/motion";
 import type { AnyScene } from "../stage/scenes";
+import { Answers, challengePicture } from "./Challenge";
 import { Link } from "./Link";
 
 interface TheatreProps {
@@ -19,21 +20,44 @@ interface TheatreProps {
 
 /** The full-screen lesson: the lit stage above, the scene's card and controls on the dark band. */
 export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreProps) {
-  const [sceneId, setSceneId] = useState<string | null>(address.scene);
+  const challenge = lesson.interactiveChallenge;
+  // Only a question with answers to pick gets a step of its own, after the last scene.
+  const answers = challenge?.options ?? [];
+  const questionStep = challenge && answers.length > 0 ? scenes.length : null;
+  const lastStep = questionStep ?? scenes.length - 1;
+
+  // -1 is the lesson's opening; then one step per scene; then the closing question.
+  const [step, setStep] = useState(() =>
+    questionStep !== null && address.challenge
+      ? questionStep
+      : scenes.findIndex((scene) => scene.id === address.scene),
+  );
   const [slider, setSlider] = useState<number | null>(null);
+  const [picked, setPicked] = useState<string | null>(null);
   const cardId = useId();
   const count = useRef<HTMLOutputElement>(null);
 
-  const index = scenes.findIndex((scene) => scene.id === sceneId);
-  const scene = index >= 0 ? scenes[index] : null;
+  const scene = step >= 0 && step < scenes.length ? scenes[step] : null;
+  const asking = challenge && step === questionStep ? challenge : null;
   const parameter = scene?.parameter;
+  const words = asking
+    ? (answers.find((answer) => answer.id === picked)?.feedback ?? asking.prompt)
+    : scene?.text;
 
   const go = useCallback(
     (next: number) => {
-      const id = next >= 0 ? scenes[next].id : null;
-      setSceneId(id);
+      setStep(next);
       setSlider(null);
-      window.history.replaceState(null, "", buildAddress({ ...address, scene: id }));
+      setPicked(null);
+      window.history.replaceState(
+        null,
+        "",
+        buildAddress({
+          ...address,
+          scene: next >= 0 && next < scenes.length ? scenes[next].id : null,
+          challenge: next === scenes.length,
+        }),
+      );
     },
     [scenes, address],
   );
@@ -44,19 +68,20 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
       if (event.target instanceof HTMLInputElement) {
         return;
       }
-      if (event.key === "ArrowRight" && index < scenes.length - 1) {
-        go(index + 1);
-      } else if (event.key === "ArrowLeft" && index >= 0) {
-        go(index - 1);
+      if (event.key === "ArrowRight" && step < lastStep) {
+        go(step + 1);
+      } else if (event.key === "ArrowLeft" && step >= 0) {
+        go(step - 1);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go, index, scenes.length]);
+  }, [go, step, lastStep]);
 
+  const picture = asking ? challengePicture(scenes, asking, picked) : scene?.visual;
   const target = useMemo(
-    () => kind.target(scene ? scene.visual.params : null, slider),
-    [kind, scene, slider],
+    () => kind.target(picture ? picture.params : null, slider),
+    [kind, picture, slider],
   );
 
   const limit = parameter?.max ?? 0;
@@ -86,7 +111,7 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
           kind={kind}
           target={target}
           quick={slider !== null}
-          label={scene ? scene.text : lesson.title}
+          label={words ?? lesson.title}
           onFrame={showReadout}
         />
         <Link className="pill" href={listAddress}>
@@ -95,11 +120,18 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
       </div>
 
       <div className="band">
-        {scene ? (
-          <div id={cardId} className="card" data-role="card">
+        {words !== undefined ? (
+          // At the question the card is a live region, so a picked answer's feedback is read out.
+          <div
+            id={cardId}
+            className={asking ? "card asking" : "card"}
+            data-role="card"
+            aria-live={asking ? "polite" : undefined}
+          >
             <BlurText
-              key={scene.id}
-              text={scene.text}
+              // No scene id can hold a question mark, so the two kinds of key cannot clash.
+              key={asking ? `?${picked ?? ""}` : scene?.id}
+              text={words}
               trigger="load"
               direction="bottom"
               delay={55}
@@ -132,21 +164,25 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
           </div>
         ) : null}
 
+        {asking ? (
+          <Answers prompt={asking.prompt} answers={answers} picked={picked} onPick={setPicked} />
+        ) : null}
+
         <div className="steps">
           <div className="dots" aria-hidden="true">
-            {scenes.map((each, position) => (
-              <span key={each.id} className={position === index ? "on" : undefined} />
+            {Array.from({ length: lastStep + 1 }, (_value, position) => (
+              <span key={position} className={position === step ? "on" : undefined} />
             ))}
           </div>
           <div className="moves">
-            {index >= 0 ? (
-              <button type="button" className="quiet-button" onClick={() => go(index - 1)}>
+            {step >= 0 ? (
+              <button type="button" className="quiet-button" onClick={() => go(step - 1)}>
                 Back
               </button>
             ) : null}
-            {index < scenes.length - 1 ? (
-              <button type="button" onClick={() => go(index + 1)}>
-                {index < 0 ? "Begin" : "Next"}
+            {step < lastStep ? (
+              <button type="button" onClick={() => go(step + 1)}>
+                {step < 0 ? "Begin" : "Next"}
               </button>
             ) : null}
           </div>

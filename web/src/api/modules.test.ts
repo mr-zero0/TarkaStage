@@ -40,6 +40,30 @@ test("asks for one lesson by slug, mode and language", async () => {
   expect(lesson.everydayAnalogy).toBe("A phone.");
 });
 
+test("the closing question arrives with each answer's picture, setting names unchanged", async () => {
+  answerWith({
+    interactive_challenge: {
+      kind: "decision",
+      prompt: "What fits the Stoic test?",
+      options: [
+        {
+          id: "stay-angry",
+          label: "Stay angry at the train",
+          feedback: "The delay is not up to you.",
+          visual: { kind: "two-piles", params: { sorted: 6, effort_on_mine: 0 } },
+        },
+      ],
+    },
+  });
+
+  const lesson = await getModule("stoic-control", "no_audio", "en");
+
+  expect(lesson.interactiveChallenge?.options?.[0].visual?.params).toEqual({
+    sorted: 6,
+    effort_on_mine: 0,
+  });
+});
+
 test("a refused request fails with the status, not with the server's text", async () => {
   answerWith({ detail: "no module with slug 'x'" }, 404);
 

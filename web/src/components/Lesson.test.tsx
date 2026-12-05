@@ -161,6 +161,118 @@ test("scenes without a parameter show no slider", async () => {
   expect(screen.queryByRole("slider")).toBeNull();
 });
 
+const QUESTION = "Which one is the ship of Theseus?";
+const ASKING = {
+  ...SHIP,
+  interactive_challenge: {
+    kind: "decision",
+    prompt: QUESTION,
+    options: [
+      {
+        id: "repaired-ship",
+        label: "The repaired ship",
+        feedback: "You follow the ship's story.",
+        visual: { kind: "ship", params: { new_planks: 30, look_at: "repaired" } },
+      },
+      {
+        id: "old-planks-ship",
+        label: "The ship built from old planks",
+        feedback: "You follow the material.",
+      },
+    ],
+  },
+};
+
+const card = (): HTMLElement => document.querySelector("[data-role=card]") as HTMLElement;
+const choice = (label: string): HTMLElement => screen.getByRole("button", { name: label });
+
+async function openQuestion() {
+  serve(ASKING);
+  window.history.replaceState(null, "", "/?module=the-ship&mode=no_audio");
+  render(<Lesson address={{ ...ADDRESS, scene: "all-planks" }} />);
+  fireEvent.click(await screen.findByRole("button", { name: "Next" }));
+}
+
+test("after the last scene, Next opens the closing question with its answers as buttons", async () => {
+  await openQuestion();
+
+  expect(card().textContent).toContain(QUESTION);
+  expect(screen.getByRole("group", { name: QUESTION })).toBeDefined();
+  expect(
+    screen.getAllByRole("button", { pressed: false }).map((button) => button.textContent),
+  ).toEqual(["The repaired ship", "The ship built from old planks"]);
+  expect(window.location.search).toBe("?module=the-ship&step=challenge&mode=no_audio");
+  expect(screen.queryByRole("button", { name: "Next" })).toBeNull();
+  expect(screen.queryByRole("slider")).toBeNull();
+});
+
+test("picking an answer puts its feedback on the card, marks it, and tells screen readers", async () => {
+  await openQuestion();
+
+  fireEvent.click(choice("The repaired ship"));
+
+  expect(card().textContent).toContain("You follow the ship's story.");
+  expect(card().textContent).not.toContain(QUESTION);
+  expect(card().getAttribute("aria-live")).toBe("polite");
+  expect(choice("The repaired ship").getAttribute("aria-pressed")).toBe("true");
+  expect(choice("The ship built from old planks").getAttribute("aria-pressed")).toBe("false");
+});
+
+test("the reader can try another answer, or take an answer back to see the question again", async () => {
+  await openQuestion();
+  fireEvent.click(choice("The repaired ship"));
+
+  fireEvent.click(choice("The ship built from old planks"));
+  expect(card().textContent).toContain("You follow the material.");
+  expect(choice("The repaired ship").getAttribute("aria-pressed")).toBe("false");
+
+  fireEvent.click(choice("The ship built from old planks"));
+  expect(card().textContent).toContain(QUESTION);
+  expect(screen.queryAllByRole("button", { pressed: true })).toHaveLength(0);
+});
+
+test("an address at the closing question opens on it, and the arrow keys lead back", async () => {
+  serve(ASKING);
+  render(<Lesson address={{ ...ADDRESS, challenge: true }} />);
+  await screen.findByRole("group", { name: QUESTION });
+
+  fireEvent.keyDown(window, { key: "ArrowLeft" });
+  expect(screen.getByText("One day, no old wood is left.")).toBeDefined();
+
+  fireEvent.keyDown(window, { key: "ArrowRight" });
+  expect(card().textContent).toContain(QUESTION);
+});
+
+test("going back from the question and returning asks afresh", async () => {
+  await openQuestion();
+  fireEvent.click(choice("The repaired ship"));
+
+  fireEvent.click(screen.getByRole("button", { name: "Back" }));
+  expect(screen.getByText("One day, no old wood is left.")).toBeDefined();
+  expect(screen.queryByRole("group", { name: QUESTION })).toBeNull();
+
+  fireEvent.click(screen.getByRole("button", { name: "Next" }));
+  expect(card().textContent).toContain(QUESTION);
+  expect(screen.queryAllByRole("button", { pressed: true })).toHaveLength(0);
+});
+
+test("a lesson whose closing question has no answers to pick ends at its last scene", async () => {
+  serve({
+    ...SHIP,
+    interactive_challenge: {
+      kind: "slider",
+      prompt: "How many planks can change before it is a new ship?",
+      slider: { name: "new_planks", min: 0, max: 30, step: 1, default: 15 },
+    },
+  });
+
+  render(<Lesson address={{ ...ADDRESS, scene: "all-planks", challenge: true }} />);
+
+  await screen.findByRole("button", { name: "Back" });
+  expect(screen.getByText("One day, no old wood is left.")).toBeDefined();
+  expect(screen.queryByRole("button", { name: "Next" })).toBeNull();
+});
+
 test("a two-piles lesson gets the stage, and its effort slider reads as a percentage", async () => {
   serve(PILES);
 

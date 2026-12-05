@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 
+import { FOCUS } from "./renderer";
 import {
   PLANKS,
   type PuppetList,
@@ -112,6 +113,71 @@ test("the second ship is built from thirty old planks and stays on the screen", 
     ),
   ).toBe(true);
   expect(withRole(shipPuppets(REST), "second-plank")).toHaveLength(0);
+});
+
+const TWO_SHIPS = { new_planks: 30, second_ship: true };
+/** The two-ship view after the reader picks an answer. */
+const lookingAt = (ship: string) => shipTarget({ ...TWO_SHIPS, look_at: ship }, null);
+
+function reach(shapes: Shape[]) {
+  const [allX, allY] = [shapes.flatMap(xs), shapes.flatMap(ys)];
+  return {
+    left: Math.min(...allX),
+    right: Math.max(...allX),
+    top: Math.min(...allY),
+    bottom: Math.max(...allY),
+  };
+}
+
+test("picking the repaired ship turns the camera to it and leaves the other ship far off", () => {
+  const frame = lookingAt("repaired");
+  const list = shipPuppets(frame);
+  const hull = reach(withRole(list, "plank-new"));
+
+  expect(frame.zoom).toBeGreaterThan(shipTarget(TWO_SHIPS, null).zoom);
+  expect(frame.camX).toBeGreaterThan(hull.left);
+  expect(frame.camX).toBeLessThan(hull.right);
+  expect(withRole(list, "second-plank")).toHaveLength(30);
+  expect(withRole(list, "second-plank").every((shape) => shape.layer === "far")).toBe(true);
+});
+
+test("picking the ship of old planks brings it up to the cloth and turns the camera to it", () => {
+  const frame = lookingAt("rebuilt");
+  const planks = withRole(shipPuppets(frame), "second-plank");
+  const hull = reach(planks);
+
+  expect(planks).toHaveLength(30);
+  expect(planks.every((shape) => shape.layer === "near")).toBe(true);
+  expect(frame.zoom).toBeGreaterThan(shipTarget(TWO_SHIPS, null).zoom);
+  expect(frame.camX).toBeGreaterThan(hull.left);
+  expect(frame.camX).toBeLessThan(hull.right);
+  expect(Math.abs(frame.camY - hull.top)).toBeLessThan(FOCUS.height / 2 / frame.zoom);
+});
+
+test("no single answer shows both ships sharp, in one view", () => {
+  const frame = lookingAt("both");
+  const list = shipPuppets(frame);
+  const both = reach(
+    ["plank-new", "second-plank", "mast", "sail", "second-mast", "second-sail"].flatMap((role) =>
+      withRole(list, role),
+    ),
+  );
+
+  expect(withRole(list, "second-plank").every((shape) => shape.layer === "near")).toBe(true);
+  expect(both.left).toBeGreaterThanOrEqual(frame.camX - FOCUS.width / 2 / frame.zoom);
+  expect(both.right).toBeLessThanOrEqual(frame.camX + FOCUS.width / 2 / frame.zoom);
+  expect(both.top).toBeGreaterThanOrEqual(frame.camY - FOCUS.height / 2 / frame.zoom);
+  expect(both.bottom).toBeLessThanOrEqual(frame.camY + FOCUS.height / 2 / frame.zoom);
+});
+
+test("the question and each answer are four different pictures", () => {
+  const frames = [shipTarget(TWO_SHIPS, null), ...["repaired", "rebuilt", "both"].map(lookingAt)];
+
+  expect(new Set(frames.map((frame) => JSON.stringify(frame))).size).toBe(4);
+});
+
+test("a place to look that the scene does not know leaves the two-ship view as it was", () => {
+  expect(lookingAt("elsewhere")).toEqual(shipTarget(TWO_SHIPS, null));
 });
 
 test("a bigger change takes longer, and building the second ship takes longest", () => {

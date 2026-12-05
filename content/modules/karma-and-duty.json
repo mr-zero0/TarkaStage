@@ -32,16 +32,19 @@
   "interactive_challenge": {
     "kind": "decision",
     "prompt": "This year the mangoes are few and small. What fits the Gita's lesson?",
+    "visual": { "kind": "seed-tree", "params": { "growth": 1, "fruit": "few", "farmer": "asks" } },
     "options": [
       {
         "id": "stop-farming",
         "label": "Stop farming",
-        "feedback": "The lesson warns against this too. Giving up the work is not the answer."
+        "feedback": "The lesson warns against this too. Giving up the work is not the answer.",
+        "visual": { "kind": "seed-tree", "params": { "growth": 1, "fruit": "few", "farmer": "leaves" } }
       },
       {
         "id": "tend-again",
         "label": "Tend the tree again next year",
-        "feedback": "You kept the work and let go of the worry about the fruit. That is the lesson."
+        "feedback": "You kept the work and let go of the worry about the fruit. That is the lesson.",
+        "visual": { "kind": "seed-tree", "params": { "growth": 1, "fruit": "few", "farmer": "waters" } }
       }
     ]
   }

@@ -46,15 +46,43 @@ function onSecondShip(points: number[]): number[] {
   );
 }
 
-export function shipTarget(params: Record<string, unknown> | null, slider: number | null): Frame {
+/** The Ship scene's frame, with how near the second ship stands to the cloth. */
+export interface ShipFrame extends Frame {
+  /** 0 = far from the cloth, a soft shadow. 1 = up against it, a sharp one. */
+  closer: number;
+}
+
+export function shipTarget(
+  params: Record<string, unknown> | null,
+  slider: number | null,
+): ShipFrame {
   if (params === null) {
-    return { light: 0.45, enter: 0, newPlanks: 0, second: 0, zoom: 1, ...REST_CAMERA };
+    return { light: 0.45, enter: 0, newPlanks: 0, second: 0, closer: 0, zoom: 1, ...REST_CAMERA };
   }
   const own = typeof params.new_planks === "number" ? params.new_planks : 0;
   const newPlanks = Math.min(PLANKS, Math.max(0, slider ?? own));
-  const rest: Frame = { light: 1, enter: 1, newPlanks, second: 0, zoom: 1, ...REST_CAMERA };
+  const rest: ShipFrame = {
+    light: 1,
+    enter: 1,
+    newPlanks,
+    second: 0,
+    closer: 0,
+    zoom: 1,
+    ...REST_CAMERA,
+  };
   if (params.second_ship === true) {
-    return { ...rest, second: 1, zoom: 0.9, camX: 440, camY: 318 };
+    const two = { ...rest, second: 1 };
+    // The reader's answer to the closing question says which ship the lamp and camera turn to.
+    if (params.look_at === "repaired") {
+      return { ...two, zoom: 1.12, camY: 336 };
+    }
+    if (params.look_at === "rebuilt") {
+      return { ...two, closer: 1, zoom: 1.8, camX: 194, camY: 236 };
+    }
+    if (params.look_at === "both") {
+      return { ...two, closer: 1, zoom: 0.95, camX: 420, camY: 300 };
+    }
+    return { ...two, zoom: 0.9, camX: 440, camY: 318 };
   }
   if (newPlanks === 1 && slider === null) {
     const box = plankBox(FIRST_SLOT);
@@ -81,7 +109,7 @@ export function transitionMs(from: Frame, to: Frame): number {
   return Math.min(3000, 1300 + Math.abs(to.newPlanks - from.newPlanks) * 60);
 }
 
-export function shipPuppets(frame: Frame): PuppetList {
+export function shipPuppets(frame: ShipFrame): PuppetList {
   const shapes: Shape[] = [];
   const drop = (1 - easeOut(clamp01(frame.enter))) * BELOW_SCREEN;
   const place = (points: number[]): number[] => moved(points, 0, drop);
@@ -136,6 +164,17 @@ export function shipPuppets(frame: Frame): PuppetList {
 
   if (frame.second > 0) {
     const secondHull = onSecondShip(HULL_OUTLINE);
+    const closer = clamp01(frame.closer);
+    // Brought up to the cloth, the second ship's soft shadow turns sharp.
+    const onSecond = (role: string, alpha: number, points: number[], clip?: number[]): void => {
+      const cut = clip ? { clip } : {};
+      if (closer < 1) {
+        shapes.push({ role, layer: "far", alpha: alpha * (1 - closer), points, ...cut });
+      }
+      if (closer > 0) {
+        shapes.push({ role, layer: "near", alpha: alpha * closer, points, ...cut });
+      }
+    };
     for (let slot = 0; slot < PLANKS; slot += 1) {
       const rank = replacementRank(slot);
       const flight = clamp01(frame.second * 1.5 - (rank / PLANKS) * 0.5);
@@ -147,29 +186,23 @@ export function shipPuppets(frame: Frame): PuppetList {
       const target = onSecondShip(
         rect(box.x + SEAM, box.y + SEAM, HULL.plankW - 2 * SEAM, HULL.plankH - 2 * SEAM),
       );
-      shapes.push({
-        role: "second-plank",
-        layer: "far",
-        alpha: Math.min(1, flight * 3),
-        points: moved(
+      onSecond(
+        "second-plank",
+        Math.min(1, flight * 3),
+        moved(
           target,
           (1 - landed) * ((rank % 5) - 2) * 24,
           (1 - landed) * (WORLD.height - SECOND.y),
           (1 - landed) * 1.1,
         ),
-        clip: landed === 1 ? secondHull : undefined,
-      });
+        landed === 1 ? secondHull : undefined,
+      );
     }
     const rigging = clamp01((frame.second - 0.7) / 0.3);
     if (rigging > 0) {
-      shapes.push({ role: "second-mast", layer: "far", alpha: rigging, points: onSecondShip(MAST) });
+      onSecond("second-mast", rigging, onSecondShip(MAST));
       for (const sail of [MAIN_SAIL, FORE_SAIL]) {
-        shapes.push({
-          role: "second-sail",
-          layer: "far",
-          alpha: rigging,
-          points: onSecondShip(sail),
-        });
+        onSecond("second-sail", rigging, onSecondShip(sail));
       }
     }
   }
@@ -177,7 +210,7 @@ export function shipPuppets(frame: Frame): PuppetList {
   return { shapes };
 }
 
-export const SHIP: SceneKind<Frame> = {
+export const SHIP: SceneKind<ShipFrame> = {
   look: { ground: "water", sway: 1, pivot: [512, 430], dye: [0.86, 0.27, 0.16] },
   target: shipTarget,
   puppets: shipPuppets,

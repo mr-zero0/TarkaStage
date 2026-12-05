@@ -102,11 +102,15 @@ class DecisionOption(Schema):
     id: Identifier
     label: Text
     feedback: Text
+    # What the stage shows for this answer. Without one, the question's picture stays.
+    visual: Visual | None = None
 
 
 class Decision(Schema):
     kind: Literal["decision"]
     prompt: Text
+    # What the stage shows while the question is asked. Without one, the last scene's stays.
+    visual: Visual | None = None
     options: list[DecisionOption] = Field(min_length=2)
 
     @field_validator("options")
@@ -180,4 +184,16 @@ class PhilosophyModule(Schema):
                 raise ValueError(f"translation '{language.value}' must cover exactly the module's scenes")
             if set(translation.interactive_challenge.options) != option_ids:
                 raise ValueError(f"translation '{language.value}' must cover exactly the challenge options")
+        return self
+
+    @model_validator(mode="after")
+    def _challenge_pictures_follow_the_last_scene(self):
+        challenge = self.interactive_challenge
+        if not isinstance(challenge, Decision):
+            return self
+        # The page draws a whole lesson with one kind of scene, so the challenge cannot bring another.
+        kind = self.core_steps[-1].visual.kind
+        pictures = [challenge.visual, *(option.visual for option in challenge.options)]
+        if any(picture is not None and picture.kind != kind for picture in pictures):
+            raise ValueError(f"a challenge picture must be of the kind '{kind}', like the last scene")
         return self

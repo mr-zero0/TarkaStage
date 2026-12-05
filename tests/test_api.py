@@ -39,6 +39,17 @@ def test_shipped_modules_are_listed():
     }
 
 
+def test_shipped_answers_arrive_with_their_pictures_and_setting_names_unchanged():
+    response = TestClient(create_app()).get(
+        "/api/module", params={"slug": "stoic-control", "mode": "no_audio"}
+    )
+
+    assert [
+        option["visual"]["params"]["effort_on_mine"]
+        for option in response.json()["interactive_challenge"]["options"]
+    ] == [0, 100]
+
+
 def test_list_is_given_in_the_requested_language(client):
     response = client.get("/api/modules", params={"lang": "hi"})
 

@@ -4,7 +4,7 @@ import pytest
 
 from app.models import LanguageCode, Mode, PhilosophyModule
 from app.modes import MODE_RULES, module_summary, module_view
-from test_models import slider_challenge, valid_module
+from test_models import slider_challenge, valid_module, with_pictures
 
 
 def sample(**changes) -> PhilosophyModule:
@@ -115,6 +115,24 @@ def test_translated_slider_challenge_is_served():
 
     assert view["interactive_challenge"]["prompt"] == "कितने तख़्ते बदलने पर यह नया जहाज़ बन जाता है?"
     assert view["interactive_challenge"]["slider"]["default"] == 15
+
+
+@pytest.mark.parametrize("language", [LanguageCode.ENGLISH, LanguageCode.HINDI])
+def test_view_carries_the_challenge_pictures_in_any_language(language):
+    view = module_view(PhilosophyModule.model_validate(with_pictures()), Mode.NO_AUDIO, language)
+    challenge = view["interactive_challenge"]
+
+    assert challenge["visual"] == {"kind": "ship", "params": {"new_planks": 30, "second_ship": True}}
+    assert [option["visual"]["params"] for option in challenge["options"]] == [
+        {"new_planks": 30, "second_ship": True, "look_at": "repaired"},
+        {"new_planks": 0},
+    ]
+
+
+def test_answer_without_a_picture_has_no_picture_key():
+    view = module_view(sample(), Mode.NO_AUDIO, LanguageCode.ENGLISH)
+
+    assert all("visual" not in option for option in view["interactive_challenge"]["options"])
 
 
 def test_summary_is_given_in_the_requested_language():

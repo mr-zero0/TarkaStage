@@ -45,6 +45,37 @@ test.each([
   expect(buildAddress(address)).toBe(expected);
 });
 
+test("reads the closing question's step from the address", () => {
+  expect(parseAddress("?module=ship-of-theseus&step=challenge")).toEqual({
+    ...LIST,
+    module: "ship-of-theseus",
+    challenge: true,
+  });
+});
+
+test.each([
+  ["?step=challenge", LIST],
+  ["?module=ship-of-theseus&step=quiz", { ...LIST, module: "ship-of-theseus" }],
+  [
+    "?module=ship-of-theseus&scene=all-planks&step=challenge",
+    { ...LIST, module: "ship-of-theseus", scene: "all-planks" },
+  ],
+])("ignores a step the reader cannot be at: %s", (search, expected) => {
+  expect(parseAddress(search)).toEqual(expected);
+});
+
+test("the closing question is written as a step, so no scene's name can be mistaken for it", () => {
+  const atQuestion = { ...LIST, module: "ship-of-theseus", challenge: true };
+
+  expect(buildAddress(atQuestion)).toBe("/?module=ship-of-theseus&step=challenge");
+  expect(parseAddress(buildAddress(atQuestion).slice(1))).toEqual(atQuestion);
+  expect(parseAddress("?module=ship-of-theseus&scene=challenge")).toEqual({
+    ...LIST,
+    module: "ship-of-theseus",
+    scene: "challenge",
+  });
+});
+
 test("an address it writes reads back as the same thing", () => {
   const address = {
     module: "stoic-control",

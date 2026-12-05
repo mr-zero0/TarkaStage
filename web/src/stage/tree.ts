@@ -24,9 +24,11 @@ export interface TreeFrame extends StageFrame {
   pour: number;
   /** 0 to 1: the farmer holds out a hand to feel the rain. */
   feel: number;
+  /** 0 to 1: the farmer has turned from the tree and stepped away. */
+  away: number;
   /** 0 to 1: the cloud stands over the field. */
   weather: number;
-  /** 0 to 1: fruit hangs in the tree. */
+  /** How good the crop is: 0 = no fruit, 1 = a full crop. */
   fruit: number;
 }
 
@@ -43,6 +45,16 @@ const SHORTER = 0.72;
 const THINNER = 0.7;
 const LEAF = almond(13, 4.5);
 const MANGO = arc(0, 0, 11, 15, 0, Math.PI * 2, 20);
+/**
+ * Every fifth twig bears a mango. They come in this order: the first two hang at the crown's
+ * outer edge, one on each side, so a poor crop is seen against the lit cloth.
+ */
+const FRUIT_ORDER = [0, 1, 4, 2, 5, 3];
+/** The crop the content calls "few": two small mangoes out of six. */
+const FEW = 1 / 3;
+const STEM = 20;
+/** How far the farmer steps from the tree on turning away. */
+const AWAY_STEP = 46;
 
 /** A fixed number between 0 and 1 for each branch, so the tree is the same tree every time. */
 function chance(seed: number): number {
@@ -137,20 +149,25 @@ function treeShapes(shapes: Shape[], growth: number, fruit: number): void {
           length * (SHORTER + (chance(child + 0.5) - 0.5) * 0.1),
         );
       }
-    } else if (fruit > 0 && id % 5 === 0) {
-      const scale = 0.3 + 0.7 * fruit;
-      shapes.push({
-        role: "stem",
-        layer: "near",
-        alpha: fruit,
-        points: rect(endX - 1, endY, 2, 16 * scale),
-      });
-      shapes.push({
-        role: "fruit",
-        layer: "dye",
-        alpha: fruit,
-        points: placed(MANGO, endX + 2, endY + 30 * scale, scale, 0.25),
-      });
+    } else if (id % 5 === 0) {
+      // A poorer crop is fewer mangoes, and smaller ones.
+      const ripe = clamp01(fruit * FRUIT_ORDER.length - FRUIT_ORDER[Math.floor(id / 5) % 6]);
+      if (ripe > 0.01) {
+        const scale = (0.6 + 0.4 * fruit) * (0.3 + 0.7 * ripe);
+        // The stem keeps its length, so even a small mango hangs clear of the leaves.
+        shapes.push({
+          role: "stem",
+          layer: "near",
+          alpha: ripe,
+          points: rect(endX - 1, endY, 2, STEM),
+        });
+        shapes.push({
+          role: "fruit",
+          layer: "dye",
+          alpha: ripe,
+          points: placed(MANGO, endX + 2, endY + STEM + 15 * scale, scale, 0.25),
+        });
+      }
     }
   };
 
@@ -204,14 +221,20 @@ function farmerShapes(shapes: Shape[], frame: TreeFrame): void {
     ARM.down[index] +
     (ARM.out[index] - ARM.down[index]) * reach +
     (ARM.pot[index] - ARM.down[index]) * lift;
+  const turned = easeInOut(clamp01(frame.away));
+  // A flat puppet turns round by flipping: its shadow thins to a line, then widens facing the
+  // other way.
+  const stand = (part: number[]): number[] =>
+    part.map((value, index) =>
+      index % 2 === 0
+        ? FARMER_X - AWAY_STEP * turned + value * (1 - 2 * turned)
+        : GROUND + value,
+    );
 
   for (const part of FARMER_BODY) {
-    put("farmer", placed(part, FARMER_X, GROUND));
+    put("farmer", stand(part));
   }
-  put(
-    "farmer",
-    placed(limb([...SHOULDER, pose(0), pose(1), pose(2), pose(3)], [6, 5, 4.5]), FARMER_X, GROUND),
-  );
+  put("farmer", stand(limb([...SHOULDER, pose(0), pose(1), pose(2), pose(3)], [6, 5, 4.5])));
   for (const part of POT_PARTS) {
     put(
       "pot",
@@ -245,12 +268,23 @@ export function treeTarget(params: Record<string, unknown> | null, slider: numbe
       growth: 0,
       pour: 0,
       feel: 0,
+      away: 0,
       weather: 0,
       fruit: 0,
     };
   }
   const growth = clamp01(slider ?? (typeof params.growth === "number" ? params.growth : 0));
   const weather = params.weather === true ? 1 : 0;
+  // The content may say what the farmer does. Left unsaid, the farmer's part is the work:
+  // watering whatever is growing, and holding out a hand when it rains instead.
+  const farmer =
+    typeof params.farmer === "string"
+      ? params.farmer
+      : weather === 1
+        ? "feels"
+        : growth > 0
+          ? "waters"
+          : "waits";
   const frame: TreeFrame = {
     light: 1,
     // The camera pulls back as the tree grows, so the farmer and the whole tree stay in view.
@@ -261,11 +295,11 @@ export function treeTarget(params: Record<string, unknown> | null, slider: numbe
     rain: weather,
     enter: 1,
     growth,
-    // The farmer's part is the work: watering whenever there is something to water and no rain.
-    pour: growth > 0 && weather === 0 ? 1 : 0,
-    feel: weather,
+    pour: farmer === "waters" ? 1 : 0,
+    feel: farmer === "feels" || farmer === "asks" ? 1 : 0,
+    away: farmer === "leaves" ? 1 : 0,
     weather,
-    fruit: params.fruit === true ? 1 : 0,
+    fruit: params.fruit === true ? 1 : params.fruit === "few" ? FEW : 0,
   };
   if (weather === 0) {
     return frame;

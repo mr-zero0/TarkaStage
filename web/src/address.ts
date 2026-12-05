@@ -4,6 +4,8 @@ export interface Address {
   module: string | null;
   /** The scene shown inside a lesson; null means the lesson's opening. */
   scene: string | null;
+  /** True at the lesson's closing question, which comes after its last scene. */
+  challenge?: boolean;
   mode: Mode;
   lang: string;
 }
@@ -13,6 +15,8 @@ const DEFAULT_MODE: Mode = "interactive";
 const DEFAULT_LANG = "en";
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const LANGUAGE_CODE = /^[a-z]{2,3}$/;
+// The closing question has its own key, so a scene named "challenge" is still a scene.
+const CHALLENGE_STEP = "challenge";
 
 const slugOrNull = (value: string | null): string | null =>
   value !== null && SLUG.test(value) ? value : null;
@@ -20,11 +24,15 @@ const slugOrNull = (value: string | null): string | null =>
 export function parseAddress(search: string): Address {
   const params = new URLSearchParams(search);
   const module = slugOrNull(params.get("module"));
+  const scene = module !== null ? slugOrNull(params.get("scene")) : null;
   const mode = params.get("mode");
   const lang = params.get("lang");
   return {
     module,
-    scene: module !== null ? slugOrNull(params.get("scene")) : null,
+    scene,
+    ...(module !== null && scene === null && params.get("step") === CHALLENGE_STEP
+      ? { challenge: true }
+      : {}),
     mode: MODES.find((known) => known === mode) ?? DEFAULT_MODE,
     lang: lang !== null && LANGUAGE_CODE.test(lang) ? lang : DEFAULT_LANG,
   };
@@ -36,6 +44,8 @@ export function buildAddress(address: Address): string {
     params.set("module", address.module);
     if (address.scene !== null) {
       params.set("scene", address.scene);
+    } else if (address.challenge) {
+      params.set("step", CHALLENGE_STEP);
     }
   }
   if (address.mode !== DEFAULT_MODE) {

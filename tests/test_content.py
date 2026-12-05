@@ -49,6 +49,44 @@ def test_shipped_sliders_match_a_setting_of_their_visual(shipped):
     assert mismatched == []
 
 
+def test_shipped_challenge_cards_have_at_most_two_sentences(shipped):
+    cards = [
+        (f"{module.id}/{name}", text)
+        for module in shipped.values()
+        for name, text in [
+            ("prompt", module.interactive_challenge.prompt),
+            *[
+                (option.id, option.feedback)
+                for option in getattr(module.interactive_challenge, "options", [])
+            ],
+        ]
+    ]
+
+    assert [
+        name for name, text in cards if len(re.findall(r"""[.!?]+["')]*(?=\s|$)""", text)) > 2
+    ] == []
+
+
+def test_every_shipped_answer_shows_its_own_picture(shipped):
+    # FR-1: an answer gets immediate visual feedback, so no picture may repeat the question's
+    # or another answer's.
+    problems = []
+    for module in shipped.values():
+        challenge = module.interactive_challenge
+        if challenge.kind != "decision":
+            continue
+        question = challenge.visual or module.core_steps[-1].visual
+        pictures = [option.visual for option in challenge.options]
+        if None in pictures:
+            problems.append(f"{module.id}: an answer has no picture")
+            continue
+        shown = [question.params, *[picture.params for picture in pictures]]
+        if any(shown.count(params) > 1 for params in shown):
+            problems.append(f"{module.id}: two pictures are the same")
+
+    assert problems == []
+
+
 def test_modules_are_returned_by_id(tmp_path):
     write(tmp_path, "ship-of-theseus.json", sample())
 

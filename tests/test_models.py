@@ -294,6 +294,45 @@ def test_unknown_challenge_kind_is_rejected():
     assert_rejected(data, at=("interactive_challenge",))
 
 
+def with_pictures() -> dict:
+    data = valid_module()
+    challenge = data["interactive_challenge"]
+    challenge["visual"] = {"kind": "ship", "params": {"new_planks": 30, "second_ship": True}}
+    challenge["options"][0]["visual"] = {
+        "kind": "ship",
+        "params": {"new_planks": 30, "second_ship": True, "look_at": "repaired"},
+    }
+    challenge["options"][1]["visual"] = {"kind": "ship", "params": {"new_planks": 0}}
+    return data
+
+
+def test_challenge_and_its_answers_may_each_carry_a_picture():
+    module = PhilosophyModule.model_validate(with_pictures())
+
+    assert module.model_dump(mode="json", exclude_none=True) == with_pictures()
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        ("interactive_challenge", "visual", "kind"),
+        ("interactive_challenge", "options", 1, "visual", "kind"),
+    ],
+)
+def test_challenge_picture_of_another_kind_than_the_last_scene_is_rejected(path):
+    data = with_pictures()
+    set_at(data, path, "seed-tree")
+
+    assert_rejected(data, at=())
+
+
+def test_misspelled_key_in_an_answer_picture_is_rejected():
+    data = with_pictures()
+    data["interactive_challenge"]["options"][0]["visual"]["parms"] = {}
+
+    assert_rejected(data, at=("interactive_challenge", "decision", "options", 0, "visual", "parms"))
+
+
 def slider_challenge() -> dict:
     return {
         "kind": "slider",

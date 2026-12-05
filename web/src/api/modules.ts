@@ -19,11 +19,34 @@ export interface SceneParameter {
   default: number;
 }
 
+/** A picture for the stage: which kind of scene, and that kind's own settings. */
+export interface Visual {
+  kind: string;
+  params: Record<string, number | string | boolean>;
+}
+
 export interface Scene {
   id: string;
   text: string;
-  visual: { kind: string; params: Record<string, number | string | boolean> };
+  visual: Visual;
   parameter?: SceneParameter;
+}
+
+export interface Answer {
+  id: string;
+  label: string;
+  feedback: string;
+  /** What the stage shows for this answer. Left out, the question's picture stays. */
+  visual?: Visual;
+}
+
+/** The question that closes a lesson. Only the decision kind has answers to pick. */
+export interface Challenge {
+  kind: string;
+  prompt: string;
+  /** What the stage shows while the question is asked. Left out, the last scene's stays. */
+  visual?: Visual;
+  options?: Answer[];
 }
 
 export interface Lesson {
@@ -34,6 +57,7 @@ export interface Lesson {
   language: string;
   requestedLanguage: string;
   coreSteps: Scene[];
+  interactiveChallenge?: Challenge;
 }
 
 // Carries the status only: the page writes its own message and never shows the server's text.
