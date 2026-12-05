@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="TarkaStage: Philosophy in plain motion">
+  <defs>
+    <radialGradient id="lamp" cx="50%" cy="28%" r="65%">
+      <stop offset="0%" stop-color="#f2c26b" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#d97a38" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#140c08" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1c110b" />
+      <stop offset="100%" stop-color="#140c08" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect width="1200" height="630" fill="url(#lamp)" />
+  <circle cx="600" cy="315" r="245" fill="none" stroke="#f2c26b" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="6 10" />
+  <circle cx="600" cy="315" r="180" fill="none" stroke="#f6ebd5" stroke-opacity="0.12" stroke-width="1" />
+  <g transform="translate(110 155)">
+    <rect x="0" y="0" width="76" height="76" rx="18" fill="#24160f" stroke="#3b281c" stroke-width="2" />
+    <circle cx="38" cy="19" r="6.8" fill="#f2c26b" />
+    <path d="M18 38Q38 29 58 38" fill="none" stroke="#f6ebd5" stroke-width="6" stroke-linecap="round" />
+    <path d="M38 34V50" fill="none" stroke="#f6ebd5" stroke-width="6" stroke-linecap="round" />
+    <path d="M20 63Q38 56 56 63" fill="none" stroke="#a63a2b" stroke-width="5.5" stroke-linecap="round" />
+  </g>
+  <text x="210" y="206" fill="#f6ebd5" font-family="Georgia, serif" font-size="40" letter-spacing="1">TarkaStage</text>
+  <text x="110" y="325" fill="#f6ebd5" font-family="Georgia, serif" font-size="68">Philosophy in plain motion.</text>
+  <text x="110" y="395" fill="#c9b89c" font-family="system-ui, sans-serif" font-size="28">12 world traditions · Shadow-theatre WebGL stages · Spoken narration &amp; No-audio reading</text>
+  <text x="110" y="510" fill="#f2c26b" font-family="system-ui, sans-serif" font-size="22" letter-spacing="2">GREEK · INDIAN · CHINESE · AFRICAN · MODERN · EXISTENTIAL</text>
+</svg>

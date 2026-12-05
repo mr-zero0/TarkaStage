@@ -5,6 +5,7 @@ from fastapi.staticfiles import StaticFiles
 from app.api import router
 from app.config import Settings
 from app.content import load_modules
+from app.seo import router as seo_router
 
 PAGE_NOT_BUILT = "The page is not built yet. In the web folder run: npm ci, then npm run build."
 
@@ -16,7 +17,9 @@ def create_app() -> FastAPI:
     modules = load_modules(settings.content_dir)
     app.state.modules = {module.slug: module for module in modules.values()}
     app.state.audio_dir = settings.audio_dir
+    app.state.web_dir = settings.web_dir
     app.include_router(router)
+    app.include_router(seo_router)
 
     @app.get("/health")
     async def health() -> dict[str, str]:

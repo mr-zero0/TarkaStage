@@ -393,3 +393,22 @@ test("shows step indicator dots matching the parts count", () => {
   expect(container.querySelector(".listening .dots .on")).not.toBeNull();
   expect(container.querySelector(".listening-rail-fill")).not.toBeNull();
 });
+
+test("supports 10-second jump controls and playback speed selection when sound is active", () => {
+  listen();
+  const playing = sound();
+  Object.defineProperty(playing, "duration", { configurable: true, value: 30 });
+  fireEvent.durationChange(playing);
+  playing.currentTime = 12;
+  fireEvent.timeUpdate(playing);
+
+  fireEvent.click(button("Forward 10 seconds"));
+  expect(playing.currentTime).toBe(22);
+
+  fireEvent.click(button("Back 10 seconds"));
+  expect(playing.currentTime).toBe(12);
+
+  const speed = screen.getByRole("combobox", { name: "Playback speed" }) as HTMLSelectElement;
+  fireEvent.change(speed, { target: { value: "1.25" } });
+  expect(playing.playbackRate).toBe(1.25);
+});

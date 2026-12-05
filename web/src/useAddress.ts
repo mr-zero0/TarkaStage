@@ -11,7 +11,7 @@ function subscribe(onChange: () => void): () => void {
   return () => window.removeEventListener("popstate", onChange);
 }
 
-const currentSearch = (): string => window.location.search;
+const currentLocation = (): string => `${window.location.pathname}${window.location.search}`;
 
 /**
  * Moves to another address of this page without loading the page again. With `replace` the
@@ -30,7 +30,8 @@ export function navigate(href: string, { replace = false } = {}): void {
 }
 
 /** The address the browser is at this instant, including a step the lesson wrote in place. */
-export const liveAddress = (): Address => parseAddress(window.location.search);
+export const liveAddress = (): Address =>
+  parseAddress(window.location.search, window.location.pathname);
 
 /** True once after each move between pages; the page that asks first takes it. */
 export function takeArrival(): boolean {
@@ -45,6 +46,11 @@ window.addEventListener("popstate", () => {
 
 /** The address the page is at, kept current as the reader moves around. */
 export function useAddress(): Address {
-  const search = useSyncExternalStore(subscribe, currentSearch);
-  return useMemo(() => parseAddress(search), [search]);
+  const locationKey = useSyncExternalStore(subscribe, currentLocation);
+  return useMemo(() => {
+    const queryIndex = locationKey.indexOf("?");
+    const pathname = queryIndex >= 0 ? locationKey.slice(0, queryIndex) : locationKey;
+    const search = queryIndex >= 0 ? locationKey.slice(queryIndex) : "";
+    return parseAddress(search, pathname);
+  }, [locationKey]);
 }

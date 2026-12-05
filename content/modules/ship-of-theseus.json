@@ -15,7 +15,8 @@
         "params": {
           "new_planks": 0
         }
-      }
+      },
+      "audio": "old-ship.ogg"
     },
     {
       "id": "one-plank",
@@ -25,7 +26,8 @@
         "params": {
           "new_planks": 1
         }
-      }
+      },
+      "audio": "one-plank.ogg"
     },
     {
       "id": "all-planks",
@@ -42,7 +44,8 @@
         "max": 30,
         "step": 1,
         "default": 30
-      }
+      },
+      "audio": "all-planks.ogg"
     },
     {
       "id": "second-ship",
@@ -53,7 +56,8 @@
           "new_planks": 30,
           "second_ship": true
         }
-      }
+      },
+      "audio": "second-ship.ogg"
     }
   ],
   "interactive_challenge": {

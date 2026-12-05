@@ -16,7 +16,8 @@
           "cheaters": 0,
           "rule": true
         }
-      }
+      },
+      "audio": "the-rule.ogg"
     },
     {
       "id": "one-shortcut",
@@ -27,7 +28,8 @@
           "cheaters": 1,
           "rule": true
         }
-      }
+      },
+      "audio": "one-shortcut.ogg"
     },
     {
       "id": "everyone-does-it",
@@ -45,7 +47,8 @@
         "max": 5,
         "step": 1,
         "default": 3
-      }
+      },
+      "audio": "everyone-does-it.ogg"
     },
     {
       "id": "respect-people",
@@ -56,7 +59,8 @@
           "cheaters": 0,
           "rule": false
         }
-      }
+      },
+      "audio": "respect-people.ogg"
     }
   ],
   "interactive_challenge": {

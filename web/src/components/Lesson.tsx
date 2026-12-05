@@ -1,7 +1,8 @@
-import { type ReactNode, useCallback, useRef } from "react";
+import { type ReactNode, useCallback, useEffect, useRef } from "react";
 
 import { type Address, buildAddress } from "../address";
 import { ApiError, getModule } from "../api/modules";
+import { syncLessonSeo } from "../seo";
 import { sceneFor } from "../stage/scenes";
 import { useArrivalFocus } from "../useKeepFocus";
 import { useRequest } from "../useRequest";
@@ -29,6 +30,14 @@ export function Lesson({ address }: { address: Address & { module: string } }) {
   );
   const [request, retry] = useRequest(load);
   const listAddress = buildAddress({ ...address, module: null, scene: null });
+
+  const lesson = request.status === "ready" ? request.data : undefined;
+
+  useEffect(() => {
+    if (lesson) {
+      syncLessonSeo(lesson);
+    }
+  }, [lesson]);
 
   if (request.status === "loading") {
     return (
@@ -59,7 +68,9 @@ export function Lesson({ address }: { address: Address & { module: string } }) {
     );
   }
 
-  const lesson = request.data;
+  if (!lesson) {
+    return null;
+  }
   const scenes = lesson?.coreSteps ?? [];
   // The server says what the reader's mode allows. An answer that does not say allows pictures.
   const pictures = lesson?.allows?.visuals ?? true;

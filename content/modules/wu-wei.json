@@ -16,7 +16,8 @@
           "force": 90,
           "wind": true
         }
-      }
+      },
+      "audio": "fighting-the-wind.ogg"
     },
     {
       "id": "bending-bamboo",
@@ -27,7 +28,8 @@
           "force": 15,
           "wind": true
         }
-      }
+      },
+      "audio": "bending-bamboo.ogg"
     },
     {
       "id": "water-and-stone",
@@ -45,7 +47,8 @@
         "max": 100,
         "step": 10,
         "default": 50
-      }
+      },
+      "audio": "water-and-stone.ogg"
     },
     {
       "id": "right-timing",
@@ -56,7 +59,8 @@
           "force": 10,
           "wind": false
         }
-      }
+      },
+      "audio": "right-timing.ogg"
     }
   ],
   "interactive_challenge": {

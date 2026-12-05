@@ -413,3 +413,22 @@ test("leaving a playing lesson for the lesson list stops the sound and unloads i
   expect(sound.getAttribute("src")).toBeNull();
   await screen.findByRole("link", { name: /The Ship of Theseus/ });
 });
+
+test("turning Sound on in Interactive mode and switching to No audio immediately stops and removes audio", async () => {
+  serve();
+  open(`/${secondScene("interactive")}`);
+  await atSecondScene("interactive");
+
+  press("Sound off");
+  const sound = document.querySelector("audio") as HTMLAudioElement;
+  expect(sound.paused).toBe(false);
+  expect(sound.getAttribute("src")).toBe("/api/audio?slug=ship-of-theseus&scene=one-plank&lang=en");
+
+  fireEvent.change(screen.getByRole("combobox", { name: "Mode" }), { target: { value: "no_audio" } });
+  await atSecondScene("no_audio");
+
+  expect(sound.paused).toBe(true);
+  expect(sound.getAttribute("src")).toBeNull();
+  expect(document.querySelector("audio")).toBeNull();
+  expect(forbidden()).toBeNull();
+});

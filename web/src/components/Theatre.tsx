@@ -6,6 +6,7 @@ import type { Lesson, Scene } from "../api/modules";
 import { Stage } from "../stage/Stage";
 import type { StageFrame } from "../stage/motion";
 import type { AnyScene } from "../stage/scenes";
+import { type Soundscape, createSoundscape } from "../stage/soundscape";
 import { resyncGoogleTranslate } from "../translate";
 import { useArrivalFocus, useKeepFocus } from "../useKeepFocus";
 import { Answers, challengePicture } from "./Challenge";
@@ -38,10 +39,15 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
   );
   const [slider, setSlider] = useState<number | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
+  const canSound = address.mode !== "no_audio" && Boolean(lesson.allows?.audio);
+  const [soundOn, setSoundOn] = useState(false);
+  const activeSound = canSound && soundOn;
   const cardId = useId();
   const count = useRef<HTMLOutputElement>(null);
   const page = useRef<HTMLElement>(null);
   const wordsBlock = useRef<HTMLDivElement>(null);
+  const voiceAudio = useRef<HTMLAudioElement>(null);
+  const scape = useRef<Soundscape | null>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const reduced = useReducedMotion();
   // Reached without a reload, the lesson takes the focus. When a step removes the button that
@@ -61,6 +67,9 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
       setStep(next);
       setSlider(null);
       setPicked(null);
+      if (activeSound) {
+        scape.current?.playCue("step");
+      }
       window.history.replaceState(
         null,
         "",
@@ -71,8 +80,44 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
         }),
       );
     },
-    [scenes, address],
+    [scenes, address, activeSound],
   );
+
+  useLayoutEffect(() => {
+    if (!canSound && soundOn) {
+      setSoundOn(false);
+    }
+  }, [canSound, soundOn]);
+
+  useLayoutEffect(() => {
+    if (!activeSound) {
+      scape.current?.stopAll();
+      scape.current = null;
+      return undefined;
+    }
+    if (!scape.current) {
+      scape.current = createSoundscape();
+    }
+    return () => {
+      scape.current?.stopAll();
+      scape.current = null;
+    };
+  }, [activeSound]);
+
+  const voiceSrc = activeSound ? scene?.audio : undefined;
+  useLayoutEffect(() => {
+    const element = voiceAudio.current;
+    if (!element || !voiceSrc) {
+      return undefined;
+    }
+    element.src = voiceSrc;
+    element.play().catch(() => {});
+    return () => {
+      element.pause();
+      element.removeAttribute("src");
+      element.load();
+    };
+  }, [voiceSrc]);
 
   // Wired as the page is drawn, not a moment after, so a key pressed at once is not lost.
   useLayoutEffect(() => {
@@ -164,9 +209,22 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
           label={words ?? lesson.title}
           onFrame={showReadout}
         />
-        <Link className="pill" href={listAddress}>
-          All lessons
-        </Link>
+        <div className="cloth-actions">
+          <Link className="pill" href={listAddress}>
+            All lessons
+          </Link>
+          {canSound ? (
+            <button
+              type="button"
+              className={soundOn ? "pill sound-pill on" : "pill sound-pill"}
+              aria-pressed={soundOn}
+              onClick={() => setSoundOn((was) => !was)}
+            >
+              {soundOn ? "Sound on" : "Sound off"}
+            </button>
+          ) : null}
+        </div>
+        {activeSound ? <audio ref={voiceAudio} preload="none" /> : null}
       </div>
 
       {/* The lesson's words are in its own language; the buttons below them are English. */}
@@ -234,14 +292,29 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
               step={parameter.step}
               value={slider ?? parameter.default}
               aria-labelledby={cardId}
-              onChange={(event) => setSlider(Number(event.target.value))}
+              onChange={(event) => {
+                setSlider(Number(event.target.value));
+                if (activeSound) {
+                  scape.current?.playCue("slide");
+                }
+              }}
             />
             <output ref={count} />
           </div>
         ) : null}
 
         {asking ? (
-          <Answers prompt={asking.prompt} answers={answers} picked={picked} onPick={setPicked} />
+          <Answers
+            prompt={asking.prompt}
+            answers={answers}
+            picked={picked}
+            onPick={(id) => {
+              setPicked(id);
+              if (activeSound && id !== null) {
+                scape.current?.playCue("pick");
+              }
+            }}
+          />
         ) : null}
 
         <div className="steps" lang="en">

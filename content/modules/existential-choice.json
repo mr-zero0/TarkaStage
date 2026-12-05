@@ -16,7 +16,8 @@
           "climb": 10,
           "carved": false
         }
-      }
+      },
+      "audio": "blank-page.ogg"
     },
     {
       "id": "heavy-hill",
@@ -27,7 +28,8 @@
           "climb": 45,
           "carved": false
         }
-      }
+      },
+      "audio": "heavy-hill.ogg"
     },
     {
       "id": "owning-the-climb",
@@ -45,7 +47,8 @@
         "max": 100,
         "step": 10,
         "default": 70
-      }
+      },
+      "audio": "owning-the-climb.ogg"
     },
     {
       "id": "freedom-and-care",
@@ -56,7 +59,8 @@
           "climb": 100,
           "carved": true
         }
-      }
+      },
+      "audio": "freedom-and-care.ogg"
     }
   ],
   "interactive_challenge": {

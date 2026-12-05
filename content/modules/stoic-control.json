@@ -15,7 +15,8 @@
         "params": {
           "sorted": 0
         }
-      }
+      },
+      "audio": "the-test.ogg"
     },
     {
       "id": "up-to-you",
@@ -25,7 +26,8 @@
         "params": {
           "sorted": 3
         }
-      }
+      },
+      "audio": "up-to-you.ogg"
     },
     {
       "id": "not-up-to-you",
@@ -35,7 +37,8 @@
         "params": {
           "sorted": 6
         }
-      }
+      },
+      "audio": "not-up-to-you.ogg"
     },
     {
       "id": "where-effort-goes",
@@ -53,7 +56,8 @@
         "max": 100,
         "step": 10,
         "default": 50
-      }
+      },
+      "audio": "where-effort-goes.ogg"
     }
   ],
   "interactive_challenge": {

@@ -14,6 +14,7 @@ const MODES: readonly Mode[] = ["interactive", "audio_only", "no_audio"];
 const DEFAULT_MODE: Mode = "interactive";
 const DEFAULT_LANG = "en";
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const LESSON_PATH = /^\/lessons\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/;
 const LANGUAGE_CODE = /^[a-z]{2,3}$/;
 // The closing question has its own key, so a scene named "challenge" is still a scene.
 const CHALLENGE_STEP = "challenge";
@@ -21,9 +22,10 @@ const CHALLENGE_STEP = "challenge";
 const slugOrNull = (value: string | null): string | null =>
   value !== null && SLUG.test(value) ? value : null;
 
-export function parseAddress(search: string): Address {
+export function parseAddress(search: string, pathname = "/"): Address {
   const params = new URLSearchParams(search);
-  const module = slugOrNull(params.get("module"));
+  const pathMatch = pathname.match(LESSON_PATH);
+  const module = slugOrNull(params.get("module")) ?? (pathMatch ? pathMatch[1] : null);
   const scene = module !== null ? slugOrNull(params.get("scene")) : null;
   const mode = params.get("mode");
   const lang = params.get("lang");

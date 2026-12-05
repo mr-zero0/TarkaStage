@@ -4,9 +4,12 @@ from pathlib import Path
 
 import pytest
 
+from app.audio import audio_file
 from app.content import ContentError, load_modules
+from app.models import LanguageCode
 
 SHIPPED = Path(__file__).parent.parent / "content" / "modules"
+AUDIO_DIR = Path(__file__).parent.parent / "static" / "audio"
 
 
 @pytest.fixture(scope="module")
@@ -163,6 +166,17 @@ def test_every_shipped_module_carries_sources_timeline_and_deeper_notes(shipped)
         module.id
         for module in shipped.values()
         if not module.sources or len(module.timeline or []) < 2 or not module.deeper_notes
+    ]
+
+    assert missing == []
+
+
+def test_every_shipped_scene_resolves_english_audio_file_on_disk(shipped):
+    missing = [
+        f"{module.id}/{scene.id}"
+        for module in shipped.values()
+        for scene in module.core_steps
+        if audio_file(AUDIO_DIR, module, scene.id, LanguageCode.ENGLISH) is None
     ]
 
     assert missing == []

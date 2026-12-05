@@ -501,3 +501,35 @@ test("Go Deeper keeps sources hidden until toggled and respects the No audio gua
   expect(screen.getByText(/Life of Theseus/)).toBeDefined();
   expect(document.querySelector(FORBIDDEN_IN_NO_AUDIO)).toBeNull();
 });
+
+test("Interactive mode offers Sound off/on when allowed and stops/unloads sound in No audio", async () => {
+  serve({
+    ...SHIP,
+    allows: { visuals: true, audio: true, captions: true },
+    core_steps: SHIP.core_steps.map((scene) => ({
+      ...scene,
+      audio: `/api/audio?slug=the-ship&scene=${scene.id}&lang=en`,
+    })),
+  });
+  const interactiveAddr = { ...ADDRESS, mode: "interactive" } as const;
+  window.history.replaceState(null, "", "/?module=the-ship&mode=interactive");
+  const { rerender } = render(<Lesson address={interactiveAddr} />);
+
+  const soundButton = await screen.findByRole("button", { name: "Sound off" });
+  expect(document.querySelector("audio")).toBeNull();
+
+  fireEvent.click(soundButton);
+  expect(screen.getByRole("button", { name: "Sound on" }).getAttribute("aria-pressed")).toBe("true");
+  expect(document.querySelector("audio")).not.toBeNull();
+
+  fireEvent.click(screen.getByRole("button", { name: "Begin" }));
+  const activeAudio = document.querySelector("audio") as HTMLAudioElement;
+  expect(activeAudio.getAttribute("src")).toBe("/api/audio?slug=the-ship&scene=old-ship&lang=en");
+
+  // Switching to No audio clears the audio toggle and unloads active sound immediately.
+  rerender(<Lesson address={{ ...ADDRESS, scene: "old-ship" }} />);
+  await screen.findByText("A hero sailed home in a wooden ship.");
+  expect(screen.queryByRole("button", { name: /Sound/ })).toBeNull();
+  expect(document.querySelector("audio")).toBeNull();
+  expect(document.querySelector(FORBIDDEN_IN_NO_AUDIO)).toBeNull();
+});

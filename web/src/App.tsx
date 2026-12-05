@@ -1,5 +1,5 @@
 import { MotionConfig, motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 import { type Address } from "./address";
 import { HomeHero } from "./components/HomeHero";
@@ -7,6 +7,7 @@ import { Lesson } from "./components/Lesson";
 import { ModuleList } from "./components/ModuleList";
 import { ScrollBeacon } from "./components/ScrollBeacon";
 import { TopBar } from "./components/TopBar";
+import { syncHomeSeo } from "./seo";
 import { useAddress } from "./useAddress";
 import { useArrivalFocus } from "./useKeepFocus";
 
@@ -41,6 +42,12 @@ export function App() {
   const list = useRef<HTMLElement>(null);
   // Coming back to the list without a reload, the keyboard starts at the list.
   useArrivalFocus(list, module === null);
+
+  useEffect(() => {
+    if (module === null) {
+      syncHomeSeo();
+    }
+  }, [module]);
 
   return (
     <MotionConfig reducedMotion="user">

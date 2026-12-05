@@ -10,6 +10,7 @@ import {
 } from "../reactbits/CircularCarousel";
 import { buildPhilosophyPoster } from "../reactbits/philosophyArt";
 import { SpotlightCard } from "../reactbits/SpotlightCard";
+import { syncHomeSeo } from "../seo";
 import { resyncGoogleTranslate } from "../translate";
 import { navigate } from "../useAddress";
 import { useRequest } from "../useRequest";
@@ -82,6 +83,12 @@ export function ModuleList({ address }: { address: Address }) {
   useEffect(() => {
     resyncGoogleTranslate();
   }, [safeFocused, activeTradition]);
+
+  useEffect(() => {
+    if (lessons.length > 0) {
+      syncHomeSeo(lessons);
+    }
+  }, [lessons]);
 
   const selectTradition = (next: string) => {
     setTradition(next);

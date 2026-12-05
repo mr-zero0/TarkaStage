@@ -16,7 +16,8 @@
           "clarity": 10,
           "fear": true
         }
-      }
+      },
+      "audio": "at-dusk.ogg"
     },
     {
       "id": "the-fear",
@@ -27,7 +28,8 @@
           "clarity": 20,
           "fear": true
         }
-      }
+      },
+      "audio": "the-fear.ogg"
     },
     {
       "id": "bring-a-lamp",
@@ -45,7 +47,8 @@
         "max": 100,
         "step": 10,
         "default": 70
-      }
+      },
+      "audio": "bring-a-lamp.ogg"
     },
     {
       "id": "seeing-clearly",
@@ -56,7 +59,8 @@
           "clarity": 100,
           "fear": false
         }
-      }
+      },
+      "audio": "seeing-clearly.ogg"
     }
   ],
   "interactive_challenge": {

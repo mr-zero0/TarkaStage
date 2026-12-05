@@ -16,7 +16,8 @@
           "daylight": 0,
           "freed": false
         }
-      }
+      },
+      "audio": "the-wall.ogg"
     },
     {
       "id": "the-puppets",
@@ -27,7 +28,8 @@
           "daylight": 20,
           "freed": false
         }
-      }
+      },
+      "audio": "the-puppets.ogg"
     },
     {
       "id": "stepping-out",
@@ -45,7 +47,8 @@
         "max": 100,
         "step": 10,
         "default": 60
-      }
+      },
+      "audio": "stepping-out.ogg"
     },
     {
       "id": "going-back",
@@ -57,7 +60,8 @@
           "freed": true,
           "return_inside": true
         }
-      }
+      },
+      "audio": "going-back.ogg"
     }
   ],
   "interactive_challenge": {

@@ -16,7 +16,8 @@
           "boldness": 50,
           "settled": false
         }
-      }
+      },
+      "audio": "aristotle-rule.ogg"
     },
     {
       "id": "too-little",
@@ -27,7 +28,8 @@
           "boldness": 10,
           "settled": true
         }
-      }
+      },
+      "audio": "too-little.ogg"
     },
     {
       "id": "too-much",
@@ -38,7 +40,8 @@
           "boldness": 90,
           "settled": true
         }
-      }
+      },
+      "audio": "too-much.ogg"
     },
     {
       "id": "finding-balance",
@@ -56,7 +59,8 @@
         "max": 100,
         "step": 5,
         "default": 50
-      }
+      },
+      "audio": "finding-balance.ogg"
     }
   ],
   "interactive_challenge": {

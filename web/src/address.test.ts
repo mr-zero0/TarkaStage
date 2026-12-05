@@ -45,6 +45,19 @@ test.each([
   expect(buildAddress(address)).toBe(expected);
 });
 
+test("reads clean /lessons/<slug> paths for SEO-friendly direct entry", () => {
+  expect(parseAddress("", "/lessons/ship-of-theseus")).toEqual({
+    ...LIST,
+    module: "ship-of-theseus",
+  });
+  expect(parseAddress("?mode=no_audio&lang=hi", "/lessons/platos-cave/")).toEqual({
+    module: "platos-cave",
+    scene: null,
+    mode: "no_audio",
+    lang: "hi",
+  });
+});
+
 test("reads the closing question's step from the address", () => {
   expect(parseAddress("?module=ship-of-theseus&step=challenge")).toEqual({
     ...LIST,

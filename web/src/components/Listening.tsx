@@ -22,6 +22,9 @@ function clock(seconds: number): string {
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
 }
 
+const SPEEDS = [0.85, 1, 1.25] as const;
+const WAVE_BARS = [0.42, 0.78, 0.56, 0.94, 0.64, 0.85, 0.48] as const;
+
 /** A lesson to listen to: its title, the part being played, and the player. No pictures. */
 export function Listening({ lesson, scenes, address, listAddress }: ListeningProps) {
   const last = scenes.length - 1;
@@ -32,6 +35,7 @@ export function Listening({ lesson, scenes, address, listAddress }: ListeningPro
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [length, setLength] = useState(0);
+  const [speed, setSpeed] = useState<number>(1);
   const [failed, setFailed] = useState(false);
   // Whether the words show is kept here and nowhere else: not in the address, not in storage.
   const [wordsOn, setWordsOn] = useState(false);
@@ -92,6 +96,7 @@ export function Listening({ lesson, scenes, address, listAddress }: ListeningPro
       return undefined;
     }
     element.src = sound;
+    element.playbackRate = speed;
     if (listening.current) {
       // A play that is cut short, as when the listener moves on, is not an error.
       element.play().catch(() => {});
@@ -101,7 +106,18 @@ export function Listening({ lesson, scenes, address, listAddress }: ListeningPro
       element.removeAttribute("src");
       element.load();
     };
-  }, [sound]);
+  }, [sound, speed]);
+
+  const jumpBy = (delta: number) => {
+    const element = audio.current;
+    if (!element) {
+      return;
+    }
+    const max = length > 0 ? length : element.duration || 0;
+    const next = Math.max(0, Math.min(max || time + delta, time + delta));
+    element.currentTime = next;
+    setTime(next);
+  };
 
   const toggle = () => {
     const element = audio.current;
@@ -223,6 +239,66 @@ export function Listening({ lesson, scenes, address, listAddress }: ListeningPro
                 <span className="clock">
                   {clock(time)} / {clock(length)}
                 </span>
+              </div>
+              <div className="player-tools">
+                <div className="listening-waves" aria-hidden="true">
+                  {WAVE_BARS.map((height, index) => (
+                    <motion.span
+                      key={index}
+                      className="listening-wave-bar"
+                      animate={
+                        playing && !reduced
+                          ? { scaleY: [height * 0.45, Math.min(1, height * 1.15), height * 0.5] }
+                          : { scaleY: 0.32 }
+                      }
+                      transition={
+                        playing && !reduced
+                          ? {
+                              duration: 0.9 + index * 0.11,
+                              repeat: Infinity,
+                              ease: "easeInOut",
+                            }
+                          : { duration: 0.2 }
+                      }
+                    />
+                  ))}
+                </div>
+                <div className="player-jumps">
+                  <button
+                    type="button"
+                    className="quiet-button jump-button"
+                    aria-label="Back 10 seconds"
+                    onClick={() => jumpBy(-10)}
+                  >
+                    -10s
+                  </button>
+                  <button
+                    type="button"
+                    className="quiet-button jump-button"
+                    aria-label="Forward 10 seconds"
+                    onClick={() => jumpBy(10)}
+                  >
+                    +10s
+                  </button>
+                  <select
+                    className="speed-select"
+                    aria-label="Playback speed"
+                    value={String(speed)}
+                    onChange={(event) => {
+                      const nextSpeed = Number(event.target.value);
+                      setSpeed(nextSpeed);
+                      if (audio.current) {
+                        audio.current.playbackRate = nextSpeed;
+                      }
+                    }}
+                  >
+                    {SPEEDS.map((rate) => (
+                      <option key={rate} value={String(rate)}>
+                        {rate}×
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
             </div>
           ) : null}

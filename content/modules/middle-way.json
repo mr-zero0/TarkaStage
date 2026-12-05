@@ -16,7 +16,8 @@
           "tension": 50,
           "tuned": false
         }
-      }
+      },
+      "audio": "two-extremes.ogg"
     },
     {
       "id": "too-loose",
@@ -27,7 +28,8 @@
           "tension": 10,
           "tuned": true
         }
-      }
+      },
+      "audio": "too-loose.ogg"
     },
     {
       "id": "too-tight",
@@ -38,7 +40,8 @@
           "tension": 92,
           "tuned": true
         }
-      }
+      },
+      "audio": "too-tight.ogg"
     },
     {
       "id": "the-right-tune",
@@ -56,7 +59,8 @@
         "max": 100,
         "step": 5,
         "default": 50
-      }
+      },
+      "audio": "the-right-tune.ogg"
     }
   ],
   "interactive_challenge": {

@@ -16,7 +16,8 @@
           "switched": false,
           "car_pos": 15
         }
-      }
+      },
+      "audio": "counting-wellbeing.ogg"
     },
     {
       "id": "the-fork",
@@ -27,7 +28,8 @@
           "switched": false,
           "car_pos": 35
         }
-      }
+      },
+      "audio": "the-fork.ogg"
     },
     {
       "id": "pulling-the-lever",
@@ -45,7 +47,8 @@
         "max": 100,
         "step": 10,
         "default": 60
-      }
+      },
+      "audio": "pulling-the-lever.ogg"
     },
     {
       "id": "beyond-numbers",
@@ -56,7 +59,8 @@
           "switched": false,
           "car_pos": 50
         }
-      }
+      },
+      "audio": "beyond-numbers.ogg"
     }
   ],
   "interactive_challenge": {
