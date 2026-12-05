@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "buildCommand": "npm ci --prefix web --include=dev && npm run build --prefix web",
+  "functions": {
+    "app/main.py": {
+      "excludeFiles": "{tests/**,web/src/**,web/e2e/**,web/node_modules/**,scripts/**,docs/**}"
+    }
+  }
+}

@@ -46,4 +46,5 @@ web/test-results/
 # 20.       feat(prod): complete Hindi pack, harden audio security, and add WebGL2 backdrops
 # 21.       feat(audio-sync): add synced word captions, 18 bilingual modules, and unified carousel
 # 22.       feat(content): expand to 26 bilingual modules and 208 cued OGG narration tracks
+# 23.       chore(deploy): add vercel.json for FastAPI and Vite deployment
 # ==============================================================================
