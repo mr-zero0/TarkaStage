@@ -49,13 +49,22 @@ export interface Challenge {
   options?: Answer[];
 }
 
+/** What the reader's mode allows, as the server decided it. The page never decides this itself. */
+export interface Allows {
+  visuals: boolean;
+  audio: boolean;
+  captions: boolean;
+}
+
 export interface Lesson {
   slug: string;
   title: string;
   oneLineHook: string;
   everydayAnalogy: string;
+  /** The language the lesson's text is in; English when the requested one has no text yet. */
   language: string;
   requestedLanguage: string;
+  allows?: Allows;
   coreSteps: Scene[];
   interactiveChallenge?: Challenge;
 }
@@ -72,11 +81,20 @@ async function getJson<T>(
   query: Record<string, string>,
   signal?: AbortSignal,
 ): Promise<T> {
-  const response = await fetch(`${path}?${new URLSearchParams(query)}`, { signal });
+  const search = new URLSearchParams(query).toString();
+  const response = await fetch(search ? `${path}?${search}` : path, { signal });
   if (!response.ok) {
     throw new ApiError(response.status);
   }
   return keysToCamel<T>(await response.json());
+}
+
+/** The languages a reader can choose. Anything that is not a list of codes counts as none. */
+export async function getLanguages(signal?: AbortSignal): Promise<string[]> {
+  const answer = await getJson<unknown>("/api/languages", {}, signal);
+  return Array.isArray(answer)
+    ? answer.filter((code): code is string => typeof code === "string")
+    : [];
 }
 
 export function getModules(lang: string, signal?: AbortSignal): Promise<ModuleSummary[]> {

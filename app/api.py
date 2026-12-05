@@ -3,7 +3,7 @@ from fastapi.responses import FileResponse
 
 from app.audio import attach_audio, audio_file
 from app.models import LanguageCode, Mode
-from app.modes import module_summary, module_view
+from app.modes import content_languages, module_summary, module_view
 
 router = APIRouter(prefix="/api")
 
@@ -13,6 +13,11 @@ async def list_modules(
     request: Request, lang: LanguageCode = LanguageCode.ENGLISH
 ) -> list[dict]:
     return [module_summary(module, lang) for module in request.app.state.modules.values()]
+
+
+@router.get("/languages")
+async def list_languages(request: Request) -> list[str]:
+    return content_languages(request.app.state.modules.values())
 
 
 # mode has no default: a caller that forgets it must not receive the audio-bearing answer.

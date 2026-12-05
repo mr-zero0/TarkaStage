@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 
 import { App } from "./App";
+import { takeArrival } from "./useAddress";
 
 const LIST = [
   {
@@ -32,6 +33,9 @@ function serve() {
   return fetchMock;
 }
 
+const requests = (fetchMock: ReturnType<typeof serve>): string[] =>
+  fetchMock.mock.calls.map(([url]) => url);
+
 test("the bare address shows the lesson list", async () => {
   serve();
   window.history.replaceState(null, "", "/");
@@ -49,7 +53,33 @@ test("an address that names a lesson shows that lesson", async () => {
   render(<App />);
 
   expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe("The Ship of Theseus");
-  expect(fetchMock.mock.calls[0][0]).toBe("/api/module?slug=the-ship&mode=no_audio&lang=en");
+  expect(requests(fetchMock)).toContain("/api/module?slug=the-ship&mode=no_audio&lang=en");
+});
+
+test("the mode pill is on the lesson list and on a lesson", async () => {
+  serve();
+  window.history.replaceState(null, "", "/");
+  render(<App />);
+  expect(screen.getByRole("combobox", { name: "Mode" })).toBeDefined();
+
+  fireEvent.click(await screen.findByRole("link", { name: /The Ship of Theseus/ }));
+  await screen.findByText(LESSON.everyday_analogy);
+
+  expect(screen.getByRole("combobox", { name: "Mode" })).toBeDefined();
+});
+
+test("switching the mode asks the server for the lesson again, in the new mode", async () => {
+  const fetchMock = serve();
+  window.history.replaceState(null, "", "/?module=the-ship");
+  render(<App />);
+  await screen.findByText(LESSON.everyday_analogy);
+
+  fireEvent.change(screen.getByRole("combobox", { name: "Mode" }), { target: { value: "no_audio" } });
+
+  expect(screen.getByRole("status").getAttribute("aria-label")).toBe("Loading lesson");
+  await screen.findByText(LESSON.everyday_analogy);
+  expect(requests(fetchMock).at(-1)).toBe("/api/module?slug=the-ship&mode=no_audio&lang=en");
+  expect(window.location.search).toBe("?module=the-ship&mode=no_audio");
 });
 
 test("choosing a lesson opens it without loading the page again", async () => {
@@ -76,6 +106,104 @@ test("All lessons returns to the list without loading the page again", async () 
   expect(leftToBrowser).toBe(false);
   await screen.findByRole("link", { name: /The Ship of Theseus/ });
   expect(window.location.search).toBe("");
+});
+
+test("after choosing a lesson, the keyboard focus moves to the lesson, which is named by its title", async () => {
+  serve();
+  window.history.replaceState(null, "", "/");
+  render(<App />);
+  const link = await screen.findByRole("link", { name: /The Ship of Theseus/ });
+  link.focus();
+
+  fireEvent.click(link);
+  await screen.findByText(LESSON.everyday_analogy);
+
+  expect(document.activeElement).toBe(screen.getByRole("main", { name: "The Ship of Theseus" }));
+});
+
+test("the old mode's lesson is off the page before the new mode's is asked for", async () => {
+  // What a mode allows comes with the lesson, so nothing fetched for the old mode may linger.
+  let oldLessonStillShown: boolean | undefined;
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string) => {
+      if (url.includes("mode=no_audio")) {
+        oldLessonStillShown = screen.queryByText(LESSON.everyday_analogy) !== null;
+      }
+      return new Response(JSON.stringify(url.startsWith("/api/modules") ? LIST : LESSON));
+    }),
+  );
+  window.history.replaceState(null, "", "/?module=the-ship");
+  render(<App />);
+  await screen.findByText(LESSON.everyday_analogy);
+
+  fireEvent.change(screen.getByRole("combobox", { name: "Mode" }), { target: { value: "no_audio" } });
+  await screen.findByText(LESSON.everyday_analogy);
+
+  expect(oldLessonStillShown).toBe(false);
+});
+
+test("a lesson with a stage takes the keyboard focus too when it is reached without a reload", async () => {
+  const staged = {
+    ...LESSON,
+    core_steps: ["old-ship", "one-plank", "all-planks"].map((id, planks) => ({
+      id,
+      text: `Scene ${planks + 1}.`,
+      visual: { kind: "ship", params: { new_planks: planks } },
+    })),
+  };
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string) =>
+      new Response(JSON.stringify(url.startsWith("/api/modules") ? LIST : staged)),
+    ),
+  );
+  window.history.replaceState(null, "", "/");
+  render(<App />);
+  const link = await screen.findByRole("link", { name: /The Ship of Theseus/ });
+  link.focus();
+
+  fireEvent.click(link);
+  await screen.findByRole("button", { name: "Begin" });
+
+  expect(document.activeElement).toBe(screen.getByRole("main", { name: "The Ship of Theseus" }));
+});
+
+test("after All lessons, the keyboard focus moves to the lesson list", async () => {
+  serve();
+  window.history.replaceState(null, "", "/?module=the-ship");
+  render(<App />);
+  const link = await screen.findByRole("link", { name: "All lessons" });
+  link.focus();
+
+  fireEvent.click(link);
+
+  expect(document.activeElement).toBe(screen.getByRole("main", { name: "Lessons" }));
+});
+
+test("switching the mode leaves the keyboard focus on the pill", async () => {
+  serve();
+  window.history.replaceState(null, "", "/?module=the-ship");
+  render(<App />);
+  await screen.findByText(LESSON.everyday_analogy);
+  const pill = screen.getByRole("combobox", { name: "Mode" });
+  pill.focus();
+
+  fireEvent.change(pill, { target: { value: "no_audio" } });
+  await screen.findByText(LESSON.everyday_analogy);
+
+  expect(document.activeElement).toBe(pill);
+});
+
+test("a lesson opened by a fresh load takes no focus", async () => {
+  serve();
+  takeArrival();
+  window.history.replaceState(null, "", "/?module=the-ship");
+
+  render(<App />);
+  await screen.findByText(LESSON.everyday_analogy);
+
+  expect(document.activeElement).toBe(document.body);
 });
 
 test("the browser's Back and Forward buttons show the page their address names", async () => {

@@ -243,6 +243,26 @@ test("an address at the closing question opens on it, and the arrow keys lead ba
   expect(card().textContent).toContain(QUESTION);
 });
 
+test("a key pressed the instant the question appears is not lost", async () => {
+  serve(ASKING);
+  // Presses the key from inside the change that draws the question, before anything else runs.
+  const pressed = new Promise<void>((resolve) => {
+    const watcher = new MutationObserver(() => {
+      if (document.querySelector(".answers")) {
+        watcher.disconnect();
+        fireEvent.keyDown(window, { key: "ArrowLeft" });
+        resolve();
+      }
+    });
+    watcher.observe(document.body, { childList: true, subtree: true });
+  });
+
+  render(<Lesson address={{ ...ADDRESS, challenge: true }} />);
+  await pressed;
+
+  expect(await screen.findByText("One day, no old wood is left.")).toBeDefined();
+});
+
 test("going back from the question and returning asks afresh", async () => {
   await openQuestion();
   fireEvent.click(choice("The repaired ship"));
@@ -254,6 +274,30 @@ test("going back from the question and returning asks afresh", async () => {
   fireEvent.click(screen.getByRole("button", { name: "Next" }));
   expect(card().textContent).toContain(QUESTION);
   expect(screen.queryAllByRole("button", { pressed: true })).toHaveLength(0);
+});
+
+test("when Next disappears at the question, the keyboard focus moves to the card", async () => {
+  serve(ASKING);
+  render(<Lesson address={{ ...ADDRESS, scene: "all-planks" }} />);
+  const next = await screen.findByRole("button", { name: "Next" });
+  next.focus();
+
+  fireEvent.click(next);
+
+  expect(document.activeElement).toBe(card());
+});
+
+test("while Next is still there, the focus stays on it and the new card is read out instead", async () => {
+  await openShip();
+  fireEvent.click(screen.getByRole("button", { name: "Begin" }));
+  const next = screen.getByRole("button", { name: "Next" });
+  next.focus();
+
+  fireEvent.click(next);
+
+  expect(document.activeElement).toBe(next);
+  expect(card().textContent).toContain("One plank rots. Workers swap it.");
+  expect(card().getAttribute("aria-live")).toBe("polite");
 });
 
 test("a lesson whose closing question has no answers to pick ends at its last scene", async () => {
@@ -271,6 +315,64 @@ test("a lesson whose closing question has no answers to pick ends at its last sc
   await screen.findByRole("button", { name: "Back" });
   expect(screen.getByText("One day, no old wood is left.")).toBeDefined();
   expect(screen.queryByRole("button", { name: "Next" })).toBeNull();
+});
+
+test("a mode that allows no pictures shows the lesson's title, hook and analogy without a stage", async () => {
+  serve({ ...SHIP, mode: "audio_only", allows: { visuals: false, audio: true, captions: true } });
+
+  render(<Lesson address={{ ...ADDRESS, mode: "audio_only" }} />);
+
+  expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe("The Ship of Theseus");
+  expect(screen.getByText(SHIP.everyday_analogy)).toBeDefined();
+  expect(document.querySelector("canvas")).toBeNull();
+  expect(screen.queryByRole("button", { name: "Begin" })).toBeNull();
+});
+
+test("in no-audio mode the lesson page holds no sound, caption or speaker element", async () => {
+  // A guard for the step that adds sound: none of these may ever be rendered in this mode.
+  const forbidden =
+    "audio, video, track, [class*='caption' i], [class*='subtitle' i], [class*='transcript' i], " +
+    "[class*='speaker' i], [aria-label*='caption' i], [aria-label*='speaker' i]";
+  serve({ ...ASKING, mode: "no_audio", allows: { visuals: true, audio: false, captions: false } });
+
+  render(<Lesson address={{ ...ADDRESS, scene: "all-planks" }} />);
+  const next = await screen.findByRole("button", { name: "Next" });
+  expect(document.querySelector(forbidden)).toBeNull();
+
+  fireEvent.click(next);
+  fireEvent.click(choice("The repaired ship"));
+  expect(document.querySelector(forbidden)).toBeNull();
+});
+
+test("when English is served for another language, the lesson says so in one line", async () => {
+  serve({ ...SHIP, requested_language: "ta", language: "en" });
+
+  render(<Lesson address={{ ...ADDRESS, lang: "ta" }} />);
+  await screen.findByRole("button", { name: "Begin" });
+
+  expect(screen.getByRole("note").textContent).toBe(
+    "This lesson is not in Tamil yet. It is shown in English.",
+  );
+});
+
+test("a lesson served in the language that was asked for carries no such line", async () => {
+  await openShip();
+
+  expect(screen.queryByRole("note")).toBeNull();
+});
+
+test("lesson text is marked with the language it is written in, and the buttons stay English", async () => {
+  serve({ ...SHIP, requested_language: "hi", language: "hi", title: "थीसियस का जहाज़" });
+  render(<Lesson address={{ ...ADDRESS, lang: "hi" }} />);
+
+  const title = await screen.findByRole("heading", { level: 1 });
+  expect(title.closest("[lang]")?.getAttribute("lang")).toBe("hi");
+
+  const begin = screen.getByRole("button", { name: "Begin" });
+  expect(begin.closest("[lang]")?.getAttribute("lang")).toBe("en");
+
+  fireEvent.click(begin);
+  expect(card().closest("[lang]")?.getAttribute("lang")).toBe("hi");
 });
 
 test("a two-piles lesson gets the stage, and its effort slider reads as a percentage", async () => {

@@ -1,3 +1,5 @@
+from collections.abc import Iterable
+
 from pydantic import BaseModel
 
 from app.models import LanguageCode, Mode, PhilosophyModule, Translation
@@ -56,6 +58,16 @@ def module_view(module: PhilosophyModule, mode: Mode, language: LanguageCode) ->
         "language": served.value,
         **view,
     }
+
+
+def content_languages(modules: Iterable[PhilosophyModule]) -> list[str]:
+    """The languages a reader can choose: English, plus any that a lesson is translated into."""
+    translated = {language for module in modules for language in module.translations}
+    return [
+        language.value
+        for language in LanguageCode
+        if language is LanguageCode.ENGLISH or language in translated
+    ]
 
 
 def module_summary(module: PhilosophyModule, language: LanguageCode) -> dict:

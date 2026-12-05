@@ -21,6 +21,19 @@ test("shows the lesson's title, hook and everyday analogy", () => {
   expect(screen.getByText(LESSON.everydayAnalogy).tagName).toBe("P");
 });
 
+test("says so when the lesson is shown in English for another language, and marks its text", () => {
+  render(
+    <LessonHeader lesson={{ ...LESSON, requestedLanguage: "ta" }} listAddress="/?lang=ta" />,
+  );
+
+  expect(screen.getByRole("note").textContent).toBe(
+    "This lesson is not in Tamil yet. It is shown in English.",
+  );
+  expect(screen.getByRole("heading", { level: 1 }).closest("[lang]")?.getAttribute("lang")).toBe(
+    "en",
+  );
+});
+
 test("links back to the lesson list", () => {
   render(<LessonHeader lesson={LESSON} listAddress="/?mode=no_audio" />);
 

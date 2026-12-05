@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { type Address, buildAddress } from "../address";
 import type { Lesson, Scene } from "../api/modules";
@@ -6,7 +6,9 @@ import BlurText from "../reactbits/BlurText";
 import { Stage } from "../stage/Stage";
 import type { StageFrame } from "../stage/motion";
 import type { AnyScene } from "../stage/scenes";
+import { useArrivalFocus, useKeepFocus } from "../useKeepFocus";
 import { Answers, challengePicture } from "./Challenge";
+import { LanguageNote } from "./LessonHeader";
 import { Link } from "./Link";
 
 interface TheatreProps {
@@ -36,6 +38,12 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
   const [picked, setPicked] = useState<string | null>(null);
   const cardId = useId();
   const count = useRef<HTMLOutputElement>(null);
+  const page = useRef<HTMLElement>(null);
+  const wordsBlock = useRef<HTMLDivElement>(null);
+  // Reached without a reload, the lesson takes the focus. When a step removes the button that
+  // held it (Next at the last step, Back at the first), the focus moves to the new words.
+  useArrivalFocus(page);
+  useKeepFocus(wordsBlock, step);
 
   const scene = step >= 0 && step < scenes.length ? scenes[step] : null;
   const asking = challenge && step === questionStep ? challenge : null;
@@ -62,7 +70,8 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
     [scenes, address],
   );
 
-  useEffect(() => {
+  // Wired as the page is drawn, not a moment after, so a key pressed at once is not lost.
+  useLayoutEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       // The slider uses the arrow keys itself.
       if (event.target instanceof HTMLInputElement) {
@@ -105,7 +114,7 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
   useLayoutEffect(() => showReadout(target), [showReadout, target]);
 
   return (
-    <main className="theatre">
+    <main className="theatre" ref={page} tabIndex={-1} aria-label={lesson.title}>
       <div className="cloth">
         <Stage
           kind={kind}
@@ -119,14 +128,17 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
         </Link>
       </div>
 
-      <div className="band">
+      {/* The lesson's words are in its own language; the buttons below them are English. */}
+      <div className="band" lang={lesson.language || "en"}>
         {words !== undefined ? (
-          // At the question the card is a live region, so a picked answer's feedback is read out.
+          // The card is a live region: each new card, and a picked answer's feedback, is read out.
           <div
             id={cardId}
+            ref={wordsBlock}
+            tabIndex={-1}
             className={asking ? "card asking" : "card"}
             data-role="card"
-            aria-live={asking ? "polite" : undefined}
+            aria-live="polite"
           >
             <BlurText
               // No scene id can hold a question mark, so the two kinds of key cannot clash.
@@ -142,10 +154,15 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
             />
           </div>
         ) : (
-          <div className="opening">
+          <div className="opening" ref={wordsBlock} tabIndex={-1}>
             <h1>{lesson.title}</h1>
             <p className="hook">{lesson.oneLineHook}</p>
             <p className="analogy">{lesson.everydayAnalogy}</p>
+            <LanguageNote
+              requested={lesson.requestedLanguage ?? ""}
+              served={[lesson.language ?? ""]}
+              about="lesson"
+            />
           </div>
         )}
 
@@ -168,7 +185,7 @@ export function Theatre({ lesson, scenes, kind, address, listAddress }: TheatreP
           <Answers prompt={asking.prompt} answers={answers} picked={picked} onPick={setPicked} />
         ) : null}
 
-        <div className="steps">
+        <div className="steps" lang="en">
           <div className="dots" aria-hidden="true">
             {Array.from({ length: lastStep + 1 }, (_value, position) => (
               <span key={position} className={position === step ? "on" : undefined} />

@@ -1,6 +1,6 @@
 import { expect, test, vi } from "vitest";
 
-import { ApiError, getModule, getModules } from "./modules";
+import { ApiError, getLanguages, getModule, getModules } from "./modules";
 
 function answerWith(body: unknown, status = 200) {
   const fetchMock = vi.fn(async (_url: string) => new Response(JSON.stringify(body), { status }));
@@ -62,6 +62,21 @@ test("the closing question arrives with each answer's picture, setting names unc
     sorted: 6,
     effort_on_mine: 0,
   });
+});
+
+test("asks the server which languages have lessons", async () => {
+  const fetchMock = answerWith(["en", "hi"]);
+
+  expect(await getLanguages()).toEqual(["en", "hi"]);
+  expect(fetchMock.mock.calls[0][0]).toBe("/api/languages");
+});
+
+test("an answer that is not a list of language codes counts as no languages", async () => {
+  answerWith({ title: "not a list" });
+  expect(await getLanguages()).toEqual([]);
+
+  answerWith(["en", 7, null, "hi"]);
+  expect(await getLanguages()).toEqual(["en", "hi"]);
 });
 
 test("a refused request fails with the status, not with the server's text", async () => {

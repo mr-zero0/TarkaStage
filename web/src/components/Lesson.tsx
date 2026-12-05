@@ -1,12 +1,24 @@
-import { useCallback } from "react";
+import { type ReactNode, useCallback, useRef } from "react";
 
 import { type Address, buildAddress } from "../address";
 import { ApiError, getModule } from "../api/modules";
 import { sceneFor } from "../stage/scenes";
+import { useArrivalFocus } from "../useKeepFocus";
 import { useRequest } from "../useRequest";
 import { LessonHeader } from "./LessonHeader";
 import { Link } from "./Link";
 import { Theatre } from "./Theatre";
+
+/** A lesson page without a stage. Reached without a reload, it takes the keyboard focus. */
+function Page({ name, children }: { name: string; children: ReactNode }) {
+  const main = useRef<HTMLElement>(null);
+  useArrivalFocus(main);
+  return (
+    <main className="page" ref={main} tabIndex={-1} aria-label={name}>
+      {children}
+    </main>
+  );
+}
 
 export function Lesson({ address }: { address: Address & { module: string } }) {
   const { module, mode, lang } = address;
@@ -31,7 +43,7 @@ export function Lesson({ address }: { address: Address & { module: string } }) {
   if (request.status === "failed") {
     const missing = request.error instanceof ApiError && request.error.status === 404;
     return (
-      <main className="page">
+      <Page name="Lesson">
         <div className="notice" role="alert">
           <p>{missing ? "This lesson does not exist." : "The lesson did not load."}</p>
           {missing ? (
@@ -42,17 +54,20 @@ export function Lesson({ address }: { address: Address & { module: string } }) {
             </button>
           )}
         </div>
-      </main>
+      </Page>
     );
   }
 
   const lesson = request.data;
   const scenes = lesson?.coreSteps ?? [];
+  // The server says what the reader's mode allows. An answer that does not say allows pictures.
+  const pictures = lesson?.allows?.visuals ?? true;
   // One stage per lesson: every scene must be of the same kind, and that kind must be built.
   const kindName = scenes[0]?.visual?.kind;
-  const kind = scenes.every((scene) => scene?.visual?.kind === kindName)
-    ? sceneFor(kindName)
-    : undefined;
+  const kind =
+    pictures && scenes.every((scene) => scene?.visual?.kind === kindName)
+      ? sceneFor(kindName)
+      : undefined;
 
   return kind ? (
     <Theatre
@@ -63,8 +78,8 @@ export function Lesson({ address }: { address: Address & { module: string } }) {
       listAddress={listAddress}
     />
   ) : (
-    <main className="page">
+    <Page name={lesson?.title || "Lesson"}>
       <LessonHeader lesson={lesson} listAddress={listAddress} />
-    </main>
+    </Page>
   );
 }

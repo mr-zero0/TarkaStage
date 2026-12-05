@@ -50,6 +50,17 @@ def test_shipped_answers_arrive_with_their_pictures_and_setting_names_unchanged(
     ] == [0, 100]
 
 
+def test_shipped_content_is_in_english_only():
+    response = TestClient(create_app()).get("/api/languages")
+
+    assert response.status_code == 200
+    assert response.json() == ["en"]
+
+
+def test_languages_with_content_are_listed(client):
+    assert client.get("/api/languages").json() == ["en", "hi"]
+
+
 def test_list_is_given_in_the_requested_language(client):
     response = client.get("/api/modules", params={"lang": "hi"})
 

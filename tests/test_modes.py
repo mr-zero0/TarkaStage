@@ -3,7 +3,7 @@ import json
 import pytest
 
 from app.models import LanguageCode, Mode, PhilosophyModule
-from app.modes import MODE_RULES, module_summary, module_view
+from app.modes import MODE_RULES, content_languages, module_summary, module_view
 from test_models import slider_challenge, valid_module, with_pictures
 
 
@@ -133,6 +133,16 @@ def test_answer_without_a_picture_has_no_picture_key():
     view = module_view(sample(), Mode.NO_AUDIO, LanguageCode.ENGLISH)
 
     assert all("visual" not in option for option in view["interactive_challenge"]["options"])
+
+
+def test_content_languages_are_english_plus_every_language_a_lesson_is_translated_into():
+    tamil_too = valid_module()
+    tamil_too["translations"]["ta"] = tamil_too["translations"]["hi"]
+
+    assert content_languages([sample(translations={})]) == ["en"]
+    assert content_languages([sample(translations={}), sample()]) == ["en", "hi"]
+    # English first, then the order of the supported-language list, whatever order lessons come in.
+    assert content_languages([PhilosophyModule.model_validate(tamil_too)]) == ["en", "hi", "ta"]
 
 
 def test_summary_is_given_in_the_requested_language():

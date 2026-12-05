@@ -38,6 +38,27 @@ test("asks for the list in the address's language", async () => {
   expect(fetchMock.mock.calls[0][0]).toBe("/api/modules?lang=hi");
 });
 
+test("each lesson is marked with the language its text is written in", async () => {
+  vi.stubGlobal("fetch", vi.fn(async () => answer([{ ...LIST[0], language: "hi" }])));
+
+  render(<ModuleList address={{ module: null, scene: null, mode: "interactive", lang: "hi" }} />);
+
+  const link = await screen.findByRole("link", { name: /The Ship of Theseus/ });
+  expect(link.closest("[lang]")?.getAttribute("lang")).toBe("hi");
+  expect(screen.queryByRole("note")).toBeNull();
+});
+
+test("says so in one line when lessons are shown in English for another language", async () => {
+  vi.stubGlobal("fetch", vi.fn(async () => answer(LIST)));
+
+  render(<ModuleList address={{ module: null, scene: null, mode: "interactive", lang: "ta" }} />);
+  await screen.findByRole("link", { name: /The Ship of Theseus/ });
+
+  expect(screen.getByRole("note").textContent).toBe(
+    "Lessons that are not in Tamil yet are shown in English.",
+  );
+});
+
 test("says so when there are no lessons", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => answer([])));
 
