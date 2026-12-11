@@ -1,0 +1,278 @@
+{
+  "id": "secular-humanism",
+  "slug": "secular-humanism",
+  "category": "school",
+  "tradition": "Modern",
+  "title": "Humanism: Ethics Without Dogma",
+  "one_line_hook": "If no sky decree commands us, can people still build lasting kindness together?",
+  "everyday_analogy": "Picture two neighbors repairing a wooden footbridge in the rain without waiting for an announcement—they build it simply because everyone needs a dry crossing.",
+  "core_steps": [
+    {
+      "id": "open-span",
+      "text": "Secular humanism places human dignity and shared flourishing at the center of ethics. People meet across differences without relying on supernatural commands.",
+      "visual": {
+        "kind": "compass-bridge",
+        "params": {
+          "care": 25
+        }
+      },
+      "parameter": {
+        "name": "care",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 25
+      },
+      "audio": "open-span.ogg",
+      "cues": [
+        {
+          "text": "Secular humanism places human dignity and shared flourishing at the center of ethics. ",
+          "start": 0.0,
+          "end": 4.863
+        },
+        {
+          "text": "People meet across differences without relying on supernatural commands.",
+          "start": 5.083,
+          "end": 8.951
+        }
+      ]
+    },
+    {
+      "id": "reason-and-empathy",
+      "text": "Care grows when clear reason teams up with everyday empathy. We judge rules by whether they protect real living people.",
+      "visual": {
+        "kind": "compass-bridge",
+        "params": {
+          "care": 65
+        }
+      },
+      "parameter": {
+        "name": "care",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 65
+      },
+      "audio": "reason-and-empathy.ogg",
+      "cues": [
+        {
+          "text": "Care grows when clear reason teams up with everyday empathy. ",
+          "start": 0.0,
+          "end": 3.398
+        },
+        {
+          "text": "We judge rules by whether they protect real living people.",
+          "start": 3.619,
+          "end": 6.802
+        }
+      ]
+    },
+    {
+      "id": "lit-commons",
+      "text": "Meaning is not handed down from above like a stone tablet. It is woven daily through honest science, art, and mutual care.",
+      "visual": {
+        "kind": "compass-bridge",
+        "params": {
+          "care": 95
+        }
+      },
+      "parameter": {
+        "name": "care",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 95
+      },
+      "audio": "lit-commons.ogg",
+      "cues": [
+        {
+          "text": "Meaning is not handed down from above like a stone tablet. ",
+          "start": 0.0,
+          "end": 3.26
+        },
+        {
+          "text": "It is woven daily through honest science, art, ",
+          "start": 3.48,
+          "end": 6.538
+        },
+        {
+          "text": "and mutual care.",
+          "start": 6.648,
+          "end": 7.534
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "A town needs a fair hospital rule and people hold many faiths or none. How does humanism decide?",
+    "visual": {
+      "kind": "compass-bridge",
+      "params": {
+        "care": 50
+      }
+    },
+    "options": [
+      {
+        "id": "shared-wellbeing",
+        "label": "Measure what reduces pain and protects every resident equally",
+        "feedback": "Exactly—shared well-being and equal dignity give everyone a voice at the table. Compassion does not need a single creed to work.",
+        "visual": {
+          "kind": "compass-bridge",
+          "params": {
+            "care": 90
+          }
+        }
+      },
+      {
+        "id": "one-sect-only",
+        "label": "Enforce one group's private ritual rules on the whole town",
+        "feedback": "That sidelines neighbors who hold different convictions. Humanism seeks common ethics rooted in shared human needs.",
+        "visual": {
+          "kind": "compass-bridge",
+          "params": {
+            "care": 15
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "The Humanist Frame",
+      "author": "Julian Huxley",
+      "period": "1961",
+      "note": "Articulates ethical responsibility anchored in human reason, care, and open inquiry."
+    },
+    {
+      "work": "A Secular Age",
+      "author": "Charles Taylor",
+      "period": "2007",
+      "note": "Traces the rise of exclusive humanism alongside modern religious pluralism."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "15th c. CE",
+      "event": "Renaissance humanists revive classical civic learning and human dignity."
+    },
+    {
+      "period": "1952 CE",
+      "event": "International Humanist and Ethical Union forms in Amsterdam."
+    },
+    {
+      "period": "2002 CE",
+      "event": "Amsterdam Declaration outlines democracy, human rights, and evidence-based ethics."
+    }
+  ],
+  "deeper_notes": "Humanism often walks hand in hand with atheism and agnosticism, yet religious humanists exist too. Its core claim is positive: empathy, evidence, and democratic fairness suffice for deeply moral lives.",
+  "translations": {
+    "hi": {
+      "title": "मानवतावाद: बिना कट्टरता की नैतिकता",
+      "one_line_hook": "यदि आकाश से कोई आदेश न आए, तो क्या मनुष्य स्वयं स्थायी करुणा और नीति गढ़ सकते हैं?",
+      "everyday_analogy": "सोचिए दो पड़ोसी किसी घोषणा का इंतजार किए बिना बारिश में लकड़ी का पुल ठीक करते हैं, क्योंकि हर किसी को पार जाना है।",
+      "core_steps": {
+        "open-span": {
+          "text": "धर्मनिरपेक्ष मानवतावाद मानवीय गरिमा और साझा कल्याण को नैतिकता के केंद्र में रखता है। लोग अलौकिक आदेश के बिना भी करुणा से जुड़ते हैं।",
+          "audio": "open-span.ogg",
+          "cues": [
+            {
+              "text": "धर्मनिरपेक्ष मानवतावाद मानवीय गरिमा और साझा कल्याण को नैतिकता के केंद्र में रखता है। ",
+              "start": 0.0,
+              "end": 6.632
+            },
+            {
+              "text": "लोग अलौकिक आदेश के बिना भी करुणा से जुड़ते हैं।",
+              "start": 6.852,
+              "end": 10.494
+            }
+          ]
+        },
+        "reason-and-empathy": {
+          "text": "जब स्पष्ट तर्क रोज़मर्रा की सहानुभूति से जुड़ता है, तब सच्ची देखभाल जन्म लेती है। नियमों की परख इस बात से होती है कि वे जीवित लोगों की रक्षा करते हैं या नहीं।",
+          "audio": "reason-and-empathy.ogg",
+          "cues": [
+            {
+              "text": "जब स्पष्ट तर्क रोज़मर्रा की सहानुभूति से जुड़ता है, ",
+              "start": 0.0,
+              "end": 3.799
+            },
+            {
+              "text": "तब सच्ची देखभाल जन्म लेती है। ",
+              "start": 3.909,
+              "end": 6.529
+            },
+            {
+              "text": "नियमों की परख इस बात से होती है कि वे जीवित लोगों की रक्षा करते हैं या नहीं।",
+              "start": 6.75,
+              "end": 12.125
+            }
+          ]
+        },
+        "lit-commons": {
+          "text": "जीवन का अर्थ ऊपर से पत्थर की तख्ती की तरह नहीं उतरता। वह ईमानदार विज्ञान, कला और आपसी सहयोग से हर दिन रचा जाता है।",
+          "audio": "lit-commons.ogg",
+          "cues": [
+            {
+              "text": "जीवन का अर्थ ऊपर से पत्थर की तख्ती की तरह नहीं उतरता। ",
+              "start": 0.0,
+              "end": 4.373
+            },
+            {
+              "text": "वह ईमानदार विज्ञान, ",
+              "start": 4.594,
+              "end": 6.323
+            },
+            {
+              "text": "कला और आपसी सहयोग से हर दिन रचा जाता है।",
+              "start": 6.433,
+              "end": 9.912
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "एक शहर को अस्पताल का न्यायसंगत नियम बनाना है जहां अनेक आस्थाओं और गैर-धार्मिक लोग रहते हैं। मानवतावाद कैसे तय करेगा?",
+        "options": {
+          "shared-wellbeing": {
+            "label": "परखें कि क्या हर नागरिक का दुख कम और सम्मान बराबर होता है",
+            "feedback": "सही—साझा कल्याण और समान गरिमा हर व्यक्ति को बराबर स्थान देते हैं। करुणा को किसी एक पंथ की शर्त नहीं चाहिए।"
+          },
+          "one-sect-only": {
+            "label": "किसी एक समूह के निजी धार्मिक नियम पूरे शहर पर लागू करें",
+            "feedback": "इससे अलग आस्था वाले पड़ोसी हाशिए पर चले जाते हैं। मानवतावाद साझा मानवीय जरूरतों पर आधारित नैतिकता चुनता है।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "द ह्यूमनिस्ट फ्रेम",
+          "author": "जूलियन हक्सले",
+          "period": "1961 ई.",
+          "note": "तर्क, करुणा और खुली जांच पर आधारित मानवीय जिम्मेदारी की रूपरेखा।"
+        },
+        {
+          "work": "ए सेकुलर एज",
+          "author": "चार्ल्स टेलर",
+          "period": "2007 ई.",
+          "note": "आधुनिक मानवतावाद और विविध आस्थाओं के सह-अस्तित्व का अध्ययन।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "15वीं सदी ई.",
+          "event": "पुनर्जागरण के मानवतावादियों ने नागरिक शिक्षा और मानवीय गरिमा को केंद्र में रखा।"
+        },
+        {
+          "period": "1952 ई.",
+          "event": "एम्सटर्डम में अंतरराष्ट्रीय मानवतावादी और नैतिक संघ की स्थापना।"
+        },
+        {
+          "period": "2002 ई.",
+          "event": "एम्सटर्डम घोषणा ने मानवाधिकार और साक्ष्य-आधारित नैतिकता स्पष्ट की।"
+        }
+      ],
+      "deeper_notes": "मानवतावाद केवल ईश्वर को नकारने तक सीमित नहीं, बल्कि मनुष्य के प्रति सकारात्मक कर्तव्य पर टिका है—समानता, विज्ञान और साझा करुणा।"
+    }
+  }
+}

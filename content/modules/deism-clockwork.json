@@ -1,0 +1,278 @@
+{
+  "id": "deism-clockwork",
+  "slug": "deism-clockwork",
+  "category": "school",
+  "tradition": "Modern",
+  "title": "Deism: Reason & Design",
+  "one_line_hook": "Could a creator craft natural laws once and then let the cosmos run itself?",
+  "everyday_analogy": "Think of a skilled watchmaker who winds a brass timepiece with care and steps back—every gear keeps perfect time without constant poking.",
+  "core_steps": [
+    {
+      "id": "wound-gears",
+      "text": "Deism holds that human reason can infer a cosmic origin from orderly nature. Unlike scriptural theism, it sets aside miracles and revelations.",
+      "visual": {
+        "kind": "clockwork-orrery",
+        "params": {
+          "autonomy": 25
+        }
+      },
+      "parameter": {
+        "name": "autonomy",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 25
+      },
+      "audio": "wound-gears.ogg",
+      "cues": [
+        {
+          "text": "Deism holds that human reason can infer a cosmic origin from orderly nature. ",
+          "start": 0.0,
+          "end": 4.529
+        },
+        {
+          "text": "Unlike scriptural theism, ",
+          "start": 4.749,
+          "end": 6.367
+        },
+        {
+          "text": "it sets aside miracles and revelations.",
+          "start": 6.477,
+          "end": 8.89
+        }
+      ]
+    },
+    {
+      "id": "silent-orbit",
+      "text": "Enlightenment thinkers compared planets to a grand brass clockwork spinning smoothly by physics alone. Every storm and sunrise obeys steady natural laws.",
+      "visual": {
+        "kind": "clockwork-orrery",
+        "params": {
+          "autonomy": 65
+        }
+      },
+      "parameter": {
+        "name": "autonomy",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 65
+      },
+      "audio": "silent-orbit.ogg",
+      "cues": [
+        {
+          "text": "Enlightenment thinkers compared planets to a grand brass clockwork spinning smoothly by physics alone. ",
+          "start": 0.0,
+          "end": 5.463
+        },
+        {
+          "text": "Every storm and sunrise obeys steady natural laws.",
+          "start": 5.683,
+          "end": 8.871
+        }
+      ]
+    },
+    {
+      "id": "reason-as-temple",
+      "text": "Because the cosmos does not break its own rules, prayer cannot rewrite physics. Morality and science both bloom through thoughtful human stewardship.",
+      "visual": {
+        "kind": "clockwork-orrery",
+        "params": {
+          "autonomy": 95
+        }
+      },
+      "parameter": {
+        "name": "autonomy",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 95
+      },
+      "audio": "reason-as-temple.ogg",
+      "cues": [
+        {
+          "text": "Because the cosmos does not break its own rules, ",
+          "start": 0.0,
+          "end": 2.789
+        },
+        {
+          "text": "prayer cannot rewrite physics. ",
+          "start": 2.899,
+          "end": 4.426
+        },
+        {
+          "text": "Morality and science both bloom through thoughtful human stewardship.",
+          "start": 4.646,
+          "end": 8.39
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "Two scholars admire gravity's math: one believes prayers suspend storms, another says laws run cleanly without interruptions. Which matches deism?",
+    "visual": {
+      "kind": "clockwork-orrery",
+      "params": {
+        "autonomy": 45
+      }
+    },
+    "options": [
+      {
+        "id": "steady-law-orrery",
+        "label": "A non-intervening creator left the cosmos under steady law",
+        "feedback": "Exactly—deism honors an origin behind cosmic order while trusting physics and reason over miracles or clerical dogma.",
+        "visual": {
+          "kind": "clockwork-orrery",
+          "params": {
+            "autonomy": 90
+          }
+        }
+      },
+      {
+        "id": "frequent-miracles",
+        "label": "Daily miracles override nature whenever scriptures command",
+        "feedback": "That leans toward interventionist religion rather than deism. Enlightenment deists insisted natural law never contradicts itself.",
+        "visual": {
+          "kind": "clockwork-orrery",
+          "params": {
+            "autonomy": 15
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "The Age of Reason",
+      "author": "Thomas Paine",
+      "period": "1794",
+      "note": "Defends belief grounded in observing nature over sectarian miracles or state churches."
+    },
+    {
+      "work": "Natural Theology",
+      "author": "Voltaire (Philosophical Dictionary)",
+      "period": "1764",
+      "note": "Argues cosmic intricacy implies reason while satirizing blind religious fanaticism."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "1624 CE",
+      "event": "Edward Herbert outlines natural religion guided by common human reason."
+    },
+    {
+      "period": "1764 CE",
+      "event": "Voltaire champions tolerance and deist skepticism across Europe."
+    },
+    {
+      "period": "1794 CE",
+      "event": "Thomas Paine publishes The Age of Reason between revolutions."
+    }
+  ],
+  "deeper_notes": "Deism stood halfway between traditional theism and modern secular naturalism: keeping cosmic origin and moral seriousness while opening the door to free scientific inquiry.",
+  "translations": {
+    "hi": {
+      "title": "ईश्वरवादी तर्कवाद (डीइज़्म): नियम और रचना",
+      "one_line_hook": "क्या एक सृष्टिकर्ता प्राकृतिक नियम बनाकर ब्रह्मांड को स्वयं चलने दे सकता है?",
+      "everyday_analogy": "एक कुशल घड़ीसाज़ को सोचिए जो पीतल की घड़ी में चाबी भरकर पीछे हट जाता है—हर चक्र बार-बार छेड़े बिना सही समय दिखाता है।",
+      "core_steps": {
+        "wound-gears": {
+          "text": "डीइज़्म मानता है कि मानवीय तर्क प्रकृति के क्रम से किसी मूल स्रोत का अनुमान लगा सकता है। यह चमत्कारों और कट्टर धर्मग्रंथीय आदेशों को अलग रखता है।",
+          "audio": "wound-gears.ogg",
+          "cues": [
+            {
+              "text": "डीइज़्म मानता है कि मानवीय तर्क प्रकृति के क्रम से किसी मूल स्रोत का अनुमान लगा सकता है। ",
+              "start": 0.0,
+              "end": 6.416
+            },
+            {
+              "text": "यह चमत्कारों और कट्टर धर्मग्रंथीय आदेशों को अलग रखता है।",
+              "start": 6.636,
+              "end": 11.264
+            }
+          ]
+        },
+        "silent-orbit": {
+          "text": "ज्ञानोदय के चिंतकों ने ग्रहों को एक भव्य खगोलीय घड़ी जैसा देखा जो भौतिकी से घूमती है। हर आंधी और सूर्योदय स्थिर नियमों का पालन करते हैं।",
+          "audio": "silent-orbit.ogg",
+          "cues": [
+            {
+              "text": "ज्ञानोदय के चिंतकों ने ग्रहों को एक भव्य खगोलीय घड़ी जैसा देखा जो भौतिकी से घूमती है। ",
+              "start": 0.0,
+              "end": 6.934
+            },
+            {
+              "text": "हर आंधी और सूर्योदय स्थिर नियमों का पालन करते हैं।",
+              "start": 7.154,
+              "end": 10.64
+            }
+          ]
+        },
+        "reason-as-temple": {
+          "text": "चूंकि ब्रह्मांड अपने नियम नहीं तोड़ता, प्रार्थना भौतिकी को बदलती नहीं है। नैतिकता और विज्ञान दोनों विवेकपूर्ण मानवीय जिम्मेदारी से खिलते हैं।",
+          "audio": "reason-as-temple.ogg",
+          "cues": [
+            {
+              "text": "चूंकि ब्रह्मांड अपने नियम नहीं तोड़ता, ",
+              "start": 0.0,
+              "end": 2.861
+            },
+            {
+              "text": "प्रार्थना भौतिकी को बदलती नहीं है। ",
+              "start": 2.972,
+              "end": 5.786
+            },
+            {
+              "text": "नैतिकता और विज्ञान दोनों विवेकपूर्ण मानवीय जिम्मेदारी से खिलते हैं।",
+              "start": 6.006,
+              "end": 10.978
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "दो विद्वान गुरुत्वाकर्षण देखते हैं: एक मानता है प्रार्थना तूफान रोक देगी, दूसरा मानता है नियम बिना किसी हस्तक्षेप के चलते हैं। डीइज़्म किसे चुनता है?",
+        "options": {
+          "steady-law-orrery": {
+            "label": "हस्तक्षेप-रहित रचयिता ने ब्रह्मांड को स्थिर नियमों पर छोड़ा",
+            "feedback": "सही—डीइज़्म ब्रह्मांडीय क्रम के स्रोत को स्वीकारते हुए चमत्कारों के बजाय विज्ञान और विवेक पर भरोसा करता है।"
+          },
+          "frequent-miracles": {
+            "label": "ग्रंथों की आज्ञा पर रोज़ चमत्कार प्रकृति के नियम तोड़ते हैं",
+            "feedback": "यह हस्तक्षेपवादी धर्म के करीब है, डीइज़्म के नहीं। ज्ञानोदय के चिंतकों ने माना कि प्राकृतिक नियम स्वयं से नहीं टकराते।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "द एज ऑफ रीज़न",
+          "author": "थॉमस पेन",
+          "period": "1794 ई.",
+          "note": "सांप्रदायिक चमत्कारों के बजाय प्रकृति के अवलोकन पर टिके विवेक का समर्थन।"
+        },
+        {
+          "work": "दार्शनिक शब्दकोश",
+          "author": "वॉल्टेयर",
+          "period": "1764 ई.",
+          "note": "सहिष्णुता और कट्टरता के विरुद्ध तार्किक व्यंग्य।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "1624 ई.",
+          "event": "एडवर्ड हर्बर्ट ने सर्वमान्य विवेक पर आधारित प्राकृतिक धर्म की रूपरेखा रखी।"
+        },
+        {
+          "period": "1764 ई.",
+          "event": "वॉल्टेयर ने यूरोप में धार्मिक सहिष्णुता और डीइज़्म को लोकप्रिय बनाया।"
+        },
+        {
+          "period": "1794 ई.",
+          "event": "थॉमस पेन ने 'द एज ऑफ रीज़न' प्रकाशित की।"
+        }
+      ],
+      "deeper_notes": "डीइज़्म पारंपरिक आस्तिकता और आधुनिक प्रकृतिवाद के बीच एक ऐतिहासिक पड़ाव था, जिसने धर्मयुद्धों के युग में विज्ञान के लिए स्वतंत्र स्थान खोला।"
+    }
+  }
+}

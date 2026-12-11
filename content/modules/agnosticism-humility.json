@@ -1,0 +1,278 @@
+{
+  "id": "agnosticism-humility",
+  "slug": "agnosticism-humility",
+  "category": "school",
+  "tradition": "Global",
+  "title": "Agnosticism: Honest Uncertainty",
+  "one_line_hook": "Can admitting we do not know be stronger than forcing certainty?",
+  "everyday_analogy": "Imagine looking out over an ocean cliff with binoculars: you can chart nearby ships with sharp confidence while honestly noting that the distant horizon stays hidden in fog.",
+  "core_steps": [
+    {
+      "id": "shore-sight",
+      "text": "Standing on a misty cliff, we measure nearby stars and tides clearly. Beyond that bank of fog, our eyesight meets its natural border.",
+      "visual": {
+        "kind": "cloud-horizon",
+        "params": {
+          "sight": 30
+        }
+      },
+      "parameter": {
+        "name": "sight",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 30
+      },
+      "audio": "shore-sight.ogg",
+      "cues": [
+        {
+          "text": "Standing on a misty cliff, ",
+          "start": 0.0,
+          "end": 1.491
+        },
+        {
+          "text": "we measure nearby stars and tides clearly. ",
+          "start": 1.601,
+          "end": 4.123
+        },
+        {
+          "text": "Beyond that bank of fog, ",
+          "start": 4.344,
+          "end": 5.744
+        },
+        {
+          "text": "our eyesight meets its natural border.",
+          "start": 5.854,
+          "end": 7.787
+        }
+      ]
+    },
+    {
+      "id": "double-humility",
+      "text": "Agnosticism withholds a forced yes or no when evidence falls silent. Thomas Huxley coined the word for keeping proof and guess clearly apart.",
+      "visual": {
+        "kind": "cloud-horizon",
+        "params": {
+          "sight": 60
+        }
+      },
+      "parameter": {
+        "name": "sight",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 60
+      },
+      "audio": "double-humility.ogg",
+      "cues": [
+        {
+          "text": "Agnosticism withholds a forced yes or no when evidence falls silent. ",
+          "start": 0.0,
+          "end": 4.145
+        },
+        {
+          "text": "Thomas Huxley coined the word for keeping proof and guess clearly apart.",
+          "start": 4.365,
+          "end": 8.244
+        }
+      ]
+    },
+    {
+      "id": "open-horizon",
+      "text": "Not knowing today does not close our curiosity tomorrow. Intellectual honesty leaves the door open for fresh wonder.",
+      "visual": {
+        "kind": "cloud-horizon",
+        "params": {
+          "sight": 85
+        }
+      },
+      "parameter": {
+        "name": "sight",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 85
+      },
+      "audio": "open-horizon.ogg",
+      "cues": [
+        {
+          "text": "Not knowing today does not close our curiosity tomorrow. ",
+          "start": 0.0,
+          "end": 3.118
+        },
+        {
+          "text": "Intellectual honesty leaves the door open for fresh wonder.",
+          "start": 3.338,
+          "end": 6.845
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "Friends debate an unseen cosmic mystery with zero decisive evidence on either side. What would an agnostic say?",
+    "visual": {
+      "kind": "cloud-horizon",
+      "params": {
+        "sight": 50
+      }
+    },
+    "options": [
+      {
+        "id": "suspend-claim",
+        "label": "Hold judgment open until real proof appears",
+        "feedback": "Right—where evidence ends, honest suspension beats pretending certainty either way. Naming our limits keeps inquiry clean.",
+        "visual": {
+          "kind": "cloud-horizon",
+          "params": {
+            "sight": 80
+          }
+        }
+      },
+      {
+        "id": "pick-confident-guess",
+        "label": "Declare one unproven guess completely settled",
+        "feedback": "That trades honest inquiry for premature comfort. Agnosticism treats unproven certainty, for belief or denial, with healthy caution.",
+        "visual": {
+          "kind": "cloud-horizon",
+          "params": {
+            "sight": 15
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "Agnosticism (Essays upon Some Controverted Questions)",
+      "author": "Thomas Henry Huxley",
+      "period": "1889",
+      "note": "Explains why intellect must stop where testable evidence ends."
+    },
+    {
+      "work": "Nāsadīya Sūkta (Rigveda 10.129)",
+      "author": "Vedic Poets",
+      "period": "c. 1200 BCE",
+      "note": "Asks whether even heaven truly knows how creation first began."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "c. 1200 BCE",
+      "event": "Rigveda's Creation Hymn voices ancient philosophical openness about origins."
+    },
+    {
+      "period": "5th c. BCE",
+      "event": "Protagoras writes that human life is too short to know the gods clearly."
+    },
+    {
+      "period": "1869 CE",
+      "event": "Thomas Huxley coins the term agnostic at the Metaphysical Society in London."
+    }
+  ],
+  "deeper_notes": "Agnosticism answers what we can know rather than strictly how we live. Both religious believers and secular thinkers can share agnostic humility when admitting human reason hits firm limits around ultimate origins.",
+  "translations": {
+    "hi": {
+      "title": "अज्ञेयवाद: ईमानदार अनिश्चय",
+      "one_line_hook": "क्या यह मानना कि हम नहीं जानते, जबरदस्ती निश्चय जताने से अधिक मजबूत है?",
+      "everyday_analogy": "कल्पना कीजिए कि आप दूरबीन से समुद्र तट देख रहे हैं: पास के जहाज साफ दिखते हैं, पर दूर का क्षितिज कोहरे में छिपा रहता है।",
+      "core_steps": {
+        "shore-sight": {
+          "text": "धुंध भरी चट्टान से हम पास के तारे और लहरें साफ माप लेते हैं। उस कोहरे की दीवार के आगे हमारी दृष्टि अपनी प्राकृतिक सीमा से मिलती है।",
+          "audio": "shore-sight.ogg",
+          "cues": [
+            {
+              "text": "धुंध भरी चट्टान से हम पास के तारे और लहरें साफ माप लेते हैं। ",
+              "start": 0.0,
+              "end": 4.486
+            },
+            {
+              "text": "उस कोहरे की दीवार के आगे हमारी दृष्टि अपनी प्राकृतिक सीमा से मिलती है।",
+              "start": 4.706,
+              "end": 10.577
+            }
+          ]
+        },
+        "double-humility": {
+          "text": "जहां प्रमाण मौन हों, अज्ञेयवाद जबरदस्ती हां या ना नहीं कहता। थॉमस हक्सले ने प्रमाण और अनुमान को अलग रखने के लिए यह शब्द गढ़ा।",
+          "audio": "double-humility.ogg",
+          "cues": [
+            {
+              "text": "जहां प्रमाण मौन हों, ",
+              "start": 0.0,
+              "end": 1.644
+            },
+            {
+              "text": "अज्ञेयवाद जबरदस्ती हां या ना नहीं कहता। ",
+              "start": 1.754,
+              "end": 4.847
+            },
+            {
+              "text": "थॉमस हक्सले ने प्रमाण और अनुमान को अलग रखने के लिए यह शब्द गढ़ा।",
+              "start": 5.067,
+              "end": 10.061
+            }
+          ]
+        },
+        "open-horizon": {
+          "text": "आज न जानना कल की जिज्ञासा बंद नहीं करता। बौद्धिक ईमानदारी नए अनुभव और खोज के द्वार खुले रखती है।",
+          "audio": "open-horizon.ogg",
+          "cues": [
+            {
+              "text": "आज न जानना कल की जिज्ञासा बंद नहीं करता। ",
+              "start": 0.0,
+              "end": 3.169
+            },
+            {
+              "text": "बौद्धिक ईमानदारी नए अनुभव और खोज के द्वार खुले रखती है।",
+              "start": 3.389,
+              "end": 7.809
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "मित्र एक अनदेखे ब्रह्मांडीय रहस्य पर बहस कर रहे हैं और दोनों ओर ठोस सबूत नहीं हैं। अज्ञेयवादी क्या कहेगा?",
+        "options": {
+          "suspend-claim": {
+            "label": "ठोस प्रमाण मिलने तक निर्णय खुला रखें",
+            "feedback": "सही—जहां प्रमाण समाप्त हों, वहां ईमानदारी से निर्णय रोकना दिखावटी निश्चितता से बेहतर है। अपनी सीमा पहचानना चिंतन को स्वच्छ रखता है।"
+          },
+          "pick-confident-guess": {
+            "label": "बिना सबूत किसी एक पक्ष को अंतिम सत्य मान लें",
+            "feedback": "यह ईमानदार जांच को जल्दबाज़ी की सुविधा से बदल देता है। अज्ञेयवाद विश्वास और नकार दोनों के अपुष्ट दावों पर संयम रखता है।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "एग्नॉस्टिसिज़्म (निबंध संग्रह)",
+          "author": "थॉमस हेनरी हक्सले",
+          "period": "1889 ई.",
+          "note": "बताता है कि जहां प्रमाण समाप्त होते हैं, बुद्धि को वहां रुकना चाहिए।"
+        },
+        {
+          "work": "नासदीय सूक्त (ऋग्वेद 10.129)",
+          "author": "वैदिक ऋषि",
+          "period": "लगभग 1200 ई.पू.",
+          "note": "सृष्टि की उत्पत्ति के विषय में विनम्र संदेह और विस्मय व्यक्त करता है।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "लगभग 1200 ई.पू.",
+          "event": "ऋग्वेद के नासदीय सूक्त में सृष्टि के मूल पर दार्शनिक खुलापन।"
+        },
+        {
+          "period": "5वीं सदी ई.पू.",
+          "event": "प्रोटागोरस लिखते हैं कि देवताओं को पूरी तरह जानने के लिए मानव जीवन बहुत छोटा है।"
+        },
+        {
+          "period": "1869 ई.",
+          "event": "लंदन की मेटाफिजिकल सोसाइटी में थॉमस हक्सले ने एग्नॉस्टिक शब्द गढ़ा।"
+        }
+      ],
+      "deeper_notes": "अज्ञेयवाद इस प्रश्न का उत्तर है कि हम कितना जान सकते हैं। यह अहंकार के बदले ज्ञान की सीमा स्वीकार कर संवाद को विनम्र बनाता है।"
+    }
+  }
+}

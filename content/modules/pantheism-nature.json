@@ -1,0 +1,278 @@
+{
+  "id": "pantheism-nature",
+  "slug": "pantheism-nature",
+  "category": "school",
+  "tradition": "Global",
+  "title": "Pantheism: Sacred Cosmos",
+  "one_line_hook": "What if God and the natural universe are not two separate things at all?",
+  "everyday_analogy": "Look at an ancient oak tree: sap, bark, roots, and canopy do not have a separate boss hiding underneath—they belong together as one living organism.",
+  "core_steps": [
+    {
+      "id": "two-or-one",
+      "text": "Theism imagines a painter standing outside a canvas. Pantheism suggests the cosmos itself is the sacred whole.",
+      "visual": {
+        "kind": "cosmic-weave",
+        "params": {
+          "unity": 25
+        }
+      },
+      "parameter": {
+        "name": "unity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 25
+      },
+      "audio": "two-or-one.ogg",
+      "cues": [
+        {
+          "text": "Theism imagines a painter standing outside a canvas. ",
+          "start": 0.0,
+          "end": 3.162
+        },
+        {
+          "text": "Pantheism suggests the cosmos itself is the sacred whole.",
+          "start": 3.382,
+          "end": 7.175
+        }
+      ]
+    },
+    {
+      "id": "shared-sap",
+      "text": "From soil bacteria to spiral galaxies, everything expresses one seamless natural order. Spinoza famously called it God or Nature.",
+      "visual": {
+        "kind": "cosmic-weave",
+        "params": {
+          "unity": 65
+        }
+      },
+      "parameter": {
+        "name": "unity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 65
+      },
+      "audio": "shared-sap.ogg",
+      "cues": [
+        {
+          "text": "From soil bacteria to spiral galaxies, ",
+          "start": 0.0,
+          "end": 2.402
+        },
+        {
+          "text": "everything expresses one seamless natural order. ",
+          "start": 2.512,
+          "end": 5.731
+        },
+        {
+          "text": "Spinoza famously called it God or Nature.",
+          "start": 5.952,
+          "end": 8.488
+        }
+      ]
+    },
+    {
+      "id": "reverence-here",
+      "text": "Because reality itself carries wonder, you need not flee this earth to find meaning. Studying nature becomes an act of reverence.",
+      "visual": {
+        "kind": "cosmic-weave",
+        "params": {
+          "unity": 95
+        }
+      },
+      "parameter": {
+        "name": "unity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 95
+      },
+      "audio": "reverence-here.ogg",
+      "cues": [
+        {
+          "text": "Because reality itself carries wonder, ",
+          "start": 0.0,
+          "end": 2.169
+        },
+        {
+          "text": "you need not flee this earth to find meaning. ",
+          "start": 2.279,
+          "end": 4.381
+        },
+        {
+          "text": "Studying nature becomes an act of reverence.",
+          "start": 4.601,
+          "end": 7.109
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "Someone marvels at rivers, starlight, and physics laws as one indivisible whole rather than miracles from outside. Which view fits best?",
+    "visual": {
+      "kind": "cosmic-weave",
+      "params": {
+        "unity": 50
+      }
+    },
+    "options": [
+      {
+        "id": "cosmos-as-divine",
+        "label": "Nature and the sacred are one single reality",
+        "feedback": "Right—pantheism dissolves any wall between world and creator. Wonder lives right inside stars, water, and natural law.",
+        "visual": {
+          "kind": "cosmic-weave",
+          "params": {
+            "unity": 90
+          }
+        }
+      },
+      {
+        "id": "outside-ruler",
+        "label": "A distant ruler periodically breaks laws from outside",
+        "feedback": "That describes classical interventionist theism, not pantheism. For pantheists, natural law itself is sacred order.",
+        "visual": {
+          "kind": "cosmic-weave",
+          "params": {
+            "unity": 15
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "Ethics",
+      "author": "Baruch Spinoza",
+      "period": "1677",
+      "note": "Identifies Deus sive Natura—God or Nature—as the single infinite substance."
+    },
+    {
+      "work": "Íśā Upaniṣad",
+      "author": "Upanishadic Sages",
+      "period": "1st millennium BCE",
+      "note": "Sees one pervading reality dwelling in all moving things of the world."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "3rd c. BCE",
+      "event": "Ancient Stoics describe rational breath permeating the entire cosmos."
+    },
+    {
+      "period": "1677 CE",
+      "event": "Spinoza's Ethics is published posthumously, shaping modern pantheism."
+    },
+    {
+      "period": "20th c. CE",
+      "event": "Scientists like Einstein praise Spinoza's reverence for cosmic harmony."
+    }
+  ],
+  "deeper_notes": "Pantheism bridges atheism and theism in an unexpected way: skeptics often call it poetic naturalism, while believers hear deep cosmic reverence without superstition.",
+  "translations": {
+    "hi": {
+      "title": "सर्वेश्वरवाद: पवित्र ब्रह्मांड",
+      "one_line_hook": "क्या हो यदि ईश्वर और यह प्राकृतिक ब्रह्मांड दो अलग चीजें न होकर एक ही हों?",
+      "everyday_analogy": "किसी विशाल बरगद को देखिए: रस, जड़ें, तना और पत्तियां किसी छिपे मालिक के बिना एक ही जीवित संपूर्णता हैं।",
+      "core_steps": {
+        "two-or-one": {
+          "text": "ईश्वरवाद चित्र से बाहर खड़े चित्रकार की कल्पना करता है। सर्वेश्वरवाद मानता है कि स्वयं सारा ब्रह्मांड ही पवित्र संपूर्णता है।",
+          "audio": "two-or-one.ogg",
+          "cues": [
+            {
+              "text": "ईश्वरवाद चित्र से बाहर खड़े चित्रकार की कल्पना करता है। ",
+              "start": 0.0,
+              "end": 4.174
+            },
+            {
+              "text": "सर्वेश्वरवाद मानता है कि स्वयं सारा ब्रह्मांड ही पवित्र संपूर्णता है।",
+              "start": 4.394,
+              "end": 9.092
+            }
+          ]
+        },
+        "shared-sap": {
+          "text": "मिट्टी के सूक्ष्म जीव से आकाशगंगाओं तक सब कुछ एक ही सहज क्रम को व्यक्त करता है। स्पिनोज़ा ने इसे ईश्वर या प्रकृति कहा।",
+          "audio": "shared-sap.ogg",
+          "cues": [
+            {
+              "text": "मिट्टी के सूक्ष्म जीव से आकाशगंगाओं तक सब कुछ एक ही सहज क्रम को व्यक्त करता है। ",
+              "start": 0.0,
+              "end": 6.198
+            },
+            {
+              "text": "स्पिनोज़ा ने इसे ईश्वर या प्रकृति कहा।",
+              "start": 6.418,
+              "end": 9.335
+            }
+          ]
+        },
+        "reverence-here": {
+          "text": "जब वास्तविकता में ही विस्मय बसता है, तो अर्थ खोजने के लिए पृथ्वी से भागने की जरूरत नहीं। प्रकृति को समझना ही श्रद्धा बन जाता है।",
+          "audio": "reverence-here.ogg",
+          "cues": [
+            {
+              "text": "जब वास्तविकता में ही विस्मय बसता है, ",
+              "start": 0.0,
+              "end": 2.817
+            },
+            {
+              "text": "तो अर्थ खोजने के लिए पृथ्वी से भागने की जरूरत नहीं। ",
+              "start": 2.927,
+              "end": 6.89
+            },
+            {
+              "text": "प्रकृति को समझना ही श्रद्धा बन जाता है।",
+              "start": 7.11,
+              "end": 10.076
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "कोई व्यक्ति नदियों, तारों और भौतिक नियमों को बाहर के चमत्कार नहीं बल्कि एक अखंड संपूर्णता मानता है। यह कौन-सा दृष्टिकोण है?",
+        "options": {
+          "cosmos-as-divine": {
+            "label": "प्रकृति और पवित्र सत्ता एक ही वास्तविकता हैं",
+            "feedback": "सही—सर्वेश्वरवाद सृष्टि और सृष्टिकर्ता के बीच की दीवार मिटा देता है। तारों, जल और प्राकृतिक नियम में ही दिव्यता झलकती है।"
+          },
+          "outside-ruler": {
+            "label": "बाहर बैठा कोई शासक बीच-बीच में नियम तोड़ता है",
+            "feedback": "यह हस्तक्षेप करने वाले ईश्वरवाद का विचार है। सर्वेश्वरवाद के अनुसार प्राकृतिक नियम स्वयं ही पवित्र व्यवस्था हैं।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "एथिक्स",
+          "author": "बारूख स्पिनोज़ा",
+          "period": "1677 ई.",
+          "note": "ईश्वर और प्रकृति को एक ही अनंत सत्ता (Deus sive Natura) के रूप में दर्शाता है।"
+        },
+        {
+          "work": "ईशावास्योपनिषद्",
+          "author": "उपनिषद् ऋषि",
+          "period": "ई.पू. प्रथम सहस्राब्दी",
+          "note": "संपूर्ण चराचर जगत में एक ही व्याप्त सत्य का दर्शन।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "3री सदी ई.पू.",
+          "event": "प्राचीन स्टोइक दार्शनिकों ने पूरे ब्रह्मांड में व्याप्त विवेक की बात की।"
+        },
+        {
+          "period": "1677 ई.",
+          "event": "स्पिनोज़ा की एथिक्स प्रकाशित हुई, जिसने आधुनिक सर्वेश्वरवाद को दिशा दी।"
+        },
+        {
+          "period": "20वीं सदी ई.",
+          "event": "आइंस्टीन जैसे वैज्ञानिकों ने स्पिनोज़ा की ब्रह्मांडीय व्यवस्था की सराहना की।"
+        }
+      ],
+      "deeper_notes": "सर्वेश्वरवाद आस्तिकता और नास्तिकता के बीच एक अनूठा सेतु है: इसमें अंधविश्वास के बिना प्रकृति के प्रति गहरा विस्मय है।"
+    }
+  }
+}

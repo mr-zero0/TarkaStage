@@ -1,0 +1,288 @@
+{
+  "id": "charvaka-empiricism",
+  "slug": "charvaka-empiricism",
+  "category": "school",
+  "tradition": "Indian",
+  "title": "Cārvāka: Earthly Perception",
+  "one_line_hook": "Should we trust only what our living senses can actually witness?",
+  "everyday_analogy": "Think of a village cook tasting soup right from the ladle instead of trusting rumor that it is salty—direct experience settles the matter on the spot.",
+  "core_steps": [
+    {
+      "id": "earth-lamp",
+      "text": "Ancient India's Carvaka thinkers championed materialism and sharp atheism over ritual fear. For them, direct perception is the one solid lamp.",
+      "visual": {
+        "kind": "sensory-torch",
+        "params": {
+          "proof": 25
+        }
+      },
+      "parameter": {
+        "name": "proof",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 25
+      },
+      "audio": "earth-lamp.ogg",
+      "cues": [
+        {
+          "text": "Ancient India's Carvaka thinkers championed materialism and sharp atheism over ritual fear. ",
+          "start": 0.0,
+          "end": 5.731
+        },
+        {
+          "text": "For them, direct perception is the one solid lamp.",
+          "start": 5.951,
+          "end": 8.933
+        }
+      ]
+    },
+    {
+      "id": "smoke-and-clay",
+      "text": "What you can touch, weigh, and observe endures before you like fired clay. Unseen promises of afterlife vanish like thin smoke.",
+      "visual": {
+        "kind": "sensory-torch",
+        "params": {
+          "proof": 65
+        }
+      },
+      "parameter": {
+        "name": "proof",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 65
+      },
+      "audio": "smoke-and-clay.ogg",
+      "cues": [
+        {
+          "text": "What you can touch, weigh, ",
+          "start": 0.0,
+          "end": 0.946
+        },
+        {
+          "text": "and observe endures before you like fired clay. ",
+          "start": 1.056,
+          "end": 3.62
+        },
+        {
+          "text": "Unseen promises of afterlife vanish like thin smoke.",
+          "start": 3.84,
+          "end": 7.139
+        }
+      ]
+    },
+    {
+      "id": "joyful-present",
+      "text": "Because this earthly life is certain, suffering here cannot be excused by rewards elsewhere. Seek fairness and joyful living in the present world.",
+      "visual": {
+        "kind": "sensory-torch",
+        "params": {
+          "proof": 95
+        }
+      },
+      "parameter": {
+        "name": "proof",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 95
+      },
+      "audio": "joyful-present.ogg",
+      "cues": [
+        {
+          "text": "Because this earthly life is certain, ",
+          "start": 0.0,
+          "end": 1.901
+        },
+        {
+          "text": "suffering here cannot be excused by rewards elsewhere. ",
+          "start": 2.011,
+          "end": 5.217
+        },
+        {
+          "text": "Seek fairness and joyful living in the present world.",
+          "start": 5.437,
+          "end": 8.218
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "A priest demands costly offerings for an unseen heaven nobody has witnessed. How does Cārvāka respond?",
+    "visual": {
+      "kind": "sensory-torch",
+      "params": {
+        "proof": 45
+      }
+    },
+    "options": [
+      {
+        "id": "trust-perception",
+        "label": "Trust observable evidence and care for life here now",
+        "feedback": "Right—Cārvāka's Sanskrit name Lokāyata means grounded among the people of this world. Direct evidence protects living folk from exploitation.",
+        "visual": {
+          "kind": "sensory-torch",
+          "params": {
+            "proof": 90
+          }
+        }
+      },
+      {
+        "id": "accept-blind-credit",
+        "label": "Trade real food today for unverified promises tomorrow",
+        "feedback": "Cārvāka explicitly criticized priestly bargains lacking visible proof. Questioning unseen claims is where empirical skepticism begins.",
+        "visual": {
+          "kind": "sensory-torch",
+          "params": {
+            "proof": 15
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "Sarva-darśana-saṅgraha (Chapter 1)",
+      "author": "Mādhavācārya",
+      "period": "14th c. CE",
+      "note": "Summarizes Lokāyata arguments rejecting unseen worlds and priestly authority."
+    },
+    {
+      "work": "Tattvopaplavasiṁha",
+      "author": "Jayarāśi Bhaṭṭa",
+      "period": "8th c. CE",
+      "note": "Surviving radical skeptical text linked to ancient Indian materialist debates."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "6th c. BCE",
+      "event": "Ajita Kesakambali teaches early Indian materialism alongside Buddha and Mahāvīra."
+    },
+    {
+      "period": "c. 300 BCE",
+      "event": "Lokāyata appears in Kauṭilya's Arthaśāstra among core philosophical paths."
+    },
+    {
+      "period": "8th c. CE",
+      "event": "Jayarāśi Bhaṭṭa challenges every rigid dogma with devastating skeptical logic."
+    }
+  ],
+  "deeper_notes": "Cārvāka shows that atheism and secular naturalism are far from merely Western inventions—India's Lokāyata tradition argued forcefully for sensory empiricism over two millennia ago.",
+  "translations": {
+    "hi": {
+      "title": "चार्वाक: प्रत्यक्ष जगत का दर्शन",
+      "one_line_hook": "क्या हमें केवल उसी पर भरोसा करना चाहिए जिसे हमारी जीवित इंद्रियां प्रत्यक्ष देख सकें?",
+      "everyday_analogy": "जैसे रसोइया अफवाह पर नहीं बल्कि करछी से चखकर सूप का स्वाद जानता है—प्रत्यक्ष अनुभव तुरंत सच स्पष्ट कर देता है।",
+      "core_steps": {
+        "earth-lamp": {
+          "text": "प्राचीन भारत के चार्वाक चिंतकों ने कर्मकांड के भय के बजाय भौतिकवाद और स्पष्ट नास्तिकता चुनी। उनके लिए प्रत्यक्ष अनुभव ही सबसे पक्का दीपक है।",
+          "audio": "earth-lamp.ogg",
+          "cues": [
+            {
+              "text": "प्राचीन भारत के चार्वाक चिंतकों ने कर्मकांड के भय के बजाय भौतिकवाद और स्पष्ट नास्तिकता चुनी। ",
+              "start": 0.0,
+              "end": 6.916
+            },
+            {
+              "text": "उनके लिए प्रत्यक्ष अनुभव ही सबसे पक्का दीपक है।",
+              "start": 7.136,
+              "end": 10.745
+            }
+          ]
+        },
+        "smoke-and-clay": {
+          "text": "जिसे आप छू, तौल और देख सकते हैं, वह पके मिट्टी के घड़े जैसा ठोस है। परलोक के अनदेखे वादे धुएं की तरह ओझल हो जाते हैं।",
+          "audio": "smoke-and-clay.ogg",
+          "cues": [
+            {
+              "text": "जिसे आप छू, ",
+              "start": 0.0,
+              "end": 1.28
+            },
+            {
+              "text": "तौल और देख सकते हैं, ",
+              "start": 1.39,
+              "end": 3.107
+            },
+            {
+              "text": "वह पके मिट्टी के घड़े जैसा ठोस है। ",
+              "start": 3.217,
+              "end": 6.141
+            },
+            {
+              "text": "परलोक के अनदेखे वादे धुएं की तरह ओझल हो जाते हैं।",
+              "start": 6.361,
+              "end": 10.329
+            }
+          ]
+        },
+        "joyful-present": {
+          "text": "जब यही पृथ्वी-जीवन निश्चित है, तो यहां के अन्याय को किसी और लोक के नाम पर टाला नहीं जा सकता। यहीं न्याय और आनंदमय जीवन रचें।",
+          "audio": "joyful-present.ogg",
+          "cues": [
+            {
+              "text": "जब यही पृथ्वी-जीवन निश्चित है, ",
+              "start": 0.0,
+              "end": 2.442
+            },
+            {
+              "text": "तो यहां के अन्याय को किसी और लोक के नाम पर टाला नहीं जा सकता। ",
+              "start": 2.552,
+              "end": 7.077
+            },
+            {
+              "text": "यहीं न्याय और आनंदमय जीवन रचें।",
+              "start": 7.297,
+              "end": 9.846
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "कोई व्यक्ति अनदेखे स्वर्ग के नाम पर आज का वास्तविक भोजन और धन मांगता है। चार्वाक दर्शन क्या उत्तर देगा?",
+        "options": {
+          "trust-perception": {
+            "label": "प्रत्यक्ष प्रमाण पर भरोसा करें और वर्तमान जीवन संवारें",
+            "feedback": "सही—लोकायत का अर्थ ही इस लोक और जनसामान्य में स्थित दर्शन है। प्रत्यक्ष जांच लोगों को अंधे शोषण से बचाती है।"
+          },
+          "accept-blind-credit": {
+            "label": "बिना प्रमाण अनदेखे कल के लिए आज का सच सौंप दें",
+            "feedback": "चार्वाक ने बिना साक्ष्य के ऐसे सौदों की तीखी आलोचना की थी। अनदेखे दावों पर प्रश्न उठाना ही अनुभववाद की शुरुआत है।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "सर्वदर्शनसंग्रह (प्रथम अध्याय)",
+          "author": "माधवाचार्य",
+          "period": "14वीं सदी ई.",
+          "note": "लोकायत द्वारा प्रत्यक्ष प्रमाण और परलोक-निषेध के तर्कों का संकलन।"
+        },
+        {
+          "work": "तत्त्वोपप्लवसिंह",
+          "author": "जयराशि भट्ट",
+          "period": "8वीं सदी ई.",
+          "note": "भारतीय संशयवाद और भौतिकवादी परंपरा से जुड़ा दुर्लभ ग्रंथ।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "6ठी सदी ई.पू.",
+          "event": "अजित केशकंबली ने बुद्ध और महावीर के समकालीन भौतिकवाद का उपदेश दिया।"
+        },
+        {
+          "period": "लगभग 300 ई.पू.",
+          "event": "कौटिल्य के अर्थशास्त्र में लोकायत का प्रमुख दर्शन के रूप में उल्लेख।"
+        },
+        {
+          "period": "8वीं सदी ई.",
+          "event": "जयराशि भट्ट ने कठोर प्रमाण-वादों पर पैनी तार्किक चोट की।"
+        }
+      ],
+      "deeper_notes": "चार्वाक-लोकायत दर्शाता है कि नास्तिकता और अनुभववाद केवल आधुनिक विचार नहीं हैं—भारत में इनकी गहरी परंपरा ढाई हजार वर्ष पुरानी है।"
+    }
+  }
+}
