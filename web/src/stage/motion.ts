@@ -26,6 +26,17 @@ export interface Frame extends StageFrame {
 
 export const clamp01 = (value: number): number => Math.min(1, Math.max(0, value));
 
+/** Clamps a 0-100 scene setting from params/slider, falling back cleanly when unset. */
+export function readPercent(
+  params: Record<string, unknown>,
+  key: string,
+  slider: number | null,
+  fallback = 50,
+): number {
+  const own = typeof params[key] === "number" ? params[key] : fallback;
+  return Math.min(100, Math.max(0, slider ?? own));
+}
+
 export const easeInOut = (t: number): number =>
   t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 
