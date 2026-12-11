@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 
 import { type Address } from "./address";
 import { HomeHero } from "./components/HomeHero";
+import { ClosingStageSection } from "./components/LandingPrototypes";
 import { Lesson } from "./components/Lesson";
 import { ModuleList } from "./components/ModuleList";
 import { ScrollBeacon } from "./components/ScrollBeacon";
@@ -61,6 +62,7 @@ export function App() {
         <main className="page home-page" ref={list} tabIndex={-1} aria-label="Lessons">
           <HomeHero address={address} />
           <HomeCollection address={address} />
+          <ClosingStageSection address={address} />
         </main>
       )}
     </MotionConfig>

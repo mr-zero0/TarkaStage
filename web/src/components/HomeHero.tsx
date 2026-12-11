@@ -1,24 +1,30 @@
 import {
   motion,
+  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "motion/react";
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { type PointerEvent as ReactPointerEvent, useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 
-import { type Address, type Mode, buildAddress } from "../address";
+import { type Address, buildAddress } from "../address";
 import Antigravity from "../reactbits/Antigravity";
 import BlurText from "../reactbits/BlurText";
+import { Magnet } from "../reactbits/Magnet";
+import { ShinyText } from "../reactbits/ShinyText";
 import { SpotlightCard } from "../reactbits/SpotlightCard";
 import { BAMBOO } from "../stage/bamboo";
 import { CAVE } from "../stage/cave";
+import { COSMOS_LENS } from "../stage/cosmosLens";
+import { FIRST_SPARK } from "../stage/firstSpark";
 import type { StageFrame } from "../stage/motion";
 import { SCALE } from "../stage/scale";
 import type { AnyScene } from "../stage/scenes";
 import { Stage } from "../stage/Stage";
 import { navigate } from "../useAddress";
 import { BrandMark } from "./BrandMark";
+import { ClarityPrototypeSection, ModesPrototypeSection } from "./LandingPrototypes";
 
 interface FeaturedScene {
   id: string;
@@ -26,6 +32,7 @@ interface FeaturedScene {
   slug: string;
   tradition: string;
   hook: string;
+  analogy: string;
   paramName: string;
   controlLabel: string;
   defaultValue: number;
@@ -40,6 +47,7 @@ const FEATURED: readonly FeaturedScene[] = [
     slug: "platos-cave",
     tradition: "Greek · Philosopher",
     hook: "Slide daylight to watch a watcher step past shadows into open sun.",
+    analogy: "Like stepping out of a dim movie theater into noon sunlight—habits feel whole until real light arrives.",
     paramName: "daylight",
     controlLabel: "Daylight",
     defaultValue: 60,
@@ -47,11 +55,38 @@ const FEATURED: readonly FeaturedScene[] = [
     kind: CAVE as unknown as AnyScene,
   },
   {
+    id: "atheism-naturalism",
+    label: "Atheism",
+    slug: "atheism-naturalism",
+    tradition: "Global · School",
+    hook: "Slide clarity to sweep away mist and chart stars by evidence alone.",
+    analogy: "Like turning a telescope from foggy guess to crisp sky—honest wonder grows without needing a script above.",
+    paramName: "clarity",
+    controlLabel: "Clarity",
+    defaultValue: 65,
+    baseParams: {},
+    kind: COSMOS_LENS as unknown as AnyScene,
+  },
+  {
+    id: "theism-sacred-order",
+    label: "Theism",
+    slug: "theism-sacred-order",
+    tradition: "Global · School",
+    hook: "Slide warmth to trace sacred meaning grounding existence from within.",
+    analogy: "Like three glowing lamps sharing one sustaining flame—existence rests on a purposeful source.",
+    paramName: "reverence",
+    controlLabel: "Warmth",
+    defaultValue: 65,
+    baseParams: {},
+    kind: FIRST_SPARK as unknown as AnyScene,
+  },
+  {
     id: "golden-mean",
     label: "Golden Mean",
     slug: "golden-mean",
     tradition: "Greek · Philosopher",
     hook: "Slide boldness between fear and recklessness to level Aristotle's beam.",
+    analogy: "Courage sits on the balanced fulcrum between freezing at risk and rushing blindly into danger.",
     paramName: "boldness",
     controlLabel: "Boldness",
     defaultValue: 50,
@@ -64,6 +99,7 @@ const FEATURED: readonly FeaturedScene[] = [
     slug: "wu-wei",
     tradition: "Chinese · School",
     hook: "Slide force up to watch rigid posts snap while bamboo bends intact.",
+    analogy: "Swimming at an angle across a river carries you farther than punching straight upstream against the current.",
     paramName: "force",
     controlLabel: "Force",
     defaultValue: 20,
@@ -72,18 +108,20 @@ const FEATURED: readonly FeaturedScene[] = [
   },
 ];
 
-const MODE_LABELS: readonly { mode: Mode; label: string; detail: string }[] = [
-  { mode: "interactive", label: "Interactive", detail: "Live stage + sound" },
-  { mode: "audio_only", label: "Audio only", detail: "Distraction-free listening" },
-  { mode: "no_audio", label: "No audio", detail: "Quiet reading + motion" },
-];
-
-/** Landing highlight combining scroll-linked depth, animated glyphs, and live interactive preview. */
+/**
+ * Landing showcase combining a centered interactive WebGL2 hero, parallax theatre horizon,
+ * and three scroll-storytelling interactive prototype sections.
+ */
 export function HomeHero({ address }: { address: Address }) {
   const [selectedId, setSelectedId] = useState(FEATURED[0].id);
   const [slider, setSlider] = useState<number | null>(null);
+  const [veilPercent, setVeilPercent] = useState(66);
+  const [draggingVeil, setDraggingVeil] = useState(false);
+  const [scrollBeat, setScrollBeat] = useState(0);
   const readout = useRef<HTMLOutputElement>(null);
   const heroSection = useRef<HTMLElement>(null);
+  const prototypeSection = useRef<HTMLElement>(null);
+  const splitBox = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
@@ -92,12 +130,31 @@ export function HomeHero({ address }: { address: Address }) {
   });
   const smoothScroll = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 });
   const veilY = useTransform(smoothScroll, [0, 1], [0, 48]);
-  const veilOpacity = useTransform(smoothScroll, [0, 0.85], [1, 0.2]);
-  const copyY = useTransform(smoothScroll, [0, 1], [0, -32]);
-  const copyOpacity = useTransform(smoothScroll, [0, 0.78], [1, 0.16]);
-  const showcaseY = useTransform(smoothScroll, [0, 1], [0, -24]);
-  const showcaseScale = useTransform(smoothScroll, [0, 1], [1, 0.945]);
-  const showcaseOpacity = useTransform(smoothScroll, [0, 0.86], [1, 0.22]);
+  const veilOpacity = useTransform(smoothScroll, [0, 0.9], [1, 0.28]);
+  const copyY = useTransform(smoothScroll, [0, 1], [0, -28]);
+  const copyOpacity = useTransform(smoothScroll, [0, 0.85], [1, 0.55]);
+  const waveBackY = useTransform(smoothScroll, [0, 1], [0, 26]);
+  const waveMidY = useTransform(smoothScroll, [0, 1], [0, 14]);
+  const cueOpacity = useTransform(smoothScroll, [0, 0.2], [1, 0]);
+  const cueVisibility = useTransform(smoothScroll, (v) => (v > 0.18 ? "hidden" : "visible"));
+  const navBrandOpacity = useTransform(smoothScroll, [0.22, 0.48], [0, 1]);
+
+  const { scrollYProgress: protoProgress } = useScroll({
+    target: prototypeSection,
+    offset: ["start end", "end end"],
+  });
+  const smoothProto = useSpring(protoProgress, { stiffness: 115, damping: 24, restDelta: 0.001 });
+  const protoY = useTransform(smoothProto, [0, 0.28], [36, 0]);
+  const protoScale = useTransform(smoothProto, [0, 0.34, 0.85, 1], [0.94, 1, 1, 0.97]);
+  const protoRotateX = useTransform(smoothProto, [0, 0.34], [7, 0]);
+  const protoOpacity = useTransform(smoothProto, [0, 0.24], [0.68, 1]);
+  const arcLength = useTransform(smoothProto, [0.14, 0.92], [0.08, 1]);
+  const beatRailScale = useTransform(smoothProto, [0.16, 0.9], [0, 1]);
+
+  useMotionValueEvent(smoothProto, "change", (v) => {
+    const next = v < 0.42 ? 0 : v < 0.72 ? 1 : 2;
+    setScrollBeat((prev) => (prev === next ? prev : next));
+  });
 
   const active = FEATURED.find((item) => item.id === selectedId) ?? FEATURED[0];
   const value = slider ?? active.defaultValue;
@@ -127,16 +184,48 @@ export function HomeHero({ address }: { address: Address }) {
 
   useLayoutEffect(() => showReadout(target), [showReadout, target]);
 
-  const scrollToCollection = () => {
-    const targetNode = document.getElementById("collection");
+  const scrollTo = (elementId: string) => {
+    const targetNode = document.getElementById(elementId);
     if (targetNode && typeof targetNode.scrollIntoView === "function") {
-      targetNode.scrollIntoView({ behavior: "smooth", block: "start" });
+      targetNode.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     }
+  };
+
+  const updateVeilFromClientY = (clientY: number) => {
+    const rect = splitBox.current?.getBoundingClientRect();
+    if (!rect || rect.height <= 0) return;
+    const pct = Math.round(((clientY - rect.top) / rect.height) * 100);
+    setVeilPercent(Math.max(44, Math.min(78, pct)));
+  };
+
+  const onVeilPointerDown = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+    setDraggingVeil(true);
+    updateVeilFromClientY(event.clientY);
+  };
+
+  const onVeilPointerMove = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (!draggingVeil) return;
+    updateVeilFromClientY(event.clientY);
+  };
+
+  const onVeilPointerUp = () => {
+    setDraggingVeil(false);
   };
 
   return (
     <div className="hero-wrap">
-      <section ref={heroSection} className="hero" aria-label="Introduction">
+      <div className="home-sticky-glass" aria-hidden="true">
+        <motion.div
+          className="home-sticky-brand"
+          style={reduced ? undefined : { opacity: navBrandOpacity }}
+        >
+          <BrandMark className="home-sticky-mark" />
+          <span>TarkaStage</span>
+        </motion.div>
+      </div>
+
+      <section ref={heroSection} className="hero hero--centered" aria-label="Introduction">
         <motion.div
           className="hero-veil-wrap"
           aria-hidden="true"
@@ -152,121 +241,268 @@ export function HomeHero({ address }: { address: Address }) {
             autoAnimate
             interactive
             clickBurst
-            opacity={0.92}
+            opacity={0.94}
           />
         </motion.div>
 
-        <div className="hero-grid">
-          <motion.div
-            className="hero-copy"
-            style={reduced ? undefined : { y: copyY, opacity: copyOpacity }}
-          >
-            <h1 className="app-name">
-              <BrandMark className="app-mark" animated />
-              TarkaStage
-            </h1>
+        <div className="hero-lamp-beam" aria-hidden="true" />
 
-            <div className="hero-headline">
-              <BlurText
-                text="Philosophy in plain motion."
-                trigger="load"
-                direction="bottom"
-                delay={55}
-                stepDuration={0.3}
-                blur={8}
-                distance={14}
-                className="hero-title"
-              />
+        <motion.div
+          className="hero-center"
+          style={reduced ? undefined : { y: copyY, opacity: copyOpacity }}
+        >
+          <h1 className="app-name">
+            <BrandMark className="app-mark" animated />
+            TarkaStage
+          </h1>
+
+          <motion.div
+            className="hero-kicker"
+            initial={reduced ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={reduced ? { duration: 0 } : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <ShinyText text="Interactive Shadow Theatre" disabled={Boolean(reduced)} />
+          </motion.div>
+
+          <div className="hero-headline">
+            <BlurText
+              text="Philosophy in plain motion."
+              trigger="load"
+              direction="bottom"
+              delay={55}
+              stepDuration={0.3}
+              blur={8}
+              distance={14}
+              className="hero-title"
+            />
+          </div>
+
+          <motion.p
+            className="hero-lead"
+            initial={reduced ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={reduced ? { duration: 0 } : { duration: 0.36, delay: 0.12 }}
+          >
+            Big ideas from Indian, Greek, Chinese, African, and modern traditions—told in everyday
+            language through live visual stages and calm audio.
+          </motion.p>
+
+          <motion.div
+            className="hero-actions"
+            initial={reduced ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={reduced ? { duration: 0 } : { duration: 0.34, delay: 0.24 }}
+          >
+            <Magnet>
+              <motion.button
+                type="button"
+                className="hero-primary"
+                whileTap={reduced ? undefined : { scale: 0.98 }}
+                onClick={() => scrollTo("collection")}
+              >
+                Explore philosophies
+              </motion.button>
+            </Magnet>
+            <button
+              type="button"
+              className="quiet-button hero-secondary"
+              onClick={() => scrollTo("prototype-stage")}
+            >
+              See it in motion &#8595;
+            </button>
+          </motion.div>
+        </motion.div>
+
+        <div className="hero-horizon" aria-hidden="true">
+          <svg className="hero-horizon-ripples" viewBox="0 0 600 180">
+            <ellipse cx="300" cy="110" rx="220" ry="38" fill="none" stroke="#f2c26b" strokeOpacity="0.22" strokeWidth="1.2" />
+            <ellipse cx="300" cy="110" rx="145" ry="24" fill="none" stroke="#f2c26b" strokeOpacity="0.34" strokeWidth="1.2" />
+            <ellipse cx="300" cy="110" rx="74" ry="12" fill="none" stroke="#f6ebd5" strokeOpacity="0.35" strokeWidth="1" />
+          </svg>
+          <motion.svg
+            className="hero-wave hero-wave--back"
+            viewBox="0 0 1440 160"
+            preserveAspectRatio="none"
+            style={reduced ? undefined : { y: waveBackY }}
+          >
+            <path
+              d="M0,48 C240,18 480,82 720,48 C960,14 1200,74 1440,40 L1440,160 L0,160 Z"
+              fill="#321b11"
+              fillOpacity="0.82"
+            />
+          </motion.svg>
+          <motion.svg
+            className="hero-wave hero-wave--mid"
+            viewBox="0 0 1440 140"
+            preserveAspectRatio="none"
+            style={reduced ? undefined : { y: waveMidY }}
+          >
+            <path
+              d="M0,66 C320,30 620,96 960,52 C1180,24 1320,56 1440,46 L1440,140 L0,140 Z"
+              fill="#22120b"
+              fillOpacity="0.92"
+            />
+          </motion.svg>
+          <svg className="hero-wave hero-wave--front" viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path
+              d="M0,62 C360,98 760,28 1120,68 C1280,86 1380,68 1440,56 L1440,120 L0,120 Z"
+              fill="#140b07"
+            />
+          </svg>
+        </div>
+
+        <div className="hero-bottom-cue">
+          <motion.span
+            className="hero-spark-hint"
+            aria-hidden="true"
+            style={reduced ? undefined : { opacity: cueOpacity }}
+          >
+            Tap the theatre to spark embers
+          </motion.span>
+          <motion.button
+            type="button"
+            className="hero-scroll-cue"
+            aria-label="Stage below — scroll to interactive stage"
+            style={reduced ? undefined : { opacity: cueOpacity, visibility: cueVisibility }}
+            onClick={() => scrollTo("prototype-stage")}
+          >
+            <span className="hero-scroll-track" aria-hidden="true">
+              <span className="hero-scroll-dot" />
+            </span>
+            <span>Stage below</span>
+          </motion.button>
+        </div>
+      </section>
+
+      <nav className="scroll-journey-rail" aria-label="Page chapters">
+        {[
+          { id: "top", label: "Jump to hero" },
+          { id: "prototype-stage", label: "Jump to live stage" },
+          { id: "prototype-modes", label: "Jump to sensory modes" },
+          { id: "prototype-clarity", label: "Jump to plain language" },
+          { id: "collection", label: "Jump to 3D collection" },
+        ].map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className="scroll-journey-dot"
+            aria-label={item.label}
+            onClick={() => {
+              if (item.id === "top") {
+                window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+              } else {
+                scrollTo(item.id);
+              }
+            }}
+          />
+        ))}
+      </nav>
+
+      <section
+        ref={prototypeSection}
+        id="prototype-stage"
+        className="story-band story-band--stage story-band--sticky"
+        aria-label="Live stage prototype"
+      >
+        <div className="story-stage-sticky">
+          <svg className="story-stage-arc" viewBox="0 0 1200 180" fill="none" aria-hidden="true">
+            <motion.path
+              d="M60 165 Q600 -30 1140 165"
+              stroke="#f2c26b"
+              strokeOpacity="0.28"
+              strokeWidth="1.5"
+              strokeDasharray="6 8"
+              style={reduced ? undefined : { pathLength: arcLength }}
+            />
+          </svg>
+          <motion.div
+            className="story-band-inner story-stage-layout"
+            style={
+              reduced
+                ? undefined
+                : {
+                    y: protoY,
+                    scale: protoScale,
+                    rotateX: protoRotateX,
+                    opacity: protoOpacity,
+                    transformPerspective: 1200,
+                  }
+            }
+          >
+            <div className="story-stage-header">
+              <span className="story-eyebrow">LIVE MOTION STAGE</span>
+              <h2 className="story-heading">See an idea move before you read a word.</h2>
+              <p className="story-text">
+                Switch scenes, adjust the live physics slider, and drag the shadow veil below to
+                reveal the everyday analogy beneath the puppet stage.
+              </p>
+              <div className="story-beats" aria-label="Stage story beats">
+                <motion.span
+                  className="story-beats-fill"
+                  aria-hidden="true"
+                  style={reduced ? undefined : { scaleX: beatRailScale, transformOrigin: "0% 50%" }}
+                />
+                {["01 Observe", "02 Question", "03 Illuminate"].map((beat, idx) => (
+                  <button
+                    key={beat}
+                    type="button"
+                    className={scrollBeat === idx ? "story-beat active" : "story-beat"}
+                    aria-pressed={scrollBeat === idx}
+                    onClick={() => {
+                      setScrollBeat(idx);
+                      setSlider(idx === 0 ? 25 : idx === 1 ? 60 : 95);
+                    }}
+                  >
+                    {beat}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <motion.p
-              className="hero-lead"
-              initial={reduced ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={reduced ? { duration: 0 } : { duration: 0.36, delay: 0.12 }}
-            >
-              Big ideas from Indian, Greek, Chinese, African, and modern traditions—told in everyday
-              language through live visual stages and calm audio.
-            </motion.p>
-
-            <div className="hero-modes" role="group" aria-label="Sensory modes">
-              {MODE_LABELS.map(({ mode, label, detail }) => {
-                const current = address.mode === mode;
+          <SpotlightCard className="showcase-card prototype-stage-card">
+            <div className="showcase-tabs" role="tablist" aria-label="Featured interactive scenes">
+              {FEATURED.map((item) => {
+                const selected = item.id === active.id;
                 return (
-                  <motion.button
-                    key={mode}
+                  <button
+                    key={item.id}
                     type="button"
-                    className={current ? "mode-chip active" : "mode-chip"}
-                    aria-pressed={current}
-                    whileHover={reduced ? undefined : { y: -1 }}
-                    whileTap={reduced ? undefined : { scale: 0.985 }}
-                    onClick={() =>
-                      navigate(buildAddress({ ...address, mode }), { replace: true })
-                    }
+                    role="tab"
+                    aria-selected={selected}
+                    className={selected ? "showcase-tab active" : "showcase-tab"}
+                    onClick={() => {
+                      setSelectedId(item.id);
+                      setSlider(null);
+                    }}
                   >
-                    {current ? (
+                    {selected ? (
                       <motion.span
-                        layoutId="hero-mode-active"
-                        className="mode-chip-glow"
-                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        layoutId="hero-preview-tab"
+                        className="showcase-tab-bg"
+                        transition={
+                          reduced
+                            ? { duration: 0 }
+                            : { type: "spring", stiffness: 400, damping: 32 }
+                        }
                       />
                     ) : null}
-                    <span className="mode-chip-text">
-                      <strong>{label}</strong>
-                      <span>{detail}</span>
-                    </span>
-                  </motion.button>
+                    <span className="showcase-tab-label">{item.label}</span>
+                  </button>
                 );
               })}
             </div>
 
-            <div className="hero-actions">
-              <motion.button
-                type="button"
-                className="hero-primary"
-                whileHover={reduced ? undefined : { y: -1, scale: 1.01 }}
-                whileTap={reduced ? undefined : { scale: 0.98 }}
-                onClick={scrollToCollection}
+            <div ref={splitBox} className="showcase-split">
+              <motion.div
+                key={`stage-${active.id}`}
+                className="showcase-stage"
+                style={{ height: `${veilPercent}%` }}
+                initial={reduced ? false : { opacity: 0.45, scale: 0.99 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={reduced ? { duration: 0 } : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               >
-                Explore philosophies
-              </motion.button>
-            </div>
-          </motion.div>
-
-          <motion.div
-            className="hero-showcase-parallax"
-            style={reduced ? undefined : { y: showcaseY, scale: showcaseScale, opacity: showcaseOpacity }}
-          >
-            <SpotlightCard className="showcase-card">
-              <div className="showcase-tabs" role="tablist" aria-label="Featured interactive scenes">
-                {FEATURED.map((item) => {
-                  const selected = item.id === active.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      className={selected ? "showcase-tab active" : "showcase-tab"}
-                      onClick={() => {
-                        setSelectedId(item.id);
-                        setSlider(null);
-                      }}
-                    >
-                      {selected ? (
-                        <motion.span
-                          layoutId="hero-preview-tab"
-                          className="showcase-tab-bg"
-                          transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                        />
-                      ) : null}
-                      <span className="showcase-tab-label">{item.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="showcase-stage">
+                <span className="showcase-layer-tag">WHAT THE STAGE SHOWS</span>
                 <Stage
                   key={active.id}
                   kind={active.kind}
@@ -275,48 +511,82 @@ export function HomeHero({ address }: { address: Address }) {
                   label={`${active.label}: ${active.hook}`}
                   onFrame={showReadout}
                 />
+              </motion.div>
+
+              <div className="showcase-veil-bar" style={{ top: `${veilPercent}%` }}>
+                <button
+                  type="button"
+                  className="showcase-veil-handle"
+                  aria-label="Drag the shadow veil"
+                  onPointerDown={onVeilPointerDown}
+                  onPointerMove={onVeilPointerMove}
+                  onPointerUp={onVeilPointerUp}
+                  onPointerCancel={onVeilPointerUp}
+                  onKeyDown={(e) => {
+                    if (e.key === "ArrowUp") {
+                      e.preventDefault();
+                      setVeilPercent((p) => Math.max(44, p - 6));
+                    } else if (e.key === "ArrowDown") {
+                      e.preventDefault();
+                      setVeilPercent((p) => Math.min(78, p + 6));
+                    }
+                  }}
+                >
+                  &#8597; Drag the shadow veil
+                </button>
               </div>
 
-              <motion.div
-                key={active.id}
-                className="showcase-body"
-                initial={reduced ? false : { opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={reduced ? { duration: 0 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <div className="showcase-meta">
-                  <span>{active.tradition}</span>
-                  <span>{active.controlLabel}</span>
-                </div>
-                <p className="showcase-hook">{active.hook}</p>
-                <div className="scrub showcase-scrub">
-                  <input
-                    type="range"
-                    min={0}
-                    max={100}
-                    step={5}
-                    value={value}
-                    aria-label={`Preview control: ${active.controlLabel}`}
-                    onChange={(event) => setSlider(Number(event.target.value))}
-                  />
-                  <output ref={readout} />
-                </div>
-                <div className="showcase-footer">
-                  <button
-                    type="button"
-                    className="quiet-button showcase-open"
-                    onClick={() =>
-                      navigate(buildAddress({ ...address, module: active.slug, scene: null }))
-                    }
-                  >
-                    Open full lesson
-                  </button>
-                </div>
-              </motion.div>
-            </SpotlightCard>
+              <div className="showcase-underlay" style={{ height: `${100 - veilPercent}%` }}>
+                <span className="showcase-layer-tag showcase-layer-tag--under">
+                  THE IDEA BENEATH
+                </span>
+                <p className="showcase-analogy-text">{active.analogy}</p>
+              </div>
+            </div>
+
+            <motion.div
+              key={active.id}
+              className="showcase-body"
+              initial={reduced ? false : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={reduced ? { duration: 0 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="showcase-meta">
+                <span>{active.tradition}</span>
+                <span>{active.controlLabel}</span>
+              </div>
+              <p className="showcase-hook">{active.hook}</p>
+              <div className="scrub showcase-scrub">
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  step={5}
+                  value={value}
+                  aria-label={`Preview control: ${active.controlLabel}`}
+                  onChange={(event) => setSlider(Number(event.target.value))}
+                />
+                <output ref={readout} />
+              </div>
+              <div className="showcase-footer">
+                <button
+                  type="button"
+                  className="quiet-button showcase-open"
+                  onClick={() =>
+                    navigate(buildAddress({ ...address, module: active.slug, scene: null }))
+                  }
+                >
+                  Open full lesson &#8594;
+                </button>
+              </div>
+            </motion.div>
+          </SpotlightCard>
           </motion.div>
         </div>
       </section>
+
+      <ModesPrototypeSection address={address} />
+      <ClarityPrototypeSection address={address} />
     </div>
   );
 }

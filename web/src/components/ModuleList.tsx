@@ -9,6 +9,7 @@ import {
   type CircularCarouselItem,
 } from "../reactbits/CircularCarousel";
 import { buildPhilosophyPoster } from "../reactbits/philosophyArt";
+import { Magnet } from "../reactbits/Magnet";
 import { SpotlightCard } from "../reactbits/SpotlightCard";
 import { syncHomeSeo } from "../seo";
 import { resyncGoogleTranslate } from "../translate";
@@ -57,10 +58,11 @@ export function ModuleList({ address }: { address: Address }) {
   });
   const smoothFlow = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 });
   const stageY = useTransform(smoothFlow, [0, 0.28, 0.74, 1], [28, 0, 0, -20]);
-  const stageOpacity = useTransform(smoothFlow, [0, 0.2, 0.8, 1], [0.22, 1, 1, 0.28]);
+  const stageOpacity = useTransform(smoothFlow, [0, 0.2, 0.8, 1], [0.55, 1, 1, 0.58]);
+  const astrolabeRotate = useTransform(smoothFlow, [0, 1], [-18, 42]);
   const dockY = useTransform(smoothFlow, [0.05, 0.34, 0.82, 1], [24, 0, 0, -14]);
   const dockScale = useTransform(smoothFlow, [0.05, 0.34, 0.82, 1], [0.97, 1, 1, 0.98]);
-  const dockOpacity = useTransform(smoothFlow, [0.05, 0.3, 0.84, 1], [0.25, 1, 1, 0.32]);
+  const dockOpacity = useTransform(smoothFlow, [0.05, 0.3, 0.84, 1], [0.58, 1, 1, 0.62]);
 
   const lessons = request.status === "ready" ? (request.data ?? []) : [];
 
@@ -212,7 +214,11 @@ export function ModuleList({ address }: { address: Address }) {
                         <motion.span
                           layoutId="tradition-pill"
                           className="filter-pill-bg"
-                          transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                          transition={
+                            reduced
+                              ? { duration: 0 }
+                              : { type: "spring", stiffness: 400, damping: 32 }
+                          }
                         />
                       ) : null}
                       <span className="filter-pill-label">{item}</span>
@@ -260,11 +266,13 @@ export function ModuleList({ address }: { address: Address }) {
               <polygon points="700,-40 120,690 380,690" fill="#f2c26b" fillOpacity="0.045" />
               <polygon points="700,-40 1020,690 1280,690" fill="#a63a2b" fillOpacity="0.06" />
 
-              {/* Slow-turning celestial astrolabe ring */}
+              {/* Slow-turning celestial astrolabe ring driven by scroll depth */}
               <motion.g
-                style={{ transformOrigin: "700px 305px" }}
-                animate={{ rotate: 360 }}
-                transition={{ duration: 110, repeat: Infinity, ease: "linear" }}
+                style={
+                  reduced
+                    ? { transformOrigin: "700px 305px" }
+                    : { transformOrigin: "700px 305px", rotate: astrolabeRotate }
+                }
               >
                 <circle
                   cx="700"
@@ -326,7 +334,7 @@ export function ModuleList({ address }: { address: Address }) {
               />
 
               {/* Atmospheric amber star motes across stage flanks */}
-              <g fill="#f6ebd5" fillOpacity="0.35">
+              <g className="stage-star-motes" fill="#f6ebd5" fillOpacity="0.4">
                 <circle cx="235" cy="145" r="2.2" />
                 <circle cx="315" cy="245" r="1.6" />
                 <circle cx="205" cy="420" r="2" />
@@ -396,25 +404,35 @@ export function ModuleList({ address }: { address: Address }) {
                       </button>
                     </div>
 
-                    <div key={focused.id} className="carousel-dock-copy">
+                    <motion.div
+                      key={focused.id}
+                      className="carousel-dock-copy"
+                      initial={reduced ? false : { opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={
+                        reduced ? { duration: 0 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }
+                      }
+                    >
                       <div className="carousel-dock-meta">
                         <TraditionGlyph kind={focused.tradition} />
                         <span>
                           {activeView === "philosophers"
                             ? `${focused.tradition} Philosopher · ${safeFocused + 1} of ${visible.length}`
-                            : `${focused.tradition} · ${CATEGORY_LABEL[focused.category] ?? focused.category}`}
+                            : `${focused.tradition} · ${CATEGORY_LABEL[focused.category] ?? focused.category} · ${safeFocused + 1} of ${visible.length}`}
                         </span>
                       </div>
                       <strong className="carousel-dock-title">{focused.title}</strong>
                       <p className="carousel-dock-hook">{focused.oneLineHook}</p>
-                    </div>
+                    </motion.div>
 
-                    <Link
-                      href={buildAddress({ ...address, module: focused.slug })}
-                      className="carousel-enter"
-                    >
-                      {activeView === "philosophers" ? "Explore thinker" : "Open stage"} &#8594;
-                    </Link>
+                    <Magnet strength={0.22}>
+                      <Link
+                        href={buildAddress({ ...address, module: focused.slug })}
+                        className="carousel-enter"
+                      >
+                        {activeView === "philosophers" ? "Explore thinker" : "Open stage"} &#8594;
+                      </Link>
+                    </Magnet>
                   </div>
                 </SpotlightCard>
               ) : null}
