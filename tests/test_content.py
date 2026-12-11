@@ -53,6 +53,20 @@ def test_the_approved_starter_modules_are_shipped(shipped):
         "diogenes-cynicism",
         "epicurus-garden",
         "skepticism-epoche",
+        "agnosticism-humility",
+        "secular-humanism",
+        "pantheism-nature",
+        "charvaka-empiricism",
+        "deism-clockwork",
+        "pragmatism-action",
+        "rationalism-geometry",
+        "phenomenology-lived",
+        "nagarjuna-emptiness",
+        "mahavira-anekantavada",
+        "ibn-sina-floating",
+        "zhuangzi-butterfly",
+        "rawls-veil",
+        "zera-yacob-reason",
     } == set(shipped)
 
 

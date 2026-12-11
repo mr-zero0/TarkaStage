@@ -47,4 +47,13 @@ web/test-results/
 # 21.       feat(audio-sync): add synced word captions, 18 bilingual modules, and unified carousel
 # 22.       feat(content): expand to 26 bilingual modules and 208 cued OGG narration tracks
 # 23.       chore(deploy): add vercel.json for FastAPI and Vite deployment
+# 24.       feat(home-ui): add Magnet, ShinyText, and tilted SpotlightCard motion primitives
+# 25.       feat(home-ui): build scroll-storytelling LandingPrototypes and redesigned HomeHero
+# 26.       feat(stage): add shadow-puppet scenes for belief and reason philosophies
+# 27.       feat(stage): add shadow-puppet scenes for global philosophers and schools
+# 28.       feat(visuals): add 14 WebGL2 LessonBackdrop shaders and SVG poster motifs
+# 29.       feat(content): add 5 bilingual belief and reason philosophy modules with OGG audio
+# 30.       feat(content): add 3 school and 6 global philosopher modules with EN/HI audio
+# 31.       feat(narration): add pronunciation lexicon overrides for 40-module narration synthesis
+# 32.       test(e2e): update 40-module backend, contract, SEO, and Playwright assertions; record commit plan
 # ==============================================================================

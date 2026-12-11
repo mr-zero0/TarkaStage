@@ -59,6 +59,20 @@ def test_shipped_modules_are_listed():
         "diogenes-cynicism",
         "epicurus-garden",
         "skepticism-epoche",
+        "agnosticism-humility",
+        "secular-humanism",
+        "pantheism-nature",
+        "charvaka-empiricism",
+        "deism-clockwork",
+        "pragmatism-action",
+        "rationalism-geometry",
+        "phenomenology-lived",
+        "nagarjuna-emptiness",
+        "mahavira-anekantavada",
+        "ibn-sina-floating",
+        "zhuangzi-butterfly",
+        "rawls-veil",
+        "zera-yacob-reason",
     } == {module["id"] for module in response.json()}
 
 
@@ -81,7 +95,7 @@ def test_shipped_content_lists_english_and_hindi():
     assert response.json() == ["en", "hi"]
 
     hindi_modules = app_client.get("/api/modules", params={"lang": "hi"}).json()
-    assert len(hindi_modules) == 26
+    assert len(hindi_modules) == 40
     assert all(item["language"] == "hi" for item in hindi_modules)
     by_slug = {item["slug"]: item for item in hindi_modules}
     assert by_slug["ship-of-theseus"]["title"] == "थीसियस का जहाज़"

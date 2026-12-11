@@ -20,13 +20,13 @@ test("home renders hero, full-bleed carousel, aligned top-right pills, and zero 
   await expect(page.getByRole("list", { name: "Philosophies index" })).toBeVisible();
 
   const itemsCount = await page.locator("ul[aria-label='Philosophies index'] li").count();
-  expect(itemsCount).toBe(26);
+  expect(itemsCount).toBe(40);
 
   // Filter by tradition and return to All.
   await page.getByRole("tab", { name: "Greek" }).click();
   expect(await page.locator("ul[aria-label='Philosophies index'] li").count()).toBe(8);
   await page.getByRole("tab", { name: "All" }).click();
-  expect(await page.locator("ul[aria-label='Philosophies index'] li").count()).toBe(26);
+  expect(await page.locator("ul[aria-label='Philosophies index'] li").count()).toBe(40);
 
   // Verify top-right Mode & Translate pills align cleanly on the same row.
   const modeBox = await page.getByRole("combobox", { name: "Mode" }).boundingBox();
@@ -131,7 +131,7 @@ test("Google Translate pill persists selected language across route transitions"
   await expect(page.getByRole("combobox", { name: "Translate Powered by Google" })).toHaveValue("hi");
 });
 
-test("native Language pill serves all 26 Hindi lessons, Hindi audio, and strict /api/audio no_audio guard", async ({
+test("native Language pill serves all 40 Hindi lessons, Hindi audio, and strict /api/audio no_audio guard", async ({
   page,
   request,
 }) => {
@@ -186,11 +186,11 @@ test("combined Philosophies / Philosophers carousel toggle, spotlight navigation
   await page.getByRole("button", { name: "Previous philosophy" }).click();
   await expect(page.locator(".carousel-dock-title")).toHaveText(firstTitle ?? "");
 
-  // Toggle smoothly to Philosophers: only the 14 Philosophers carousel renders.
+  // Toggle smoothly to Philosophers: only the 20 Philosophers carousel renders.
   await page.getByRole("tab", { name: /Philosophers/ }).click();
   await expect(page.locator(".carousel-stage-shell")).toHaveCount(1);
   await expect(page.locator("ul[aria-label='Philosophies index']")).toHaveCount(0);
-  await expect(page.locator("ul[aria-label='Philosophers index'] li")).toHaveCount(14);
+  await expect(page.locator("ul[aria-label='Philosophers index'] li")).toHaveCount(20);
   const firstPhilTitle = await page.locator(".carousel-dock-title").textContent();
   await page.getByRole("button", { name: "Next philosopher" }).click();
   await expect(page.locator(".carousel-dock-title")).not.toHaveText(firstPhilTitle ?? "");
@@ -245,9 +245,23 @@ const ALL_SLUGS = [
   "diogenes-cynicism",
   "epicurus-garden",
   "skepticism-epoche",
+  "agnosticism-humility",
+  "secular-humanism",
+  "pantheism-nature",
+  "charvaka-empiricism",
+  "deism-clockwork",
+  "pragmatism-action",
+  "rationalism-geometry",
+  "phenomenology-lived",
+  "nagarjuna-emptiness",
+  "mahavira-anekantavada",
+  "ibn-sina-floating",
+  "zhuangzi-butterfly",
+  "rawls-veil",
+  "zera-yacob-reason",
 ];
 
-test("all 26 philosophy stages render cleanly in WebGL2 and recover from context loss", async ({
+test("all 40 philosophy stages render cleanly in WebGL2 and recover from context loss", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -266,7 +280,7 @@ test("all 26 philosophy stages render cleanly in WebGL2 and recover from context
     await page.keyboard.press("ArrowRight");
     await expect(page.getByRole("button", { name: "Back" })).toBeVisible();
   }
-  expect(seenBackdrops.size).toBe(26);
+  expect(seenBackdrops.size).toBe(40);
 
   // Simulate GPU WebGL context loss and restoration on the final stage.
   const result = await page.evaluate(() => {
@@ -284,7 +298,7 @@ test("all 26 philosophy stages render cleanly in WebGL2 and recover from context
   expect(errors).toEqual([]);
 });
 
-test("all 26 philosophy stages draw non-empty visuals in non-WebGL 2D flat fallback", async ({
+test("all 40 philosophy stages draw non-empty visuals in non-WebGL 2D flat fallback", async ({
   page,
 }) => {
   const errors: string[] = [];
