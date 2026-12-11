@@ -1,15 +1,27 @@
 import { BAMBOO } from "./bamboo";
 import { BILLIARD_HABIT } from "./billiardHabit";
+import { BLUEPRINT_BRIDGE } from "./blueprintBridge";
 import { BOULDER } from "./boulder";
 import { BRIDGE } from "./bridge";
+import { BUTTERFLY_DREAM } from "./butterflyDream";
 import { CAVE } from "./cave";
 import { CIVIC_CHARTER } from "./civicCharter";
+import { CLOCKWORK_ORRERY } from "./clockworkOrrery";
+import { CLOUD_HORIZON } from "./cloudHorizon";
+import { COMPASS_BRIDGE } from "./compassBridge";
+import { COSMIC_WEAVE } from "./cosmicWeave";
 import { COSMOS_LENS } from "./cosmosLens";
 import { COURTYARD_CHIMES } from "./courtyardChimes";
 import { DAWN_SUMMIT } from "./dawnSummit";
 import { DAYLIGHT_LANTERN } from "./daylightLantern";
+import { EUCLID_PRISM } from "./euclidPrism";
+import { FACET_PRISM } from "./facetPrism";
 import { FIRST_SPARK } from "./firstSpark";
+import { FLOATING_SEEKER } from "./floatingSeeker";
+import { FOCUSED_APERTURE } from "./focusedAperture";
+import { HATATA_LAMP } from "./hatataLamp";
 import { HORIZON_POISE } from "./horizonPoise";
+import { INDRAS_NET } from "./indrasNet";
 import { JAZZ_STAGE } from "./jazzStage";
 import type { SceneKind } from "./kind";
 import { LANTERN_LAYERS } from "./lanternLayers";
@@ -21,11 +33,13 @@ import { QUIET_GARDEN } from "./quietGarden";
 import { RIVER_PETALS } from "./riverPetals";
 import { ROPE } from "./rope";
 import { SCALE } from "./scale";
+import { SENSORY_TORCH } from "./sensoryTorch";
 import { SHIP } from "./ship";
 import { SITAR } from "./sitar";
 import { TRACKS } from "./tracks";
 import { TREE } from "./tree";
 import { UBUNTU } from "./ubuntu";
+import { VEIL_RULES } from "./veilRules";
 
 /** A scene kind with its own frame type forgotten, so every kind fits one table. */
 export type AnyScene = SceneKind<StageFrame>;
@@ -61,6 +75,20 @@ const SCENES: Readonly<Record<string, AnyScene>> = {
   "daylight-lantern": forgetFrame(DAYLIGHT_LANTERN),
   "quiet-garden": forgetFrame(QUIET_GARDEN),
   "horizon-poise": forgetFrame(HORIZON_POISE),
+  "cloud-horizon": forgetFrame(CLOUD_HORIZON),
+  "compass-bridge": forgetFrame(COMPASS_BRIDGE),
+  "cosmic-weave": forgetFrame(COSMIC_WEAVE),
+  "sensory-torch": forgetFrame(SENSORY_TORCH),
+  "clockwork-orrery": forgetFrame(CLOCKWORK_ORRERY),
+  "blueprint-bridge": forgetFrame(BLUEPRINT_BRIDGE),
+  "euclid-prism": forgetFrame(EUCLID_PRISM),
+  "focused-aperture": forgetFrame(FOCUSED_APERTURE),
+  "indras-net": forgetFrame(INDRAS_NET),
+  "facet-prism": forgetFrame(FACET_PRISM),
+  "floating-seeker": forgetFrame(FLOATING_SEEKER),
+  "butterfly-dream": forgetFrame(BUTTERFLY_DREAM),
+  "veil-rules": forgetFrame(VEIL_RULES),
+  "hatata-lamp": forgetFrame(HATATA_LAMP),
 };
 
 /** The stage's drawing rules for a visual kind, or undefined when that kind is not built. */
