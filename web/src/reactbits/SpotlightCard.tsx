@@ -42,7 +42,13 @@ export function SpotlightCard({
   };
 
   const onMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (reduced || !card.current) {
+    if (reduced || event.pointerType === "touch" || !card.current) {
+      return;
+    }
+    const targetNode = event.target as HTMLElement | null;
+    if (targetNode?.closest("input[type='range']")) {
+      rawTiltX.set(0);
+      rawTiltY.set(0);
       return;
     }
     const rect = card.current.getBoundingClientRect();
@@ -54,6 +60,13 @@ export function SpotlightCard({
     setSpotlight(`${Math.round(px * 100)}%`, `${Math.round(py * 100)}%`, "1");
     rawTiltX.set((0.5 - py) * 6);
     rawTiltY.set((px - 0.5) * 6);
+  };
+
+  const onEnter = (event: PointerEvent<HTMLDivElement>) => {
+    if (reduced || event.pointerType === "touch") {
+      return;
+    }
+    card.current?.style.setProperty("--spot-alpha", "1");
   };
 
   const onLeave = () => {
@@ -78,11 +91,13 @@ export function SpotlightCard({
       className={`spotlight-card ${className}`.trim()}
       style={style}
       onPointerMove={onMove}
-      onPointerEnter={() => !reduced && card.current?.style.setProperty("--spot-alpha", "1")}
+      onPointerEnter={onEnter}
       onPointerLeave={onLeave}
+      onPointerCancel={onLeave}
       whileHover={reduced ? undefined : { y: -3 }}
       transition={{ type: "spring", stiffness: 320, damping: 26 }}
     >
+      <span className="spotlight-card-rim" aria-hidden="true" />
       {children}
     </motion.div>
   );

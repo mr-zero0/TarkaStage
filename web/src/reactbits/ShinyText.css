@@ -1,0 +1,48 @@
+.shiny-text {
+  display: inline-block;
+  color: var(--cloth-muted);
+  background: linear-gradient(
+    115deg,
+    var(--cloth-muted) 22%,
+    var(--cloth) 45%,
+    var(--lamp) 52%,
+    var(--cloth) 59%,
+    var(--cloth-muted) 80%
+  );
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: tarkastage-shine 4.5s linear infinite;
+}
+
+.shiny-text.is-disabled {
+  animation: none;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+@keyframes tarkastage-shine {
+  0% {
+    background-position: 110% 0;
+  }
+  100% {
+    background-position: -110% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shiny-text {
+    animation: none;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+@media (forced-colors: active) {
+  .shiny-text {
+    animation: none;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
