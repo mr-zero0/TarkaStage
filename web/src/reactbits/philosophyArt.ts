@@ -261,6 +261,101 @@ const MOTIFS: Record<string, string> = {
     <circle cx="144" cy="294" r="34" fill="#a63a2b"/>
     <circle cx="376" cy="294" r="34" fill="#d98a3c"/>
   `,
+  "agnosticism-humility": `
+    <circle cx="200" cy="220" r="82" fill="none" stroke="#f2c26b" stroke-width="4"/>
+    <circle cx="200" cy="220" r="50" fill="none" stroke="#c9b79a" stroke-dasharray="8 8" stroke-width="2"/>
+    <line x1="140" y1="265" x2="265" y2="170" stroke="#f6ebd5" stroke-width="5" stroke-linecap="round"/>
+    <path d="M250 280 Q335 220 420 268 Q455 310 385 330 L270 330 Z" fill="#f6ebd5" fill-opacity="0.28"/>
+    <rect x="75" y="405" width="370" height="18" rx="6" fill="#180d08" stroke="#f2c26b" stroke-width="2"/>
+  `,
+  "secular-humanism": `
+    <path d="M90 365 Q260 220 430 365" fill="none" stroke="#f2c26b" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="170" cy="272" r="24" fill="#f6ebd5"/>
+    <rect x="154" y="300" width="32" height="72" rx="8" fill="#a63a2b"/>
+    <circle cx="350" cy="272" r="24" fill="#f6ebd5"/>
+    <rect x="334" y="300" width="32" height="72" rx="8" fill="#d98a3c"/>
+    <circle cx="260" cy="232" r="20" fill="#fff2d0"/>
+  `,
+  "pantheism-nature": `
+    <circle cx="260" cy="215" r="118" fill="none" stroke="#f2c26b" stroke-opacity="0.45" stroke-width="3"/>
+    <rect x="246" y="210" width="28" height="210" rx="8" fill="#180d08" stroke="#f2c26b" stroke-width="2"/>
+    <circle cx="260" cy="185" r="56" fill="#f2c26b" fill-opacity="0.4"/>
+    <circle cx="185" cy="235" r="36" fill="#a63a2b" fill-opacity="0.72"/>
+    <circle cx="335" cy="235" r="36" fill="#d98a3c" fill-opacity="0.72"/>
+    <path d="M135 422 Q260 390 385 422" fill="none" stroke="#f6ebd5" stroke-width="4"/>
+  `,
+  "charvaka-empiricism": `
+    <rect x="92" y="368" width="336" height="26" rx="6" fill="#180d08" stroke="#f2c26b" stroke-width="2"/>
+    <path d="M130 368 L225 368 L210 328 L145 328 Z" fill="#a63a2b"/>
+    <ellipse cx="178" cy="282" rx="18" ry="34" fill="#f2c26b"/>
+    <circle cx="305" cy="316" r="50" fill="#d98a3c" stroke="#f6ebd5" stroke-width="2"/>
+    <rect x="282" y="256" width="46" height="16" rx="4" fill="#f6ebd5"/>
+  `,
+  "deism-clockwork": `
+    <circle cx="260" cy="242" r="126" fill="none" stroke="#f2c26b" stroke-width="5"/>
+    <circle cx="260" cy="242" r="78" fill="none" stroke="#c9b79a" stroke-dasharray="10 8" stroke-width="3"/>
+    <circle cx="260" cy="242" r="28" fill="#fff2d0"/>
+    <circle cx="368" cy="180" r="18" fill="#a63a2b" stroke="#f2c26b" stroke-width="2"/>
+    <circle cx="152" cy="304" r="14" fill="#f6ebd5"/>
+  `,
+  "pragmatism-action": `
+    <rect x="84" y="318" width="352" height="24" rx="6" fill="#f6ebd5"/>
+    <rect x="112" y="342" width="44" height="96" fill="#180d08" stroke="#f2c26b" stroke-width="2"/>
+    <rect x="364" y="342" width="44" height="96" fill="#180d08" stroke="#f2c26b" stroke-width="2"/>
+    <circle cx="260" cy="272" r="44" fill="#a63a2b" stroke="#f2c26b" stroke-width="3"/>
+    <rect x="220" y="308" width="80" height="10" fill="#f2c26b"/>
+  `,
+  "rationalism-geometry": `
+    <circle cx="260" cy="250" r="124" fill="none" stroke="#c9b79a" stroke-width="3"/>
+    <polygon points="260,126 368,314 152,314" fill="#f2c26b" fill-opacity="0.22" stroke="#f6ebd5" stroke-width="5"/>
+    <circle cx="260" cy="248" r="16" fill="#a63a2b"/>
+  `,
+  "phenomenology-lived": `
+    <rect x="110" y="366" width="300" height="22" rx="6" fill="#180d08" stroke="#f2c26b" stroke-width="2"/>
+    <path d="M202 268 H318 L302 366 H218 Z" fill="#a63a2b" stroke="#f6ebd5" stroke-width="2"/>
+    <path d="M240 232 Q256 205 242 182 M276 232 Q292 202 276 176" fill="none" stroke="#f2c26b" stroke-width="4" stroke-linecap="round"/>
+  `,
+  "nagarjuna-emptiness": `
+    <line x1="260" y1="150" x2="145" y2="275" stroke="#c9b79a" stroke-width="2.5"/>
+    <line x1="260" y1="150" x2="375" y2="275" stroke="#c9b79a" stroke-width="2.5"/>
+    <line x1="145" y1="275" x2="375" y2="275" stroke="#c9b79a" stroke-width="2.5"/>
+    <line x1="145" y1="275" x2="260" y2="395" stroke="#c9b79a" stroke-width="2.5"/>
+    <line x1="375" y1="275" x2="260" y2="395" stroke="#c9b79a" stroke-width="2.5"/>
+    <circle cx="260" cy="150" r="24" fill="#fff2d0"/>
+    <circle cx="145" cy="275" r="22" fill="#f2c26b"/>
+    <circle cx="375" cy="275" r="22" fill="#a63a2b"/>
+    <circle cx="260" cy="395" r="22" fill="#d98a3c"/>
+  `,
+  "mahavira-anekantavada": `
+    <polygon points="260,126 356,210 326,348 194,348 164,210" fill="#f2c26b" fill-opacity="0.24" stroke="#f6ebd5" stroke-width="4"/>
+    <circle cx="260" cy="246" r="32" fill="#fff2d0"/>
+    <line x1="260" y1="126" x2="260" y2="348" stroke="#a63a2b" stroke-width="3"/>
+    <line x1="164" y1="210" x2="356" y2="210" stroke="#d98a3c" stroke-width="3"/>
+  `,
+  "ibn-sina-floating": `
+    <circle cx="260" cy="185" r="30" fill="#f6ebd5"/>
+    <polygon points="260,218 326,356 194,356" fill="#180d08" stroke="#f2c26b" stroke-width="3"/>
+    <ellipse cx="260" cy="285" rx="18" ry="32" fill="#fff2d0"/>
+    <circle cx="260" cy="285" r="118" fill="none" stroke="#f2c26b" stroke-opacity="0.35" stroke-dasharray="10 10" stroke-width="2"/>
+  `,
+  "zhuangzi-butterfly": `
+    <ellipse cx="212" cy="235" rx="68" ry="38" transform="rotate(-24 212 235)" fill="#f2c26b" fill-opacity="0.82"/>
+    <ellipse cx="308" cy="235" rx="68" ry="38" transform="rotate(24 308 235)" fill="#d98a3c" fill-opacity="0.82"/>
+    <rect x="254" y="195" width="12" height="92" rx="6" fill="#180d08" stroke="#f6ebd5" stroke-width="2"/>
+    <rect x="135" y="388" width="250" height="22" rx="8" fill="#a63a2b"/>
+  `,
+  "rawls-veil": `
+    <rect x="118" y="138" width="284" height="104" rx="10" fill="#a63a2b" stroke="#f2c26b" stroke-width="2"/>
+    <rect x="150" y="268" width="76" height="156" fill="#f6ebd5"/>
+    <rect x="294" y="330" width="76" height="94" fill="#f2c26b"/>
+    <circle cx="260" cy="296" r="24" fill="#fff2d0"/>
+  `,
+  "zera-yacob-reason": `
+    <rect x="128" y="368" width="264" height="24" rx="6" fill="#180d08" stroke="#f2c26b" stroke-width="2"/>
+    <polygon points="228,368 292,368 280,328 240,328" fill="#a63a2b"/>
+    <ellipse cx="260" cy="268" rx="22" ry="44" fill="#fff2d0"/>
+    <circle cx="260" cy="268" r="88" fill="#f2c26b" fill-opacity="0.18"/>
+  `,
 };
 
 const TRADITION_FALLBACK: Record<string, string> = {

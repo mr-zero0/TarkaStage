@@ -253,6 +253,132 @@ export const LESSON_THEMES: Readonly<Record<string, LessonTheme>> = {
     glowCss: "rgb(240 201 125 / 0.17)",
     secondaryCss: "rgb(117 122 173 / 0.18)",
   },
+  "agnosticism-humility": {
+    id: "cloud-horizon",
+    mode: 26,
+    base: "#12171e",
+    primary: [0.92, 0.79, 0.5],
+    secondary: [0.4, 0.56, 0.72],
+    glowCss: "rgb(235 201 128 / 0.16)",
+    secondaryCss: "rgb(102 143 184 / 0.19)",
+  },
+  "secular-humanism": {
+    id: "warm-commons",
+    mode: 27,
+    base: "#1b130e",
+    primary: [0.96, 0.76, 0.42],
+    secondary: [0.76, 0.34, 0.24],
+    glowCss: "rgb(245 194 107 / 0.18)",
+    secondaryCss: "rgb(194 87 61 / 0.19)",
+  },
+  "pantheism-nature": {
+    id: "living-sap",
+    mode: 28,
+    base: "#101914",
+    primary: [0.92, 0.8, 0.44],
+    secondary: [0.28, 0.58, 0.42],
+    glowCss: "rgb(235 204 112 / 0.17)",
+    secondaryCss: "rgb(71 148 107 / 0.2)",
+  },
+  "charvaka-empiricism": {
+    id: "hearth-pottery",
+    mode: 29,
+    base: "#1d120c",
+    primary: [0.98, 0.72, 0.32],
+    secondary: [0.74, 0.28, 0.18],
+    glowCss: "rgb(250 184 82 / 0.18)",
+    secondaryCss: "rgb(189 71 46 / 0.2)",
+  },
+  "deism-clockwork": {
+    id: "orrery-vault",
+    mode: 30,
+    base: "#11161f",
+    primary: [0.96, 0.8, 0.44],
+    secondary: [0.35, 0.52, 0.74],
+    glowCss: "rgb(245 204 112 / 0.17)",
+    secondaryCss: "rgb(89 133 189 / 0.19)",
+  },
+  "pragmatism-action": {
+    id: "anvil-timber",
+    mode: 31,
+    base: "#19130f",
+    primary: [0.94, 0.75, 0.41],
+    secondary: [0.62, 0.38, 0.23],
+    glowCss: "rgb(240 191 105 / 0.17)",
+    secondaryCss: "rgb(158 97 59 / 0.19)",
+  },
+  "rationalism-geometry": {
+    id: "euclid-vault",
+    mode: 32,
+    base: "#12151e",
+    primary: [0.95, 0.82, 0.52],
+    secondary: [0.38, 0.46, 0.72],
+    glowCss: "rgb(242 209 133 / 0.17)",
+    secondaryCss: "rgb(97 117 184 / 0.19)",
+  },
+  "phenomenology-lived": {
+    id: "morning-steam",
+    mode: 33,
+    base: "#191410",
+    primary: [0.96, 0.79, 0.48],
+    secondary: [0.64, 0.42, 0.3],
+    glowCss: "rgb(245 201 122 / 0.18)",
+    secondaryCss: "rgb(163 107 77 / 0.18)",
+  },
+  "nagarjuna-emptiness": {
+    id: "woven-pearls",
+    mode: 34,
+    base: "#13141f",
+    primary: [0.95, 0.8, 0.48],
+    secondary: [0.46, 0.42, 0.74],
+    glowCss: "rgb(242 204 122 / 0.17)",
+    secondaryCss: "rgb(117 107 189 / 0.19)",
+  },
+  "mahavira-anekantavada": {
+    id: "seven-facets",
+    mode: 35,
+    base: "#1b1214",
+    primary: [0.97, 0.78, 0.44],
+    secondary: [0.74, 0.32, 0.42],
+    glowCss: "rgb(247 199 112 / 0.18)",
+    secondaryCss: "rgb(189 82 107 / 0.19)",
+  },
+  "ibn-sina-floating": {
+    id: "suspended-ember",
+    mode: 36,
+    base: "#111622",
+    primary: [0.98, 0.84, 0.52],
+    secondary: [0.34, 0.56, 0.76],
+    glowCss: "rgb(250 214 133 / 0.19)",
+    secondaryCss: "rgb(87 143 194 / 0.19)",
+  },
+  "zhuangzi-butterfly": {
+    id: "dreaming-wings",
+    mode: 37,
+    base: "#121815",
+    primary: [0.95, 0.8, 0.42],
+    secondary: [0.32, 0.57, 0.49],
+    glowCss: "rgb(242 204 107 / 0.17)",
+    secondaryCss: "rgb(82 145 125 / 0.19)",
+  },
+  "rawls-veil": {
+    id: "civic-veil",
+    mode: 38,
+    base: "#16141d",
+    primary: [0.93, 0.77, 0.46],
+    secondary: [0.44, 0.46, 0.66],
+    glowCss: "rgb(237 196 117 / 0.17)",
+    secondaryCss: "rgb(112 117 168 / 0.19)",
+  },
+  "zera-yacob-reason": {
+    id: "axum-flame",
+    mode: 39,
+    base: "#1c130d",
+    primary: [0.97, 0.78, 0.4],
+    secondary: [0.76, 0.33, 0.2],
+    glowCss: "rgb(247 199 102 / 0.18)",
+    secondaryCss: "rgb(194 84 51 / 0.2)",
+  },
 };
 
 const FALLBACK_THEMES = Object.values(LESSON_THEMES);
@@ -502,12 +628,103 @@ void main() {
     float warm = smoothstep(0.18, 0.62, leaf);
     col = mix(uSecondary, uPrimary, warm) * warm * 0.48;
     alpha = clamp(warm * 0.46, 0.0, 0.72);
-  } else {
+  } else if (uMode < 25.5) {
     // 25: Level Twilight Poise (skepticism-epoche)
     float band = exp(-abs(p.y - 0.02 * sin(t * 0.6)) * 12.0);
     float ring = exp(-abs(length(p) - 0.28) * 16.0);
     col = uPrimary * band * 0.4 + uSecondary * ring * 0.36;
     alpha = clamp(band * 0.36 + ring * 0.34, 0.0, 0.72);
+  } else if (uMode < 26.5) {
+    // 26: Cloud Horizon Veil (agnosticism-humility)
+    float mist = smoothstep(0.25, 0.85, noise(p * 2.5 + vec2(t * 0.09, 0.0)));
+    float band = exp(-abs(p.y + 0.08) * 11.0);
+    col = uSecondary * mist * 0.36 + uPrimary * band * 0.38;
+    alpha = clamp(mist * 0.32 + band * 0.34, 0.0, 0.72);
+  } else if (uMode < 27.5) {
+    // 27: Twin Hearth Commons (secular-humanism)
+    float a = exp(-dot(p - vec2(-0.18, 0.02), p - vec2(-0.18, 0.02)) * 8.0);
+    float b = exp(-dot(p - vec2(0.18, 0.02), p - vec2(0.18, 0.02)) * 8.0);
+    float arc = exp(-abs(length(p - vec2(0.0, 0.25)) - 0.36) * 18.0);
+    col = uPrimary * (a + b) * 0.34 + uSecondary * arc * 0.34;
+    alpha = clamp((a + b) * 0.32 + arc * 0.3, 0.0, 0.74);
+  } else if (uMode < 28.5) {
+    // 28: Living Sap Pulse (pantheism-nature)
+    float veins = pow(0.5 + 0.5 * sin(p.x * 9.0 + noise(p * 3.0) * 4.0 + t * 0.7), 4.0);
+    float crown = exp(-dot(p, p) * 4.5);
+    col = uSecondary * veins * 0.32 + uPrimary * crown * 0.42;
+    alpha = clamp(veins * 0.3 + crown * 0.36, 0.0, 0.74);
+  } else if (uMode < 29.5) {
+    // 29: Terracotta Hearth Ember (charvaka-empiricism)
+    float flame = exp(-dot(p - vec2(-0.14, -0.05), p - vec2(-0.14, -0.05)) * 6.5);
+    float glow = noise(vec2(p.x * 4.0, p.y * 4.0 - t * 0.45));
+    col = uPrimary * flame * 0.5 + uSecondary * glow * 0.26;
+    alpha = clamp(flame * 0.44 + glow * 0.2, 0.0, 0.74);
+  } else if (uMode < 30.5) {
+    // 30: Celestial Orrery Rings (deism-clockwork)
+    float r = length(p);
+    float rings = exp(-abs(r - 0.2) * 20.0) + exp(-abs(r - 0.34) * 18.0);
+    float planet = exp(-dot(p - vec2(cos(t * 0.5), sin(t * 0.5)) * 0.34, p - vec2(cos(t * 0.5), sin(t * 0.5)) * 0.34) * 28.0);
+    col = uSecondary * rings * 0.28 + uPrimary * (rings * 0.2 + planet * 0.55);
+    alpha = clamp(rings * 0.3 + planet * 0.42, 0.0, 0.74);
+  } else if (uMode < 31.5) {
+    // 31: Load-Tested Span Glow (pragmatism-action)
+    float beam = exp(-abs(p.y + 0.06) * 14.0) * smoothstep(0.55, 0.1, abs(p.x));
+    float ember = exp(-dot(p - vec2(0.0, -0.06), p - vec2(0.0, -0.06)) * 6.0);
+    col = uPrimary * beam * 0.4 + uSecondary * ember * 0.36;
+    alpha = clamp(beam * 0.36 + ember * 0.34, 0.0, 0.72);
+  } else if (uMode < 32.5) {
+    // 32: Deductive Compass Lattice (rationalism-geometry)
+    float diagA = exp(-abs(p.x * 0.866 - p.y * 0.5) * 22.0);
+    float diagB = exp(-abs(p.x * 0.866 + p.y * 0.5) * 22.0);
+    float circ = exp(-abs(length(p) - 0.28) * 20.0);
+    col = uPrimary * (diagA + diagB) * 0.28 + uSecondary * circ * 0.38;
+    alpha = clamp((diagA + diagB) * 0.24 + circ * 0.34, 0.0, 0.74);
+  } else if (uMode < 33.5) {
+    // 33: Warm Morning Steam Aperture (phenomenology-lived)
+    float curl = sin(p.y * 10.0 - t * 1.1 + p.x * 5.0) * 0.08;
+    float wisp = exp(-abs(p.x - curl) * 12.0);
+    float halo = exp(-dot(p, p) * 5.0);
+    col = uPrimary * halo * 0.42 + uSecondary * wisp * 0.3;
+    alpha = clamp(halo * 0.36 + wisp * 0.28, 0.0, 0.72);
+  } else if (uMode < 34.5) {
+    // 34: Woven Jewels of Mutual Arising (nagarjuna-emptiness)
+    float web = pow(0.5 + 0.5 * cos(p.x * 11.0 + t * 0.3) * cos(p.y * 11.0 - t * 0.25), 5.0);
+    float pearl = exp(-dot(p, p) * 8.0);
+    col = uSecondary * web * 0.34 + uPrimary * pearl * 0.46;
+    alpha = clamp(web * 0.3 + pearl * 0.38, 0.0, 0.74);
+  } else if (uMode < 35.5) {
+    // 35: Seven-Facet Prismatic Arc (mahavira-anekantavada)
+    float ang = atan(p.y, p.x);
+    float beams = pow(0.5 + 0.5 * cos(ang * 7.0 + t * 0.35), 4.0) * exp(-length(p) * 1.8);
+    col = mix(uSecondary, uPrimary, 0.5 + 0.5 * sin(ang * 2.0 + t)) * beams * 0.52;
+    alpha = clamp(beams * 0.45, 0.0, 0.75);
+  } else if (uMode < 36.5) {
+    // 36: Suspended Inner Ember (ibn-sina-floating)
+    float pulse = 0.85 + 0.15 * sin(t * 1.3);
+    float core = exp(-dot(p, p) * 7.5) * pulse;
+    float voidMist = smoothstep(0.2, 0.8, length(p)) * 0.25;
+    col = uPrimary * core * 0.54 + uSecondary * voidMist;
+    alpha = clamp(core * 0.48 + voidMist * 0.28, 0.0, 0.75);
+  } else if (uMode < 37.5) {
+    // 37: Butterfly Silk Currents (zhuangzi-butterfly)
+    float wing = abs(p.x) * (1.0 + 0.3 * sin(t * 1.6));
+    float silk = exp(-abs(length(vec2(wing, p.y * 1.3)) - 0.26) * 14.0);
+    float shimmer = exp(-dot(p, p) * 5.0);
+    col = uPrimary * silk * 0.42 + uSecondary * shimmer * 0.34;
+    alpha = clamp(silk * 0.36 + shimmer * 0.3, 0.0, 0.74);
+  } else if (uMode < 38.5) {
+    // 38: Curtain of Impartiality (rawls-veil)
+    float pleats = pow(0.5 + 0.5 * cos(p.x * 18.0 + 0.2 * sin(t * 0.6)), 3.0);
+    float curtain = smoothstep(0.18, -0.32, p.y) * pleats;
+    float floor = exp(-abs(p.y + 0.25) * 14.0);
+    col = uSecondary * curtain * 0.36 + uPrimary * floor * 0.42;
+    alpha = clamp(curtain * 0.32 + floor * 0.36, 0.0, 0.74);
+  } else {
+    // 39: Axum Hearth Lamp of Inquiry (zera-yacob-reason)
+    float flame = exp(-dot(p - vec2(0.0, -0.06), p - vec2(0.0, -0.06)) * 6.0);
+    float rays = pow(0.5 + 0.5 * cos(atan(p.y + 0.06, p.x) * 6.0 - t * 0.3), 4.0) * exp(-length(p) * 1.6);
+    col = uPrimary * (flame * 0.5 + rays * 0.25) + uSecondary * rays * 0.25;
+    alpha = clamp(flame * 0.45 + rays * 0.34, 0.0, 0.76);
   }
 
   fragColor = vec4(col, clamp(alpha, 0.0, 0.8));

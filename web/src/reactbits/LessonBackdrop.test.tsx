@@ -36,6 +36,20 @@ const ALL_SLUGS = [
   "diogenes-cynicism",
   "epicurus-garden",
   "skepticism-epoche",
+  "agnosticism-humility",
+  "secular-humanism",
+  "pantheism-nature",
+  "charvaka-empiricism",
+  "deism-clockwork",
+  "pragmatism-action",
+  "rationalism-geometry",
+  "phenomenology-lived",
+  "nagarjuna-emptiness",
+  "mahavira-anekantavada",
+  "ibn-sina-floating",
+  "zhuangzi-butterfly",
+  "rawls-veil",
+  "zera-yacob-reason",
 ];
 
 test("every shipped philosophy slug maps to a unique shader mode and backdrop id", () => {
@@ -47,8 +61,8 @@ test("every shipped philosophy slug maps to a unique shader mode and backdrop id
     ids.add(theme.id);
     modes.add(theme.mode);
   }
-  expect(ids.size).toBe(26);
-  expect(modes.size).toBe(26);
+  expect(ids.size).toBe(40);
+  expect(modes.size).toBe(40);
 });
 
 test("LessonBackdrop renders an aria-hidden decorative canvas without forbidden no-audio elements", () => {
