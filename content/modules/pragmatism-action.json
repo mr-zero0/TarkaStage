@@ -1,0 +1,273 @@
+{
+  "id": "pragmatism-action",
+  "slug": "pragmatism-action",
+  "category": "school",
+  "tradition": "Modern",
+  "title": "Pragmatism: Truth in Action",
+  "one_line_hook": "Should an idea be judged by pretty blueprints or by what actually works?",
+  "everyday_analogy": "Imagine arguing whether a footbridge will hold while ignoring the planks—testing real weight across the timber settles what mere ink never can.",
+  "core_steps": [
+    {
+      "id": "scrolls-vs-span",
+      "text": "Thinkers can argue endlessly over grand words that change nothing in real life. Pragmatism asks what practical difference an idea makes.",
+      "visual": {
+        "kind": "blueprint-bridge",
+        "params": {
+          "trial": 25
+        }
+      },
+      "parameter": {
+        "name": "trial",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 25
+      },
+      "audio": "scrolls-vs-span.ogg",
+      "cues": [
+        {
+          "text": "Thinkers can argue endlessly over grand words that change nothing in real life. ",
+          "start": 0.0,
+          "end": 4.723
+        },
+        {
+          "text": "Pragmatism asks what practical difference an idea makes.",
+          "start": 4.944,
+          "end": 8.289
+        }
+      ]
+    },
+    {
+      "id": "weight-test",
+      "text": "Charles Peirce and William James treated beliefs like working tools rather than glass trophies. A true map guides your boots safely across mud.",
+      "visual": {
+        "kind": "blueprint-bridge",
+        "params": {
+          "trial": 65
+        }
+      },
+      "parameter": {
+        "name": "trial",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 65
+      },
+      "audio": "weight-test.ogg",
+      "cues": [
+        {
+          "text": "Charles Peirce and William James treated beliefs like working tools rather than glass trophies. ",
+          "start": 0.0,
+          "end": 4.882
+        },
+        {
+          "text": "A true map guides your boots safely across mud.",
+          "start": 5.102,
+          "end": 7.672
+        }
+      ]
+    },
+    {
+      "id": "living-revision",
+      "text": "When life surprises us with new results, pragmatism upgrades the tool cleanly. Wisdom means staying ready to test and revise.",
+      "visual": {
+        "kind": "blueprint-bridge",
+        "params": {
+          "trial": 95
+        }
+      },
+      "parameter": {
+        "name": "trial",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 95
+      },
+      "audio": "living-revision.ogg",
+      "cues": [
+        {
+          "text": "When life surprises us with new results, ",
+          "start": 0.0,
+          "end": 2.296
+        },
+        {
+          "text": "pragmatism upgrades the tool cleanly. ",
+          "start": 2.406,
+          "end": 4.592
+        },
+        {
+          "text": "Wisdom means staying ready to test and revise.",
+          "start": 4.812,
+          "end": 7.429
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "Two city teams debate two transit maps: one sounds poetic on paper, the other cuts real commute crashes in trials. How does pragmatism choose?",
+    "visual": {
+      "kind": "blueprint-bridge",
+      "params": {
+        "trial": 50
+      }
+    },
+    "options": [
+      {
+        "id": "pick-working-trial",
+        "label": "Choose the plan proven to reduce crashes in real practice",
+        "feedback": "Right—pragmatism measures ideas by lived consequences and repeatable tests. Working results settle sterile word-fights.",
+        "visual": {
+          "kind": "blueprint-bridge",
+          "params": {
+            "trial": 90
+          }
+        }
+      },
+      {
+        "id": "pick-paper-eloquence",
+        "label": "Keep the poetic blueprint even if travelers keep getting hurt",
+        "feedback": "Pragmatism warns against falling in love with neat theory over real safety. If a map misleads travelers, the map must change.",
+        "visual": {
+          "kind": "blueprint-bridge",
+          "params": {
+            "trial": 15
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "Pragmatism: A New Name for Some Old Ways of Thinking",
+      "author": "William James",
+      "period": "1907",
+      "note": "Defines truth by what works reliably when carried into human experience."
+    },
+    {
+      "work": "How to Make Our Ideas Clear",
+      "author": "Charles Sanders Peirce",
+      "period": "1878",
+      "note": "Proposes testing any concept by its observable practical effects."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "1878 CE",
+      "event": "Peirce introduces the pragmatic maxim in Popular Science Monthly."
+    },
+    {
+      "period": "1907 CE",
+      "event": "William James delivers the landmark Pragmatism lectures at Harvard."
+    },
+    {
+      "period": "1916 CE",
+      "event": "John Dewey applies pragmatism to hands-on democratic education."
+    }
+  ],
+  "deeper_notes": "Pragmatism treats philosophy as problem-solving rather than wordplay: every moral or scientific rule stays open to real-world feedback and improvement.",
+  "translations": {
+    "hi": {
+      "title": "व्यावहारिकतावाद: कर्म में सत्य की परख",
+      "one_line_hook": "क्या किसी विचार की परख सुंदर कागज़ी नक्शे से होनी चाहिए या इस बात से कि वह वास्तव में काम करता है?",
+      "everyday_analogy": "कल्पना कीजिए कि लकड़ी के पुल पर भार रखे बिना बस बहस की जाए—लकड़ी पर वास्तविक वजन रखकर परखना तुरंत सच दिखा देता है।",
+      "core_steps": {
+        "scrolls-vs-span": {
+          "text": "चिंतक ऐसे भारी शब्दों पर अंतहीन बहस कर सकते हैं जो वास्तविक जीवन में कुछ नहीं बदलते। व्यावहारिकतावाद पूछता है कि विचार का ठोस व्यावहारिक असर क्या है।",
+          "audio": "scrolls-vs-span.ogg",
+          "cues": [
+            {
+              "text": "चिंतक ऐसे भारी शब्दों पर अंतहीन बहस कर सकते हैं जो वास्तविक जीवन में कुछ नहीं बदलते। ",
+              "start": 0.0,
+              "end": 6.569
+            },
+            {
+              "text": "व्यावहारिकतावाद पूछता है कि विचार का ठोस व्यावहारिक असर क्या है।",
+              "start": 6.789,
+              "end": 11.423
+            }
+          ]
+        },
+        "weight-test": {
+          "text": "चार्ल्स पियर्स और विलियम जेम्स ने विचारों को कांच की ट्रॉफी नहीं बल्कि काम करने वाले औज़ार माना। सच्चा नक्शा आपके कदमों को कीचड़ से सुरक्षित पार ले जाता है।",
+          "audio": "weight-test.ogg",
+          "cues": [
+            {
+              "text": "चार्ल्स पियर्स और विलियम जेम्स ने विचारों को कांच की ट्रॉफी नहीं बल्कि काम करने वाले औज़ार माना। ",
+              "start": 0.0,
+              "end": 7.316
+            },
+            {
+              "text": "सच्चा नक्शा आपके कदमों को कीचड़ से सुरक्षित पार ले जाता है।",
+              "start": 7.536,
+              "end": 11.713
+            }
+          ]
+        },
+        "living-revision": {
+          "text": "जब अनुभव नए परिणाम दिखाए, तो व्यावहारिकतावाद बिना हिचक औज़ार सुधार लेता है। विवेक का अर्थ है जांचने और बदलने के लिए तैयार रहना।",
+          "audio": "living-revision.ogg",
+          "cues": [
+            {
+              "text": "जब अनुभव नए परिणाम दिखाए, ",
+              "start": 0.0,
+              "end": 2.345
+            },
+            {
+              "text": "तो व्यावहारिकतावाद बिना हिचक औज़ार सुधार लेता है। ",
+              "start": 2.455,
+              "end": 6.243
+            },
+            {
+              "text": "विवेक का अर्थ है जांचने और बदलने के लिए तैयार रहना।",
+              "start": 6.463,
+              "end": 10.37
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "दो दल यातायात योजना पर बहस करते हैं: एक कागज़ पर बहुत सुंदर है, दूसरी परीक्षण में दुर्घटनाएं कम करती है। व्यावहारिकतावाद किसे चुनेगा?",
+        "options": {
+          "pick-working-trial": {
+            "label": "वह योजना चुनें जो वास्तविक परीक्षण में सुरक्षित साबित हुई",
+            "feedback": "सही—व्यावहारिकतावाद विचारों को उनके जीवित परिणामों और परखे हुए असर से मापता है। ठोस नतीजे खोखली बहसों को समाप्त करते हैं।"
+          },
+          "pick-paper-eloquence": {
+            "label": "कागज़ी योजना रखें भले ही यात्रियों को नुकसान होता रहे",
+            "feedback": "व्यावहारिकतावाद व्यावहारिक सुरक्षा की कीमत पर सिद्धांत से चिपकने से सावधान करता है। यदि नक्शा भटकाए, तो नक्शा बदलना होगा।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "प्रैगमैटिज़्म",
+          "author": "विलियम जेम्स",
+          "period": "1907 ई.",
+          "note": "सत्य को मानव अनुभव में सफल और विश्वसनीय मार्गदर्शन से परिभाषित करता है।"
+        },
+        {
+          "work": "हाउ टू मेक अवर आइडियाज़ क्लियर",
+          "author": "चार्ल्स सैंडर्स पियर्स",
+          "period": "1878 ई.",
+          "note": "किसी भी अवधारणा को उसके प्रत्यक्ष व्यावहारिक प्रभाव से समझने का सूत्र।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "1878 ई.",
+          "event": "पियर्स ने व्यावहारिकतावाद का मूल सूत्र प्रकाशित किया।"
+        },
+        {
+          "period": "1907 ई.",
+          "event": "विलियम जेम्स ने हार्वर्ड में प्रैगमैटिज़्म व्याख्यान दिए।"
+        },
+        {
+          "period": "1916 ई.",
+          "event": "जॉन ड्यूई ने इसे लोकतांत्रिक और प्रायोगिक शिक्षा में लागू किया।"
+        }
+      ],
+      "deeper_notes": "व्यावहारिकतावाद दर्शन को शब्दजाल नहीं बल्कि जीवन की समस्याएं सुलझाने का सजीव माध्यम मानता है, जो अनुभव से निरंतर सीखता है।"
+    }
+  }
+}

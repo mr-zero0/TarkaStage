@@ -1,0 +1,303 @@
+{
+  "id": "nagarjuna-emptiness",
+  "slug": "nagarjuna-emptiness",
+  "category": "philosopher",
+  "tradition": "Indian",
+  "title": "Nāgārjuna: Dependent Arising",
+  "one_line_hook": "Can anything exist entirely on its own, apart from every link around it?",
+  "everyday_analogy": "Think of a jewel net: tug just one silk knot anywhere in the weave and every neighboring stone shifts and glimmers in reply.",
+  "core_steps": [
+    {
+      "id": "lonely-pearl",
+      "text": "We often treat things like isolated bricks carrying fixed magic essences. Indian thinker Nagarjuna gently untied that illusion.",
+      "visual": {
+        "kind": "indras-net",
+        "params": {
+          "ripple": 25
+        }
+      },
+      "parameter": {
+        "name": "ripple",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 25
+      },
+      "audio": "lonely-pearl.ogg",
+      "cues": [
+        {
+          "text": "We often treat things like isolated bricks carrying fixed magic essences. ",
+          "start": 0.0,
+          "end": 3.974
+        },
+        {
+          "text": "Indian thinker Nagarjuna gently untied that illusion.",
+          "start": 4.194,
+          "end": 7.637
+        }
+      ]
+    },
+    {
+      "id": "linked-weave",
+      "text": "Fire depends on fuel, a sprout depends on rain, and parent depends on child. Emptiness means empty of lonely independence, never empty of value.",
+      "visual": {
+        "kind": "indras-net",
+        "params": {
+          "ripple": 65
+        }
+      },
+      "parameter": {
+        "name": "ripple",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 65
+      },
+      "audio": "linked-weave.ogg",
+      "cues": [
+        {
+          "text": "Fire depends on fuel, ",
+          "start": 0.0,
+          "end": 1.248
+        },
+        {
+          "text": "a sprout depends on rain, ",
+          "start": 1.358,
+          "end": 2.733
+        },
+        {
+          "text": "and parent depends on child. ",
+          "start": 2.843,
+          "end": 4.332
+        },
+        {
+          "text": "Emptiness means empty of lonely independence, ",
+          "start": 4.552,
+          "end": 7.387
+        },
+        {
+          "text": "never empty of value.",
+          "start": 7.497,
+          "end": 8.79
+        }
+      ]
+    },
+    {
+      "id": "moving-together",
+      "text": "Because nothing stands frozen by itself, real growth and healing remain open. Nudge one thread gently and the whole net answers.",
+      "visual": {
+        "kind": "indras-net",
+        "params": {
+          "ripple": 95
+        }
+      },
+      "parameter": {
+        "name": "ripple",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 95
+      },
+      "audio": "moving-together.ogg",
+      "cues": [
+        {
+          "text": "Because nothing stands frozen by itself, ",
+          "start": 0.0,
+          "end": 2.127
+        },
+        {
+          "text": "real growth and healing remain open. ",
+          "start": 2.237,
+          "end": 4.331
+        },
+        {
+          "text": "Nudge one thread gently and the whole net answers.",
+          "start": 4.552,
+          "end": 7.702
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "A friend worries that 'emptiness' means life has no point at all. How does Nāgārjuna answer?",
+    "visual": {
+      "kind": "indras-net",
+      "params": {
+        "ripple": 50
+      }
+    },
+    "options": [
+      {
+        "id": "interdependence-blooms",
+        "label": "Nothing stands isolated—everything arises through living links",
+        "feedback": "Right—when things lack rigid self-essence, compassion and change become possible. Interdependence makes life rich rather than bleak.",
+        "visual": {
+          "kind": "indras-net",
+          "params": {
+            "ripple": 90
+          }
+        }
+      },
+      {
+        "id": "blank-void",
+        "label": "Everything around us is dead nothingness where action fails",
+        "feedback": "Nāgārjuna warned fiercely against mistaking emptiness for sheer void. Precisely because links are open, kindness matters.",
+        "visual": {
+          "kind": "indras-net",
+          "params": {
+            "ripple": 15
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "Mūlamadhyamakakārikā",
+      "author": "Nāgārjuna",
+      "period": "c. 150–250 CE",
+      "note": "Demonstrates via crisp four-cornered logic that causation works precisely through interdependence."
+    },
+    {
+      "work": "Vigrahavyāvartanī",
+      "author": "Nāgārjuna",
+      "period": "c. 2nd–3rd c. CE",
+      "note": "Explains why emptiness still speaks truthfully without becoming a rigid dogma."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "c. 2nd c. CE",
+      "event": "Nāgārjuna founds the Madhyamaka school in southern India."
+    },
+    {
+      "period": "5th c. CE",
+      "event": "Kumārajīva translates Madhyamaka verses into Chinese."
+    },
+    {
+      "period": "8th c. CE",
+      "event": "Śāntarakṣita carries Nāgārjuna's lineage across the Himalayas."
+    }
+  ],
+  "deeper_notes": "Nāgārjuna's śūnyatā is not nihilism; in fact, he argued that if things had rigid unchangeable essences, seeds could never sprout and suffering could never end.",
+  "translations": {
+    "hi": {
+      "title": "नागार्जुन: प्रतीत्यसमुत्पाद और शून्यता",
+      "one_line_hook": "क्या कोई भी वस्तु अपने आसपास के समस्त संबंधों से कटकर अकेले टिक सकती है?",
+      "everyday_analogy": "रत्नों से बुने इंद्रजाल की कल्पना करें: एक रेशमी गांठ को हिलाने पर आसपास का हर रत्न साथ में कांपता और चमकता है।",
+      "core_steps": {
+        "lonely-pearl": {
+          "text": "हम अक्सर वस्तुओं को अलग-थलग ईंटों जैसा मान लेते हैं जिनमें कोई अटल निजी सार हो। भारतीय दार्शनिक नागार्जुन ने इस भ्रम को बड़ी सहजता से खोला।",
+          "audio": "lonely-pearl.ogg",
+          "cues": [
+            {
+              "text": "हम अक्सर वस्तुओं को अलग-थलग ईंटों जैसा मान लेते हैं जिनमें कोई अटल निजी सार हो। ",
+              "start": 0.0,
+              "end": 6.016
+            },
+            {
+              "text": "भारतीय दार्शनिक नागार्जुन ने इस भ्रम को बड़ी सहजता से खोला।",
+              "start": 6.236,
+              "end": 10.924
+            }
+          ]
+        },
+        "linked-weave": {
+          "text": "आग ईंधन पर निर्भर है, अंकुर वर्षा पर, और माता-पिता संतान से जुड़े हैं। शून्यता का अर्थ एकाकी स्व-सत्ता से रिक्त होना है, अर्थहीन होना नहीं।",
+          "audio": "linked-weave.ogg",
+          "cues": [
+            {
+              "text": "आग ईंधन पर निर्भर है, ",
+              "start": 0.0,
+              "end": 1.84
+            },
+            {
+              "text": "अंकुर वर्षा पर, ",
+              "start": 1.95,
+              "end": 3.417
+            },
+            {
+              "text": "और माता-पिता संतान से जुड़े हैं। ",
+              "start": 3.527,
+              "end": 5.992
+            },
+            {
+              "text": "शून्यता का अर्थ एकाकी स्व-सत्ता से रिक्त होना है, ",
+              "start": 6.212,
+              "end": 10.027
+            },
+            {
+              "text": "अर्थहीन होना नहीं।",
+              "start": 10.137,
+              "end": 11.796
+            }
+          ]
+        },
+        "moving-together": {
+          "text": "चूंकि कोई भी चीज़ अपने आप जमी हुई नहीं है, इसलिए बदलाव और करुणा संभव रहते हैं। एक धागे को छूते ही पूरा जाल उत्तर देता है।",
+          "audio": "moving-together.ogg",
+          "cues": [
+            {
+              "text": "चूंकि कोई भी चीज़ अपने आप जमी हुई नहीं है, ",
+              "start": 0.0,
+              "end": 3.311
+            },
+            {
+              "text": "इसलिए बदलाव और करुणा संभव रहते हैं। ",
+              "start": 3.421,
+              "end": 6.043
+            },
+            {
+              "text": "एक धागे को छूते ही पूरा जाल उत्तर देता है।",
+              "start": 6.263,
+              "end": 9.45
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "एक मित्र घबराता है कि 'शून्यता' का अर्थ जीवन का बिल्कुल खाली या व्यर्थ होना है। नागार्जुन क्या समझाएंगे?",
+        "options": {
+          "interdependence-blooms": {
+            "label": "कुछ भी अकेला नहीं है—सब कुछ परस्पर संबंधों से जन्म लेता है",
+            "feedback": "सही—कठोर स्व-सत्ता न होने से ही करुणा और परिवर्तन संभव होते हैं। परस्पर निर्भरता जीवन को सूना नहीं, समृद्ध बनाती है।"
+          },
+          "blank-void": {
+            "label": "सब कुछ मृत शून्य है जहां किसी भी कर्म का असर नहीं होता",
+            "feedback": "नागार्जुन ने शून्यता को अभाव या शून्य-निराशा समझने से सचेत किया था। संबंध खुले हैं, तभी अच्छे कर्म काम करते हैं।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "मूलमध्यमककारिका",
+          "author": "आचार्य नागार्जुन",
+          "period": "लगभग 150–250 ई.",
+          "note": "दिखाती है कि कार्य-कारण और संसार परस्पर निर्भरता से ही संभव होते हैं।"
+        },
+        {
+          "work": "विग्रहव्यावर्तनी",
+          "author": "आचार्य नागार्जुन",
+          "period": "लगभग दूसरी–तीसरी सदी ई.",
+          "note": "स्पष्ट करती है कि शून्यता स्वयं कोई जड़ हठधर्मिता नहीं है।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "लगभग दूसरी सदी ई.",
+          "event": "नागार्जुन ने दक्षिण भारत में माध्यमिक दर्शन की स्थापना की।"
+        },
+        {
+          "period": "5वीं सदी ई.",
+          "event": "कुमारजीव ने मध्यमक ग्रंथों का चीनी भाषा में अनुवाद किया।"
+        },
+        {
+          "period": "8वीं सदी ई.",
+          "event": "शांतरक्षित ने नागार्जुन की परंपरा को तिब्बत तक पहुंचाया।"
+        }
+      ],
+      "deeper_notes": "नागार्जुन की शून्यता नास्तिक निराशावाद नहीं है; उनका तर्क था कि यदि वस्तुएं कठोर और अपरिवर्तनीय होतीं, तो बीज कभी अंकुरित ही न हो पाते।"
+    }
+  }
+}

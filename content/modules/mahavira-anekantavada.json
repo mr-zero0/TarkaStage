@@ -1,0 +1,273 @@
+{
+  "id": "mahavira-anekantavada",
+  "slug": "mahavira-anekantavada",
+  "category": "philosopher",
+  "tradition": "Indian",
+  "title": "Mahāvīra: Many-Sided Truth",
+  "one_line_hook": "Why can two honest witnesses describe the very same thing in opposite words?",
+  "everyday_analogy": "Walk around a hand-carved wooden bird in soft lamp light: from the left it shows a sharp beak, from behind broad wings—each angle catches real shape without holding it all.",
+  "core_steps": [
+    {
+      "id": "single-side",
+      "text": "Quarrels often erupt when people mistake one narrow angle for the whole sky. Mahavira taught that real things possess many genuine sides.",
+      "visual": {
+        "kind": "facet-prism",
+        "params": {
+          "angles": 20
+        }
+      },
+      "parameter": {
+        "name": "angles",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 20
+      },
+      "audio": "single-side.ogg",
+      "cues": [
+        {
+          "text": "Quarrels often erupt when people mistake one narrow angle for the whole sky. ",
+          "start": 0.0,
+          "end": 3.945
+        },
+        {
+          "text": "Mahavira taught that real things possess many genuine sides.",
+          "start": 4.165,
+          "end": 7.875
+        }
+      ]
+    },
+    {
+      "id": "turning-prism",
+      "text": "Jain thinkers called this Anekantavada: perhaps in one respect, a gold ring endures as gold while its shape keeps changing.",
+      "visual": {
+        "kind": "facet-prism",
+        "params": {
+          "angles": 60
+        }
+      },
+      "parameter": {
+        "name": "angles",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 60
+      },
+      "audio": "turning-prism.ogg",
+      "cues": [
+        {
+          "text": "Jain thinkers called this Anekantavada: ",
+          "start": 0.0,
+          "end": 2.3
+        },
+        {
+          "text": "perhaps in one respect, ",
+          "start": 2.41,
+          "end": 3.787
+        },
+        {
+          "text": "a gold ring endures as gold while its shape keeps changing.",
+          "start": 3.897,
+          "end": 7.03
+        }
+      ]
+    },
+    {
+      "id": "humble-dialogue",
+      "text": "Seeing multiple viewpoints is the intellectual twin of non-violence. Saying 'from this angle' turns shouting matches into shared discovery.",
+      "visual": {
+        "kind": "facet-prism",
+        "params": {
+          "angles": 95
+        }
+      },
+      "parameter": {
+        "name": "angles",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 95
+      },
+      "audio": "humble-dialogue.ogg",
+      "cues": [
+        {
+          "text": "Seeing multiple viewpoints is the intellectual twin of non-violence. ",
+          "start": 0.0,
+          "end": 4.143
+        },
+        {
+          "text": "Saying 'from this angle' turns shouting matches into shared discovery.",
+          "start": 4.363,
+          "end": 7.951
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "One historian sees a famous river as eternal, while a villager points to yesterday's dry bank. How would Mahāvīra respond?",
+    "visual": {
+      "kind": "facet-prism",
+      "params": {
+        "angles": 45
+      }
+    },
+    "options": [
+      {
+        "id": "many-facets",
+        "label": "Both hold part of the truth from different contexts",
+        "feedback": "Exactly—from a multi-generational view the river endures, while at noon in drought its flow changes. Holding both angles invites peace.",
+        "visual": {
+          "kind": "facet-prism",
+          "params": {
+            "angles": 90
+          }
+        }
+      },
+      {
+        "id": "ban-other-side",
+        "label": "Declare one speaker completely blind so only one phrasing survives",
+        "feedback": "Mahāvīra urged intellectual ahimsa—never crushing a neighbor's valid viewpoint just because it differs from your angle.",
+        "visual": {
+          "kind": "facet-prism",
+          "params": {
+            "angles": 15
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "Ācārāṅga Sūtra",
+      "author": "Jain Āgamas",
+      "period": "c. 4th–3rd c. BCE",
+      "note": "Records early Jain ethics linking non-violence (ahiṁsā) with open-minded understanding."
+    },
+    {
+      "work": "Tattvārtha Sūtra",
+      "author": "Umāsvāti",
+      "period": "c. 2nd–5th c. CE",
+      "note": "Systematizes how reality combines enduring substance with shifting states across viewpoints."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "6th c. BCE",
+      "event": "Vardhamāna Mahāvīra teaches in eastern India, shaping the Jain philosophical path."
+    },
+    {
+      "period": "c. 2nd–5th c. CE",
+      "event": "Umāsvāti composes the Tattvārtha Sūtra in classical Sanskrit."
+    },
+    {
+      "period": "5th c. CE",
+      "event": "Siddhasena Divākara refines seven-fold conditioned logic (syādvāda)."
+    }
+  ],
+  "deeper_notes": "Anekāntavāda does not mean every false statement is true—every angle can be tested sharply, yet truth itself has too many facets for one partisan slogan.",
+  "translations": {
+    "hi": {
+      "title": "महावीर: अनेकान्तवाद और बहु-दृष्टि सत्य",
+      "one_line_hook": "दो ईमानदार गवाह एक ही वस्तु का वर्णन अलग-अलग शब्दों में क्यों कर सकते हैं?",
+      "everyday_analogy": "दीपक की रोशनी में लकड़ी के पक्षी को चारों ओर से देखिए: सामने से चोंच दिखती है और पीछे से फैले पंख—हर कोण एक वास्तविक पहलू पकड़ता है।",
+      "core_steps": {
+        "single-side": {
+          "text": "अधिकांश झगड़े तब भड़कते हैं जब लोग अपने छोटे कोण को पूरा आकाश मान बैठते हैं। महावीर ने सिखाया कि वास्तविकता में अनेक सच्चे पहलू होते हैं।",
+          "audio": "single-side.ogg",
+          "cues": [
+            {
+              "text": "अधिकांश झगड़े तब भड़कते हैं जब लोग अपने छोटे कोण को पूरा आकाश मान बैठते हैं। ",
+              "start": 0.0,
+              "end": 6.0
+            },
+            {
+              "text": "महावीर ने सिखाया कि वास्तविकता में अनेक सच्चे पहलू होते हैं।",
+              "start": 6.22,
+              "end": 10.651
+            }
+          ]
+        },
+        "turning-prism": {
+          "text": "जैन चिंतकों ने इसे अनेकान्तवाद कहा: एक दृष्टि से सोने की अंगूठी सोना बनकर टिकी रहती है, और दूसरी से उसका आकार बदलता रहता है।",
+          "audio": "turning-prism.ogg",
+          "cues": [
+            {
+              "text": "जैन चिंतकों ने इसे अनेकान्तवाद कहा: ",
+              "start": 0.0,
+              "end": 3.161
+            },
+            {
+              "text": "एक दृष्टि से सोने की अंगूठी सोना बनकर टिकी रहती है, ",
+              "start": 3.271,
+              "end": 7.281
+            },
+            {
+              "text": "और दूसरी से उसका आकार बदलता रहता है।",
+              "start": 7.391,
+              "end": 10.55
+            }
+          ]
+        },
+        "humble-dialogue": {
+          "text": "अनेक दृष्टिकोण समझना अहिंसा का ही बौद्धिक रूप है। 'इस दृष्टि से' कहने की विनम्रता चिल्लाहट को साझा खोज में बदल देती है।",
+          "audio": "humble-dialogue.ogg",
+          "cues": [
+            {
+              "text": "अनेक दृष्टिकोण समझना अहिंसा का ही बौद्धिक रूप है। ",
+              "start": 0.0,
+              "end": 3.807
+            },
+            {
+              "text": "'इस दृष्टि से' कहने की विनम्रता चिल्लाहट को साझा खोज में बदल देती है।",
+              "start": 4.027,
+              "end": 8.963
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "एक इतिहासकार नदी को चिरस्थायी बताता है, जबकि किसान कल के सूखे पाट को दिखाता है। महावीर क्या कहेंगे?",
+        "options": {
+          "many-facets": {
+            "label": "दोनों अपने-अपने संदर्भ से सत्य का एक वास्तविक हिस्सा देख रहे हैं",
+            "feedback": "सही—पीढ़ियों के पैमाने पर नदी बनी रहती है, जबकि सूखे की दोपहर में उसका रूप बदल जाता है। दोनों कोण जोड़ने से संवाद और शांति जन्मती है।"
+          },
+          "ban-other-side": {
+            "label": "दूसरे वक्ता को बिल्कुल गलत ठहराकर केवल एक वाक्य बचाए रखें",
+            "feedback": "महावीर ने वैचारिक अहिंसा पर बल दिया—सिर्फ अपने कोण से अलग होने पर किसी की सच्ची दृष्टि को कुचलना उचित नहीं।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "आचारांग सूत्र",
+          "author": "जैन आगम परंपरा",
+          "period": "लगभग चौथी–तीसरी सदी ई.पू.",
+          "note": "अहिंसा और खुले चिंतन के शुरुआती जैन सिद्धांतों का संकलन।"
+        },
+        {
+          "work": "तत्त्वार्थ सूत्र",
+          "author": "आचार्य उमास्वाति",
+          "period": "लगभग दूसरी–पांचवीं सदी ई.",
+          "note": "स्थायित्व और परिवर्तन को एक साथ समझने की जैन दार्शनिक प्रणाली।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "6ठी सदी ई.पू.",
+          "event": "वर्धमान महावीर ने पूर्वी भारत में अहिंसा और अनेकान्त का उपदेश दिया।"
+        },
+        {
+          "period": "दूसरी–पांचवीं सदी ई.",
+          "event": "आचार्य उमास्वाति ने संस्कृत में तत्त्वार्थ सूत्र की रचना की।"
+        },
+        {
+          "period": "5वीं सदी ई.",
+          "event": "सिद्धसेन दिवाकर ने स्याद्वाद के सप्तभंगी तर्क को सुदृढ़ किया।"
+        }
+      ],
+      "deeper_notes": "अनेकान्तवाद का अर्थ यह नहीं कि हर झूठ भी सच है; बल्कि हर दृष्टि जांची जाती है और पूरा सत्य किसी एक दलीय नारे में समा नहीं सकता।"
+    }
+  }
+}

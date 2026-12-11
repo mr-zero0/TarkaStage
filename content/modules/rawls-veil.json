@@ -1,0 +1,283 @@
+{
+  "id": "rawls-veil",
+  "slug": "rawls-veil",
+  "category": "philosopher",
+  "tradition": "Modern",
+  "title": "John Rawls: Veil of Ignorance",
+  "one_line_hook": "What fair laws would you design if you forgot which role in society awaits you?",
+  "everyday_analogy": "It is like two siblings splitting one warm slice of cake: one cuts the piece cleanly and the other gets first pick—nobody dares cut an unfair sliver.",
+  "core_steps": [
+    {
+      "id": "unequal-city",
+      "text": "People who already sit in warm mansions tend to praise taxes that help mansions. John Rawls searched for a clean way to wash bias out.",
+      "visual": {
+        "kind": "veil-rules",
+        "params": {
+          "veil": 20
+        }
+      },
+      "parameter": {
+        "name": "veil",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 20
+      },
+      "audio": "unequal-city.ogg",
+      "cues": [
+        {
+          "text": "People who already sit in warm mansions tend to praise taxes that help mansions. ",
+          "start": 0.0,
+          "end": 4.683
+        },
+        {
+          "text": "John Rawls searched for a clean way to wash bias out.",
+          "start": 4.903,
+          "end": 7.625
+        }
+      ]
+    },
+    {
+      "id": "lowering-veil",
+      "text": "Step behind a theater curtain where you forget your future wealth, gender, health, and birth city. Now draft the society's charter together.",
+      "visual": {
+        "kind": "veil-rules",
+        "params": {
+          "veil": 60
+        }
+      },
+      "parameter": {
+        "name": "veil",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 60
+      },
+      "audio": "lowering-veil.ogg",
+      "cues": [
+        {
+          "text": "Step behind a theater curtain where you forget your future wealth, gender, health, ",
+          "start": 0.0,
+          "end": 4.471
+        },
+        {
+          "text": "and birth city. ",
+          "start": 4.581,
+          "end": 5.481
+        },
+        {
+          "text": "Now draft the society's charter together.",
+          "start": 5.702,
+          "end": 8.169
+        }
+      ]
+    },
+    {
+      "id": "lift-the-floor",
+      "text": "Knowing you could wake up in the smallest cottage, you protect basic rights first. You make sure the hardest seat remains livable and dignified.",
+      "visual": {
+        "kind": "veil-rules",
+        "params": {
+          "veil": 95
+        }
+      },
+      "parameter": {
+        "name": "veil",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 95
+      },
+      "audio": "lift-the-floor.ogg",
+      "cues": [
+        {
+          "text": "Knowing you could wake up in the smallest cottage, ",
+          "start": 0.0,
+          "end": 2.266
+        },
+        {
+          "text": "you protect basic rights first. ",
+          "start": 2.376,
+          "end": 4.053
+        },
+        {
+          "text": "You make sure the hardest seat remains livable and dignified.",
+          "start": 4.273,
+          "end": 7.803
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "Behind the veil of ignorance, nobody knows whether they will be born wealthy, frail, or marginalized. Which rule gets chosen?",
+    "visual": {
+      "kind": "veil-rules",
+      "params": {
+        "veil": 45
+      }
+    },
+    "options": [
+      {
+        "id": "protect-worst-off",
+        "label": "Guarantee equal rights and raise conditions for the poorest home",
+        "feedback": "Right—Rawls' Difference Principle insists any social gap is fair only when it genuinely lifts the least advantaged citizen.",
+        "visual": {
+          "kind": "veil-rules",
+          "params": {
+            "veil": 95
+          }
+        }
+      },
+      {
+        "id": "rig-for-richest",
+        "label": "Give top fortunes extra votes and starve basic public clinics",
+        "feedback": "No rational planner behind the veil would gamble with losing basic healthcare if born poor. Fairness protects every corner.",
+        "visual": {
+          "kind": "veil-rules",
+          "params": {
+            "veil": 15
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "A Theory of Justice",
+      "author": "John Rawls",
+      "period": "1971",
+      "note": "Introduces the original position and veil of ignorance to define justice as fairness."
+    },
+    {
+      "work": "Justice as Fairness: A Restatement",
+      "author": "John Rawls",
+      "period": "2001",
+      "note": "Clarifies equal basic liberties alongside fair equality of opportunity."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "1958 CE",
+      "event": "Rawls publishes 'Justice as Fairness' in Philosophical Review."
+    },
+    {
+      "period": "1971 CE",
+      "event": "A Theory of Justice reshapes modern political philosophy and public policy."
+    },
+    {
+      "period": "2001 CE",
+      "event": "Rawls releases his final restatement shortly before his passing in 2002."
+    }
+  ],
+  "deeper_notes": "Rawls revived the social contract tradition by turning it into a sharp fairness test: if you dare not accept the worst role under your own law, the law needs mending.",
+  "translations": {
+    "hi": {
+      "title": "जॉन रॉल्स: अज्ञानता का परदा",
+      "one_line_hook": "यदि आपको पता न हो कि समाज में आपका जन्म किस भूमिका में होगा, तो आप कैसे नियम बनाएंगे?",
+      "everyday_analogy": "यह दो भाई-बहनों द्वारा केक का टुकड़ा बांटने जैसा है: एक केक काटता है और दूसरा पहले चुनता है—कोई भी छोटा हिस्सा काटने का जोखिम नहीं उठाएगा।",
+      "core_steps": {
+        "unequal-city": {
+          "text": "महलों में रहने वाले अक्सर वही नियम पसंद करते हैं जो महलों को फायदा दें। जॉन रॉल्स ने पक्षपात धोने का एक साफ तरीका खोजा।",
+          "audio": "unequal-city.ogg",
+          "cues": [
+            {
+              "text": "महलों में रहने वाले अक्सर वही नियम पसंद करते हैं जो महलों को फायदा दें। ",
+              "start": 0.0,
+              "end": 5.226
+            },
+            {
+              "text": "जॉन रॉल्स ने पक्षपात धोने का एक साफ तरीका खोजा।",
+              "start": 5.446,
+              "end": 9.224
+            }
+          ]
+        },
+        "lowering-veil": {
+          "text": "एक रंगमंच के परदे के पीछे खड़े हों जहां आप अपनी भविष्य की दौलत, लिंग, स्वास्थ्य और शहर भूल जाएं। अब सब मिलकर समाज का संविधान लिखें।",
+          "audio": "lowering-veil.ogg",
+          "cues": [
+            {
+              "text": "एक रंगमंच के परदे के पीछे खड़े हों जहां आप अपनी भविष्य की दौलत, लिंग, ",
+              "start": 0.0,
+              "end": 6.057
+            },
+            {
+              "text": "स्वास्थ्य और शहर भूल जाएं। ",
+              "start": 6.167,
+              "end": 8.226
+            },
+            {
+              "text": "अब सब मिलकर समाज का संविधान लिखें।",
+              "start": 8.446,
+              "end": 11.316
+            }
+          ]
+        },
+        "lift-the-floor": {
+          "text": "यह जानते हुए कि आप सबसे छोटी झोपड़ी में भी जाग सकते हैं, आप पहले मूल अधिकार सुरक्षित करते हैं। आप तय करते हैं कि सबसे कठिन जीवन भी गरिमामय रहे।",
+          "audio": "lift-the-floor.ogg",
+          "cues": [
+            {
+              "text": "यह जानते हुए कि आप सबसे छोटी झोपड़ी में भी जाग सकते हैं, ",
+              "start": 0.0,
+              "end": 4.444
+            },
+            {
+              "text": "आप पहले मूल अधिकार सुरक्षित करते हैं। ",
+              "start": 4.554,
+              "end": 7.314
+            },
+            {
+              "text": "आप तय करते हैं कि सबसे कठिन जीवन भी गरिमामय रहे।",
+              "start": 7.534,
+              "end": 11.425
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "अज्ञानता के परदे के पीछे कोई नहीं जानता कि वह अमीर बनेगा या गरीब और कमजोर। कौन-सा नियम चुना जाएगा?",
+        "options": {
+          "protect-worst-off": {
+            "label": "समान अधिकार दें और सबसे निचले स्तर का जीवन बेहतर बनाएं",
+            "feedback": "सही—रॉल्स का अंतर-सिद्धांत कहता है कि असमानता केवल तभी न्यायसंगत है जब वह सबसे वंचित व्यक्ति की स्थिति ऊपर उठाए।"
+          },
+          "rig-for-richest": {
+            "label": "शीर्ष धनवानों को अधिक वोट दें और सार्वजनिक अस्पताल बंद कर दें",
+            "feedback": "परदे के पीछे कोई भी समझदार व्यक्ति गरीब जन्म होने पर स्वास्थ्य सेवा खोने का जुआ नहीं खेलेगा। निष्पक्षता हर कोने की रक्षा करती है।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "ए थ्योरी ऑफ जस्टिस",
+          "author": "जॉन रॉल्स",
+          "period": "1971 ई.",
+          "note": "निष्पक्षता के रूप में न्याय को समझाने हेतु 'वेल ऑफ इग्नोरेंस' प्रस्तुत करती है।"
+        },
+        {
+          "work": "जस्टिस ऐज़ फेयरनेस: ए रीस्टेटमेंट",
+          "author": "जॉन रॉल्स",
+          "period": "2001 ई.",
+          "note": "समान स्वतंत्रता और अवसर की समानता को सरल रूप में स्पष्ट करती है।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "1958 ई.",
+          "event": "रॉल्स का प्रसिद्ध निबंध 'जस्टिस ऐज़ फेयरनेस' प्रकाशित हुआ।"
+        },
+        {
+          "period": "1971 ई.",
+          "event": "ए थ्योरी ऑफ जस्टिस ने आधुनिक राजनीतिक दर्शन को नई दिशा दी।"
+        },
+        {
+          "period": "2001 ई.",
+          "event": "रॉल्स ने अपने सिद्धांत का अंतिम संक्षिप्त रूप प्रकाशित किया।"
+        }
+      ],
+      "deeper_notes": "रॉल्स ने सामाजिक अनुबंध की परंपरा को एक व्यावहारिक कसौटी में बदल दिया: यदि आप अपने ही कानून के तहत सबसे कमजोर स्थान स्वीकार नहीं कर सकते, तो कानून में सुधार जरूरी है।"
+    }
+  }
+}

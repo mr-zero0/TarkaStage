@@ -1,0 +1,283 @@
+{
+  "id": "rationalism-geometry",
+  "slug": "rationalism-geometry",
+  "category": "school",
+  "tradition": "Modern",
+  "title": "Rationalism: Proof by Reason",
+  "one_line_hook": "Can pure logical reasoning discover truths our eyes could never touch alone?",
+  "everyday_analogy": "Think of proving every triangle's angles add up to half a turn—even though no hand-drawn chalk triangle is ever mathematically perfect, your mind grasps the exact law.",
+  "core_steps": [
+    {
+      "id": "blur-of-senses",
+      "text": "Our eyes fool us with bent oars in water and shifting shadows at dusk. Rationalism asks if steady logic holds firmer ground.",
+      "visual": {
+        "kind": "euclid-prism",
+        "params": {
+          "deduction": 25
+        }
+      },
+      "parameter": {
+        "name": "deduction",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 25
+      },
+      "audio": "blur-of-senses.ogg",
+      "cues": [
+        {
+          "text": "Our eyes fool us with bent oars in water and shifting shadows at dusk. ",
+          "start": 0.0,
+          "end": 3.85
+        },
+        {
+          "text": "Rationalism asks if steady logic holds firmer ground.",
+          "start": 4.071,
+          "end": 7.494
+        }
+      ]
+    },
+    {
+      "id": "compass-chain",
+      "text": "Like Euclid stepping from clear axioms to timeless geometry, rationalists build knowledge by clean deductive steps. What follows by necessity stays true everywhere.",
+      "visual": {
+        "kind": "euclid-prism",
+        "params": {
+          "deduction": 65
+        }
+      },
+      "parameter": {
+        "name": "deduction",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 65
+      },
+      "audio": "compass-chain.ogg",
+      "cues": [
+        {
+          "text": "Like Euclid stepping from clear axioms to timeless geometry, ",
+          "start": 0.0,
+          "end": 3.477
+        },
+        {
+          "text": "rationalists build knowledge by clean deductive steps. ",
+          "start": 3.587,
+          "end": 6.542
+        },
+        {
+          "text": "What follows by necessity stays true everywhere.",
+          "start": 6.762,
+          "end": 9.398
+        }
+      ]
+    },
+    {
+      "id": "clarity-and-test",
+      "text": "Modern science pairs both insights cleanly: rational math suggests bold laws, while observation checks whether nature agrees.",
+      "visual": {
+        "kind": "euclid-prism",
+        "params": {
+          "deduction": 95
+        }
+      },
+      "parameter": {
+        "name": "deduction",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 95
+      },
+      "audio": "clarity-and-test.ogg",
+      "cues": [
+        {
+          "text": "Modern science pairs both insights cleanly: ",
+          "start": 0.0,
+          "end": 2.45
+        },
+        {
+          "text": "rational math suggests bold laws, ",
+          "start": 2.56,
+          "end": 4.654
+        },
+        {
+          "text": "while observation checks whether nature agrees.",
+          "start": 4.764,
+          "end": 7.266
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "A student proves no largest prime number can ever exist without counting every number in the universe. How did they do it?",
+    "visual": {
+      "kind": "euclid-prism",
+      "params": {
+        "deduction": 50
+      }
+    },
+    "options": [
+      {
+        "id": "deductive-logic",
+        "label": "Clear logical deduction shows any finite list is incomplete",
+        "feedback": "Right—pure reasoning uncovers universal structure where brute counting could never finish. That is rationalism's quiet power.",
+        "visual": {
+          "kind": "euclid-prism",
+          "params": {
+            "deduction": 95
+          }
+        }
+      },
+      {
+        "id": "lucky-guessing",
+        "label": "Just lucky guessing without needing a chain of steps",
+        "feedback": "Guessing could fail on the very next number. Deductive proof links axioms tightly so exceptions cannot slip through.",
+        "visual": {
+          "kind": "euclid-prism",
+          "params": {
+            "deduction": 15
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "Monadology & New Essays",
+      "author": "Gottfried Wilhelm Leibniz",
+      "period": "1714",
+      "note": "Contrasts necessary truths of reason with accidental truths of sensory experience."
+    },
+    {
+      "work": "Rules for the Direction of the Mind",
+      "author": "René Descartes",
+      "period": "1628",
+      "note": "Builds deductive clarity step by step from simple self-evident links."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "c. 300 BCE",
+      "event": "Euclid composes the Elements, setting the gold standard of deductive proof."
+    },
+    {
+      "period": "17th c. CE",
+      "event": "Descartes, Spinoza, and Leibniz anchor continental rationalism in math and logic."
+    },
+    {
+      "period": "1781 CE",
+      "event": "Kant synthesizes rationalism and empiricism in the Critique of Pure Reason."
+    }
+  ],
+  "deeper_notes": "Whereas empiricists start from sensory data like Locke and Hume, rationalists highlight innate logical structure—both strands still power modern mathematics and physics together.",
+  "translations": {
+    "hi": {
+      "title": "बुद्धिवाद: तर्क से प्रमाण",
+      "one_line_hook": "क्या शुद्ध तार्किक चिंतन वे सत्य खोज सकता है जिन्हें केवल आंखें कभी छू नहीं पातीं?",
+      "everyday_analogy": "चॉक से बना कोई भी त्रिभुज बिल्कुल सटीक नहीं होता, फिर भी आपकी बुद्धि ठीक साबित कर देती है कि उसके तीनों कोण हमेशा दो समकोण बनाते हैं।",
+      "core_steps": {
+        "blur-of-senses": {
+          "text": "पानी में मुड़ी दिखती पतवार और शाम की परछाइयां हमारी आंखों को धोखा देती हैं। बुद्धिवाद पूछता है कि क्या स्थिर तर्क अधिक पक्की जमीन देता है।",
+          "audio": "blur-of-senses.ogg",
+          "cues": [
+            {
+              "text": "पानी में मुड़ी दिखती पतवार और शाम की परछाइयां हमारी आंखों को धोखा देती हैं। ",
+              "start": 0.0,
+              "end": 5.548
+            },
+            {
+              "text": "बुद्धिवाद पूछता है कि क्या स्थिर तर्क अधिक पक्की जमीन देता है।",
+              "start": 5.768,
+              "end": 9.895
+            }
+          ]
+        },
+        "compass-chain": {
+          "text": "जैसे यूक्लिड स्पष्ट नियमों से ज्यामिति सिद्ध करते हैं, बुद्धिवादी पक्के तार्किक चरणों से ज्ञान गढ़ते हैं। जो तार्किक आवश्यकता से निकले, वह हर जगह सत्य रहता है।",
+          "audio": "compass-chain.ogg",
+          "cues": [
+            {
+              "text": "जैसे यूक्लिड स्पष्ट नियमों से ज्यामिति सिद्ध करते हैं, ",
+              "start": 0.0,
+              "end": 3.92
+            },
+            {
+              "text": "बुद्धिवादी पक्के तार्किक चरणों से ज्ञान गढ़ते हैं। ",
+              "start": 4.03,
+              "end": 7.316
+            },
+            {
+              "text": "जो तार्किक आवश्यकता से निकले, ",
+              "start": 7.536,
+              "end": 10.05
+            },
+            {
+              "text": "वह हर जगह सत्य रहता है।",
+              "start": 10.16,
+              "end": 12.232
+            }
+          ]
+        },
+        "clarity-and-test": {
+          "text": "आधुनिक विज्ञान दोनों शक्तियों को जोड़ता है: तर्क गणितीय नियम गढ़ता है और अवलोकन जांचता है कि प्रकृति उनसे सहमत है या नहीं।",
+          "audio": "clarity-and-test.ogg",
+          "cues": [
+            {
+              "text": "आधुनिक विज्ञान दोनों शक्तियों को जोड़ता है: ",
+              "start": 0.0,
+              "end": 2.891
+            },
+            {
+              "text": "तर्क गणितीय नियम गढ़ता है और अवलोकन जांचता है कि प्रकृति उनसे सहमत है या नहीं।",
+              "start": 3.002,
+              "end": 9.0
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "एक विद्यार्थी ब्रह्मांड की हर संख्या गिने बिना साबित कर देता है कि कोई सबसे बड़ी अभाज्य संख्या नहीं होती। उसने यह कैसे किया?",
+        "options": {
+          "deductive-logic": {
+            "label": "स्पष्ट तार्किक निगमन दिखाता है कि हर सीमित सूची अधूरी होगी",
+            "feedback": "सही—जहां केवल गिनती कभी पूरी नहीं हो सकती, वहां शुद्ध तर्क सार्वभौमिक नियम उजागर कर देता है। यही बुद्धिवाद की शक्ति है।"
+          },
+          "lucky-guessing": {
+            "label": "बिना किसी तार्किक कड़ी के बस संयोग से अनुमान लगा लिया",
+            "feedback": "अनुमान अगली ही संख्या पर गलत पड़ सकता है। निगमनात्मक प्रमाण चरणों को ऐसे जोड़ता है कि कोई अपवाद नहीं बचता।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "मोनाडोलॉजी और न्यू एसेज़",
+          "author": "गॉटफ्रीड विल्हेम लाइबनिज़",
+          "period": "1714 ई.",
+          "note": "आवश्यक तार्किक सत्यों और केवल अनुभवजन्य तथ्यों के बीच अंतर स्पष्ट करता है।"
+        },
+        {
+          "work": "रूल्स फॉर द डायरेक्शन ऑफ द माइंड",
+          "author": "रेने देकार्त",
+          "period": "1628 ई.",
+          "note": "सरल स्पष्ट कड़ियों से क्रमबद्ध निगमन का तरीका सिखाता है।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "लगभग 300 ई.पू.",
+          "event": "यूक्लिड ने एलिमेंट्स लिखकर निगमनात्मक प्रमाण का आदर्श रचा।"
+        },
+        {
+          "period": "17वीं सदी ई.",
+          "event": "देकार्त, स्पिनोज़ा और लाइबनिज़ ने यूरोपीय बुद्धिवाद की नींव रखी।"
+        },
+        {
+          "period": "1781 ई.",
+          "event": "कांट ने बुद्धिवाद और अनुभववाद का समन्वय किया।"
+        }
+      ],
+      "deeper_notes": "अनुभववाद इंद्रियों के आंकड़ों से शुरू होता है और बुद्धिवाद तर्क की आंतरिक संरचना पर बल देता है—आधुनिक गणित और विज्ञान दोनों के संगम से चलते हैं।"
+    }
+  }
+}

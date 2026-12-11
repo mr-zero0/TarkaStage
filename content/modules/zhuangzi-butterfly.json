@@ -1,0 +1,268 @@
+{
+  "id": "zhuangzi-butterfly",
+  "slug": "zhuangzi-butterfly",
+  "category": "philosopher",
+  "tradition": "Chinese",
+  "title": "Zhuāngzi: The Butterfly Dream",
+  "one_line_hook": "How can you tell whether waking life is the final picture—or just one perspective?",
+  "everyday_analogy": "After a vivid dream where you soared easily above rooftops, morning coffee feels strangely heavy—making you smile at how easily certainty flips perspective.",
+  "core_steps": [
+    {
+      "id": "fluttering-sleep",
+      "text": "One afternoon, Daoist sage Zhuangzi fell asleep and dreamed he was a bright butterfly floating carefree over blossoms.",
+      "visual": {
+        "kind": "butterfly-dream",
+        "params": {
+          "drift": 25
+        }
+      },
+      "parameter": {
+        "name": "drift",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 25
+      },
+      "audio": "fluttering-sleep.ogg",
+      "cues": [
+        {
+          "text": "One afternoon, Daoist sage Zhuangzi fell asleep and dreamed he was a bright butterfly floating carefree over blossoms.",
+          "start": 0.0,
+          "end": 6.785
+        }
+      ]
+    },
+    {
+      "id": "sudden-question",
+      "text": "Waking with a start, he touched his scholar robe and laughed softly. Did Zhuangzi dream he was a butterfly, or is a butterfly now dreaming him?",
+      "visual": {
+        "kind": "butterfly-dream",
+        "params": {
+          "drift": 65
+        }
+      },
+      "parameter": {
+        "name": "drift",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 65
+      },
+      "audio": "sudden-question.ogg",
+      "cues": [
+        {
+          "text": "Waking with a start, ",
+          "start": 0.0,
+          "end": 1.075
+        },
+        {
+          "text": "he touched his scholar robe and laughed softly. ",
+          "start": 1.185,
+          "end": 3.623
+        },
+        {
+          "text": "Did Zhuangzi dream he was a butterfly, ",
+          "start": 3.843,
+          "end": 6.066
+        },
+        {
+          "text": "or is a butterfly now dreaming him?",
+          "start": 6.176,
+          "end": 7.94
+        }
+      ]
+    },
+    {
+      "id": "playful-transformation",
+      "text": "Zhuangzi was not spiralling into panic over reality. He celebrated the constant playful turning between one shape and another.",
+      "visual": {
+        "kind": "butterfly-dream",
+        "params": {
+          "drift": 95
+        }
+      },
+      "parameter": {
+        "name": "drift",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 95
+      },
+      "audio": "playful-transformation.ogg",
+      "cues": [
+        {
+          "text": "Zhuangzi was not spiralling into panic over reality. ",
+          "start": 0.0,
+          "end": 3.136
+        },
+        {
+          "text": "He celebrated the constant playful turning between one shape and another.",
+          "start": 3.356,
+          "end": 7.283
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "Why does Zhuāngzi ask whether a butterfly might now be dreaming the philosopher?",
+    "visual": {
+      "kind": "butterfly-dream",
+      "params": {
+        "drift": 50
+      }
+    },
+    "options": [
+      {
+        "id": "loosen-rigid-ego",
+        "label": "To loosen our rigid habit of ranking one perspective above all",
+        "feedback": "Yes—holding life lightly dissolves fear of change and lets us glide smoothly through shifting roles.",
+        "visual": {
+          "kind": "butterfly-dream",
+          "params": {
+            "drift": 90
+          }
+        }
+      },
+      {
+        "id": "fear-all-sleep",
+        "label": "To warn people never to close their eyes or take naps",
+        "feedback": "Zhuāngzi loved naps! The dream teaches playful openness toward transformation, not fear of falling asleep.",
+        "visual": {
+          "kind": "butterfly-dream",
+          "params": {
+            "drift": 15
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "Zhuāngzi (Chapter 2: Discussion on Making All Things Equal)",
+      "author": "Zhuāng Zhōu",
+      "period": "c. 4th–3rd c. BCE",
+      "note": "Concludes the relativity of viewpoints with the famous butterfly transformation story."
+    },
+    {
+      "work": "Dàodéjīng",
+      "author": "Lǎozǐ",
+      "period": "c. 6th–4th c. BCE",
+      "note": "Complementary Daoist classic on natural rhythm and non-forcing."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "c. 369–286 BCE",
+      "event": "Zhuāng Zhōu lives in ancient Song during the Warring States era."
+    },
+    {
+      "period": "c. 3rd c. CE",
+      "event": "Guō Xiàng edits the 33 chapters of the Zhuāngzi into its surviving classic form."
+    },
+    {
+      "period": "20th c. CE",
+      "event": "The Butterfly Dream inspires global literature, cinema, and philosophy of mind."
+    }
+  ],
+  "deeper_notes": "Unlike Descartes' fearful demon doubt, Zhuāngzi's dream glows with humor and freedom: the boundary between scholar, insect, and stream keeps dancing.",
+  "translations": {
+    "hi": {
+      "title": "चुआंग्ज़ी: तितली का स्वप्न",
+      "one_line_hook": "आप कैसे तय करते हैं कि जागृत अवस्था ही अंतिम सच है, या केवल एक बदलता हुआ दृष्टिकोण?",
+      "everyday_analogy": "जब आप किसी चमकीले सपने में छतों के ऊपर उड़ते हैं, तो सुबह उठकर चाय का भारी कप भी कुछ देर के लिए मजेदार सवाल उठा देता है।",
+      "core_steps": {
+        "fluttering-sleep": {
+          "text": "एक दोपहर ताओवादी ऋषि चुआंग्ज़ी सो गए और उन्होंने सपना देखा कि वे फूलों पर बेफिक्र उड़ती एक सुनहरी तितली हैं।",
+          "audio": "fluttering-sleep.ogg",
+          "cues": [
+            {
+              "text": "एक दोपहर ताओवादी ऋषि चुआंग्ज़ी सो गए और उन्होंने सपना देखा कि वे फूलों पर बेफिक्र उड़ती एक सुनहरी तितली हैं।",
+              "start": 0.0,
+              "end": 9.287
+            }
+          ]
+        },
+        "sudden-question": {
+          "text": "चौंककर जागने पर उन्होंने अपना वस्त्र छुआ और धीमे से हंस पड़े। क्या चुआंग्ज़ी ने तितली का सपना देखा था, या अब कोई तितली उनका सपना देख रही है?",
+          "audio": "sudden-question.ogg",
+          "cues": [
+            {
+              "text": "चौंककर जागने पर उन्होंने अपना वस्त्र छुआ और धीमे से हंस पड़े। ",
+              "start": 0.0,
+              "end": 4.769
+            },
+            {
+              "text": "क्या चुआंग्ज़ी ने तितली का सपना देखा था, ",
+              "start": 4.989,
+              "end": 7.693
+            },
+            {
+              "text": "या अब कोई तितली उनका सपना देख रही है?",
+              "start": 7.803,
+              "end": 10.877
+            }
+          ]
+        },
+        "playful-transformation": {
+          "text": "चुआंग्ज़ी वास्तविकता से घबरा नहीं रहे थे। वे एक रूप से दूसरे रूप में बदलते जीवन की सहज लय का उत्सव मना रहे थे।",
+          "audio": "playful-transformation.ogg",
+          "cues": [
+            {
+              "text": "चुआंग्ज़ी वास्तविकता से घबरा नहीं रहे थे। ",
+              "start": 0.0,
+              "end": 3.165
+            },
+            {
+              "text": "वे एक रूप से दूसरे रूप में बदलते जीवन की सहज लय का उत्सव मना रहे थे।",
+              "start": 3.385,
+              "end": 8.821
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "चुआंग्ज़ी यह क्यों पूछते हैं कि शायद कोई तितली ही अब दार्शनिक का सपना देख रही हो?",
+        "options": {
+          "loosen-rigid-ego": {
+            "label": "ताकि किसी एक दृष्टिकोण को सबसे ऊपर मानने की कठोर जिद ढीली हो",
+            "feedback": "सही—जीवन को हल्केपन से देखने पर बदलाव का डर मिटता है और हम हर भूमिका में सहज बह सकते हैं।"
+          },
+          "fear-all-sleep": {
+            "label": "लोगों को डराने के लिए कि वे कभी दोपहर में न सोएं",
+            "feedback": "चुआंग्ज़ी को विश्राम बहुत प्रिय था! यह कथा रूपांतरण के प्रति सहज खुलेपन की शिक्षा देती है, नींद के डर की नहीं।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "चुआंग्ज़ी (द्वितीय अध्याय: सभी वस्तुओं की समानता)",
+          "author": "चुआंग चौ",
+          "period": "लगभग चौथी–तीसरी सदी ई.पू.",
+          "note": "दृष्टिकोणों की सापेक्षता को प्रसिद्ध तितली-स्वप्न कथा से पूरा करती है।"
+        },
+        {
+          "work": "ताओ ते चिंग",
+          "author": "लाओत्सी",
+          "period": "लगभग छठी–चौथी सदी ई.पू.",
+          "note": "प्रकृति की सहज गति से जुड़ने वाला पूरक ताओवादी ग्रंथ।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "लगभग 369–286 ई.पू.",
+          "event": "युद्धरत राज्यों के युग में प्राचीन सोंग प्रदेश में चुआंग चौ का जीवन।"
+        },
+        {
+          "period": "लगभग 3री सदी ई.",
+          "event": "गुओ शियांग ने चुआंग्ज़ी के 33 अध्यायों का संपादन किया।"
+        },
+        {
+          "period": "20वीं सदी ई.",
+          "event": "तितली-स्वप्न ने विश्व साहित्य, सिनेमा और चेतना-दर्शन को प्रेरित किया।"
+        }
+      ],
+      "deeper_notes": "देकार्त के भयभीत संदेह के विपरीत चुआंग्ज़ी का स्वप्न हास्य और स्वतंत्रता से भरा है—जहां विद्वान, तितली और नदी की सीमाएं सहज नृत्य करती हैं।"
+    }
+  }
+}

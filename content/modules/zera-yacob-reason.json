@@ -1,0 +1,283 @@
+{
+  "id": "zera-yacob-reason",
+  "slug": "zera-yacob-reason",
+  "category": "philosopher",
+  "tradition": "African",
+  "title": "Zera Yacob: Light of Reason",
+  "one_line_hook": "Can one quiet oil lamp test competing faiths with impartial honesty?",
+  "everyday_analogy": "Imagine placing three sealed treasure letters from rival messengers under one bright desk lamp—instead of shouting loudly, you inspect the ink quietly until real contradictions appear.",
+  "core_steps": [
+    {
+      "id": "cave-sanctuary",
+      "text": "During civil wars in seventeenth-century Ethiopia, scholar Zera Yacob sheltered inside a quiet riverside cave. There he questioned why faiths kept condemning each other.",
+      "visual": {
+        "kind": "hatata-lamp",
+        "params": {
+          "inquiry": 25
+        }
+      },
+      "parameter": {
+        "name": "inquiry",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 25
+      },
+      "audio": "cave-sanctuary.ogg",
+      "cues": [
+        {
+          "text": "During civil wars in seventeenth-century Ethiopia, ",
+          "start": 0.0,
+          "end": 3.457
+        },
+        {
+          "text": "scholar Zera Yacob sheltered inside a quiet riverside cave. ",
+          "start": 3.567,
+          "end": 7.357
+        },
+        {
+          "text": "There he questioned why faiths kept condemning each other.",
+          "start": 7.577,
+          "end": 10.567
+        }
+      ]
+    },
+    {
+      "id": "scrolls-under-lamp",
+      "text": "He named his method hatata—patient, impartial inquiry that asks every tradition to show honest reasons. Custom alone cannot bend clear justice.",
+      "visual": {
+        "kind": "hatata-lamp",
+        "params": {
+          "inquiry": 65
+        }
+      },
+      "parameter": {
+        "name": "inquiry",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 65
+      },
+      "audio": "scrolls-under-lamp.ogg",
+      "cues": [
+        {
+          "text": "He named his method hatata—patient, ",
+          "start": 0.0,
+          "end": 2.558
+        },
+        {
+          "text": "impartial inquiry that asks every tradition to show honest reasons. ",
+          "start": 2.668,
+          "end": 6.823
+        },
+        {
+          "text": "Custom alone cannot bend clear justice.",
+          "start": 7.043,
+          "end": 9.379
+        }
+      ]
+    },
+    {
+      "id": "equal-dignity",
+      "text": "Under clear reason, slavery, gender inequality, and cruel bigotry fell apart completely. Truth blooms where minds examine freely without terror.",
+      "visual": {
+        "kind": "hatata-lamp",
+        "params": {
+          "inquiry": 95
+        }
+      },
+      "parameter": {
+        "name": "inquiry",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 95
+      },
+      "audio": "equal-dignity.ogg",
+      "cues": [
+        {
+          "text": "Under clear reason, slavery, gender inequality, ",
+          "start": 0.0,
+          "end": 2.895
+        },
+        {
+          "text": "and cruel bigotry fell apart completely. ",
+          "start": 3.005,
+          "end": 5.212
+        },
+        {
+          "text": "Truth blooms where minds examine freely without terror.",
+          "start": 5.433,
+          "end": 8.27
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "Rival elders claim their inherited custom is sacred even though it harms neighbors. How does Zera Yacob test the rule?",
+    "visual": {
+      "kind": "hatata-lamp",
+      "params": {
+        "inquiry": 45
+      }
+    },
+    "options": [
+      {
+        "id": "apply-hatata-reason",
+        "label": "Weigh the custom honestly under clear reason and equal justice",
+        "feedback": "Right—Zera Yacob argued that genuine conscience never contradicts human dignity or impartial reason. Hatata liberates truth from blind habit.",
+        "visual": {
+          "kind": "hatata-lamp",
+          "params": {
+            "inquiry": 90
+          }
+        }
+      },
+      {
+        "id": "bow-without-asking",
+        "label": "Ban questions whenever an ancient scroll claims authority",
+        "feedback": "Accepting harm just because a scroll is old was what Zera Yacob rejected. Free questioning tests whether customs deserve respect.",
+        "visual": {
+          "kind": "hatata-lamp",
+          "params": {
+            "inquiry": 15
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "Hatata (The Inquiry of Zera Yacob)",
+      "author": "Zera Yacob",
+      "period": "1667 CE",
+      "note": "Written in Ge'ez; champions rational conscience, women's equality, and freedom from religious coercion."
+    },
+    {
+      "work": "The Treatise of Walda Heywat",
+      "author": "Walda Heywat",
+      "period": "early 18th c. CE",
+      "note": "Extends Yacob's hatata ethics into everyday Ethiopian civic life and work."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "1599 CE",
+      "event": "Zera Yacob is born near Aksum in northern Ethiopia."
+    },
+    {
+      "period": "1667 CE",
+      "event": "Writes the Hatata at age sixty-eight after years of cave reflection."
+    },
+    {
+      "period": "17th–18th c. CE",
+      "event": "His pupil Walda Heywat writes a companion Hatata expanding rational ethics."
+    }
+  ],
+  "deeper_notes": "Writing independently in Ge'ez in the same century as Descartes and Spinoza, Zera Yacob offers a landmark rationalist ethics criticizing slavery, fasting excesses, and discrimination long before Europe's Enlightenment.",
+  "translations": {
+    "hi": {
+      "title": "ज़ेरा याकूब: विवेक का दीपक",
+      "one_line_hook": "क्या एक शांत तेल का दीपक आपस में लड़ती परंपराओं की ईमानदार परख कर सकता है?",
+      "everyday_analogy": "कल्पना कीजिए कि आप तीन प्रतिद्वंद्वी संदेशों को चिल्लाने के बजाय एक उजले मेज़-दीपक के नीचे रखकर ध्यान से पढ़ते हैं—जल्दी ही सच्चे विरोधाभास साफ दिख जाते हैं।",
+      "core_steps": {
+        "cave-sanctuary": {
+          "text": "सत्रहवीं सदी के इथियोपिया के गृहयुद्ध में विद्वान ज़ेरा याकूब ने एक शांत नदी-गुफा में शरण ली। वहीं उन्होंने सोचा कि विभिन्न धर्म एक-दूसरे को दोषी क्यों ठहराते हैं।",
+          "audio": "cave-sanctuary.ogg",
+          "cues": [
+            {
+              "text": "सत्रहवीं सदी के इथियोपिया के गृहयुद्ध में विद्वान ज़ेरा याकूब ने एक शांत नदी-गुफा में शरण ली। ",
+              "start": 0.0,
+              "end": 7.076
+            },
+            {
+              "text": "वहीं उन्होंने सोचा कि विभिन्न धर्म एक-दूसरे को दोषी क्यों ठहराते हैं।",
+              "start": 7.296,
+              "end": 12.46
+            }
+          ]
+        },
+        "scrolls-under-lamp": {
+          "text": "उन्होंने अपनी पद्धति को 'हताता' नाम दिया—धैर्यपूर्ण निष्पक्ष जांच जो हर परंपरा से ईमानदार कारण मांगती है। केवल पुरानी रस्म सच्चे न्याय को नहीं झुका सकती।",
+          "audio": "scrolls-under-lamp.ogg",
+          "cues": [
+            {
+              "text": "उन्होंने अपनी पद्धति को 'हताता' नाम दिया—धैर्यपूर्ण निष्पक्ष जांच जो हर परंपरा से ईमानदार कारण मांगती है। ",
+              "start": 0.0,
+              "end": 8.27
+            },
+            {
+              "text": "केवल पुरानी रस्म सच्चे न्याय को नहीं झुका सकती।",
+              "start": 8.49,
+              "end": 12.104
+            }
+          ]
+        },
+        "equal-dignity": {
+          "text": "स्पष्ट विवेक के उजाले में गुलामी, लैंगिक असमानता और क्रूर कट्टरता टिक नहीं सकीं। सत्य वहीं खिलता है जहां मन बिना भय के स्वतंत्र जांच करता है।",
+          "audio": "equal-dignity.ogg",
+          "cues": [
+            {
+              "text": "स्पष्ट विवेक के उजाले में गुलामी, ",
+              "start": 0.0,
+              "end": 2.531
+            },
+            {
+              "text": "लैंगिक असमानता और क्रूर कट्टरता टिक नहीं सकीं। ",
+              "start": 2.641,
+              "end": 6.208
+            },
+            {
+              "text": "सत्य वहीं खिलता है जहां मन बिना भय के स्वतंत्र जांच करता है।",
+              "start": 6.428,
+              "end": 10.862
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "विरोधी बुजुर्ग दावा करते हैं कि उनकी पुरानी प्रथा पवित्र है, भले ही उससे पड़ोसियों को कष्ट हो। ज़ेरा याकूब उस नियम को कैसे परखेंगे?",
+        "options": {
+          "apply-hatata-reason": {
+            "label": "प्रथा को स्पष्ट तर्क और समान न्याय की कसौटी पर तौलें",
+            "feedback": "सही—ज़ेरा याकूब ने कहा कि सच्चा विवेक कभी मानवीय गरिमा और निष्पक्ष न्याय से नहीं टकराता। 'हताता' सत्य को अंधी आदतों से मुक्त करती है।"
+          },
+          "bow-without-asking": {
+            "label": "किसी पुराने ग्रंथ का नाम आते ही हर प्रश्न पूछने पर रोक लगा दें",
+            "feedback": "केवल पुरानी होने के कारण अन्याय स्वीकार लेना ज़ेरा याकूब को अस्वीकार्य था। स्वतंत्र प्रश्न ही तय करते हैं कि प्रथा सम्मान योग्य है या नहीं।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "हताता (ज़ेरा याकूब की जांच)",
+          "author": "ज़ेरा याकूब",
+          "period": "1667 ई.",
+          "note": "गीज़ भाषा में रचित ग्रंथ; तार्किक विवेक, समानता और धार्मिक स्वतंत्रता की वकालत करता है।"
+        },
+        {
+          "work": "वाल्डा हेयवात का हताता",
+          "author": "वाल्डा हेयवात",
+          "period": "प्रारंभिक 18वीं सदी ई.",
+          "note": "याकूब की तार्किक नैतिकता को दैनिक सामाजिक जीवन तक ले जाता है।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "1599 ई.",
+          "event": "उत्तरी इथियोपिया के अक्सुम के पास ज़ेरा याकूब का जन्म।"
+        },
+        {
+          "period": "1667 ई.",
+          "event": "गुफा चिंतन के वर्षों बाद 68 वर्ष की आयु में हताता की रचना।"
+        },
+        {
+          "period": "17वीं–18वीं सदी ई.",
+          "event": "उनके शिष्य वाल्डा हेयवात ने हताता दर्शन का विस्तार किया।"
+        }
+      ],
+      "deeper_notes": "देकार्त और स्पिनोज़ा की ही सदी में गीज़ भाषा में लिखते हुए ज़ेरा याकूब ने गुलामी और लैंगिक भेदभाव के विरुद्ध स्वतंत्र अफ्रीकी तर्कवाद का अद्भुत उदाहरण रखा।"
+    }
+  }
+}

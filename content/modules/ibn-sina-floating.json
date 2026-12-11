@@ -1,0 +1,293 @@
+{
+  "id": "ibn-sina-floating",
+  "slug": "ibn-sina-floating",
+  "category": "philosopher",
+  "tradition": "Global",
+  "title": "Ibn Sīnā: The Floating Self",
+  "one_line_hook": "If you lost every outer sensation right now, would you still know you exist?",
+  "everyday_analogy": "Imagine floating motionless in a warm dark sensory pool where ears hear nothing and fingertips touch nothing—yet inside, a quiet spark still whispers 'I am awake.'",
+  "core_steps": [
+    {
+      "id": "created-full-grown",
+      "text": "Centuries before Descartes, Persian polymath Ibn Sina staged a striking mental theater. Picture an adult awakening mid-air in soft stillness.",
+      "visual": {
+        "kind": "floating-seeker",
+        "params": {
+          "veil": 25
+        }
+      },
+      "parameter": {
+        "name": "veil",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 25
+      },
+      "audio": "created-full-grown.ogg",
+      "cues": [
+        {
+          "text": "Centuries before Descartes, ",
+          "start": 0.0,
+          "end": 1.531
+        },
+        {
+          "text": "Persian polymath Ibn Sina staged a striking mental theater. ",
+          "start": 1.641,
+          "end": 5.067
+        },
+        {
+          "text": "Picture an adult awakening mid-air in soft stillness.",
+          "start": 5.287,
+          "end": 8.374
+        }
+      ]
+    },
+    {
+      "id": "silent-senses",
+      "text": "Veil their eyes, spread their limbs so skin touches nothing, and mute the wind. Not one sight or outer report enters.",
+      "visual": {
+        "kind": "floating-seeker",
+        "params": {
+          "veil": 65
+        }
+      },
+      "parameter": {
+        "name": "veil",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 65
+      },
+      "audio": "silent-senses.ogg",
+      "cues": [
+        {
+          "text": "Veil their eyes, ",
+          "start": 0.0,
+          "end": 0.94
+        },
+        {
+          "text": "spread their limbs so skin touches nothing, ",
+          "start": 1.05,
+          "end": 3.456
+        },
+        {
+          "text": "and mute the wind. ",
+          "start": 3.566,
+          "end": 4.528
+        },
+        {
+          "text": "Not one sight or outer report enters.",
+          "start": 4.749,
+          "end": 7.06
+        }
+      ]
+    },
+    {
+      "id": "ember-awake",
+      "text": "Even stripped of bodily news, they would not doubt their own existence for one instant. Self-awareness runs deeper than outward reports.",
+      "visual": {
+        "kind": "floating-seeker",
+        "params": {
+          "veil": 95
+        }
+      },
+      "parameter": {
+        "name": "veil",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 95
+      },
+      "audio": "ember-awake.ogg",
+      "cues": [
+        {
+          "text": "Even stripped of bodily news, ",
+          "start": 0.0,
+          "end": 1.62
+        },
+        {
+          "text": "they would not doubt their own existence for one instant. ",
+          "start": 1.73,
+          "end": 4.358
+        },
+        {
+          "text": "Self-awareness runs deeper than outward reports.",
+          "start": 4.578,
+          "end": 7.467
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "Why did Ibn Sīnā invent the Floating Person experiment instead of just checking pulses and eyesight?",
+    "visual": {
+      "kind": "floating-seeker",
+      "params": {
+        "veil": 50
+      }
+    },
+    "options": [
+      {
+        "id": "direct-self-presence",
+        "label": "To show self-awareness persists even without sensory reports",
+        "feedback": "Right—Ibn Sīnā proved you do not first look up your hands in a mirror to learn you exist. Immediate conscious presence comes first.",
+        "visual": {
+          "kind": "floating-seeker",
+          "params": {
+            "veil": 90
+          }
+        }
+      },
+      {
+        "id": "teach-flying",
+        "label": "To teach acrobats how to hover above the city market",
+        "feedback": "No ropes needed here—it is a pure thought experiment testing where our certainty of being awake actually rests.",
+        "visual": {
+          "kind": "floating-seeker",
+          "params": {
+            "veil": 15
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "The Book of Healing (Kitāb al-Shifāʾ — De Anima)",
+      "author": "Ibn Sīnā (Avicenna)",
+      "period": "c. 1020 CE",
+      "note": "Presents the Flying Man argument on immediate self-awareness."
+    },
+    {
+      "work": "Remarks and Admonitions (al-Ishārāt wa-l-tanbīhāt)",
+      "author": "Ibn Sīnā",
+      "period": "c. 1030 CE",
+      "note": "Returns to the suspended-person pointer as a direct reminder to look inward."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "c. 980 CE",
+      "event": "Ibn Sīnā is born near Bukhara in Central Asia."
+    },
+    {
+      "period": "c. 1020 CE",
+      "event": "Writes The Book of Healing, transforming Islamic and European philosophy."
+    },
+    {
+      "period": "1641 CE",
+      "event": "Descartes echoes a kindred self-awareness test in Meditations."
+    }
+  ],
+  "deeper_notes": "Ibn Sīnā bridges Greek logic, Persian-Arabic scholarship, and modern philosophy of mind—his Floating Person remains one of history's sharpest pointers toward consciousness.",
+  "translations": {
+    "hi": {
+      "title": "इब्न सीना: हवा में तैरता आत्म-बोध",
+      "one_line_hook": "यदि इस क्षण आपकी सभी बाहरी इंद्रियां रुक जाएं, तो भी क्या आप जानेंगे कि आप मौजूद हैं?",
+      "everyday_analogy": "कल्पना कीजिए कि आप शांत अंधेरे जल में बिना किसी स्पर्श या ध्वनि के तैर रहे हैं—बाहर कुछ न दिखने पर भी भीतर एक लौ जानती है कि 'मैं जागृत हूं।' ",
+      "core_steps": {
+        "created-full-grown": {
+          "text": "देकार्त से सदियों पहले फारसी दार्शनिक इब्न सीना ने एक अनूठा मानसिक प्रयोग रचा। कल्पना करें कि कोई वयस्क कोमल शून्य हवा में आंखें खोलता है।",
+          "audio": "created-full-grown.ogg",
+          "cues": [
+            {
+              "text": "देकार्त से सदियों पहले फारसी दार्शनिक इब्न सीना ने एक अनूठा मानसिक प्रयोग रचा। ",
+              "start": 0.0,
+              "end": 6.105
+            },
+            {
+              "text": "कल्पना करें कि कोई वयस्क कोमल शून्य हवा में आंखें खोलता है।",
+              "start": 6.325,
+              "end": 11.099
+            }
+          ]
+        },
+        "silent-senses": {
+          "text": "उसकी आंखों पर पट्टी है, हाथ-पैर किसी चीज़ को नहीं छूते, और हवा भी शांत है। बाहर से एक भी सूचना भीतर नहीं पहुंचती।",
+          "audio": "silent-senses.ogg",
+          "cues": [
+            {
+              "text": "उसकी आंखों पर पट्टी है, ",
+              "start": 0.0,
+              "end": 1.937
+            },
+            {
+              "text": "हाथ-पैर किसी चीज़ को नहीं छूते, ",
+              "start": 2.047,
+              "end": 4.621
+            },
+            {
+              "text": "और हवा भी शांत है। ",
+              "start": 4.731,
+              "end": 6.328
+            },
+            {
+              "text": "बाहर से एक भी सूचना भीतर नहीं पहुंचती।",
+              "start": 6.548,
+              "end": 9.825
+            }
+          ]
+        },
+        "ember-awake": {
+          "text": "फिर भी वह एक पल के लिए भी अपने अस्तित्व पर संदेह नहीं करेगा। आत्म-बोध बाहरी खबरों से अधिक गहराई में प्रकाशित रहता है।",
+          "audio": "ember-awake.ogg",
+          "cues": [
+            {
+              "text": "फिर भी वह एक पल के लिए भी अपने अस्तित्व पर संदेह नहीं करेगा। ",
+              "start": 0.0,
+              "end": 4.569
+            },
+            {
+              "text": "आत्म-बोध बाहरी खबरों से अधिक गहराई में प्रकाशित रहता है।",
+              "start": 4.789,
+              "end": 9.322
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "इब्न सीना ने नाड़ी और आंखें जांचने के बजाय 'हवा में तैरते मनुष्य' की कल्पना क्यों की?",
+        "options": {
+          "direct-self-presence": {
+            "label": "यह दिखाने के लिए कि इंद्रियों के बिना भी स्व-चेतना बनी रहती है",
+            "feedback": "सही—इब्न सीना ने दिखाया कि अपने होने को जानने के लिए हमें पहले आईने में हाथ देखने की जरूरत नहीं पड़ती। प्रत्यक्ष चेतना सबसे पहले है।"
+          },
+          "teach-flying": {
+            "label": "कलाबाजों को हवा में तैरने का अभ्यास सिखाने के लिए",
+            "feedback": "यहां किसी करतब की बात नहीं है—यह एक विशुद्ध विचार प्रयोग है जो पूछता है कि हमारे जागृत होने का निश्चय कहां टिकता है।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "किताब अल-शिफ़ा",
+          "author": "इब्न सीना (एविसेना)",
+          "period": "लगभग 1020 ई.",
+          "note": "स्वयं के प्रत्यक्ष बोध पर प्रसिद्ध 'फ़्लाइंग मैन' तर्क प्रस्तुत करती है।"
+        },
+        {
+          "work": "अल-इशारात व-तन्बीहात",
+          "author": "इब्न सीना",
+          "period": "लगभग 1030 ई.",
+          "note": "अंतर्मुखी होकर आत्म-उपस्थिति पहचानने का संक्षिप्त दार्शनिक संकेत।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "लगभग 980 ई.",
+          "event": "मध्य एशिया के बुखारा के पास इब्न सीना का जन्म।"
+        },
+        {
+          "period": "लगभग 1020 ई.",
+          "event": "किताब अल-शिफ़ा की रचना, जिसने विश्व दर्शन और चिकित्सा को नई दिशा दी।"
+        },
+        {
+          "period": "1641 ई.",
+          "event": "देकार्त ने इसी के समानांतर आत्म-संदेह का प्रयोग लिखा।"
+        }
+      ],
+      "deeper_notes": "इब्न सीना यूनानी तर्क, फारसी-अरबी ज्ञान और आधुनिक चेतना-दर्शन के बीच का मजबूत सेतु हैं।"
+    }
+  }
+}

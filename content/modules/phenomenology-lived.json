@@ -1,0 +1,288 @@
+{
+  "id": "phenomenology-lived",
+  "slug": "phenomenology-lived",
+  "category": "school",
+  "tradition": "Modern",
+  "title": "Phenomenology: Lived Experience",
+  "one_line_hook": "What happens when you pause every label and study experience exactly as felt?",
+  "everyday_analogy": "Imagine setting down a textbook diagram of steam pressure so you can truly notice how a warm clay mug feels in your chilled morning hands.",
+  "core_steps": [
+    {
+      "id": "peel-the-labels",
+      "text": "Before we notice rain or a warm cup, quick theories already speak over our senses. Edmund Husserl suggested pausing those outer labels cleanly.",
+      "visual": {
+        "kind": "focused-aperture",
+        "params": {
+          "presence": 25
+        }
+      },
+      "parameter": {
+        "name": "presence",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 25
+      },
+      "audio": "peel-the-labels.ogg",
+      "cues": [
+        {
+          "text": "Before we notice rain or a warm cup, ",
+          "start": 0.0,
+          "end": 1.975
+        },
+        {
+          "text": "quick theories already speak over our senses. ",
+          "start": 2.085,
+          "end": 4.708
+        },
+        {
+          "text": "Edmund Husserl suggested pausing those outer labels cleanly.",
+          "start": 4.928,
+          "end": 8.243
+        }
+      ]
+    },
+    {
+      "id": "bracketing-bias",
+      "text": "This careful pause is called bracketing: stepping back to watch how things appear to awareness. Consciousness is always directed toward something.",
+      "visual": {
+        "kind": "focused-aperture",
+        "params": {
+          "presence": 65
+        }
+      },
+      "parameter": {
+        "name": "presence",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 65
+      },
+      "audio": "bracketing-bias.ogg",
+      "cues": [
+        {
+          "text": "This careful pause is called bracketing: ",
+          "start": 0.0,
+          "end": 1.969
+        },
+        {
+          "text": "stepping back to watch how things appear to awareness. ",
+          "start": 2.079,
+          "end": 4.96
+        },
+        {
+          "text": "Consciousness is always directed toward something.",
+          "start": 5.18,
+          "end": 7.942
+        }
+      ]
+    },
+    {
+      "id": "world-alive",
+      "text": "When stale habits fade aside, an ordinary morning comes alive again. Phenomenology reconnects dry science with lived human feeling.",
+      "visual": {
+        "kind": "focused-aperture",
+        "params": {
+          "presence": 95
+        }
+      },
+      "parameter": {
+        "name": "presence",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 95
+      },
+      "audio": "world-alive.ogg",
+      "cues": [
+        {
+          "text": "When stale habits fade aside, ",
+          "start": 0.0,
+          "end": 1.758
+        },
+        {
+          "text": "an ordinary morning comes alive again. ",
+          "start": 1.868,
+          "end": 4.032
+        },
+        {
+          "text": "Phenomenology reconnects dry science with lived human feeling.",
+          "start": 4.253,
+          "end": 7.926
+        }
+      ]
+    }
+  ],
+  "interactive_challenge": {
+    "kind": "decision",
+    "prompt": "A designer wants to build a calmer train station for tired commuters. Which approach reflects phenomenology?",
+    "visual": {
+      "kind": "focused-aperture",
+      "params": {
+        "presence": 50
+      }
+    },
+    "options": [
+      {
+        "id": "bracket-lived-feel",
+        "label": "Observe firsthand how light, noise, and waiting actually feel",
+        "feedback": "Yes—phenomenology begins with honest attention to lived sensation rather than abstract assumptions on a spreadsheet.",
+        "visual": {
+          "kind": "focused-aperture",
+          "params": {
+            "presence": 90
+          }
+        }
+      },
+      {
+        "id": "spreadsheet-only",
+        "label": "Ignore sensory atmosphere and judge solely by passenger headcounts",
+        "feedback": "Headcounts alone miss what waiting in harsh glare actually feels like. Bracketing puts lived human awareness back in view.",
+        "visual": {
+          "kind": "focused-aperture",
+          "params": {
+            "presence": 15
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "work": "Ideas Pertaining to a Pure Phenomenology",
+      "author": "Edmund Husserl",
+      "period": "1913",
+      "note": "Introduces epoché (bracketing) and intentionality at the heart of consciousness."
+    },
+    {
+      "work": "Phenomenology of Perception",
+      "author": "Maurice Merleau-Ponty",
+      "period": "1945",
+      "note": "Shows how our embodied senses anchor meaning before abstract speech begins."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "1900 CE",
+      "event": "Edmund Husserl publishes Logical Investigations, launching modern phenomenology."
+    },
+    {
+      "period": "1927 CE",
+      "event": "Martin Heidegger reframes phenomenology around concrete being in the world."
+    },
+    {
+      "period": "1945 CE",
+      "event": "Maurice Merleau-Ponty centers lived bodily perception."
+    }
+  ],
+  "deeper_notes": "Phenomenology shaped cognitive science, architecture, psychology, and existentialism by insisting that first-person experience carries structure worthy of rigorous study.",
+  "translations": {
+    "hi": {
+      "title": "प्रत्यक्षानुभववाद (फेनोमेनोलॉजी): जीवित अनुभव",
+      "one_line_hook": "क्या हो यदि हम हर पूर्व-धारणा को रोककर अनुभव को ठीक वैसा देखें जैसा वह महसूस होता है?",
+      "everyday_analogy": "भाप के दबाव का चित्र थोड़ी देर किनारे रखकर ध्यान से महसूस कीजिए कि ठंडी सुबह में गर्म कुल्हड़ हाथों को कैसा लगता है।",
+      "core_steps": {
+        "peel-the-labels": {
+          "text": "किसी चीज़ को सचमुच देखने से पहले ही पुराने शब्द और सिद्धांत हमारे अनुभव पर हावी हो जाते हैं। एडमंड हुसर्ल ने इन लेबलों को कुछ पल रोकने का सुझाव दिया।",
+          "audio": "peel-the-labels.ogg",
+          "cues": [
+            {
+              "text": "किसी चीज़ को सचमुच देखने से पहले ही पुराने शब्द और सिद्धांत हमारे अनुभव पर हावी हो जाते हैं। ",
+              "start": 0.0,
+              "end": 6.762
+            },
+            {
+              "text": "एडमंड हुसर्ल ने इन लेबलों को कुछ पल रोकने का सुझाव दिया।",
+              "start": 6.982,
+              "end": 10.828
+            }
+          ]
+        },
+        "bracketing-bias": {
+          "text": "इस सजग ठहराव को कोष्ठक में रखना कहते हैं: यह देखना कि वस्तु चेतना के सामने कैसे प्रकट होती है। चेतना हमेशा किसी विषय की ओर उन्मुख रहती है।",
+          "audio": "bracketing-bias.ogg",
+          "cues": [
+            {
+              "text": "इस सजग ठहराव को कोष्ठक में रखना कहते हैं: ",
+              "start": 0.0,
+              "end": 3.084
+            },
+            {
+              "text": "यह देखना कि वस्तु चेतना के सामने कैसे प्रकट होती है। ",
+              "start": 3.194,
+              "end": 7.323
+            },
+            {
+              "text": "चेतना हमेशा किसी विषय की ओर उन्मुख रहती है।",
+              "start": 7.543,
+              "end": 11.014
+            }
+          ]
+        },
+        "world-alive": {
+          "text": "जब बासी आदतें किनारे हटती हैं, तब साधारण सुबह भी ताज़ी और जीवंत दिखने लगती है। यह दर्शन सूखे सिद्धांतों को मानवीय अनुभूति से जोड़ता है।",
+          "audio": "world-alive.ogg",
+          "cues": [
+            {
+              "text": "जब बासी आदतें किनारे हटती हैं, ",
+              "start": 0.0,
+              "end": 2.627
+            },
+            {
+              "text": "तब साधारण सुबह भी ताज़ी और जीवंत दिखने लगती है। ",
+              "start": 2.737,
+              "end": 6.683
+            },
+            {
+              "text": "यह दर्शन सूखे सिद्धांतों को मानवीय अनुभूति से जोड़ता है।",
+              "start": 6.903,
+              "end": 11.332
+            }
+          ]
+        }
+      },
+      "interactive_challenge": {
+        "prompt": "एक वास्तुकार थके यात्रियों के लिए शांत रेलवे स्टेशन बनाना चाहता है। प्रत्यक्षानुभववाद कौन-सा तरीका चुनेगा?",
+        "options": {
+          "bracket-lived-feel": {
+            "label": "स्वयं अनुभव करें कि रोशनी, शोर और प्रतीक्षा कैसी महसूस होती है",
+            "feedback": "बिल्कुल—यह दृष्टि कागज़ी अनुमानों के बजाय जीवित मानवीय अनुभव पर बारीक ध्यान देने से शुरू होती है।"
+          },
+          "spreadsheet-only": {
+            "label": "माहौल की अनदेखी कर केवल यात्रियों की गिनती देखें",
+            "feedback": "केवल गिनती यह नहीं बताती कि चकाचौंध और शोर में प्रतीक्षा कैसी लगती है। कोष्ठक-विधि जीवित संवेदना को वापस केंद्र में लाती है।"
+          }
+        }
+      },
+      "sources": [
+        {
+          "work": "आइडियाज़ परटेनिंग टू ए प्योर फेनोमेनोलॉजी",
+          "author": "एडमंड हुसर्ल",
+          "period": "1913 ई.",
+          "note": "चेतना के अध्ययन के लिए कोष्ठकीकरण और अभिप्रायता का परिचय।"
+        },
+        {
+          "work": "फेनोमेनोलॉजी ऑफ परसेप्शन",
+          "author": "मौरिस मर्लो-पोंटी",
+          "period": "1945 ई.",
+          "note": "दिखाता है कि मूर्त शारीरिक अनुभव अर्थ की पहली नींव है।"
+        }
+      ],
+      "timeline": [
+        {
+          "period": "1900 ई.",
+          "event": "एडमंड हुसर्ल ने लॉजिकल इन्वेस्टिगेशंस से आधुनिक फेनोमेनोलॉजी की शुरुआत की।"
+        },
+        {
+          "period": "1927 ई.",
+          "event": "मार्टिन हाइडेगर ने इसे जगत में मानव अस्तित्व से जोड़ा।"
+        },
+        {
+          "period": "1945 ई.",
+          "event": "मौरिस मर्लो-पोंटी ने बोध के शारीरिक पक्ष को केंद्र में रखा।"
+        }
+      ],
+      "deeper_notes": "इस विचारधारा ने मनोविज्ञान, वास्तुकला और अस्तित्ववाद को गहरा प्रभावित किया क्योंकि यह प्रथम-व्यक्ति अनुभव को गंभीर अध्ययन योग्य मानती है।"
+    }
+  }
+}
