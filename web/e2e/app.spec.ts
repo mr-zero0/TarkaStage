@@ -36,6 +36,8 @@ test("home renders hero, full-bleed carousel, aligned top-right pills, and zero 
   expect(Math.abs((modeBox?.y ?? 0) - (translateBox?.y ?? 0))).toBeLessThanOrEqual(2);
   expect(Math.abs((modeBox?.height ?? 0) - (translateBox?.height ?? 0))).toBeLessThanOrEqual(2);
 
+  await expect(page.locator(".album-rail canvas")).toBeVisible();
+
   // No unwanted horizontal page scroll on desktop or mobile.
   const desktopOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth,
@@ -426,7 +428,7 @@ test("accessibility landmarks, control names, keyboard carousel/slider flow, and
   expect(homeAudit.mainCount).toBe(1);
   expect(homeAudit.unnamed).toEqual([]);
 
-  // Measure live requestAnimationFrame pacing across Antigravity hero + CircularCarousel.
+  // Measure live requestAnimationFrame pacing across Antigravity hero + AlbumRail.
   const homeTiming = await page.evaluate(
     () =>
       new Promise<{ frames: number; avgMs: number }>((resolve) => {
@@ -459,7 +461,7 @@ test("accessibility landmarks, control names, keyboard carousel/slider flow, and
   await expect(page.locator(".scrub output")).toHaveText("29 / 30");
 });
 
-test("CPU-throttled (4x) mobile FPS telemetry stays smooth across Antigravity, CircularCarousel, and WebGL stage", async ({
+test("CPU-throttled (4x) mobile FPS telemetry stays smooth across Antigravity, AlbumRail, and WebGL stage", async ({
   page,
 }) => {
   const errors: string[] = [];

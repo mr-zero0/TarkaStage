@@ -139,7 +139,7 @@ test("each philosophy tile displays a decorative tradition glyph", async () => {
   expect(glyph?.getAttribute("aria-hidden")).toBe("true");
 });
 
-test("renders 3D CircularCarousel and spotlight dock without a Card Grid toggle", async () => {
+test("renders 3D AlbumRail and spotlight dock without a Card Grid toggle", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => answer(LIST)));
 
   const { container } = render(
@@ -147,7 +147,8 @@ test("renders 3D CircularCarousel and spotlight dock without a Card Grid toggle"
   );
 
   await screen.findByRole("link", { name: /The Ship of Theseus/ });
-  expect(container.querySelector(".philosophy-carousel")).not.toBeNull();
+  expect(container.querySelector(".album-rail.philosophy-carousel")).not.toBeNull();
+  expect(container.querySelector(".circular-carousel")).toBeNull();
   expect(container.querySelector(".carousel-stage-art svg")).not.toBeNull();
   expect(container.querySelector(".carousel-stage-art")?.getAttribute("aria-hidden")).toBe("true");
   expect(container.querySelector(".carousel-dock")).not.toBeNull();

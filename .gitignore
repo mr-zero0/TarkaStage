@@ -14,9 +14,11 @@ web/dist/
 web/playwright-report/
 web/test-results/
 
-# Local project notes & narration build cache
+# Local project notes, narration build cache & REA toolkit
 /notes/
 /.narration/
+/.rea/
+/*-evidence.json
 
 # ==============================================================================
 # INCREMENTAL COMMIT ROADMAP
@@ -56,4 +58,5 @@ web/test-results/
 # 30.       feat(content): add 3 school and 6 global philosopher modules with EN/HI audio
 # 31.       feat(narration): add pronunciation lexicon overrides for 40-module narration synthesis
 # 32.       test(e2e): update 40-module backend, contract, SEO, and Playwright assertions; record commit plan
+# 33.       feat(home-ui): replace CircularCarousel with Three.js AlbumRail
 # ==============================================================================

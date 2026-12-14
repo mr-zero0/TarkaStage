@@ -4,10 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type Address, buildAddress } from "../address";
 import { getModules } from "../api/modules";
 import {
-  CircularCarousel,
-  type CircularCarouselHandle,
-  type CircularCarouselItem,
-} from "../reactbits/CircularCarousel";
+  AlbumRail,
+  type AlbumRailHandle,
+  type AlbumRailItem,
+} from "../reactbits/AlbumRail";
 import { buildPhilosophyPoster } from "../reactbits/philosophyArt";
 import { Magnet } from "../reactbits/Magnet";
 import { SpotlightCard } from "../reactbits/SpotlightCard";
@@ -32,7 +32,7 @@ function toCarouselItem(lesson: {
   oneLineHook: string;
   tradition: string;
   category: string;
-}): CircularCarouselItem {
+}): AlbumRailItem {
   return {
     src: buildPhilosophyPoster(lesson as Parameters<typeof buildPhilosophyPoster>[0]),
     alt: `${lesson.title} — ${lesson.oneLineHook}`,
@@ -48,7 +48,7 @@ export function ModuleList({ address }: { address: Address }) {
   const [viewMode, setViewMode] = useState<"philosophies" | "philosophers">("philosophies");
   const [tradition, setTradition] = useState<string>("All");
   const [focusedIndex, setFocusedIndex] = useState<number>(0);
-  const carouselRef = useRef<CircularCarouselHandle | null>(null);
+  const carouselRef = useRef<AlbumRailHandle | null>(null);
   const collectionFlowRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
@@ -93,7 +93,7 @@ export function ModuleList({ address }: { address: Address }) {
     [pool, activeTradition],
   );
 
-  const carouselItems = useMemo<CircularCarouselItem[]>(
+  const carouselItems = useMemo<AlbumRailItem[]>(
     () => visible.map(toCarouselItem),
     [visible],
   );
@@ -120,16 +120,13 @@ export function ModuleList({ address }: { address: Address }) {
   const selectTradition = (next: string) => {
     setTradition(next);
     setFocusedIndex(0);
+    carouselRef.current?.goTo(0);
   };
 
-  const handleCardClick = (_item: CircularCarouselItem, index: number) => {
+  const handleCardSelect = (_item: AlbumRailItem, index: number) => {
     const chosen = visible[index];
     if (!chosen) return;
-    if (index === safeFocused) {
-      navigate(buildAddress({ ...address, module: chosen.slug }));
-      return;
-    }
-    setFocusedIndex(index);
+    navigate(buildAddress({ ...address, module: chosen.slug }));
   };
 
   return (
@@ -345,28 +342,42 @@ export function ModuleList({ address }: { address: Address }) {
             </svg>
           </div>
 
-              <CircularCarousel
+              <AlbumRail
                 ref={carouselRef}
                 className="philosophy-carousel"
                 items={carouselItems}
-                preset="cylinder"
-                intro="rise"
-                cardWidth={316}
-                aspectRatio={0.82}
-                gap={28}
-                tilt={-4}
-                perspective={2800}
-                autoplay="drift"
-                speed={6.5}
+                aspect={0.8125}
+                size={0.64}
+                spread={0.58}
+                stack={0.5}
+                fan={6}
+                turn={22}
+                depth={0.5}
+                visible={3}
+                radius={14}
+                dim={0.45}
+                shadow={0.65}
+                vinyl
+                vinylColor="#170d08"
+                accentColor="auto"
+                rpm={33}
+                autoplay
+                interval={4}
                 pauseOnHover
-                focusOnClick
-                fadeColor="#1a0f0a"
-                depthFade={0.44}
-                innerShade={0.54}
-                cornerRadius={14}
+                loop
+                draggable
+                wheel
                 captions
-                onChange={setFocusedIndex}
-                onItemClick={handleCardClick}
+                controls
+                backgroundColor="transparent"
+                dpr={2}
+                ariaLabel={
+                  activeView === "philosophers"
+                    ? "Philosopher album rail. Scroll, drag or use the arrow keys to browse. Press Enter to open the focused thinker."
+                    : "Philosophy album rail. Scroll, drag or use the arrow keys to browse. Press Enter to open the focused stage."
+                }
+                onIndexChange={setFocusedIndex}
+                onSelect={handleCardSelect}
               />
             </motion.div>
 
@@ -387,7 +398,7 @@ export function ModuleList({ address }: { address: Address }) {
                             : "Previous philosophy"
                         }
                         disabled={visible.length <= 1}
-                        onClick={() => carouselRef.current?.step(-1)}
+                        onClick={() => carouselRef.current?.previous()}
                       >
                         &#8592;
                       </button>
@@ -398,7 +409,7 @@ export function ModuleList({ address }: { address: Address }) {
                           activeView === "philosophers" ? "Next philosopher" : "Next philosophy"
                         }
                         disabled={visible.length <= 1}
-                        onClick={() => carouselRef.current?.step(1)}
+                        onClick={() => carouselRef.current?.next()}
                       >
                         &#8594;
                       </button>
@@ -448,8 +459,8 @@ export function ModuleList({ address }: { address: Address }) {
                     key={lesson.id}
                     lang={lesson.language || "en"}
                     className={index === safeFocused ? "lesson-card is-active" : "lesson-card"}
-                    onMouseEnter={() => carouselRef.current?.focus(index)}
-                    onFocus={() => carouselRef.current?.focus(index)}
+                    onMouseEnter={() => carouselRef.current?.goTo(index)}
+                    onFocus={() => carouselRef.current?.goTo(index)}
                   >
                     <Link href={buildAddress({ ...address, module: lesson.slug })}>
                       <TraditionGlyph kind={lesson.tradition} />

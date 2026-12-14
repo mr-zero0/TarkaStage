@@ -1304,7 +1304,7 @@ main.home-page {
 .carousel-stage-shell {
   position: relative;
   width: 100%;
-  height: clamp(24rem, 58vw, 41rem);
+  height: clamp(27.5rem, 62vw, 42rem);
   border-top: 1px solid rgb(242 194 107 / 0.16);
   border-bottom: 1px solid rgb(242 194 107 / 0.16);
   border-inline: 0;
@@ -1364,9 +1364,10 @@ main.home-page {
 
 .philosophy-carousel {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   width: 100%;
   height: 100%;
+  color: var(--cloth);
 }
 
 .carousel-dock-flow {
