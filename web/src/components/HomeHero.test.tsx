@@ -22,6 +22,10 @@ test("renders the TarkaLens hero, tagline, interactive stage preview, and mode p
 
   expect(screen.getByText("Philosophy Explained Simply")).toBeDefined();
   expect(screen.getByText("See logic in plain motion.")).toBeDefined();
+  expect(container.querySelector(".hero-telemetry-bento")).not.toBeNull();
+  expect(container.querySelector(".manifesto-band")).not.toBeNull();
+  expect(container.querySelector(".monumental-band .monumental-figure")?.textContent).toBe("40");
+  expect(container.querySelector(".career-stat-grid")).not.toBeNull();
   expect(screen.getByRole("img", { name: /Plato's Cave/i })).toBeDefined();
 
   fireEvent.click(screen.getByRole("tab", { name: "Golden Mean" }));

@@ -13,6 +13,7 @@ import { Magnet } from "../reactbits/Magnet";
 import { SpotlightCard } from "../reactbits/SpotlightCard";
 import { navigate } from "../useAddress";
 import { BrandMark } from "./BrandMark";
+import { HighlightWipe } from "./MotionPrimitives";
 
 const MODE_SIMULATOR: readonly {
   mode: Mode;
@@ -252,31 +253,27 @@ export function ModesPrototypeSection({ address }: { address: Address }) {
       {(progress) => (
         <div className="story-split">
           <div className="story-copy">
-            <span className="story-eyebrow">SENSORY MODES</span>
-            <h2 className="story-heading">One idea. Three calm ways to take it in.</h2>
+            <span className="story-eyebrow">
+              <HighlightWipe>SENSORY MODES</HighlightWipe>
+            </span>
+            <h2 className="story-heading story-heading--kinetic">
+              ONE IDEA. <em className="manifesto-serif">Three</em> PATHS.
+            </h2>
             <SensoryPrismBridge progress={progress} />
-            <p className="story-text">
-              Switch seamlessly between hands-on WebGL scenes, studio-mastered spoken listening, or
-              strict zero-audio reading. Every mode is isolated end-to-end—not just muted in CSS.
-            </p>
-            <ul className="story-checklist">
-              <li>
-                <span className="story-check-mark" aria-hidden="true">&#10003;</span>
-                <span>Interactive: 60 FPS puppet stage, live sliders &amp; decision challenges</span>
-              </li>
-              <li>
-                <span className="story-check-mark" aria-hidden="true">&#10003;</span>
-                <span>Audio only: -16 LUFS OGG narration with word-synced follow-along</span>
-              </li>
-              <li>
-                <span className="story-check-mark" aria-hidden="true">&#10003;</span>
-                <span>No audio: zero sound files loaded, zero timed text overlays in DOM</span>
-              </li>
-              <li>
-                <span className="story-check-mark" aria-hidden="true">&#10003;</span>
-                <span>Switch mid-lesson anytime from the top bar without losing your step</span>
-              </li>
-            </ul>
+            <div className="kinetic-hud-grid" aria-label="Mode isolation telemetry">
+              <div className="kinetic-hud-pill">
+                <span>INTERACTIVE</span>
+                <strong>60 FPS STAGE</strong>
+              </div>
+              <div className="kinetic-hud-pill">
+                <span>AUDIO ONLY</span>
+                <strong>-16 LUFS SYNC</strong>
+              </div>
+              <div className="kinetic-hud-pill">
+                <span>NO AUDIO</span>
+                <strong>0 DOM OVERLAYS</strong>
+              </div>
+            </div>
           </div>
 
           <SpotlightCard className="prototype-card">
@@ -539,31 +536,36 @@ export function ClarityPrototypeSection({ address }: { address: Address }) {
           </SpotlightCard>
 
           <div className="story-copy">
-            <span className="story-eyebrow">PLAIN WORDS &amp; REACH</span>
-            <h2 className="story-heading">Everyday analogies first. Deep roots when you ask.</h2>
-            <p className="story-text">
-              Academic jargon stays out of the way. Each topic opens with a concrete image from daily
-              life, tucks primary texts behind an optional Go Deeper drawer, and speaks both English
-              and Hindi natively—plus instant page translation across 22+ Indian and global languages.
-            </p>
-            <ul className="story-checklist">
-              <li>
-                <span className="story-check-mark" aria-hidden="true">&#10003;</span>
-                <span>40 full modules covering Greek, Indian, Chinese, African &amp; Modern thinkers</span>
-              </li>
-              <li>
-                <span className="story-check-mark" aria-hidden="true">&#10003;</span>
-                <span>Primary sources &amp; historical timelines collapsed cleanly under Go Deeper</span>
-              </li>
-              <li>
-                <span className="story-check-mark" aria-hidden="true">&#10003;</span>
-                <span>Offline English &amp; Hindi translations paired with 292 mastered OGG tracks</span>
-              </li>
-              <li>
-                <span className="story-check-mark" aria-hidden="true">&#10003;</span>
-                <span>Crawlable SEO lesson routes with structured LearningResource metadata</span>
-              </li>
-            </ul>
+            <span className="story-eyebrow">
+              <HighlightWipe>PLAIN WORDS &amp; REACH</HighlightWipe>
+            </span>
+            <h2 className="story-heading story-heading--kinetic">
+              PLAIN ANALOGY. <em className="manifesto-serif">Deep</em> ROOTS.
+            </h2>
+            <div className="clarity-orbital-graphic" aria-hidden="true">
+              <svg viewBox="0 0 320 92" fill="none">
+                <ellipse cx="160" cy="46" rx="142" ry="30" stroke="rgb(242 194 107 / 0.28)" strokeWidth="1.2" strokeDasharray="5 6" />
+                <ellipse cx="160" cy="46" rx="92" ry="18" stroke="rgb(246 235 213 / 0.25)" strokeWidth="1.2" />
+                <circle cx="160" cy="46" r="10" fill="#a63a2b" stroke="#f2c26b" strokeWidth="1.5" />
+                <circle cx="48" cy="30" r="4" fill="#f2c26b" />
+                <circle cx="272" cy="62" r="4" fill="#f2c26b" />
+                <circle cx="232" cy="32" r="3.5" fill="#f6ebd5" />
+              </svg>
+            </div>
+            <div className="kinetic-hud-grid" aria-label="Language and source reach">
+              <div className="kinetic-hud-pill">
+                <span>MODULES</span>
+                <strong>40 LESSONS</strong>
+              </div>
+              <div className="kinetic-hud-pill">
+                <span>OFFLINE PACKS</span>
+                <strong>EN &amp; HI</strong>
+              </div>
+              <div className="kinetic-hud-pill">
+                <span>LIVE TRANSLATE</span>
+                <strong>22+ SCRIPTS</strong>
+              </div>
+            </div>
           </div>
         </div>
       )}
@@ -592,7 +594,9 @@ export function ClosingStageSection({ address }: { address: Address }) {
           </span>
           <span className="closing-stage-eyebrow">PHILOSOPHY EXPLAINED SIMPLY</span>
         </div>
-        <h2>Step onto the stage. Inquiry in plain motion.</h2>
+        <h2 className="closing-stage-headline">
+          ALWAYS QUESTIONING <em className="manifesto-serif">the</em> SHADOWS.
+        </h2>
         <p>100% free, open source, and crafted for calm curiosity across every device.</p>
         <div className="closing-stage-actions">
           <Magnet>

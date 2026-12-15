@@ -6,6 +6,7 @@ import { HomeHero } from "./components/HomeHero";
 import { ClosingStageSection } from "./components/LandingPrototypes";
 import { Lesson } from "./components/Lesson";
 import { ModuleList } from "./components/ModuleList";
+import { KineticMarqueeBand } from "./components/MotionPrimitives";
 import { ScrollBeacon } from "./components/ScrollBeacon";
 import { TopBar } from "./components/TopBar";
 import { syncHomeSeo } from "./seo";
@@ -62,6 +63,7 @@ export function App() {
         <main className="page home-page" ref={list} tabIndex={-1} aria-label="Lessons">
           <HomeHero address={address} />
           <HomeCollection address={address} />
+          <KineticMarqueeBand />
           <ClosingStageSection address={address} />
         </main>
       )}

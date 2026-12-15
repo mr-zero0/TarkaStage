@@ -25,6 +25,12 @@ import { Stage } from "../stage/Stage";
 import { navigate } from "../useAddress";
 import { BrandMark } from "./BrandMark";
 import { ClarityPrototypeSection, ModesPrototypeSection } from "./LandingPrototypes";
+import {
+  HighlightWipe,
+  MonumentalNumeralBand,
+  OrbitalCrest,
+  TraditionCircuitSvg,
+} from "./MotionPrimitives";
 
 interface FeaturedScene {
   id: string;
@@ -229,6 +235,11 @@ export function HomeHero({ address }: { address: Address }) {
       </div>
 
       <section ref={heroSection} className="hero hero--centered" aria-label="Introduction">
+        <div className="hero-watermark" aria-hidden="true">
+          <span>TARKA</span>
+          <span>LENS</span>
+        </div>
+
         <motion.div
           className="hero-veil-wrap"
           aria-hidden="true"
@@ -283,15 +294,11 @@ export function HomeHero({ address }: { address: Address }) {
             />
           </div>
 
-          <motion.p
-            className="hero-lead"
-            initial={reduced ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={reduced ? { duration: 0 } : { duration: 0.36, delay: 0.12 }}
-          >
-            Big ideas from Indian, Greek, Chinese, African, and modern traditions—told in everyday
-            language through live visual stages and calm audio.
-          </motion.p>
+          <p className="hero-lead">
+            <HighlightWipe delay={0.12}>
+              Big ideas across world traditions—seen in plain motion graphics and calm audio.
+            </HighlightWipe>
+          </p>
 
           <motion.div
             className="hero-actions"
@@ -317,6 +324,36 @@ export function HomeHero({ address }: { address: Address }) {
               See it in motion &#8595;
             </button>
           </motion.div>
+
+          <div className="hero-telemetry-bento" aria-label="Platform telemetry">
+            <div className="telemetry-cell telemetry-cell--circuit">
+              <span className="telemetry-kicker">
+                <HighlightWipe delay={0.08}>TRADITION CIRCUIT</HighlightWipe>
+              </span>
+              <TraditionCircuitSvg className="telemetry-circuit-svg" />
+            </div>
+            <div className="telemetry-cell">
+              <span className="telemetry-kicker">
+                <HighlightWipe delay={0.14}>MODULES</HighlightWipe>
+              </span>
+              <strong className="telemetry-figure">40</strong>
+              <span className="telemetry-sub">20 Thinkers &middot; 7 Traditions</span>
+            </div>
+            <div className="telemetry-cell">
+              <span className="telemetry-kicker">
+                <HighlightWipe delay={0.2}>MODES</HighlightWipe>
+              </span>
+              <strong className="telemetry-figure">03</strong>
+              <span className="telemetry-sub">Stage &middot; Audio &middot; Silent</span>
+            </div>
+            <div className="telemetry-cell telemetry-cell--accent">
+              <span className="telemetry-kicker">
+                <HighlightWipe delay={0.26} accent="red">BILINGUAL AUDIO</HighlightWipe>
+              </span>
+              <strong className="telemetry-figure">292</strong>
+              <span className="telemetry-sub">EN &amp; HI Mastered OGG</span>
+            </div>
+          </div>
         </motion.div>
 
         <div className="hero-horizon" aria-hidden="true">
@@ -404,6 +441,28 @@ export function HomeHero({ address }: { address: Address }) {
         ))}
       </nav>
 
+      <section className="manifesto-band" aria-label="Scroll manifesto">
+        <div className="manifesto-inner">
+          <span className="story-eyebrow">
+            <HighlightWipe>PURE MOTION INQUIRY</HighlightWipe>
+          </span>
+          <h2 className="manifesto-display">
+            <span>
+              QUESTIONING <em className="manifesto-serif">every</em> SHADOW.
+            </span>
+            <span>
+              ILLUMINATING <em className="manifesto-serif">every</em> MIND.
+            </span>
+          </h2>
+          <div className="manifesto-emblem">
+            <BrandMark className="manifesto-mark" animated />
+            <OrbitalCrest className="manifesto-crest" />
+          </div>
+        </div>
+      </section>
+
+      <MonumentalNumeralBand />
+
       <section
         ref={prototypeSection}
         id="prototype-stage"
@@ -437,11 +496,39 @@ export function HomeHero({ address }: { address: Address }) {
           >
             <div className="story-stage-header">
               <span className="story-eyebrow">LIVE MOTION STAGE</span>
-              <h2 className="story-heading">See an idea move before you read a word.</h2>
-              <p className="story-text">
-                Switch scenes, adjust the live physics slider, and drag the shadow veil below to
-                reveal the everyday analogy beneath the puppet stage.
-              </p>
+              <h2 className="story-heading story-heading--kinetic">
+                IDEA <em className="manifesto-serif">in</em> MOTION
+                <span className="cursor-bar" aria-hidden="true" />
+              </h2>
+              <div className="career-stat-grid" aria-label="Curriculum motion metrics">
+                <div className="career-stat-item">
+                  <span className="career-stat-label">WEBGL2 STAGES</span>
+                  <div className="career-stat-value-wrap">
+                    <strong className="career-stat-value">40</strong>
+                    <span className="career-stat-brush" aria-hidden="true">60fps</span>
+                  </div>
+                </div>
+                <div className="career-stat-item">
+                  <span className="career-stat-label">GLOBAL THINKERS</span>
+                  <div className="career-stat-value-wrap">
+                    <strong className="career-stat-value">20</strong>
+                    <span className="career-stat-brush" aria-hidden="true">2500y</span>
+                  </div>
+                </div>
+                <div className="career-stat-item">
+                  <span className="career-stat-label">SENSORY MODES</span>
+                  <div className="career-stat-value-wrap">
+                    <strong className="career-stat-value">03</strong>
+                  </div>
+                </div>
+                <div className="career-stat-item">
+                  <span className="career-stat-label">OGG TRACKS</span>
+                  <div className="career-stat-value-wrap">
+                    <strong className="career-stat-value">292</strong>
+                    <span className="career-stat-brush" aria-hidden="true">EN·HI</span>
+                  </div>
+                </div>
+              </div>
               <div className="story-beats" aria-label="Stage story beats">
                 <motion.span
                   className="story-beats-fill"

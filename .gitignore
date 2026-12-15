@@ -62,4 +62,5 @@ web/test-results/
 # 34.       feat(brand): rebrand to TarkaLens with animated optical-logic emblem and tagline
 # 35.       chore(brand): clean up remaining TarkaStage lockfile and narration references
 # 36.       feat(brand): adopt lens-flame-book logo with warm-theme fluid animations
+# 37.       feat(home-ui): transform home page into pure scroll and motion-graphics experience
 # ==============================================================================
