@@ -9,7 +9,7 @@ interface ShinyTextProps {
 
 /**
  * React Bits–inspired metallic shimmer text using CSS background-position animation
- * in TarkaStage's warm cloth/lamp palette. Automatically halts under reduced motion.
+ * in TarkaLens's warm cloth/lamp palette. Automatically halts under reduced motion.
  */
 export function ShinyText({
   text,

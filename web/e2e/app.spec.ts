@@ -15,7 +15,7 @@ test("home renders hero, full-bleed carousel, aligned top-right pills, and zero 
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
 
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("TarkaStage");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("TarkaLens");
   await expect(page.locator(".hero-lead")).toContainText(/Big ideas/);
   await expect(page.getByRole("list", { name: "Philosophies index" })).toBeVisible();
 
@@ -373,11 +373,11 @@ test("SEO routes (/robots.txt, /sitemap.xml, /lessons/<slug>, /og-card.svg) and 
 
   // Direct crawler/reader hit to clean SSR SEO URL hydrates into the interactive stage.
   const ssrHtml = await (await request.get("/lessons/ship-of-theseus")).text();
-  expect(ssrHtml).toContain("The Ship of Theseus — TarkaStage | Greek Philosophy");
+  expect(ssrHtml).toContain("The Ship of Theseus — TarkaLens | Greek Philosophy");
   expect(ssrHtml).toMatch(/"@type":\s*"LearningResource"/);
 
   await page.goto("/lessons/ship-of-theseus");
-  await expect(page).toHaveTitle("The Ship of Theseus — TarkaStage | Greek Philosophy");
+  await expect(page).toHaveTitle("The Ship of Theseus — TarkaLens | Greek Philosophy");
   await expect(page.locator("canvas.stage")).toBeVisible();
   await expect(page.getByRole("button", { name: "Begin" })).toBeVisible();
 });

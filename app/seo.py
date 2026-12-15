@@ -26,7 +26,7 @@ def _safe_json_ld(payload: dict) -> str:
 def _render_lesson_head_and_body(html_doc: str, module: PhilosophyModule, base_url: str) -> str:
     canonical = f"{base_url}/lessons/{module.slug}"
     tradition = f"{module.tradition} Philosophy" if module.tradition else "Philosophy"
-    title = html.escape(f"{module.title} — TarkaStage | {tradition}", quote=True)
+    title = html.escape(f"{module.title} — TarkaLens | {tradition}", quote=True)
     desc = html.escape(module.one_line_hook, quote=True)
     og_image = html.escape(f"{base_url}/og-card.svg", quote=True)
 
@@ -59,7 +59,7 @@ def _render_lesson_head_and_body(html_doc: str, module: PhilosophyModule, base_u
         f'<meta name="twitter:title" content="{title}" />\n'
         f'<meta name="twitter:description" content="{desc}" />\n'
         f'<meta name="twitter:image" content="{og_image}" />\n'
-        f'<script id="tarkastage-jsonld" type="application/ld+json">{_safe_json_ld(ld)}</script>'
+        f'<script id="tarkalens-jsonld" type="application/ld+json">{_safe_json_ld(ld)}</script>'
     )
 
     steps_html = "".join(f"<li>{html.escape(scene.text)}</li>" for scene in module.core_steps)
@@ -99,7 +99,7 @@ def _render_lesson_head_and_body(html_doc: str, module: PhilosophyModule, base_u
         flags=re.IGNORECASE,
     )
     updated = re.sub(
-        r'<script[^>]*id="tarkastage-jsonld"[^>]*>.*?</script>\s*',
+        r'<script[^>]*id="tarkalens-jsonld"[^>]*>.*?</script>\s*',
         "",
         updated,
         flags=re.IGNORECASE | re.DOTALL,

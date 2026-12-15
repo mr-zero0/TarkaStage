@@ -13,7 +13,7 @@
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: tarkastage-shine 4.5s linear infinite;
+  animation: tarkalens-shine 4.5s linear infinite;
 }
 
 .shiny-text.is-disabled {
@@ -22,7 +22,7 @@
   -webkit-text-fill-color: currentColor;
 }
 
-@keyframes tarkastage-shine {
+@keyframes tarkalens-shine {
   0% {
     background-position: 110% 0;
   }

@@ -468,7 +468,7 @@ export function ClarityPrototypeSection({ address }: { address: Address }) {
                 <i />
                 <i />
               </span>
-              <span className="browser-address">tarkastage.vercel.app/lessons/{topic.id}</span>
+              <span className="browser-address">tarkalens.vercel.app/lessons/{topic.id}</span>
               <div className="browser-lang-switch" role="group" aria-label="Prototype language">
                 <button
                   type="button"
@@ -571,7 +571,7 @@ export function ClarityPrototypeSection({ address }: { address: Address }) {
   );
 }
 
-/** Closing invitation card echoing PassDrop's finale CTA in TarkaStage's warm theatre theme. */
+/** Closing invitation card echoing PassDrop's finale CTA in TarkaLens's warm theatre theme. */
 export function ClosingStageSection({ address }: { address: Address }) {
   const reduced = useReducedMotion();
 

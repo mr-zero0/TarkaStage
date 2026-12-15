@@ -2,7 +2,7 @@ import { motion, useScroll, useSpring } from "motion/react";
 
 /**
  * Top scroll-progress filament driven by Motion.dev useScroll + useSpring.
- * Visualizes reading progress down the TarkaStage showcase without adding layout clutter.
+ * Visualizes reading progress down the TarkaLens showcase without adding layout clutter.
  */
 export function ScrollBeacon() {
   const { scrollYProgress } = useScroll();

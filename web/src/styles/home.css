@@ -1,4 +1,4 @@
-/* TarkaStage Home Page: scroll-storytelling prototypes, shadow-theatre glassmorphism, and full responsiveness. */
+/* TarkaLens Home Page: scroll-storytelling prototypes, optical glassmorphism, and full responsiveness. */
 main.home-page {
   width: 100%;
   max-width: none;
@@ -340,7 +340,7 @@ main.home-page {
   margin-top: 0.18rem;
   border-radius: 50%;
   background: var(--lamp);
-  animation: tarkastage-scroll-dot 2s ease-in-out infinite;
+  animation: tarkalens-scroll-dot 2s ease-in-out infinite;
 }
 
 /* ============================================================================
@@ -1359,7 +1359,7 @@ main.home-page {
 }
 
 .stage-star-motes {
-  animation: tarkastage-twinkle 4.8s ease-in-out infinite;
+  animation: tarkalens-twinkle 4.8s ease-in-out infinite;
 }
 
 .philosophy-carousel {
@@ -1754,7 +1754,7 @@ main.home-page {
   }
 }
 
-@keyframes tarkastage-scroll-dot {
+@keyframes tarkalens-scroll-dot {
   0%,
   100% {
     opacity: 0.35;
@@ -1766,7 +1766,7 @@ main.home-page {
   }
 }
 
-@keyframes tarkastage-twinkle {
+@keyframes tarkalens-twinkle {
   0%,
   100% {
     opacity: 0.55;

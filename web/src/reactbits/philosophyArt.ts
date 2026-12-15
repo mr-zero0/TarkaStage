@@ -1,5 +1,5 @@
 /**
- * Generates bespoke, copyright-free SVG poster illustrations for TarkaStage philosophy cards.
+ * Generates bespoke, copyright-free SVG poster illustrations for TarkaLens philosophy cards.
  * Every poster shares the archival shadow-theatre palette (#190e09, #a63a2b, #f2c26b, #f6ebd5).
  */
 

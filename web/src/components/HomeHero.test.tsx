@@ -4,7 +4,7 @@ import { expect, test } from "vitest";
 import { FORBIDDEN_IN_NO_AUDIO } from "../test-guard";
 import { HomeHero } from "./HomeHero";
 
-test("renders the TarkaStage hero, tagline, interactive stage preview, and mode pills", () => {
+test("renders the TarkaLens hero, tagline, interactive stage preview, and mode pills", () => {
   window.history.replaceState(null, "", "/");
   const { container } = render(
     <HomeHero address={{ module: null, scene: null, mode: "interactive", lang: "en" }} />,
@@ -17,10 +17,10 @@ test("renders the TarkaStage hero, tagline, interactive stage preview, and mode 
   expect(screen.getByRole("button", { name: "Explore philosophies" })).toBeDefined();
   expect(screen.getByRole("button", { name: /Stage below/i })).toBeDefined();
   const heading = screen.getByRole("heading", { level: 1 });
-  expect(heading.textContent).toBe("TarkaStage");
+  expect(heading.textContent).toBe("TarkaLens");
   expect(heading.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
 
-  expect(screen.getByText("Philosophy in plain motion.")).toBeDefined();
+  expect(screen.getByText("See logic in plain motion.")).toBeDefined();
   expect(screen.getByRole("img", { name: /Plato's Cave/i })).toBeDefined();
 
   fireEvent.click(screen.getByRole("tab", { name: "Golden Mean" }));

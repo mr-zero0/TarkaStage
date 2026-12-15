@@ -1,6 +1,6 @@
 /*
  * AlbumRail — reverse-engineered from React Bits Pro (MIT + Commons Clause, see ./LICENSE.md).
- * DOM class names avoid terms matching TarkaStage's no-audio guard while preserving props.
+ * DOM class names avoid terms matching TarkaLens's no-audio guard while preserving props.
  */
 import {
   type CSSProperties,

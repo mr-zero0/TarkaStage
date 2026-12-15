@@ -16,7 +16,7 @@ Build a high-craft, zero-cost web application that explains **philosophers, phil
 
 ### 1.2 Brand Direction
 
-Selected brand identity: **TarkaStage** (*Tarka* = reasoned inquiry; *Stage* = interactive visual and audio presentation). See `docs/BRAND.md` for brand guidelines and license-free vector marks.
+Selected brand identity: **TarkaLens** (*Tarka* = reasoned inquiry and logic; *Lens* = clear visual and audio focus; hosted at `tarkalens.vercel.app`). See `docs/BRAND.md` for brand guidelines and license-free vector marks.
 
 ### 1.3 Business Objectives & Constraints
 

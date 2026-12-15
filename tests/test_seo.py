@@ -13,10 +13,10 @@ def seo_client(tmp_path, monkeypatch):
     web = tmp_path / "web" / "dist"
     web.mkdir(parents=True)
     (web / "index.html").write_text(
-        '<!doctype html><html><head><title>TarkaStage</title>'
+        '<!doctype html><html><head><title>TarkaLens</title>'
         '<meta name="description" content="Default" />'
         '<link rel="canonical" href="/" />'
-        '<script id="tarkastage-jsonld" type="application/ld+json">{}</script>'
+        '<script id="tarkalens-jsonld" type="application/ld+json">{}</script>'
         "</head><body><div id='root'></div></body></html>",
         encoding="utf-8",
     )
@@ -50,12 +50,12 @@ def test_lesson_route_renders_per_module_meta_jsonld_and_noscript(seo_client):
     res = seo_client.get("/lessons/ship-of-theseus")
 
     assert res.status_code == 200
-    assert "The Ship of Theseus — TarkaStage | Greek Philosophy" in res.text
+    assert "The Ship of Theseus — TarkaLens | Greek Philosophy" in res.text
     assert 'rel="canonical" href="http://testserver/lessons/ship-of-theseus"' in res.text
     assert "<noscript><article><h1>The Ship of Theseus</h1>" in res.text
 
     match = re.search(
-        r'<script id="tarkastage-jsonld" type="application/ld\+json">(.*?)</script>',
+        r'<script id="tarkalens-jsonld" type="application/ld\+json">(.*?)</script>',
         res.text,
         re.DOTALL,
     )

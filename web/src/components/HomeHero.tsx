@@ -221,7 +221,7 @@ export function HomeHero({ address }: { address: Address }) {
           style={reduced ? undefined : { opacity: navBrandOpacity }}
         >
           <BrandMark className="home-sticky-mark" />
-          <span>TarkaStage</span>
+          <span>TarkaLens</span>
         </motion.div>
       </div>
 
@@ -253,7 +253,7 @@ export function HomeHero({ address }: { address: Address }) {
         >
           <h1 className="app-name">
             <BrandMark className="app-mark" animated />
-            TarkaStage
+            TarkaLens
           </h1>
 
           <motion.div
@@ -262,12 +262,12 @@ export function HomeHero({ address }: { address: Address }) {
             animate={{ opacity: 1, y: 0 }}
             transition={reduced ? { duration: 0 } : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
-            <ShinyText text="Interactive Shadow Theatre" disabled={Boolean(reduced)} />
+            <ShinyText text="Interactive Lens of Reason" disabled={Boolean(reduced)} />
           </motion.div>
 
           <div className="hero-headline">
             <BlurText
-              text="Philosophy in plain motion."
+              text="See logic in plain motion."
               trigger="load"
               direction="bottom"
               delay={55}

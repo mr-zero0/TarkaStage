@@ -3,10 +3,10 @@ from fastapi.testclient import TestClient
 from app.main import create_app
 
 
-def test_default_app_title_is_tarkastage():
+def test_default_app_title_is_tarkalens():
     response = TestClient(create_app()).get("/openapi.json")
 
-    assert response.json()["info"]["title"] == "TarkaStage"
+    assert response.json()["info"]["title"] == "TarkaLens"
 
 
 def test_app_title_comes_from_environment(monkeypatch):

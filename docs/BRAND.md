@@ -1,4 +1,4 @@
-# TarkaStage Brand Guide
+# TarkaLens Brand Guide
 
 > **Copyright-Free & Open-Source Status:** Every logo SVG in `docs/brand/`, every color token, and the typography system are original geometric assets and license-free system font stacks created for this repository (dedicated under **CC0 1.0 Universal** / compatible with MIT). No stock icons, proprietary shapes, or licensed font files are used.
 
@@ -6,9 +6,9 @@
 
 ## 1. Brand Essence
 
-* **Name:** **TarkaStage** (`Tarka` = reasoned inquiry, logic, and thought experiments; `Stage` = the interactive audio-visual space where ideas play out in motion)
-* **Primary Tagline:** *Philosophy in plain motion.*
-* **Alternate Tagline:** *See, hear, and test big ideas.*
+* **Name:** **TarkaLens** (`Tarka` = reasoned inquiry, logic, and thought experiments; `Lens` = clear optical framing where complex ideas come into focus)
+* **Primary Tagline:** *See logic in plain motion.*
+* **Alternate Tagline:** *Big ideas through the lens of reason.*
 * **Voice & Tone:** Plain, warm, unhurried, and concrete. Explain hard thoughts with everyday examples—never academic jargon, marketing hype, or clutter.
 
 ---
@@ -16,11 +16,11 @@
 ## 2. Logo System
 
 ### Mark Anatomy
-The emblem is built from three pure geometric forms on a `32×32` grid:
+The emblem is built from pure geometric forms on a `32×32` optical grid:
 
-1. **Amber Spark (`#f2c26b`):** The focal question or illuminating insight poised above the stage.
-2. **Curved `T` Arch & Pillar (`#f6ebd5`):** A stylized **T** (*Tarka*) shaped like a balanced beam and canopy—symbolizing weighing ideas through inquiry.
-3. **Terracotta Stage Arc (`#a63a2b`):** The grounded stage horizon where concepts animate and respond to the learner.
+1. **Terracotta Lens Aperture (`#a63a2b`) & Rotating Reticle Arcs (`#f2c26b`):** A calibrated circular optical ring framing the inquiry, with subtle rotating calibration arcs that focus attention in motion.
+2. **Amber Focal Spark (`#f2c26b`):** The point of clarity where reasoned logic converges.
+3. **Curved `T` Beam & Pillar (`#f6ebd5`):** A stylized **T** (*Tarka*) centered inside the lens—symbolizing weighing ideas through clear logic.
 
 > **Sensory-Mode Rule:** The mark intentionally avoids speaker, waveform, or headphone imagery so the brand stays consistent across Interactive, Audio-only, and strict No-Audio reading modes.
 
@@ -28,10 +28,10 @@ The emblem is built from three pure geometric forms on a `32×32` grid:
 
 | File | Usage |
 | --- | --- |
-| `docs/brand/tarkastage-tile.svg` | App icon, favicon, social avatar, dark or light surfaces |
-| `docs/brand/tarkastage-mark.svg` | Bare transparent mark for dark (`#24160f`) surfaces |
-| `docs/brand/tarkastage-lockup-dark.svg` | README header, dark presentations, social banners |
-| `docs/brand/tarkastage-lockup-light.svg` | Light-background documents, print, GitHub light theme |
+| `docs/brand/tarkalens-tile.svg` | App icon, favicon, social avatar, dark or light surfaces |
+| `docs/brand/tarkalens-mark.svg` | Bare transparent mark for dark (`#24160f`) surfaces |
+| `docs/brand/tarkalens-lockup-dark.svg` | README header, dark presentations, social banners |
+| `docs/brand/tarkalens-lockup-light.svg` | Light-background documents, print, GitHub light theme |
 
 ### Usage Rules
 * **Clear Space:** Keep at least `25%` of the mark's width clear around all four sides.

@@ -1,9 +1,9 @@
 import type { Lesson, ModuleSummary } from "./api/modules";
 
-const SITE_NAME = "TarkaStage";
-const DEFAULT_TITLE = "TarkaStage — Philosophy in Plain Motion";
+const SITE_NAME = "TarkaLens";
+const DEFAULT_TITLE = "TarkaLens — See Logic in Plain Motion";
 const DEFAULT_DESCRIPTION =
-  "Explore philosophers, classic thought experiments, and world traditions in everyday language through interactive WebGL2 shadow-theatre stages, spoken narration, and silent reading.";
+  "Explore philosophers, logic, and world traditions through a clear interactive lens—with WebGL2 stages, everyday analogies, spoken narration, and silent reading.";
 
 function setMeta(attr: "name" | "property", key: string, content: string): void {
   let tag = document.head.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
@@ -32,10 +32,10 @@ function setCanonical(path: string): void {
 }
 
 function setJsonLd(payload: Record<string, unknown>): void {
-  let script = document.head.querySelector("#tarkastage-jsonld") as HTMLScriptElement | null;
+  let script = document.head.querySelector("#tarkalens-jsonld") as HTMLScriptElement | null;
   if (!script) {
     script = document.createElement("script");
-    script.id = "tarkastage-jsonld";
+    script.id = "tarkalens-jsonld";
     script.type = "application/ld+json";
     document.head.appendChild(script);
   }

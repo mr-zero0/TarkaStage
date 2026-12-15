@@ -1,8 +1,8 @@
-# TarkaStage
+# TarkaLens
 
-Interactive plain-language philosophy web application explaining philosophers, thoughts, and schools through WebGL2 motion graphics, everyday analogies, and three strict sensory modes (**Interactive**, **Audio only**, and **No audio**).
+Interactive plain-language philosophy and logic web application explaining philosophers, thoughts, and schools through WebGL2 motion graphics, everyday analogies, and three strict sensory modes (**Interactive**, **Audio only**, and **No audio**).
 
-> *Tarka* (reasoned inquiry) + *Stage* (interactive visual presentation). Built on a 100% free, permissive open-source stack (`MIT` / `Apache-2.0` / `BSD`).
+> *Tarka* (reasoned inquiry & logic) + *Lens* (clear optical focus). Built on a 100% free, permissive open-source stack (`MIT` / `Apache-2.0` / `BSD`). Live at `tarkalens.vercel.app`.
 
 ## Features
 
@@ -13,7 +13,7 @@ Interactive plain-language philosophy web application explaining philosophers, t
   - *African:* Ubuntu: Shared Humanity
   - *Modern:* Kant's Moral Test, The Greatest Good, Making Your Own Meaning, Descartes' Certainty Check, Beauvoir's Shared Stage, Nietzsche's Creating Values, Locke's Consent of Citizens, Hume's Habit of Expectation
   - *Global:* Atheism: Reason Without Creed, Theism: Ground of Being
-- **Interactive Shadow-Theatre, Philosophies/Philosophers Toggle & Motion UI:** Custom 60 FPS WebGL2 shadow-theatre puppet stages with 26 unique per-lesson WebGL2 backdrop shaders, interactive variable sliders, moral dilemma challenges, a WebGL2 `<Antigravity />` particle hero, and one unified full-bleed 3D `<CircularCarousel />` with a smooth animated toggle switching cleanly between **Philosophies** (`26`) and **Philosophers** (`14`).
+- **Interactive Shadow-Theatre, Philosophies/Philosophers Toggle & Motion UI:** Custom 60 FPS WebGL2 shadow-theatre puppet stages with 40 unique per-lesson WebGL2 backdrop shaders, interactive variable sliders, moral dilemma challenges, a WebGL2 `<Antigravity />` particle hero, and a Three.js `<AlbumRail />` with a smooth animated toggle switching cleanly between **Philosophies** (`40`) and **Philosophers** (`20`).
 - **Three Strict Sensory Modes:**
   - `interactive` — full animated WebGL2 stages, plain-language cards, sliders, decision challenges, collapsible `"Go Deeper"` citations/timelines (`FR-3.3`), and opt-in `"Sound on"` voiceover + Web Audio cues
   - `audio_only` — distraction-free listening room pairing per-lesson animated WebGL2 backdrops and harmonic auras with **208 mastered `.ogg` narration tracks** (`104` English + `104` Hindi across all 26 lessons), live phrase- and word-synced highlighting under `"Show the words"`, `-10s` / `+10s` jumps, and `0.85×` / `1×` / `1.25×` playback speed

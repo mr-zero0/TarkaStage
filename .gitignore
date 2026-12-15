@@ -59,4 +59,5 @@ web/test-results/
 # 31.       feat(narration): add pronunciation lexicon overrides for 40-module narration synthesis
 # 32.       test(e2e): update 40-module backend, contract, SEO, and Playwright assertions; record commit plan
 # 33.       feat(home-ui): replace CircularCarousel with Three.js AlbumRail
+# 34.       feat(brand): rebrand to TarkaLens with animated optical-logic emblem and tagline
 # ==============================================================================

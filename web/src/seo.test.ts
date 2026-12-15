@@ -15,9 +15,9 @@ test("syncHomeSeo sets site title, canonical URL, and ItemList structured data",
     },
   ]);
 
-  expect(document.title).toContain("TarkaStage");
+  expect(document.title).toContain("TarkaLens");
   expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toMatch(/\/$/);
-  const ld = JSON.parse(document.head.querySelector("#tarkastage-jsonld")?.textContent ?? "{}");
+  const ld = JSON.parse(document.head.querySelector("#tarkalens-jsonld")?.textContent ?? "{}");
   expect(ld["@type"]).toBe("WebSite");
   expect(ld.mainEntity.itemListElement[0].url).toBe("/lessons/ship-of-theseus");
 });
@@ -36,7 +36,7 @@ test("syncLessonSeo sets lesson title, description, canonical path, and Learning
     sources: [{ work: "Enchiridion", author: "Epictetus", period: "c. 125 CE" }],
   });
 
-  expect(document.title).toBe("Stoic Control — TarkaStage | Greek Philosophy");
+  expect(document.title).toBe("Stoic Control — TarkaLens | Greek Philosophy");
   expect(
     document.head.querySelector('meta[name="description"]')?.getAttribute("content"),
   ).toBe("Focus strength on what obeys your choices.");
@@ -44,7 +44,7 @@ test("syncLessonSeo sets lesson title, description, canonical path, and Learning
     /\/lessons\/stoic-control$/,
   );
 
-  const ld = JSON.parse(document.head.querySelector("#tarkastage-jsonld")?.textContent ?? "{}");
+  const ld = JSON.parse(document.head.querySelector("#tarkalens-jsonld")?.textContent ?? "{}");
   expect(ld["@type"]).toBe("LearningResource");
   expect(ld.citation).toEqual(["Enchiridion, Epictetus, c. 125 CE"]);
 });
