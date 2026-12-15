@@ -288,6 +288,11 @@ test("No audio: from the lesson list to the last answer, the page holds none of 
   // The parts carry sound addresses here, which the server never sends in this mode.
   serve({ sound: true });
   open("/?mode=no_audio");
+  await screen.findByRole("tab", { name: "Greek" });
+  fireEvent.click(screen.getByRole("tab", { name: "Greek" }));
+  for (let i = 0; i < 8 && !screen.queryByRole("link", { name: /The Ship of Theseus/ }); i += 1) {
+    fireEvent.click(screen.getByRole("button", { name: "Next philosophy" }));
+  }
   const lesson = await screen.findByRole("link", { name: /The Ship of Theseus/ });
   expect(forbidden()).toBeNull();
   fireEvent.click(lesson);
@@ -427,7 +432,7 @@ test("leaving a playing lesson for the lesson list stops the sound and unloads i
 
   expect(sound.paused).toBe(true);
   expect(sound.getAttribute("src")).toBeNull();
-  await screen.findByRole("link", { name: /The Ship of Theseus/ });
+  await screen.findByRole("link", { name: new RegExp(MODULES[0].title) });
 });
 
 test("turning Sound on in Interactive mode and switching to No audio immediately stops and removes audio", async () => {

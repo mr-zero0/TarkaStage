@@ -440,6 +440,9 @@ export function ModuleList({ address }: { address: Address }) {
                       <Link
                         href={buildAddress({ ...address, module: focused.slug })}
                         className="carousel-enter"
+                        aria-label={`${
+                          activeView === "philosophers" ? "Explore thinker" : "Open stage"
+                        }: ${focused.title}`}
                       >
                         {activeView === "philosophers" ? "Explore thinker" : "Open stage"} &#8594;
                       </Link>
@@ -447,29 +450,6 @@ export function ModuleList({ address }: { address: Address }) {
                   </div>
                 </SpotlightCard>
               ) : null}
-
-              <ul
-                className="lessons lessons--rail"
-                aria-label={
-                  activeView === "philosophers" ? "Philosophers index" : "Philosophies index"
-                }
-              >
-                {visible.map((lesson, index) => (
-                  <li
-                    key={lesson.id}
-                    lang={lesson.language || "en"}
-                    className={index === safeFocused ? "lesson-card is-active" : "lesson-card"}
-                    onMouseEnter={() => carouselRef.current?.goTo(index)}
-                    onFocus={() => carouselRef.current?.goTo(index)}
-                  >
-                    <Link href={buildAddress({ ...address, module: lesson.slug })}>
-                      <TraditionGlyph kind={lesson.tradition} />
-                      <span className="lesson-title">{lesson.title}</span>
-                      <span className="lesson-hook carousel-sr-hook">{lesson.oneLineHook}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
             </motion.div>
           </motion.div>
         </>

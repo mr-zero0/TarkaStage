@@ -17,16 +17,14 @@ test("home renders hero, full-bleed carousel, aligned top-right pills, and zero 
 
   await expect(page.getByRole("heading", { level: 1 })).toContainText("TarkaLens");
   await expect(page.locator(".hero-lead")).toContainText(/Big ideas/);
-  await expect(page.getByRole("list", { name: "Philosophies index" })).toBeVisible();
-
-  const itemsCount = await page.locator("ul[aria-label='Philosophies index'] li").count();
-  expect(itemsCount).toBe(40);
+  await expect(page.locator(".carousel-dock")).toBeVisible();
+  await expect(page.locator(".carousel-dock-meta")).toContainText("1 of 40");
 
   // Filter by tradition and return to All.
   await page.getByRole("tab", { name: "Greek" }).click();
-  expect(await page.locator("ul[aria-label='Philosophies index'] li").count()).toBe(8);
+  await expect(page.locator(".carousel-dock-meta")).toContainText("1 of 8");
   await page.getByRole("tab", { name: "All" }).click();
-  expect(await page.locator("ul[aria-label='Philosophies index'] li").count()).toBe(40);
+  await expect(page.locator(".carousel-dock-meta")).toContainText("1 of 40");
 
   // Verify top-right Mode & Translate pills align cleanly on the same row.
   const modeBox = await page.getByRole("combobox", { name: "Mode" }).boundingBox();
@@ -128,7 +126,7 @@ test("Google Translate pill persists selected language across route transitions"
   expect(cookie).toContain("googtrans=/en/hi");
 
   // Navigate to a lesson and verify selector state stays synced without shifting layout.
-  await page.locator("ul[aria-label='Philosophies index'] a").first().click();
+  await page.locator(".carousel-enter").click();
   await expect(page.getByRole("button", { name: "Begin" })).toBeVisible();
   await expect(page.getByRole("combobox", { name: "Translate Powered by Google" })).toHaveValue("hi");
 });
@@ -145,7 +143,8 @@ test("native Language pill serves all 40 Hindi lessons, Hindi audio, and strict 
   await langSelect.selectOption("hi");
 
   await expect(page.getByRole("note")).toHaveCount(0);
-  await expect(page.locator("ul[aria-label='Philosophies index']")).toContainText("प्लेटो की गुफा");
+  await expect(page.locator(".carousel-dock-inner")).toHaveAttribute("lang", "hi");
+  await expect(page.locator(".carousel-dock-meta")).toContainText("1 of 40");
 
   await page.goto("/?module=platos-cave&mode=no_audio&lang=hi");
   await expect(page.getByRole("heading", { level: 1, name: "प्लेटो की गुफा" })).toBeVisible();
@@ -191,8 +190,8 @@ test("combined Philosophies / Philosophers carousel toggle, spotlight navigation
   // Toggle smoothly to Philosophers: only the 20 Philosophers carousel renders.
   await page.getByRole("tab", { name: /Philosophers/ }).click();
   await expect(page.locator(".carousel-stage-shell")).toHaveCount(1);
-  await expect(page.locator("ul[aria-label='Philosophies index']")).toHaveCount(0);
-  await expect(page.locator("ul[aria-label='Philosophers index'] li")).toHaveCount(20);
+  await expect(page.locator("ul.lessons--rail")).toHaveCount(0);
+  await expect(page.locator(".carousel-dock-meta")).toContainText("1 of 20");
   const firstPhilTitle = await page.locator(".carousel-dock-title").textContent();
   await page.getByRole("button", { name: "Next philosopher" }).click();
   await expect(page.locator(".carousel-dock-title")).not.toHaveText(firstPhilTitle ?? "");
@@ -387,7 +386,7 @@ test("accessibility landmarks, control names, keyboard carousel/slider flow, and
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
-  await expect(page.getByRole("list", { name: "Philosophies index" })).toBeVisible();
+  await expect(page.locator(".carousel-dock")).toBeVisible();
 
   const auditControls = () =>
     page.evaluate(() => {

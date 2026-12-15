@@ -25,7 +25,7 @@ test("shows a loading state, then each lesson as a link to its page", async () =
   expect(screen.getByRole("status").getAttribute("aria-label")).toBe("Loading lessons");
   const link = await screen.findByRole("link", { name: /The Ship of Theseus/ });
   expect(link.getAttribute("href")).toBe("/?module=the-ship&mode=no_audio");
-  expect(link.textContent).toContain("If every part of a thing is replaced");
+  expect(screen.getByText(/If every part of a thing is replaced/)).toBeDefined();
 });
 
 test("asks for the list in the address's language", async () => {
@@ -116,7 +116,7 @@ test("filters lessons by tradition when multiple traditions are present", async 
 
   render(<ModuleList address={{ module: null, scene: null, mode: "interactive", lang: "en" }} />);
 
-  await screen.findByRole("link", { name: /Karma and Duty/ });
+  await screen.findByRole("link", { name: /The Ship of Theseus/ });
   fireEvent.click(screen.getByRole("tab", { name: "Indian" }));
 
   expect(screen.queryByRole("link", { name: /The Ship of Theseus/ })).toBeNull();
@@ -126,7 +126,7 @@ test("filters lessons by tradition when multiple traditions are present", async 
   expect(screen.getByRole("link", { name: /The Ship of Theseus/ })).toBeDefined();
 });
 
-test("each philosophy tile displays a decorative tradition glyph", async () => {
+test("each philosophy dock entry displays a decorative tradition glyph", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => answer(LIST)));
 
   const { container } = render(
@@ -134,7 +134,7 @@ test("each philosophy tile displays a decorative tradition glyph", async () => {
   );
 
   await screen.findByRole("link", { name: /The Ship of Theseus/ });
-  const glyph = container.querySelector(".lesson-card svg");
+  const glyph = container.querySelector(".carousel-dock-meta svg");
   expect(glyph).not.toBeNull();
   expect(glyph?.getAttribute("aria-hidden")).toBe("true");
 });
@@ -189,16 +189,15 @@ test("combines Philosophies and Philosophers behind a smooth toggle showing only
   expect(philosophiesTab.getAttribute("aria-selected")).toBe("true");
   expect(philosophersTab.getAttribute("aria-selected")).toBe("false");
   expect(container.querySelectorAll(".carousel-stage-shell")).toHaveLength(1);
-  expect(container.querySelectorAll("ul[aria-label='Philosophies index'] li")).toHaveLength(3);
-  expect(container.querySelector("ul[aria-label='Philosophers index']")).toBeNull();
+  expect(container.querySelector("ul.lessons--rail")).toBeNull();
+  expect(container.querySelector(".carousel-dock-meta")?.textContent).toContain("1 of 3");
 
-  // Switch cleanly to Philosophers: only the Philosophers carousel & index appear.
+  // Switch cleanly to Philosophers: only the Philosophers carousel & dock appear.
   fireEvent.click(philosophersTab);
   expect(philosophersTab.getAttribute("aria-selected")).toBe("true");
   expect(philosophiesTab.getAttribute("aria-selected")).toBe("false");
   expect(container.querySelectorAll(".carousel-stage-shell")).toHaveLength(1);
-  expect(container.querySelector("ul[aria-label='Philosophies index']")).toBeNull();
-  expect(container.querySelectorAll("ul[aria-label='Philosophers index'] li")).toHaveLength(2);
+  expect(container.querySelector(".carousel-dock-meta")?.textContent).toContain("1 of 2");
   expect(container.querySelector(".carousel-dock-title")?.textContent).toBeTruthy();
   expect(container.querySelector(".carousel-dock-hook")?.textContent).toBeTruthy();
   expect(screen.getByRole("button", { name: "Previous philosopher" })).toBeDefined();
@@ -206,6 +205,5 @@ test("combines Philosophies and Philosophers behind a smooth toggle showing only
 
   // Switching back to Philosophies restores the full list cleanly.
   fireEvent.click(philosophiesTab);
-  expect(container.querySelectorAll("ul[aria-label='Philosophies index'] li")).toHaveLength(3);
-  expect(container.querySelector("ul[aria-label='Philosophers index']")).toBeNull();
+  expect(container.querySelector(".carousel-dock-meta")?.textContent).toContain("1 of 3");
 });
