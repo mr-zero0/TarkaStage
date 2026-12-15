@@ -60,44 +60,63 @@ export function HighlightWipe({
 }
 
 /**
- * Scroll-reactive dual-track SVG circuit & astrolabe path (inspired by
- * on-track's circuit telemetry maps, tailored to TarkaLens's world traditions).
+ * Optical astrolabe & 7-tradition constellation dial tailored to TarkaLens's
+ * philosophy lens theme (Greek, Indian, Chinese, African, Modern, Global, Logic).
  */
-export function TraditionCircuitSvg({ className = "" }: { className?: string }) {
+export function TraditionPrismSvg({ className = "" }: { className?: string }) {
   const reduced = useReducedMotion();
 
   return (
     <svg
-      className={`circuit-svg ${className}`.trim()}
-      viewBox="0 0 260 110"
+      className={`tradition-dial-svg ${reduced ? "" : "is-animated"} ${className}`.trim()}
+      viewBox="0 0 96 52"
       fill="none"
       aria-hidden="true"
     >
-      <path
-        d="M28 74 C28 34, 72 18, 114 26 C146 32, 166 18, 198 22 C232 26, 242 58, 224 80 C206 100, 162 84, 134 88 C96 93, 28 102, 28 74 Z"
-        stroke="rgb(246 235 213 / 0.22)"
-        strokeWidth="3"
-        strokeLinecap="round"
+      {/* Concentric optical arcs */}
+      <ellipse
+        cx="48"
+        cy="26"
+        rx="42"
+        ry="20"
+        stroke="rgb(242 194 107 / 0.25)"
+        strokeWidth="1.2"
+        strokeDasharray="4 4"
       />
-      <motion.path
-        d="M28 74 C28 34, 72 18, 114 26 C146 32, 166 18, 198 22 C232 26, 242 58, 224 80 C206 100, 162 84, 134 88 C96 93, 28 102, 28 74 Z"
+      <circle
+        cx="48"
+        cy="26"
+        r="19"
+        stroke="rgb(246 235 213 / 0.2)"
+        strokeWidth="1.2"
+      />
+      {/* Rotating inner focal ring + 7 tradition star nodes */}
+      <g className="tradition-dial-orbit">
+        <circle
+          cx="48"
+          cy="26"
+          r="14"
+          stroke="#f2c26b"
+          strokeOpacity="0.6"
+          strokeWidth="1.3"
+          strokeDasharray="18 10 8 10"
+        />
+        <circle cx="48" cy="12" r="2.1" fill="#f2c26b" />
+        <circle cx="60" cy="18" r="1.9" fill="#f6ebd5" />
+        <circle cx="61" cy="32" r="2" fill="#a63a2b" />
+        <circle cx="51" cy="40" r="1.9" fill="#f2c26b" />
+        <circle cx="37" cy="36" r="2" fill="#f6ebd5" />
+        <circle cx="35" cy="22" r="1.9" fill="#a63a2b" />
+        <circle cx="42" cy="14" r="1.7" fill="#ff9800" />
+      </g>
+      {/* Central diamond focal prism */}
+      <polygon
+        points="48,19 54,26 48,33 42,26"
+        fill="#a63a2b"
         stroke="#f2c26b"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeDasharray="64 420"
-        initial={reduced ? false : { strokeDashoffset: 484 }}
-        animate={reduced ? undefined : { strokeDashoffset: 0 }}
-        transition={
-          reduced
-            ? { duration: 0 }
-            : { duration: 6.5, repeat: Infinity, ease: "linear" }
-        }
+        strokeWidth="1.3"
       />
-      <circle cx="52" cy="36" r="3.5" fill="#f2c26b" />
-      <circle cx="136" cy="28" r="3" fill="#a63a2b" />
-      <circle cx="222" cy="44" r="3.5" fill="#f2c26b" />
-      <circle cx="192" cy="88" r="3" fill="#f6ebd5" />
-      <circle cx="72" cy="90" r="3" fill="#a63a2b" />
+      <circle cx="48" cy="26" r="2.2" fill="#f2c26b" />
     </svg>
   );
 }

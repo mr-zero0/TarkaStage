@@ -29,7 +29,7 @@ import {
   HighlightWipe,
   MonumentalNumeralBand,
   OrbitalCrest,
-  TraditionCircuitSvg,
+  TraditionPrismSvg,
 } from "./MotionPrimitives";
 
 interface FeaturedScene {
@@ -326,11 +326,15 @@ export function HomeHero({ address }: { address: Address }) {
           </motion.div>
 
           <div className="hero-telemetry-bento" aria-label="Platform telemetry">
-            <div className="telemetry-cell telemetry-cell--circuit">
+            <div className="telemetry-cell telemetry-cell--traditions">
               <span className="telemetry-kicker">
-                <HighlightWipe delay={0.08}>TRADITION CIRCUIT</HighlightWipe>
+                <HighlightWipe delay={0.08}>TRADITIONS</HighlightWipe>
               </span>
-              <TraditionCircuitSvg className="telemetry-circuit-svg" />
+              <div className="telemetry-dial-row">
+                <strong className="telemetry-figure">07</strong>
+                <TraditionPrismSvg className="telemetry-dial-svg" />
+              </div>
+              <span className="telemetry-sub">Greek &middot; Indian &middot; Chinese &middot; Global</span>
             </div>
             <div className="telemetry-cell">
               <span className="telemetry-kicker">

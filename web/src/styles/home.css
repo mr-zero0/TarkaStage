@@ -215,11 +215,24 @@ main.home-page {
   color: var(--cloth-muted);
 }
 
-.telemetry-circuit-svg {
+.telemetry-dial-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
   width: 100%;
-  max-width: 11.5rem;
+}
+
+.telemetry-dial-svg {
+  width: 5.5rem;
   height: auto;
-  margin-top: 0.15rem;
+  flex: none;
+}
+
+.tradition-dial-svg.is-animated .tradition-dial-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tarkalens-reticle-spin 26s linear infinite;
 }
 
 /* ============================================================================
@@ -2340,7 +2353,8 @@ main.home-page {
   .horizon-ring,
   .cursor-bar,
   .kinetic-marquee-strip--left,
-  .kinetic-marquee-strip--right {
+  .kinetic-marquee-strip--right,
+  .tradition-dial-svg.is-animated .tradition-dial-orbit {
     animation: none;
   }
 }
