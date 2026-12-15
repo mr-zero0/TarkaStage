@@ -1,4 +1,4 @@
-"""Generate studio-normalized English and Hindi .ogg narration tracks for TarkaStage.
+"""Generate studio-normalized English and Hindi .ogg narration tracks for TarkaLens.
 
 Uses Apache-2.0 sherpa-onnx + Kokoro models cached under .narration/models/
 (kokoro-en-v0_19 for English, kokoro-multi-lang-v1_0 for Hindi) and masters each
@@ -26,8 +26,8 @@ AUDIO_ROOT = ROOT / "static" / "audio"
 EN_MODEL_DIR = ROOT / ".narration" / "models" / "kokoro-en-v0_19"
 HI_MODEL_DIR = ROOT / ".narration" / "models" / "kokoro-multi-lang-v1_0"
 BASE_LEXICON = EN_MODEL_DIR / "lexicon-us-en.txt"
-MERGED_EN_LEXICON = EN_MODEL_DIR / "lexicon-tarkastage.txt"
-HI_LEXICON = HI_MODEL_DIR / "lexicon-tarkastage-hi.txt"
+MERGED_EN_LEXICON = EN_MODEL_DIR / "lexicon-tarkalens.txt"
+HI_LEXICON = HI_MODEL_DIR / "lexicon-tarkalens-hi.txt"
 
 # Explicit Misaki IPA pronunciations for proper names and non-dictionary philosophy terms.
 CUSTOM_IPA: dict[str, str] = {
