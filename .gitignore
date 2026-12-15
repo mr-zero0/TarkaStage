@@ -65,4 +65,5 @@ web/test-results/
 # 37.       feat(home-ui): transform home page into pure scroll and motion-graphics experience
 # 38.       fix(home-ui): replace circuit loop with optical tradition constellation dial
 # 39.       chore(home-ui): remove 40-pill lesson index beneath AlbumRail dock
+# 40.       fix(home-ui): reveal sticky glass header on scroll and reposition hero watermark
 # ==============================================================================

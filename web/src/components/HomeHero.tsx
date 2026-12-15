@@ -143,8 +143,8 @@ export function HomeHero({ address }: { address: Address }) {
   const waveMidY = useTransform(smoothScroll, [0, 1], [0, 14]);
   const cueOpacity = useTransform(smoothScroll, [0, 0.2], [1, 0]);
   const cueVisibility = useTransform(smoothScroll, (v) => (v > 0.18 ? "hidden" : "visible"));
-  const navBrandOpacity = useTransform(smoothScroll, [0.22, 0.48], [0, 1]);
-  const navBrandY = useTransform(smoothScroll, [0.22, 0.48], [6, 0]);
+  const navBrandOpacity = useTransform(smoothScroll, [0.12, 0.34], [0, 1]);
+  const navBrandY = useTransform(smoothScroll, [0.12, 0.34], [6, 0]);
 
   const { scrollYProgress: protoProgress } = useScroll({
     target: prototypeSection,
@@ -222,17 +222,21 @@ export function HomeHero({ address }: { address: Address }) {
 
   return (
     <div className="hero-wrap">
-      <div className="home-sticky-glass" aria-hidden="true">
+      <motion.div
+        className="home-sticky-glass"
+        aria-hidden="true"
+        style={reduced ? undefined : { opacity: navBrandOpacity }}
+      >
         <motion.div
           className="home-sticky-brand"
-          style={reduced ? undefined : { opacity: navBrandOpacity, y: navBrandY }}
+          style={reduced ? undefined : { y: navBrandY }}
         >
           <BrandMark className="home-sticky-mark" animated />
           <span>
             Tarka<span className="brand-lens">Lens</span>
           </span>
         </motion.div>
-      </div>
+      </motion.div>
 
       <section ref={heroSection} className="hero hero--centered" aria-label="Introduction">
         <div className="hero-watermark" aria-hidden="true">
