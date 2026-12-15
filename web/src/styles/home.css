@@ -38,8 +38,8 @@ main.home-page {
 }
 
 .home-sticky-mark {
-  width: 1.45rem;
-  height: 1.45rem;
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 /* ============================================================================
@@ -95,6 +95,7 @@ main.home-page {
     transparent 76%
   );
   filter: blur(22px);
+  animation: tarkalens-lamp-breathe 7.5s ease-in-out infinite;
 }
 
 .hero::after {
@@ -138,6 +139,28 @@ main.home-page {
 .hero .app-name {
   margin-bottom: var(--space-2);
   text-shadow: 0 2px 16px rgb(16 9 5 / 0.9);
+}
+
+.hero .app-name--hero {
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: var(--space-3);
+  font-size: clamp(1.45rem, 1.25rem + 0.7vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+
+.app-mark--hero {
+  width: clamp(3.35rem, 2.9rem + 1.4vw, 4.35rem);
+  height: clamp(3.35rem, 2.9rem + 1.4vw, 4.35rem);
+  filter: drop-shadow(0 8px 24px rgb(242 194 107 / 0.22));
+}
+
+.brand-wordmark .brand-lens {
+  background: linear-gradient(135deg, #f2c26b 0%, #ff9800 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero-kicker {
@@ -256,6 +279,23 @@ main.home-page {
   transform: translateX(-50%);
   width: min(38rem, 92vw);
   height: auto;
+}
+
+.horizon-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.horizon-ring--outer {
+  animation: tarkalens-horizon-pulse 6.2s ease-in-out infinite;
+}
+
+.horizon-ring--mid {
+  animation: tarkalens-horizon-pulse 4.8s ease-in-out 0.5s infinite;
+}
+
+.horizon-ring--inner {
+  animation: tarkalens-horizon-pulse 3.6s ease-in-out 0.9s infinite;
 }
 
 .hero-wave {
@@ -1628,10 +1668,35 @@ main.home-page {
   );
 }
 
+.closing-stage-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
 .closing-stage-mark {
   position: relative;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 3.75rem;
+  height: 3.75rem;
+  filter: drop-shadow(0 6px 20px rgb(242 194 107 / 0.24));
+}
+
+.closing-stage-wordmark {
+  font-family: var(--font-story);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  color: var(--cloth);
+}
+
+.closing-stage-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--cloth-muted);
 }
 
 .closing-stage-card h2 {
@@ -1776,9 +1841,35 @@ main.home-page {
   }
 }
 
+@keyframes tarkalens-lamp-breathe {
+  0%,
+  100% {
+    opacity: 0.82;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes tarkalens-horizon-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-scroll-dot,
-  .stage-star-motes {
+  .stage-star-motes,
+  .hero-lamp-beam,
+  .horizon-ring {
     animation: none;
   }
 }

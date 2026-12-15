@@ -138,6 +138,7 @@ export function HomeHero({ address }: { address: Address }) {
   const cueOpacity = useTransform(smoothScroll, [0, 0.2], [1, 0]);
   const cueVisibility = useTransform(smoothScroll, (v) => (v > 0.18 ? "hidden" : "visible"));
   const navBrandOpacity = useTransform(smoothScroll, [0.22, 0.48], [0, 1]);
+  const navBrandY = useTransform(smoothScroll, [0.22, 0.48], [6, 0]);
 
   const { scrollYProgress: protoProgress } = useScroll({
     target: prototypeSection,
@@ -218,10 +219,12 @@ export function HomeHero({ address }: { address: Address }) {
       <div className="home-sticky-glass" aria-hidden="true">
         <motion.div
           className="home-sticky-brand"
-          style={reduced ? undefined : { opacity: navBrandOpacity }}
+          style={reduced ? undefined : { opacity: navBrandOpacity, y: navBrandY }}
         >
-          <BrandMark className="home-sticky-mark" />
-          <span>TarkaLens</span>
+          <BrandMark className="home-sticky-mark" animated />
+          <span>
+            Tarka<span className="brand-lens">Lens</span>
+          </span>
         </motion.div>
       </div>
 
@@ -251,18 +254,20 @@ export function HomeHero({ address }: { address: Address }) {
           className="hero-center"
           style={reduced ? undefined : { y: copyY, opacity: copyOpacity }}
         >
-          <h1 className="app-name">
-            <BrandMark className="app-mark" animated />
-            TarkaLens
+          <h1 className="app-name app-name--hero">
+            <BrandMark className="app-mark app-mark--hero" animated />
+            <span className="brand-wordmark">
+              Tarka<span className="brand-lens">Lens</span>
+            </span>
           </h1>
 
           <motion.div
             className="hero-kicker"
             initial={reduced ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={reduced ? { duration: 0 } : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            transition={reduced ? { duration: 0 } : { duration: 0.35, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
-            <ShinyText text="Interactive Lens of Reason" disabled={Boolean(reduced)} />
+            <ShinyText text="Philosophy Explained Simply" disabled={Boolean(reduced)} />
           </motion.div>
 
           <div className="hero-headline">
@@ -316,9 +321,9 @@ export function HomeHero({ address }: { address: Address }) {
 
         <div className="hero-horizon" aria-hidden="true">
           <svg className="hero-horizon-ripples" viewBox="0 0 600 180">
-            <ellipse cx="300" cy="110" rx="220" ry="38" fill="none" stroke="#f2c26b" strokeOpacity="0.22" strokeWidth="1.2" />
-            <ellipse cx="300" cy="110" rx="145" ry="24" fill="none" stroke="#f2c26b" strokeOpacity="0.34" strokeWidth="1.2" />
-            <ellipse cx="300" cy="110" rx="74" ry="12" fill="none" stroke="#f6ebd5" strokeOpacity="0.35" strokeWidth="1" />
+            <ellipse className="horizon-ring horizon-ring--outer" cx="300" cy="110" rx="220" ry="38" fill="none" stroke="#f2c26b" strokeOpacity="0.22" strokeWidth="1.2" />
+            <ellipse className="horizon-ring horizon-ring--mid" cx="300" cy="110" rx="145" ry="24" fill="none" stroke="#f2c26b" strokeOpacity="0.34" strokeWidth="1.2" />
+            <ellipse className="horizon-ring horizon-ring--inner" cx="300" cy="110" rx="74" ry="12" fill="none" stroke="#f6ebd5" strokeOpacity="0.35" strokeWidth="1" />
           </svg>
           <motion.svg
             className="hero-wave hero-wave--back"

@@ -585,7 +585,13 @@ export function ClosingStageSection({ address }: { address: Address }) {
         transition={reduced ? { duration: 0 } : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="closing-stage-glow" aria-hidden="true" />
-        <BrandMark className="closing-stage-mark" />
+        <div className="closing-stage-brand">
+          <BrandMark className="closing-stage-mark" animated />
+          <span className="closing-stage-wordmark">
+            Tarka<span className="brand-lens">Lens</span>
+          </span>
+          <span className="closing-stage-eyebrow">PHILOSOPHY EXPLAINED SIMPLY</span>
+        </div>
         <h2>Step onto the stage. Inquiry in plain motion.</h2>
         <p>100% free, open source, and crafted for calm curiosity across every device.</p>
         <div className="closing-stage-actions">

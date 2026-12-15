@@ -7,8 +7,8 @@
 ## 1. Brand Essence
 
 * **Name:** **TarkaLens** (`Tarka` = reasoned inquiry, logic, and thought experiments; `Lens` = clear optical framing where complex ideas come into focus)
-* **Primary Tagline:** *See logic in plain motion.*
-* **Alternate Tagline:** *Big ideas through the lens of reason.*
+* **Primary Tagline:** *PHILOSOPHY EXPLAINED SIMPLY*
+* **Hero Headline:** *See logic in plain motion.*
 * **Voice & Tone:** Plain, warm, unhurried, and concrete. Explain hard thoughts with everyday examples—never academic jargon, marketing hype, or clutter.
 
 ---
@@ -16,11 +16,11 @@
 ## 2. Logo System
 
 ### Mark Anatomy
-The emblem is built from pure geometric forms on a `32×32` optical grid:
+The emblem is built from pure geometric forms on a `240×240` optical grid, harmonized with TarkaLens's warm shadow-theatre palette:
 
-1. **Terracotta Lens Aperture (`#a63a2b`) & Rotating Reticle Arcs (`#f2c26b`):** A calibrated circular optical ring framing the inquiry, with subtle rotating calibration arcs that focus attention in motion.
-2. **Amber Focal Spark (`#f2c26b`):** The point of clarity where reasoned logic converges.
-3. **Curved `T` Beam & Pillar (`#f6ebd5`):** A stylized **T** (*Tarka*) centered inside the lens—symbolizing weighing ideas through clear logic.
+1. **Magnifying Optical Rim (`#f6ebd5` / `#c9b79a`), Calibration Ring (`#f2c26b`), & Angled Collar (`#a63a2b`):** A clear optical magnifying lens framing philosophical inquiry, with a gentle orbital calibration ring.
+2. **Living Insight Flame (`#ff9800` & `#f2c26b`):** A two-tone amber flame rising above the pages—representing illuminated reason and clarity.
+3. **Open Book of Inquiry (`#a63a2b` covers, `#f6ebd5` pages, `#f2c26b` spine):** An open volume resting inside the lens—symbolizing accessible wisdom explained simply.
 
 > **Sensory-Mode Rule:** The mark intentionally avoids speaker, waveform, or headphone imagery so the brand stays consistent across Interactive, Audio-only, and strict No-Audio reading modes.
 

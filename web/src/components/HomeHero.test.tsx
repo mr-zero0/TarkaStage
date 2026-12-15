@@ -20,6 +20,7 @@ test("renders the TarkaLens hero, tagline, interactive stage preview, and mode p
   expect(heading.textContent).toBe("TarkaLens");
   expect(heading.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
 
+  expect(screen.getByText("Philosophy Explained Simply")).toBeDefined();
   expect(screen.getByText("See logic in plain motion.")).toBeDefined();
   expect(screen.getByRole("img", { name: /Plato's Cave/i })).toBeDefined();
 
